@@ -1,59 +1,67 @@
-# Bahan hantar — QIE Mainnet Hackathon 3.0
+# Submission material: QIE Mainnet Hackathon 3.0
 
-> Submission form fields, copied field by field into the event form at https://hackathon.qie.digital/ by the participant.
-> Who writes each field follows `POLISI-AI.md`. Field limits are checked by a machine check before the participant submits.
+> Form fields for the event form at https://hackathon.qie.digital/, copied field by field by the participant.
+> Who writes each field follows `POLISI-AI.md`. Field limits are checked by a machine check before submitting.
+> Every `(TBD-…)` slot below is filled from `docs/MEASURED.md` and the live app before the final review.
 
-## Senarai semak tangan (mesin TIDAK boleh menyemak ini)
+## Manual checklist (a machine cannot check these)
 
-- [ ] Peraturan rasmi dibaca semula hari ini (tarikh tutup, had video, bahasa, trek) — bukan label lama.
-- [ ] `POLISI-AI.md` diisi dari teks rasmi; siapa menulis setiap medan di bawah sepadan dengannya.
-- [ ] YouTube: **Public** (atau Unlisted bila dibenarkan) dan **"No, it's not made for kids"** dipilih (perlu akaun pemilik).
-- [ ] Pautan hidup dibuka dari pelayar inkognito DAN telefon; akaun demo (jika ada) berfungsi.
-- [ ] Repo: README menamakan acara, cara menjalankan, dan pengisytiharan AI; tiada rahsia dalam sejarah.
-- [ ] Tiada penanda tinggal: `[PEMILIK TULIS]`, TODO, TBD, lorem.
-- [ ] Setiap dakwaan dalam teks benar dan boleh disemak (apa yang TIDAK diuji = bahagian Limitations).
-- [ ] **Pemilik menekan Submit sendiri, dengan tangan** — tiada automasi borang, tiada orang lain menghantar bagi pihaknya.
-- [ ] Selepas Submit: rekod URL halaman projek sebagai status hantar entri.
+- [ ] Official rules read again on the day (close time, video limits, language, tracks), not an old label.
+- [ ] `POLISI-AI.md` matches the official text; the writer of each field below matches it.
+- [ ] YouTube video is Public and marked "No, it's not made for kids".
+- [ ] Live app opened from a private window and from a phone.
+- [ ] Repository README names the event, explains how to run it and carries the AI disclosure; no secrets in history.
+- [ ] No placeholders left: `(TBD-`, TODO, lorem.
+- [ ] Every claim is true and can be checked; what was not tested goes under Limitations.
+- [ ] The participant presses Submit by hand. No form automation.
 
 ---
 
 ## Project name
-[PEMILIK TULIS]
+Kawal
 
 ## Tagline
-[PEMILIK TULIS]
+(TBD-tagline)
 
 ## Track / category
--
+Developer Infrastructure & Tooling
 
 ## Try it
-- Live app:
-- Video: (YouTube link, Public, "Not made for kids")
-- Repository:
+- Live app: https://kawal.sasateguh.com
+- Video: (TBD-youtube)
+- Repository: https://github.com/aimanmalib/kawal
 
 ## About the project
 <!-- huraian mula -->
 ## Inspiration
+(TBD-inspiration)
 
 ## What it does
+(TBD-what)
 
 ## How we built it
+(TBD-how)
 
 ## Challenges we ran into
+(TBD-challenges)
 
 ## Accomplishments that we're proud of
+(TBD-accomplishments)
 
 ## What we learned
+(TBD-learned)
 
 ## What's next
+(TBD-next)
 <!-- huraian akhir -->
 
 ## Limitations
-- (apa yang belum diuji / belum berfungsi — jujur; teks palsu = dibatalkan)
+- (TBD-limitations)
 
 ## Use of AI tools
-- **In the product:**
-- **In development:**
-- **In the video and this page:**
+- **In the product:** (TBD-ai-product)
+- **In development:** (TBD-ai-dev)
+- **In the video and this page:** (TBD-ai-video)
 
 ## Built with
+(TBD-built-with)
