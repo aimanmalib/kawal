@@ -2,6 +2,12 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — KawalAttest and KawalLens contracts
+
+- `contracts/src/KawalAttest.sol` (permissionless attestations, verdict 1..3, never moves back in block) and
+  `contracts/src/KawalLens.sol` (batched token facts, allowances, pairs, feeds, static multicall; capped reads);
+  decision 0009. `forge test` without fork: 27 new unit and fuzz tests (256 runs each) passed, no fork used.
+
 ## 2026-11-15 — Web app (home, preview, token check, token board)
 
 - `apps/web`: Vite + React, static build. Pages `/`, `/tx`, `/token/<a>`, `/tokens`; English/Malay switch from
