@@ -1,0 +1,22 @@
+# Kawal contracts. Settings follow QIE mainnet: the chain runs the Shanghai EVM (PUSH0 yes, MCOPY/TLOAD no).
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["../node_modules"]
+solc_version = "0.8.28"
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "ipfs"
+remappings = [
+  "@openzeppelin/contracts/=../node_modules/@openzeppelin/contracts/",
+  "forge-std/=../node_modules/forge-std/src/",
+]
+# Tests and scripts read chain addresses from the shared config; they never write files.
+fs_permissions = [{ access = "read", path = "../config" }]
+
+[fmt]
+line_length = 120

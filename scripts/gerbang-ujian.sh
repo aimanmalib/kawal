@@ -20,16 +20,25 @@ if [ "$(node_major)" -lt 22 ]; then
   done
 fi
 
+# Foundry is often installed outside PATH by foundryup.
+if ! command -v forge >/dev/null && [ -x "$HOME/.foundry/bin/forge" ]; then
+  PATH="$HOME/.foundry/bin:$PATH"
+fi
+
 ran=0
+
+# Dependencies (JS packages and Solidity libraries) come from pnpm-lock.yaml.
+if [ -f pnpm-lock.yaml ] && [ ! -d node_modules ]; then
+  [ "$(node_major)" -ge 22 ] || fail "Node 22 or newer is required"
+  command -v pnpm >/dev/null || fail "pnpm is required"
+  step "pnpm install (frozen lockfile)"
+  pnpm install --frozen-lockfile --reporter=silent
+fi
 
 workspaces=$(find apps packages -mindepth 2 -maxdepth 2 -name package.json 2>/dev/null | sort || true)
 if [ -n "$workspaces" ]; then
   [ "$(node_major)" -ge 22 ] || fail "Node 22 or newer is required"
   command -v pnpm >/dev/null || fail "pnpm is required"
-  if [ ! -d node_modules ]; then
-    step "pnpm install (frozen lockfile)"
-    pnpm install --frozen-lockfile --reporter=silent
-  fi
   step "lint"
   pnpm -r --if-present run lint
   step "type check"
@@ -48,6 +57,7 @@ fi
 
 if [ -f contracts/foundry.toml ]; then
   command -v forge >/dev/null || fail "forge is required for contracts/"
+  [ -d node_modules/forge-std ] || fail "forge-std missing: run pnpm install"
   step "forge test (no fork)"
   (cd contracts && forge test --no-match-path 'test/{fork,spike}/**' -q)
   ran=1
