@@ -20,3 +20,9 @@ fs_permissions = [{ access = "read", path = "../config" }]
 
 [fmt]
 line_length = 120
+
+# Invariant runs stay small enough for the offline gate; raise them locally with FOUNDRY_INVARIANT_RUNS.
+[invariant]
+runs = 64
+depth = 40
+fail_on_revert = false

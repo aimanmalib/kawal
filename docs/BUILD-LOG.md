@@ -2,6 +2,17 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Fixture token, invariant and fork tests, coverage
+
+- `contracts/src/KawalFixtureToken.sol` (demo token: fixed receive and sell lists, optional burned tax; decision
+  0011) with unit and fuzz tests on the mock DEX, including KawalRouter refusing the taxed buy and the trial sell.
+- Invariant suite `contracts/test/invariant`: KawalRouter holds nothing after random buys, sells and swaps
+  (64 runs × 40 calls, 0 violations).
+- Fork suite `contracts/test/fork` run by hand with `scripts/fork-tests.sh` at 23:27 UTC: KawalRouter and both
+  fixtures deployed on a local fork at the pinned block 11906665 and the latest block 11910380; 8 tests passed
+  (`evidence/fork.md`). Nothing was sent to mainnet.
+- `node scripts/measure-coverage.ts` writes the coverage section of `docs/MEASURED.md`.
+
 ## 2026-11-15 — KawalAttest and KawalLens contracts
 
 - `contracts/src/KawalAttest.sol` (permissionless attestations, verdict 1..3, never moves back in block) and
