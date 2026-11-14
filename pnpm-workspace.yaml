@@ -1,3 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# esbuild ships prebuilt platform binaries as optional dependencies; its install script only re-checks them.
+allowBuilds:
+  esbuild: false

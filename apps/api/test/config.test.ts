@@ -1,0 +1,72 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { ConfigError, defaultConfigDir, loadConfig } from '../src/config.js';
+
+const repoConfig = defaultConfigDir({});
+const temps: string[] = [];
+
+function copyConfig(edit: (dir: string) => void): string {
+  const dir = mkdtempSync(join(tmpdir(), 'kawal-config-'));
+  temps.push(dir);
+  cpSync(repoConfig, dir, { recursive: true });
+  edit(dir);
+  return dir;
+}
+function editJson(file: string, change: (data: Record<string, unknown>) => void) {
+  const data = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+  change(data);
+  writeFileSync(file, JSON.stringify(data));
+}
+
+afterEach(() => {
+  for (const d of temps.splice(0)) rmSync(d, { recursive: true, force: true });
+});
+
+describe('loadConfig', () => {
+  it('loads the repository config with the shapes the engine relies on', () => {
+    const c = loadConfig(repoConfig);
+    expect(c.mainnet.chainId).toBe(1990);
+    expect(c.mainnet.hardfork).toBe('shanghai');
+    expect(c.mainnet.rpc.length).toBeGreaterThan(0);
+    expect(c.limits.pool.hardfork).toBe(c.mainnet.hardfork);
+    expect(['127.0.0.1', '::1']).toContain(c.limits.pool.host);
+    expect(Object.keys(c.i18n)).toEqual(expect.arrayContaining(['en', 'ms']));
+  });
+
+  it('honours KAWAL_CONFIG_DIR', () => {
+    expect(defaultConfigDir({ KAWAL_CONFIG_DIR: '/srv/kawal/config' })).toBe('/srv/kawal/config');
+  });
+
+  it('rejects a malformed address with the path of the bad value', () => {
+    const dir = copyConfig((d) =>
+      editJson(join(d, 'mainnet.json'), (m) => ((m.qiedex as Record<string, unknown>).router = '0x1234')),
+    );
+    expect(() => loadConfig(dir)).toThrow(/qiedex\.router/);
+  });
+
+  it('rejects a non-loopback anvil host so fork methods stay private', () => {
+    const dir = copyConfig((d) =>
+      editJson(join(d, 'limits.json'), (l) => ((l.pool as Record<string, unknown>).host = '0.0.0.0')),
+    );
+    expect(() => loadConfig(dir)).toThrow(ConfigError);
+  });
+
+  it('rejects plain-http upstream RPC URLs', () => {
+    const dir = copyConfig((d) => editJson(join(d, 'mainnet.json'), (m) => (m.rpc = ['http://rpc.example'])));
+    expect(() => loadConfig(dir)).toThrow(/rpc\.0/);
+  });
+
+  it('rejects a stable token key that is not in tokens', () => {
+    const dir = copyConfig((d) => editJson(join(d, 'mainnet.json'), (m) => (m.stables = ['nope'])));
+    expect(() => loadConfig(dir)).toThrow(/unknown token key "nope"/);
+  });
+
+  it('rejects invalid JSON and empty messages', () => {
+    const broken = copyConfig((d) => writeFileSync(join(d, 'limits.json'), '{'));
+    expect(() => loadConfig(broken)).toThrow(/limits\.json/);
+    const empty = copyConfig((d) => editJson(join(d, 'i18n', 'ms.json'), (m) => (m.app = { name: '' })));
+    expect(() => loadConfig(empty)).toThrow(/ms\.json/);
+  });
+});

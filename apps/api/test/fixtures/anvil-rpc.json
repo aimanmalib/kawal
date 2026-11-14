@@ -1,0 +1,15 @@
+{
+  "_source": "Replies recorded from anvil 1.8.7 (--hardfork shanghai --chain-id 1990) over JSON-RPC.",
+  "web3_clientVersion": { "jsonrpc": "2.0", "id": 1, "result": "anvil/v1.8.7" },
+  "eth_chainId": { "jsonrpc": "2.0", "id": 1, "result": "0x7c6" },
+  "eth_blockNumber": { "jsonrpc": "2.0", "id": 1, "result": "0xb5ad59" },
+  "anvil_reset": { "jsonrpc": "2.0", "id": 1, "result": null },
+  "anvil_reset_unreachable": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+      "code": -32603,
+      "message": "failed to fetch network chain ID; MPP HTTP request to http://127.0.0.1:1/ failed: HTTP request failed: error sending request: error sending request: client error (Connect): tcp connect error: Connection refused (os error 111)"
+    }
+  }
+}

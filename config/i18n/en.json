@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "Kawal",
+    "tagline": "Know what a transaction will do before you sign it on QIE."
+  },
+  "lang": {
+    "en": "English",
+    "ms": "Bahasa Melayu"
+  },
+  "errors": {
+    "queueFull": "Too many previews are waiting. Try again in a few seconds.",
+    "timeout": "The preview took longer than {seconds} seconds and was stopped.",
+    "poolUnavailable": "The preview engine is starting or unavailable. Try again shortly.",
+    "notFound": "Not found.",
+    "internal": "Something went wrong on our side."
+  }
+}

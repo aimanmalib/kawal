@@ -1,0 +1,23 @@
+{
+  "pool": {
+    "size": 2,
+    "host": "127.0.0.1",
+    "basePort": 18545,
+    "hardfork": "shanghai",
+    "startupTimeoutMs": 30000,
+    "rpcTimeoutMs": 10000,
+    "maxRestarts": 5
+  },
+  "simulate": {
+    "timeoutMs": 20000,
+    "maxQueue": 20,
+    "maxDataBytes": 65536,
+    "cacheWindowBlocks": 2
+  },
+  "rateLimit": {
+    "simulatePerMinutePerIp": 30
+  },
+  "explorer": {
+    "abiCacheHours": 24
+  }
+}

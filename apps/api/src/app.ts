@@ -1,0 +1,67 @@
+// Fastify application. Routes are added per slice; this file wires config, i18n and the preview pool.
+import Fastify, { type FastifyInstance } from 'fastify';
+import type { Config } from './config.js';
+import { createI18n, type I18n, type Translate } from './i18n.js';
+import { JobTimeoutError, PoolBusyError, PoolUnavailableError, type AnvilPool } from './engine/pool.js';
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    t: Translate;
+    locale: string;
+  }
+}
+
+export interface AppDeps {
+  config: Config;
+  pool?: Pick<AnvilPool, 'stats'>;
+  version?: string;
+  logger?: boolean;
+}
+
+export function buildApp({ config, pool, version = 'dev', logger = false }: AppDeps): FastifyInstance {
+  const app = Fastify({ logger, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
+  const i18n: I18n = createI18n(config.i18n);
+
+  app.decorateRequest('t', null as unknown as Translate);
+  app.decorateRequest('locale', '');
+  app.addHook('onRequest', async (req) => {
+    const query = req.query as { lang?: string } | undefined;
+    req.locale = i18n.pick(query?.lang, req.headers['accept-language']);
+    req.t = i18n.translator(req.locale);
+  });
+
+  app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
+    if (err instanceof PoolBusyError) {
+      return reply.code(429).header('retry-after', '5').send({ error: 'queue_full', message: req.t('errors.queueFull') });
+    }
+    if (err instanceof JobTimeoutError) {
+      const seconds = Math.round(config.limits.simulate.timeoutMs / 1000);
+      return reply.code(504).send({ error: 'timeout', message: req.t('errors.timeout', { seconds }) });
+    }
+    if (err instanceof PoolUnavailableError) {
+      return reply.code(503).send({ error: 'pool_unavailable', message: req.t('errors.poolUnavailable') });
+    }
+    const status = err.statusCode && err.statusCode >= 400 && err.statusCode < 500 ? err.statusCode : 500;
+    if (status === 500) req.log.error(err);
+    const message = status === 500 ? req.t('errors.internal') : err.message;
+    return reply.code(status).send({ error: status === 500 ? 'internal' : 'bad_request', message });
+  });
+
+  app.setNotFoundHandler((req, reply) => reply.code(404).send({ error: 'not_found', message: req.t('errors.notFound') }));
+
+  app.get('/healthz', async () => ({
+    ok: true,
+    version,
+    chainId: config.mainnet.chainId,
+    pool: pool?.stats() ?? null,
+  }));
+
+  app.get('/v1/i18n/:locale', async (req, reply) => {
+    const { locale } = req.params as { locale: string };
+    const messages = config.i18n[locale];
+    if (!messages) return reply.code(404).send({ error: 'not_found', message: req.t('errors.notFound') });
+    return { locale, locales: i18n.locales, messages };
+  });
+
+  return app;
+}

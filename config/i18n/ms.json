@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "Kawal",
+    "tagline": "Tahu apa sesuatu transaksi akan buat sebelum anda menandatanganinya di QIE."
+  },
+  "lang": {
+    "en": "English",
+    "ms": "Bahasa Melayu"
+  },
+  "errors": {
+    "queueFull": "Terlalu banyak pratonton sedang menunggu. Cuba lagi dalam beberapa saat.",
+    "timeout": "Pratonton mengambil masa lebih daripada {seconds} saat dan dihentikan.",
+    "poolUnavailable": "Enjin pratonton sedang bermula atau tidak tersedia. Cuba lagi sebentar lagi.",
+    "notFound": "Tidak dijumpai.",
+    "internal": "Berlaku ralat di pihak kami."
+  }
+}
