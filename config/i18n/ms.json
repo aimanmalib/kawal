@@ -105,5 +105,141 @@
       "topHolder": "Satu alamat ({holder}) memegang {percent}% bekalan, tidak termasuk kolam.",
       "unverified": "Kod sumber token tidak disahkan di penjelajah QIE."
     }
+  },
+  "web": {
+    "common": {
+      "atBlock": "Blok {block}",
+      "cancel": "Batal",
+      "evidence": "Lihat di penjelajah",
+      "yes": "Ya",
+      "no": "Tidak",
+      "offline": "Kawal tidak dapat dihubungi. Semak sambungan anda dan cuba lagi."
+    },
+    "nav": {
+      "home": "Laman utama Kawal",
+      "label": "Utama",
+      "language": "Bahasa",
+      "preview": "Pratonton",
+      "tokens": "Token",
+      "skip": "Langkau ke kandungan"
+    },
+    "footer": {
+      "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
+      "disclaimer": "Perisian percubaan. Tiada jaminan. Bukan nasihat kewangan."
+    },
+    "wallet": {
+      "connect": "Sambung",
+      "connecting": "Menyambung…",
+      "wrongChain": "Tukar ke QIE",
+      "choose": "Pilih dompet",
+      "none": "Tiada dompet dalam pelayar ini. Setiap semakan di sini berfungsi tanpanya.",
+      "error": "Dompet tidak bersambung. Anda masih boleh pratonton mana-mana alamat tanpanya."
+    },
+    "home": {
+      "lede": "Tampal transaksi atau alamat token. Kawal mencubanya pada salinan baharu QIE mainnet dan memberitahu, dalam bahasa mudah, apa yang anda hantar, apa yang anda dapat dan apa yang anda benarkan.",
+      "label": "Alamat, data transaksi atau nama",
+      "placeholder": "Alamat 0x…, calldata atau nama.{tld}",
+      "go": "Semak",
+      "examples": "Cuba satu",
+      "empty": "Tampal alamat atau data transaksi dahulu.",
+      "unknown": "Itu bukan alamat (0x + 40 aksara heks) atau data transaksi (0x + heks).",
+      "hashLater": "Mencari transaksi yang sudah dihantar melalui hash belum tersedia. Tampal from, to dan data di halaman Pratonton.",
+      "nameLater": "Carian nama belum tersedia. Tampal alamat 0x."
+    },
+    "examples": {
+      "approve": {
+        "title": "Kelulusan tanpa had",
+        "body": "Pratonton meluluskan router QIEDEX membelanjakan semua QUSDC sesebuah dompet."
+      },
+      "token": {
+        "title": "Semak token",
+        "body": "Beli, pindah dan jual QUSDC atas fork dan ukur kos setiap langkah."
+      },
+      "board": {
+        "title": "Papan token",
+        "body": "Setiap token yang ada kolam QIEDEX, dengan keputusan semakan terakhirnya."
+      }
+    },
+    "tx": {
+      "title": "Pratonton transaksi",
+      "lede": "Isi apa yang dompet anda akan tandatangan. Tiada apa dihantar: ia berjalan pada salinan QIE mainnet di blok terkini.",
+      "from": "Dari",
+      "fromHint": "Dompet yang akan menandatangan.",
+      "to": "Kepada",
+      "toHint": "Kontrak atau dompet yang dipanggil. Kosongkan untuk deploy kontrak.",
+      "data": "Data",
+      "dataHint": "Calldata dalam heks 0x…. Kosongkan untuk pindahan QIE biasa.",
+      "value": "Nilai (wei)",
+      "valueHint": "QIE yang dihantar bersama, dalam wei (1 QIE = 10^18 wei). Perpuluhan atau heks 0x.",
+      "assumeFunded": "Beri pengirim QIE secukupnya untuk gas dalam pratonton (untuk dompet yang kosong hari ini)",
+      "useWallet": "Guna dompet yang bersambung",
+      "run": "Pratonton",
+      "running": "Sedang pratonton…",
+      "runningLong": "Berjalan pada salinan baharu mainnet. Biasanya beberapa saat.",
+      "errAddress": "Masukkan alamat: 0x diikuti 40 aksara heks.",
+      "errData": "Data mesti 0x diikuti bait heks yang lengkap.",
+      "errValue": "Nilai mesti nombor bulat wei, perpuluhan atau heks 0x."
+    },
+    "preview": {
+      "success": "Transaksi ini akan berjaya",
+      "reverted": "Transaksi ini akan gagal",
+      "limited": "Pratonton terhad: enjin fork sibuk, jadi hanya panggilan terus disemak. Perubahan baki mungkin tidak lengkap.",
+      "assumedFunded": "Pengirim diberi QIE untuk gas dalam pratonton ini.",
+      "warnings": "Amaran",
+      "noWarnings": "Tiada peraturan amaran tercetus untuk transaksi ini.",
+      "changes": "Apa yang berubah bagi pengirim",
+      "asset": "Aset",
+      "change": "Perubahan",
+      "gasIncluded": "termasuk gas {gas} QIE",
+      "difference": "{amount} berbeza daripada peristiwa pindahan",
+      "nftIn": "Diterima",
+      "nftOut": "Dihantar",
+      "noChanges": "Tiada perubahan baki bagi pengirim.",
+      "approvals": "Kebenaran yang diberi",
+      "approvalUnlimited": "boleh membelanjakan semua",
+      "approvalAmount": "boleh membelanjakan {amount} daripada",
+      "approvalRevoked": "hilang kebenaran membelanjakan",
+      "calls": "Panggilan dibuat ({count})"
+    },
+    "token": {
+      "loading": "Membeli, memindah dan menjual pada salinan baharu mainnet…",
+      "trip": "Pusingan penuh",
+      "tripHow": "Belian kecil, pindahan ke dompet kedua dan jualan, semuanya atas fork. Cukai ialah apa yang hilang setiap langkah selain yuran kolam.",
+      "step": "Langkah",
+      "result": "Keputusan",
+      "tax": "Cukai",
+      "leg": {
+        "buy": "Beli",
+        "transfer": "Pindah",
+        "sell": "Jual"
+      },
+      "legOk": "Berjaya",
+      "legFailed": "Gagal",
+      "notRun": "Tidak dijalankan",
+      "facts": "Fakta dibaca dari kontrak",
+      "verified": "Kod sumber disahkan di penjelajah",
+      "supply": "Jumlah bekalan",
+      "owner": "Pemilik",
+      "noOwner": "Tiada",
+      "topHolder": "Pemegang terbesar (bukan kolam)",
+      "lpBurned": "Saham kolam dibakar",
+      "reportHash": "Hash laporan"
+    },
+    "tokens": {
+      "title": "Papan token",
+      "lede": "Token yang ada kolam QIEDEX. Buka satu untuk menjalankan atau melihat semakannya.",
+      "loading": "Membaca kolam QIEDEX…",
+      "count": "{count} token",
+      "latestBlock": "semakan terkini di blok {block}",
+      "token": "Token",
+      "verdict": "Semakan terakhir",
+      "tax": "Cukai maks",
+      "notChecked": "Belum disemak",
+      "fixture": "Token ujian Kawal"
+    },
+    "notFound": {
+      "title": "Tiada apa di sini",
+      "body": "Halaman itu tidak wujud. Mula dari laman utama."
+    }
   }
 }

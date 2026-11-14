@@ -105,5 +105,141 @@
       "topHolder": "One address ({holder}) holds {percent}% of the supply, not counting the pool.",
       "unverified": "The token source code is not verified on the QIE explorer."
     }
+  },
+  "web": {
+    "common": {
+      "atBlock": "Block {block}",
+      "cancel": "Cancel",
+      "evidence": "See on explorer",
+      "yes": "Yes",
+      "no": "No",
+      "offline": "Kawal could not be reached. Check your connection and try again."
+    },
+    "nav": {
+      "home": "Kawal home",
+      "label": "Main",
+      "language": "Language",
+      "preview": "Preview",
+      "tokens": "Tokens",
+      "skip": "Skip to content"
+    },
+    "footer": {
+      "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
+      "disclaimer": "Experimental software. No warranty. Not financial advice."
+    },
+    "wallet": {
+      "connect": "Connect",
+      "connecting": "Connecting…",
+      "wrongChain": "Switch to QIE",
+      "choose": "Choose a wallet",
+      "none": "No wallet found in this browser. Every check here works without one.",
+      "error": "The wallet did not connect. You can still preview any address without it."
+    },
+    "home": {
+      "lede": "Paste a transaction or a token address. Kawal tries it on a fresh copy of QIE mainnet and tells you, in plain words, what you would send, what you would get and what you would allow.",
+      "label": "Address, transaction data or name",
+      "placeholder": "0x… address, calldata or name.{tld}",
+      "go": "Check",
+      "examples": "Try one",
+      "empty": "Paste an address or transaction data first.",
+      "unknown": "That does not look like an address (0x + 40 hex characters) or transaction data (0x + hex).",
+      "hashLater": "Looking up a sent transaction by its hash is not available yet. Paste its from, to and data on the Preview page instead.",
+      "nameLater": "Name lookup is not available yet. Paste the 0x address instead."
+    },
+    "examples": {
+      "approve": {
+        "title": "An unlimited approval",
+        "body": "Preview approving the QIEDEX router to spend all of a wallet's QUSDC."
+      },
+      "token": {
+        "title": "Check a token",
+        "body": "Buy, transfer and sell QUSDC on a fork and measure what each step costs."
+      },
+      "board": {
+        "title": "The token board",
+        "body": "Every token with a QIEDEX pool, with the result of its last check."
+      }
+    },
+    "tx": {
+      "title": "Preview a transaction",
+      "lede": "Fill in what your wallet is about to sign. Nothing is sent: it runs on a copy of QIE mainnet at the latest block.",
+      "from": "From",
+      "fromHint": "The wallet that would sign.",
+      "to": "To",
+      "toHint": "Contract or wallet called. Leave empty to deploy a contract.",
+      "data": "Data",
+      "dataHint": "Calldata as 0x… hex. Leave empty for a plain QIE transfer.",
+      "value": "Value (wei)",
+      "valueHint": "QIE sent along, in wei (1 QIE = 10^18 wei). Decimal or 0x hex.",
+      "assumeFunded": "Give the sender enough QIE for gas in the preview (for wallets that are empty today)",
+      "useWallet": "Use my connected wallet",
+      "run": "Preview",
+      "running": "Previewing…",
+      "runningLong": "Running on a fresh copy of mainnet. This usually takes a few seconds.",
+      "errAddress": "Enter an address: 0x followed by 40 hex characters.",
+      "errData": "Data must be 0x followed by whole bytes of hex.",
+      "errValue": "Value must be a whole number of wei, decimal or 0x hex."
+    },
+    "preview": {
+      "success": "This transaction would succeed",
+      "reverted": "This transaction would fail",
+      "limited": "Limited preview: the fork engine was busy, so only a direct call was checked. Balance changes may be incomplete.",
+      "assumedFunded": "The sender was given QIE for gas in this preview.",
+      "warnings": "Warnings",
+      "noWarnings": "No warning rules fired for this transaction.",
+      "changes": "What changes for the sender",
+      "asset": "Asset",
+      "change": "Change",
+      "gasIncluded": "includes {gas} QIE gas",
+      "difference": "{amount} differs from what the transfer events say",
+      "nftIn": "Received",
+      "nftOut": "Sent",
+      "noChanges": "No balance changes for the sender.",
+      "approvals": "Permissions this gives",
+      "approvalUnlimited": "may spend all of your",
+      "approvalAmount": "may spend {amount} of your",
+      "approvalRevoked": "loses permission to spend your",
+      "calls": "Calls made ({count})"
+    },
+    "token": {
+      "loading": "Buying, transferring and selling on a fresh copy of mainnet…",
+      "trip": "Round trip",
+      "tripHow": "A small buy, a transfer to a second wallet and a sell, all on a fork. Tax is what each step lost beyond the pool fee.",
+      "step": "Step",
+      "result": "Result",
+      "tax": "Tax",
+      "leg": {
+        "buy": "Buy",
+        "transfer": "Transfer",
+        "sell": "Sell"
+      },
+      "legOk": "Worked",
+      "legFailed": "Failed",
+      "notRun": "Not run",
+      "facts": "Facts read from the contract",
+      "verified": "Source verified on explorer",
+      "supply": "Total supply",
+      "owner": "Owner",
+      "noOwner": "None",
+      "topHolder": "Largest holder (not the pool)",
+      "lpBurned": "Pool shares burned",
+      "reportHash": "Report hash"
+    },
+    "tokens": {
+      "title": "Token board",
+      "lede": "Tokens with a QIEDEX pool. Open one to run or see its check.",
+      "loading": "Reading QIEDEX pools…",
+      "count": "{count} tokens",
+      "latestBlock": "latest check at block {block}",
+      "token": "Token",
+      "verdict": "Last check",
+      "tax": "Max tax",
+      "notChecked": "Not checked yet",
+      "fixture": "Kawal test token"
+    },
+    "notFound": {
+      "title": "Nothing here",
+      "body": "That page does not exist. Start from the home page."
+    }
   }
 }

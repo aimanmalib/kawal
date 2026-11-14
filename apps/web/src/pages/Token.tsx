@@ -1,0 +1,128 @@
+// Token check (PRD 4.6): verdict, the measured buy / transfer / sell round trip, and static facts, all at block N.
+import { Icon, type IconName } from '../components/Icon';
+import { Outbound } from '../components/Link';
+import { tokenReport, type ApiLeg, type ApiTokenReport } from '../lib/api';
+import { explorerAddress, explorerBlock } from '../lib/chain';
+import { bpsToPercent, formatUnits, groupInt, shortAddress } from '../lib/format';
+import { useT } from '../lib/locale';
+import { useFetch } from '../lib/useFetch';
+
+export const verdictTone = { 1: 'ok', 2: 'caution', 3: 'danger' } as const;
+const toneIcon: Record<string, IconName> = { ok: 'ok', caution: 'caution', danger: 'danger' };
+
+function LegRow({ name, leg }: { name: string; leg: ApiLeg | null }) {
+  const { t } = useT();
+  return (
+    <tr>
+      <th scope="row">{t('web.token.leg.' + name)}</th>
+      <td>{leg === null ? <span className="muted">{t('web.token.notRun')}</span> : leg.ok ? t('web.token.legOk') : <span className="tone-danger">{t('web.token.legFailed')}</span>}</td>
+      <td className="num mono">{leg?.taxBps == null ? '—' : bpsToPercent(leg.taxBps) + '%'}</td>
+    </tr>
+  );
+}
+
+function Report({ r }: { r: ApiTokenReport }) {
+  const { t } = useT();
+  const tone = verdictTone[r.verdict];
+  const f = r.facts;
+  const title = f.symbol ?? shortAddress(r.token);
+  return (
+    <article className="result" data-testid="token-report">
+      <header className="token-head">
+        <h1 className="token-name">
+          <span>{title}</span>
+          {f.name && <span className="token-sub">{f.name}</span>}
+        </h1>
+        <Outbound href={explorerAddress(r.token)} className="addr mono wrap">
+          {r.token}
+        </Outbound>
+      </header>
+      <section className={'verdict tone-' + tone} aria-labelledby="verdict-h">
+        <Icon name={toneIcon[tone] ?? 'info'} size={26} />
+        <div>
+          <h2 id="verdict-h">{r.verdictLabel}</h2>
+          {r.reasons.length > 0 && (
+            <ul className="reasons">
+              {r.reasons.map((x) => (
+                <li key={x.code}>{x.text}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <Outbound href={explorerBlock(r.block)} className="stamp">
+          {t('web.common.atBlock', { block: groupInt(r.block) })}
+        </Outbound>
+      </section>
+
+      {r.trip && (
+        <section aria-labelledby="trip-h">
+          <h2 id="trip-h" className="sec">{t('web.token.trip')}</h2>
+          <p className="muted small">{t('web.token.tripHow')}</p>
+          <table className="ledger">
+            <thead>
+              <tr>
+                <th scope="col">{t('web.token.step')}</th>
+                <th scope="col">{t('web.token.result')}</th>
+                <th scope="col" className="num">{t('web.token.tax')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <LegRow name="buy" leg={r.trip.buy} />
+              <LegRow name="transfer" leg={r.trip.transfer} />
+              <LegRow name="sell" leg={r.trip.sell} />
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      <section aria-labelledby="facts-h">
+        <h2 id="facts-h" className="sec">{t('web.token.facts')}</h2>
+        <dl className="facts">
+          <dt>{t('web.token.verified')}</dt>
+          <dd>{f.verified === null ? '—' : t(f.verified ? 'web.common.yes' : 'web.common.no')}</dd>
+          <dt>{t('web.token.supply')}</dt>
+          <dd className="mono">{f.totalSupply && f.decimals !== null ? formatUnits(f.totalSupply, f.decimals, 2) : '—'}</dd>
+          <dt>{t('web.token.owner')}</dt>
+          <dd>{f.owner ? <Outbound href={explorerAddress(f.owner)} className="addr mono">{shortAddress(f.owner)}</Outbound> : t('web.token.noOwner')}</dd>
+          {f.topHolders && f.topHolders[0] && (
+            <>
+              <dt>{t('web.token.topHolder')}</dt>
+              <dd className="mono">
+                {bpsToPercent(f.topHolders[0].bps)}% · <Outbound href={explorerAddress(f.topHolders[0].address)} className="addr">{shortAddress(f.topHolders[0].address)}</Outbound>
+              </dd>
+            </>
+          )}
+          {f.lpBurnedBps !== null && (
+            <>
+              <dt>{t('web.token.lpBurned')}</dt>
+              <dd className="mono">{bpsToPercent(f.lpBurnedBps)}%</dd>
+            </>
+          )}
+        </dl>
+      </section>
+      <p className="hash">
+        <span>{t('web.token.reportHash')}</span> <code className="mono wrap">{r.reportHash}</code>
+      </p>
+    </article>
+  );
+}
+
+export function Token({ address }: { address: string }) {
+  const { t, locale } = useT();
+  const state = useFetch((lang) => tokenReport(address, lang), locale, address);
+  return (
+    <div className="page">
+      {state.kind === 'loading' && (
+        <p className="note" role="status">
+          {t('web.token.loading')}
+        </p>
+      )}
+      {state.kind === 'error' && (
+        <p className="alert tone-danger" role="alert">
+          {state.msg || t('web.common.offline')}
+        </p>
+      )}
+      {state.kind === 'done' && <Report r={state.data} />}
+    </div>
+  );
+}

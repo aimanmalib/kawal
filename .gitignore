@@ -29,3 +29,7 @@ contracts/lcov.info
 *.db-*
 *.sqlite
 *.sqlite3
+
+# Browser test output
+test-results/
+playwright-report/

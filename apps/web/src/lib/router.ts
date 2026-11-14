@@ -1,0 +1,37 @@
+// A small history router: the app has a handful of fixed paths, so no routing library is needed.
+import { useEffect, useState } from 'react';
+
+export type Route =
+  | { page: 'home' }
+  | { page: 'tx' }
+  | { page: 'token'; address: string }
+  | { page: 'tokens' }
+  | { page: 'notFound' };
+
+export function parseRoute(pathname: string): Route {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  if (path === '/') return { page: 'home' };
+  if (path === '/tx') return { page: 'tx' };
+  if (path === '/tokens') return { page: 'tokens' };
+  const token = /^\/token\/(0x[0-9a-fA-F]{40})$/.exec(path);
+  if (token?.[1]) return { page: 'token', address: token[1] };
+  return { page: 'notFound' };
+}
+
+export function navigate(to: string): void {
+  if (to === window.location.pathname + window.location.search) return;
+  window.history.pushState(null, '', to);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.scrollTo(0, 0);
+}
+
+export function useLocation(): { route: Route; search: URLSearchParams } {
+  const read = () => ({ route: parseRoute(window.location.pathname), search: new URLSearchParams(window.location.search) });
+  const [loc, setLoc] = useState(read);
+  useEffect(() => {
+    const on = () => setLoc(read());
+    window.addEventListener('popstate', on);
+    return () => window.removeEventListener('popstate', on);
+  }, []);
+  return loc;
+}

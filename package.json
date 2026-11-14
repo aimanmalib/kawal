@@ -10,12 +10,15 @@
   },
   "scripts": {
     "gate": "bash scripts/gerbang-ujian.sh",
-    "spike": "bash scripts/spike.sh"
+    "spike": "bash scripts/spike.sh",
+    "e2e": "pnpm --filter @kawal/web build && playwright test"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@openzeppelin/contracts": "5.6.1",
+    "@playwright/test": "1.58.0",
     "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
     "forge-std": "github:foundry-rs/forge-std#v1.17.0",
     "globals": "17.14.0",
     "typescript-eslint": "8.72.2"

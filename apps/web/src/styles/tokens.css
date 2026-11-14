@@ -1,0 +1,56 @@
+/* Design tokens (docs/DESIGN.md). Every colour, size and radius used by the app is named here. */
+:root {
+  color-scheme: dark;
+
+  /* Graphite neutrals, faintly green to sit with the accent. */
+  --bg: #0f1211;
+  --surface: #161a19;
+  --surface-2: #1d2221;
+  --line: #2b3230;
+  --line-strong: #3b4442;
+  --text: #e8ecea;
+  --text-2: #a9b2ae;
+  --text-3: #87918d;
+
+  /* One accent: signal lime. Used for the primary action, focus and the mark. */
+  --accent: #c4ef6a;
+  --accent-ink: #15200a;
+  --accent-hover: #d3f78a;
+  --accent-soft: rgb(196 239 106 / 0.12);
+
+  /* Three levels, each also told apart by icon shape and a written label. */
+  --info: #8ec9ff;
+  --info-soft: rgb(142 201 255 / 0.1);
+  --caution: #f5c453;
+  --caution-soft: rgb(245 196 83 / 0.1);
+  --danger: #ff7d6e;
+  --danger-soft: rgb(255 125 110 / 0.1);
+  --ok: #7fdca4;
+  --ok-soft: rgb(127 220 164 / 0.09);
+
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-display: clamp(2rem, 1.35rem + 3.6vw, 3.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-s: 6px;
+  --radius: 12px;
+  --measure: 46rem;
+  --header-h: 3.5rem;
+
+  --shadow-pop: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 180ms;
+}

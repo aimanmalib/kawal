@@ -1,0 +1,77 @@
+{
+  "_note": "Hand-written e2e test data in the shape of POST /v1/simulate. Not a recorded mainnet answer.",
+  "mode": "fork",
+  "chainId": 1990,
+  "block": 11908390,
+  "from": "0x37C08961a8CB8f28b872295C0C6b6466a9676c3c",
+  "to": "@qusdc",
+  "assumeFunded": true,
+  "success": true,
+  "revertReason": null,
+  "gasUsed": "46284",
+  "gasPrice": "1000000000",
+  "native": [
+    {
+      "address": "0x37C08961a8CB8f28b872295C0C6b6466a9676c3c",
+      "before": "0",
+      "after": "0",
+      "delta": "-46284000000000",
+      "gasCost": "46284000000000"
+    }
+  ],
+  "tokens": [],
+  "nfts": [],
+  "approvals": [
+    {
+      "token": "@qusdc",
+      "kind": "erc20",
+      "spender": "0x08cd2e72e156D8563B4351eb4065C262A9f553Ef",
+      "amount": "100000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "unlimited": true,
+      "approved": true,
+      "spenderHasCode": true,
+      "spenderVerified": true
+    }
+  ],
+  "calls": [
+    {
+      "depth": 0,
+      "type": "CALL",
+      "from": "0x37C08961a8CB8f28b872295C0C6b6466a9676c3c",
+      "to": "@qusdc",
+      "value": "0",
+      "gasUsed": "24484",
+      "selector": "0x095ea7b3",
+      "function": "approve(address,uint256)",
+      "error": null
+    }
+  ],
+  "events": [],
+  "warnings": [
+    {
+      "id": "R01",
+      "level": "caution",
+      "subject": "0x08cd2e72e156D8563B4351eb4065C262A9f553Ef",
+      "params": {
+        "spender": "QIEDEX router",
+        "token": "QUSDC"
+      }
+    }
+  ],
+  "names": {
+    "0x08cd2e72e156d8563b4351eb4065c262a9f553ef": "QIEDEX router",
+    "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5": "QUSDC"
+  },
+  "usd": {
+    "qie": {
+      "price": 0.1
+    },
+    "tokens": {}
+  },
+  "contracts": {
+    "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5": {
+      "verified": true,
+      "name": "QUSDC"
+    }
+  }
+}

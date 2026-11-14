@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Web app (home, preview, token check, token board)
+
+- `apps/web`: Vite + React, static build. Pages `/`, `/tx`, `/token/<a>`, `/tokens`; English/Malay switch from
+  `config/i18n`; wallet discovery by EIP-6963 with an injected-provider fallback and `wallet_addEthereumChain` for
+  1990 (decision 0007, design in `docs/DESIGN.md`).
+- Browser smoke suite `e2e/smoke.spec.ts` (Playwright 1.58.0, API answered from `e2e/fixtures`, hand-written test
+  data): 8 tests × WebKit iPhone 13 + desktop Chromium, 16 passed at 22:02 UTC, including no sideways scroll at
+  320 px and token names shown as text.
+
 ## 2026-11-15 — Token check and board
 
 - `GET /v1/token/:a` (buy → transfer → sell on a fork, static facts, verdict from config, `reportHash`, 30-minute
