@@ -1,0 +1,14 @@
+{
+  "name": "kawal",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Know what a transaction will do before you sign it on QIE.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gate": "bash scripts/gerbang-ujian.sh"
+  }
+}
