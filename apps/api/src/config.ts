@@ -65,9 +65,15 @@ export const limitsSchema = z.object({
     maxQueue: z.number().int().min(0),
     maxDataBytes: positiveInt,
     cacheWindowBlocks: z.number().int().min(0),
+    fallbackGas: positiveInt,
+    assumeFundedWei: z.string().regex(/^[1-9][0-9]*$/, 'expected a positive decimal integer string'),
+    maxNativeRows: positiveInt,
+    maxCacheEntries: positiveInt,
+    receiptPollMs: positiveInt,
+    receiptWaitMs: positiveInt,
   }),
-  rateLimit: z.object({ simulatePerMinutePerIp: positiveInt }),
-  explorer: z.object({ abiCacheHours: positiveInt }),
+  rateLimit: z.object({ simulatePerMinutePerIp: positiveInt, windowMs: positiveInt, maxTrackedIps: positiveInt }),
+  explorer: z.object({ abiCacheHours: positiveInt, timeoutMs: positiveInt, maxLookupsPerPreview: z.number().int().min(0) }),
 });
 
 export type Mainnet = z.infer<typeof mainnetSchema>;

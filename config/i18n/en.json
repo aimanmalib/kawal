@@ -12,6 +12,9 @@
     "timeout": "The preview took longer than {seconds} seconds and was stopped.",
     "poolUnavailable": "The preview engine is starting or unavailable. Try again shortly.",
     "notFound": "Not found.",
-    "internal": "Something went wrong on our side."
+    "internal": "Something went wrong on our side.",
+    "rateLimited": "Too many previews from your network. Try again in {seconds} seconds.",
+    "invalidRequest": "The transaction is not valid: {detail}",
+    "upstreamUnavailable": "QIE mainnet RPC is not answering. Try again shortly."
   }
 }

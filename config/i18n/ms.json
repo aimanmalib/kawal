@@ -12,6 +12,9 @@
     "timeout": "Pratonton mengambil masa lebih daripada {seconds} saat dan dihentikan.",
     "poolUnavailable": "Enjin pratonton sedang bermula atau tidak tersedia. Cuba lagi sebentar lagi.",
     "notFound": "Tidak dijumpai.",
-    "internal": "Berlaku ralat di pihak kami."
+    "internal": "Berlaku ralat di pihak kami.",
+    "rateLimited": "Terlalu banyak pratonton dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
+    "invalidRequest": "Transaksi tidak sah: {detail}",
+    "upstreamUnavailable": "RPC mainnet QIE tidak menjawab. Cuba lagi sebentar lagi."
   }
 }

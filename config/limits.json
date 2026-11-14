@@ -12,12 +12,22 @@
     "timeoutMs": 20000,
     "maxQueue": 20,
     "maxDataBytes": 65536,
-    "cacheWindowBlocks": 2
+    "cacheWindowBlocks": 2,
+    "fallbackGas": 15000000,
+    "assumeFundedWei": "1000000000000000000000000",
+    "maxNativeRows": 10,
+    "maxCacheEntries": 500,
+    "receiptPollMs": 50,
+    "receiptWaitMs": 5000
   },
   "rateLimit": {
-    "simulatePerMinutePerIp": 30
+    "simulatePerMinutePerIp": 30,
+    "windowMs": 60000,
+    "maxTrackedIps": 10000
   },
   "explorer": {
-    "abiCacheHours": 24
+    "abiCacheHours": 24,
+    "timeoutMs": 3000,
+    "maxLookupsPerPreview": 8
   }
 }

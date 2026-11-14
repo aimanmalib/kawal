@@ -7,6 +7,7 @@ export class RpcError extends Error {
   constructor(
     message: string,
     readonly code?: number,
+    readonly data?: string,
   ) {
     super(message);
   }
@@ -22,7 +23,10 @@ export const httpRpc: RpcCall = async (url, method, params, timeoutMs) => {
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new RpcError(`${method}: HTTP ${res.status}`);
-  const body = (await res.json()) as { result?: unknown; error?: { code?: number; message?: string } };
-  if (body.error) throw new RpcError(`${method}: ${body.error.message ?? 'error'}`, body.error.code);
+  const body = (await res.json()) as { result?: unknown; error?: { code?: number; message?: string; data?: unknown } };
+  if (body.error) {
+    const data = typeof body.error.data === 'string' ? body.error.data : undefined;
+    throw new RpcError(`${method}: ${body.error.message ?? 'error'}`, body.error.code, data);
+  }
   return body.result;
 };

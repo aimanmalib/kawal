@@ -2,6 +2,8 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { Config } from './config.js';
 import { createI18n, type I18n, type Translate } from './i18n.js';
+import type { PreviewService } from './engine/service.js';
+import { registerSimulate } from './routes/simulate.js';
 import { JobTimeoutError, PoolBusyError, PoolUnavailableError, type AnvilPool } from './engine/pool.js';
 
 declare module 'fastify' {
@@ -14,12 +16,15 @@ declare module 'fastify' {
 export interface AppDeps {
   config: Config;
   pool?: Pick<AnvilPool, 'stats'>;
+  service?: PreviewService;
   version?: string;
   logger?: boolean;
+  /** Fastify trustProxy: address or CIDR list of the reverse proxy, so rate limits see the client IP. */
+  trustProxy?: boolean | string;
 }
 
-export function buildApp({ config, pool, version = 'dev', logger = false }: AppDeps): FastifyInstance {
-  const app = Fastify({ logger, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
+export function buildApp({ config, pool, service, version = 'dev', logger = false, trustProxy = false }: AppDeps): FastifyInstance {
+  const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
   app.decorateRequest('t', null as unknown as Translate);
@@ -62,6 +67,8 @@ export function buildApp({ config, pool, version = 'dev', logger = false }: AppD
     if (!messages) return reply.code(404).send({ error: 'not_found', message: req.t('errors.notFound') });
     return { locale, locales: i18n.locales, messages };
   });
+
+  if (service) registerSimulate(app, service, config.limits);
 
   return app;
 }

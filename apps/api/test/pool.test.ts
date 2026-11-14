@@ -149,6 +149,16 @@ describe('AnvilPool', () => {
     await pool.stop();
   });
 
+  it('reports a missing anvil binary as unavailable instead of crashing the process', async () => {
+    // Real spawn: a missing binary emits 'error' on the child, which would be an uncaught exception.
+    const { pool } = makePool({ size: 1, startupTimeoutMs: 50, spawn: undefined, anvilBin: '/nonexistent/anvil' }, () => ({
+      error: { code: -1, message: 'connection refused' },
+    }));
+    await expect(pool.start()).rejects.toBeInstanceOf(PoolUnavailableError);
+    await new Promise((r) => setTimeout(r, 20));
+    await pool.stop();
+  });
+
   it('rejects waiting jobs and new jobs once stopped', async () => {
     const { pool } = makePool({ size: 1, maxQueue: 2 });
     await pool.start();

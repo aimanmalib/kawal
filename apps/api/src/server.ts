@@ -1,10 +1,14 @@
 // Process entry: load config, start the anvil pool, serve HTTP. Stops the forks on shutdown.
+import { join } from 'node:path';
 import { loadConfig } from './config.js';
 import { buildApp } from './app.js';
+import { ExplorerAbis } from './engine/explorer.js';
 import { AnvilPool } from './engine/pool.js';
+import { httpRpc } from './engine/rpc.js';
+import { PreviewService } from './engine/service.js';
 
 const config = loadConfig();
-const { pool: p, simulate } = config.limits;
+const { pool: p, simulate, explorer: ex } = config.limits;
 const pool = new AnvilPool({
   size: p.size,
   host: p.host,
@@ -20,11 +24,50 @@ const pool = new AnvilPool({
   anvilBin: process.env.KAWAL_ANVIL_BIN,
 });
 
-const app = buildApp({ config, pool, version: process.env.KAWAL_VERSION ?? 'dev', logger: true });
+// KAWAL_DATA_DIR holds the explorer ABI cache; without it the cache lives in memory for this process.
+const dataDir = process.env.KAWAL_DATA_DIR;
+const contracts = new ExplorerAbis({
+  apiV2: config.mainnet.explorer.apiV2,
+  cacheHours: ex.abiCacheHours,
+  timeoutMs: ex.timeoutMs,
+  dbFile: dataDir ? join(dataDir, 'explorer-abi.sqlite') : ':memory:',
+});
+
+const service = new PreviewService({
+  pool,
+  mainnet: config.mainnet,
+  rpc: httpRpc,
+  rpcTimeoutMs: p.rpcTimeoutMs,
+  cacheMs: simulate.cacheWindowBlocks * config.mainnet.blockTimeSeconds * 1000,
+  maxCacheEntries: simulate.maxCacheEntries,
+  engine: {
+    mainnet: config.mainnet,
+    rpc: httpRpc,
+    rpcTimeoutMs: p.rpcTimeoutMs,
+    fallbackGas: BigInt(simulate.fallbackGas),
+    assumeFundedWei: BigInt(simulate.assumeFundedWei),
+    maxExplorerLookups: ex.maxLookupsPerPreview,
+    maxNativeRows: simulate.maxNativeRows,
+    receiptPollMs: simulate.receiptPollMs,
+    receiptWaitMs: simulate.receiptWaitMs,
+    contracts,
+  },
+});
+
+const trustProxy = process.env.KAWAL_TRUST_PROXY;
+const app = buildApp({
+  config,
+  pool,
+  service,
+  version: process.env.KAWAL_VERSION ?? 'dev',
+  logger: true,
+  trustProxy: trustProxy || false,
+});
 
 const shutdown = async () => {
   await app.close();
   await pool.stop();
+  contracts.close();
   process.exit(0);
 };
 process.once('SIGTERM', shutdown);

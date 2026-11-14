@@ -2,6 +2,18 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-14 — Preview engine and POST /v1/simulate
+
+- `apps/api/src/engine`: preview on a fork (balances before/after, impersonation, receipt, call trace), decoding
+  (built-in ABIs, verified explorer ABIs cached in SQLite, common signatures), USD values, limited mode, answer
+  cache and per-IP rate limit; route `POST /v1/simulate` (decision 0004).
+- Live suite run once by hand at 20:44 UTC: `pnpm --filter @kawal/api test:live` (anvil 1.8.7). A 1 QIE →
+  QUSDC QIEDEX swap previewed at block 11907667 received 146536 QUSDC base units (0.146536 QUSDC) over 8 calls,
+  gas 120253; the same swap with an impossible minimum reverted with `INSUFFICIENT_OUTPUT_AMOUNT`; an unlimited
+  QUSDC approval to the router was listed with the spender's code and verification state; a sender with no QIE
+  and no `assumeFunded` was answered "insufficient funds". 6 tests passed (including the pool suite).
+- Offline suite replays those recorded replies (`test/fixtures/simulate-live.json`).
+
 ## 2026-11-14 — API skeleton and anvil pool
 
 - `apps/api`: Fastify app with health and language routes, validated config loader, English/Malay messages,

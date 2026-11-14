@@ -66,7 +66,12 @@ interface Waiter {
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const defaultSpawn: Spawn = (bin, args) => nodeSpawn(bin, args, { stdio: 'ignore' });
+const defaultSpawn: Spawn = (bin, args) => {
+  const child = nodeSpawn(bin, args, { stdio: 'ignore' });
+  // A missing binary emits 'error' (not always 'exit'); the startup timeout reports it, so do not crash here.
+  child.on('error', () => undefined);
+  return child;
+};
 
 export class AnvilPool {
   private readonly slots: Slot[];
