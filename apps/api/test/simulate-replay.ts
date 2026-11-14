@@ -32,6 +32,24 @@ export function replayRpc(name: CaseName, override?: (key: string) => Reply | un
 
 export const replayFetcher: Fetcher = async (url) => fixture.explorer[url] ?? { status: 404, body: null };
 
+/**
+ * The recording's clock: the QIE oracle round's `updatedAt` plus one minute, read from a recorded
+ * `latestRoundData()` reply (every case shares one block). Pinning it keeps age-based rules (R09 oracle age) as they were when recorded;
+ * with the wall clock they fire once the recording is older than `R09.maxAgeSeconds`.
+ */
+export function recordedNowSeconds(): number {
+  const feed = config.mainnet.oracle.feeds.QIE?.toLowerCase();
+  for (const replies of Object.values(fixture.cases)) {
+    for (const [key, reply] of Object.entries(replies)) {
+      const k = key.toLowerCase();
+      if (!feed || !k.startsWith('eth_call ') || !k.includes(feed) || !k.includes('0xfeaf968c')) continue;
+      const hex = String(reply.result ?? '').slice(2);
+      if (hex.length >= 64 * 4) return Number(BigInt('0x' + hex.slice(64 * 3, 64 * 4))) + 60;
+    }
+  }
+  throw new Error('no recorded QIE oracle round in the fixture');
+}
+
 export const fixturePool: PoolLike = {
   run: (job) => job({ url: 'http://127.0.0.1:1', block: BigInt(fixture.block), forkUrl: config.mainnet.rpc[0]! }),
 };
@@ -46,7 +64,7 @@ export function replayService(name: CaseName, opts: { override?: (key: string) =
     rpcTimeoutMs: 1000,
     cacheMs: 7200,
     maxCacheEntries: 10,
-    engine: { ...engineOptions(config, rpc, contracts), sleep: async () => undefined },
+    engine: { ...engineOptions(config, rpc, contracts, recordedNowSeconds), sleep: async () => undefined },
   });
   return { service, calls };
 }
