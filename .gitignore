@@ -1,0 +1,31 @@
+# Internal notes never leave this machine (the repository becomes public on submission day).
+/dalaman/
+/NEXT.md
+/CLAUDE.md
+/CLAUDE.local.md
+/PELAN-*.md
+/PRD-*.md
+/PASTE-*.md
+/.autopilot/
+
+# Secrets and host settings
+*.env
+!.env.example
+keys/
+/deploy/hos.env
+
+# Build output and caches
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/dry-run/
+contracts/lcov.info
+
+# Local data
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
