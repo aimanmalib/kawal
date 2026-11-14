@@ -5,37 +5,14 @@ import {console2} from "forge-std/console2.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {KawalRouter} from "../../src/KawalRouter.sol";
 import {KawalFixtureToken} from "../../src/KawalFixtureToken.sol";
-import {MainnetConfig} from "../utils/MainnetConfig.sol";
-
-interface IQiedexRouter {
-    function getAmountsOut(uint256 amountIn, address[] calldata path) external view returns (uint256[] memory);
-    function addLiquidityETH(
-        address token,
-        uint256 amountTokenDesired,
-        uint256 amountTokenMin,
-        uint256 amountETHMin,
-        address to,
-        uint256 deadline
-    ) external payable returns (uint256, uint256, uint256);
-    function swapExactETHForTokensSupportingFeeOnTransferTokens(
-        uint256 amountOutMin,
-        address[] calldata path,
-        address to,
-        uint256 deadline
-    ) external payable;
-    function swapExactTokensForETHSupportingFeeOnTransferTokens(
-        uint256 amountIn,
-        uint256 amountOutMin,
-        address[] calldata path,
-        address to,
-        uint256 deadline
-    ) external;
-}
+import {Test} from "forge-std/Test.sol";
+import {KawalDeployment} from "../../script/KawalDeployment.sol";
+import {IQiedexRouter} from "../../script/IQiedexRouter.sol";
 
 /// @notice KawalRouter and the fixture tokens deployed on a fork of QIE mainnet, wired from config/mainnet.json
 ///         exactly as the deploy script will wire them. Needs network; not part of the offline gate.
 ///         Run: scripts/fork-tests.sh
-abstract contract KawalForkBase is MainnetConfig {
+abstract contract KawalForkBase is Test, KawalDeployment {
     KawalRouter internal kr;
     IQiedexRouter internal qiedex;
     address internal wqie;
@@ -43,10 +20,6 @@ abstract contract KawalForkBase is MainnetConfig {
 
     address internal constant USER = address(0xA11CE);
     address internal constant DEMO = address(0xDE30);
-    /// @dev Liquidity per fixture pool (PRD 4.3 D: 5 QIE each).
-    uint256 internal constant FIXTURE_QIE = 5 ether;
-    uint256 internal constant FIXTURE_SUPPLY = 1_000_000_000 ether;
-    uint256 internal constant FIXTURE_POOL_TOKENS = 100_000_000 ether;
 
     /// @dev 0 = latest block.
     function forkBlock() internal view virtual returns (uint256);
@@ -67,49 +40,12 @@ abstract contract KawalForkBase is MainnetConfig {
         vm.deal(DEMO, 100 ether);
     }
 
-    function _deployRouter() internal returns (KawalRouter) {
-        string[] memory feedIds = vm.parseJsonKeys(cfg, ".oracle.tokenFeeds");
-        address[] memory feedTokens = new address[](feedIds.length);
-        address[] memory feeds = new address[](feedIds.length);
-        for (uint256 i; i < feedIds.length; ++i) {
-            feedTokens[i] = token(feedIds[i]);
-            string memory symbol = cfgString(string.concat(".oracle.tokenFeeds.", feedIds[i]));
-            feeds[i] = cfgAddress(string.concat(".oracle.feeds.", symbol));
-        }
-        string[] memory stableIds = vm.parseJsonStringArray(cfg, ".stables");
-        address[] memory stables = new address[](stableIds.length);
-        for (uint256 i; i < stableIds.length; ++i) {
-            stables[i] = token(stableIds[i]);
-        }
-        return
-            new KawalRouter(
-                cfgAddress(".qiedex.router"), cfgAddress(".qiedex.factory"), wqie, feedTokens, feeds, stables
-            );
-    }
-
-    /// @dev Deploys a fixture token the way PRD 4.3 D does (this test = deployer) and seeds its pool on QIEDEX.
+    /// @dev Deploys a fixture token the way script/Deploy.s.sol does (this test = deployer) and seeds its pool.
     function _fixture(string memory name, string memory symbol, uint16 taxBps) internal returns (KawalFixtureToken t) {
-        address[] memory receivers = new address[](2);
-        (receivers[0], receivers[1]) = (address(kr), DEMO);
-        t = new KawalFixtureToken(
-            name, symbol, taxBps, FIXTURE_SUPPLY, cfgAddress(".qiedex.factory"), wqie, receivers, new address[](0)
-        );
-        t.approve(address(qiedex), FIXTURE_POOL_TOKENS);
+        t = _deployFixture(name, symbol, taxBps, address(kr), DEMO);
         vm.deal(address(this), FIXTURE_QIE);
-        qiedex.addLiquidityETH{value: FIXTURE_QIE}(
-            address(t), FIXTURE_POOL_TOKENS, 0, 0, address(this), block.timestamp + 60
-        );
+        _seedPool(t, address(this));
         assertEq(t.allowance(address(this), address(qiedex)), 0, "pool took the whole approval");
-    }
-
-    function _path(address a, address b) internal pure returns (address[] memory p) {
-        p = new address[](2);
-        (p[0], p[1]) = (a, b);
-    }
-
-    function _quote(uint256 amount, address[] memory path) internal view returns (uint256) {
-        uint256[] memory outs = qiedex.getAmountsOut(amount, path);
-        return outs[outs.length - 1];
     }
 
     function _assertClean(address t) internal view {

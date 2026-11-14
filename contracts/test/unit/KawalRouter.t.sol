@@ -61,6 +61,19 @@ contract KawalRouterTest is RouterFixture {
         _assertClean(address(usdc));
     }
 
+    function test_sellToRecipientThatRejectsQieReverts() public {
+        RejectsQie rejecter = new RejectsQie();
+        usdc.mint(USER, 10e6);
+        address[] memory path = _path(address(usdc), address(wqie));
+        vm.startPrank(USER);
+        usdc.approve(address(kr), 10e6);
+        vm.expectRevert(KawalRouter.NativeTransferFailed.selector);
+        kr.sell(10e6, path, _guard(0, 0, 10_000, 0, 0), address(rejecter), _deadline());
+        vm.stopPrank();
+        assertEq(usdc.balanceOf(USER), 10e6, "the caller keeps the tokens");
+        _assertClean(address(usdc));
+    }
+
     function test_swapTokenToToken() public {
         usdc.mint(USER, 3000e6);
         address[] memory path = _path(address(usdc), address(weth));
@@ -233,3 +246,6 @@ contract KawalRouterTest is RouterFixture {
         kr.buy{value: 1e18}(path, _open(), TO, _deadline());
     }
 }
+
+/// @dev A recipient contract without `receive`: any QIE sent to it reverts.
+contract RejectsQie {}

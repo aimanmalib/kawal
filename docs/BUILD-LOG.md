@@ -2,6 +2,18 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Deploy and evidence scripts, fork rehearsal, security draft
+
+- `contracts/script/Deploy.s.sol` (Lens, Attest, Router, both fixture tokens, 5 QIE liquidity each, attester and demo
+  funding) and `contracts/script/Evidence.s.sol` (four scenarios, refused calls mined as reverts), sharing their wiring
+  with the fork tests (decision 0012). Offline guard tests `test/unit/Scripts.t.sol`.
+- Rehearsal run by hand with `scripts/contracts-dry-run.sh` at 23:49 UTC on a local fork of block 11910725 with
+  throwaway wallets: 11 deploy transactions succeeded; evidence: guarded buy succeeded, taxed buy refused
+  `TaxTooHigh(1500, 500)`, trap buy with trial sell refused `SellProbeFailed()`, trap buy without it succeeded and the
+  plain sell reverted; all receipt statuses as expected (`evidence/dry-run.md`).
+- Fork suite re-run after the refactor (`scripts/fork-tests.sh`): 8 passed at blocks 11906665 and 11910724.
+- `docs/SECURITY.md` draft: threat model, self-review checklist, findings and fixes, limits.
+
 ## 2026-11-15 — Fixture token, invariant and fork tests, coverage
 
 - `contracts/src/KawalFixtureToken.sol` (demo token: fixed receive and sell lists, optional burned tax; decision

@@ -9,15 +9,11 @@ import {KawalForkBase} from "./KawalForkBase.sol";
 
 /// @dev The scenarios of the mainnet evidence script (PRD 4.3 "Skrip"), run against real QIEDEX pools and feeds.
 abstract contract KawalForkScenarios is KawalForkBase {
-    /// @dev Oracle check on with a wide band: the fork proves the wiring, not today's spread.
-    uint16 internal constant FORK_MAX_DEV_BPS = 1_000;
-    uint32 internal constant FORK_MAX_ORACLE_AGE = 1 days;
-
     function test_fork_guardedBuyAndSellQusdc() public {
         address[] memory path = _path(wqie, qusdc);
         uint256 quote = _quote(10 ether, path);
         KawalRouter.Guard memory g =
-            KawalRouter.Guard(quote * 99 / 100, 100, FORK_MAX_DEV_BPS, 100, FORK_MAX_ORACLE_AGE);
+            KawalRouter.Guard(quote * 99 / 100, 100, EVIDENCE_MAX_DEV_BPS, 100, EVIDENCE_MAX_ORACLE_AGE);
         vm.prank(USER);
         KawalRouter.Result memory r = kr.buy{value: 10 ether}(path, g, USER, block.timestamp + 60);
         assertGe(r.delivered, g.minOut);
@@ -33,7 +29,7 @@ abstract contract KawalForkScenarios is KawalForkBase {
         r = kr.sell(
             amount,
             back,
-            KawalRouter.Guard(_quote(amount, back) * 99 / 100, 100, FORK_MAX_DEV_BPS, 0, FORK_MAX_ORACLE_AGE),
+            KawalRouter.Guard(_quote(amount, back) * 99 / 100, 100, EVIDENCE_MAX_DEV_BPS, 0, EVIDENCE_MAX_ORACLE_AGE),
             USER,
             block.timestamp + 60
         );
@@ -51,9 +47,9 @@ abstract contract KawalForkScenarios is KawalForkBase {
     }
 
     function test_fork_fixtureTaxRefused() public {
-        KawalFixtureToken tax = _fixture("Kawal Fixture Tax (test, do not buy)", "KTAX", 1500);
+        KawalFixtureToken tax = _fixture(TAX_NAME, TAX_SYMBOL, TAX_BPS);
         vm.prank(DEMO);
-        vm.expectRevert(abi.encodeWithSelector(KawalRouter.TaxTooHigh.selector, uint16(1500), uint16(500)));
+        vm.expectRevert(abi.encodeWithSelector(KawalRouter.TaxTooHigh.selector, TAX_BPS, uint16(500)));
         kr.buy{value: 0.1 ether}(
             _path(wqie, address(tax)), KawalRouter.Guard(0, 500, 10_000, 0, 0), DEMO, block.timestamp + 60
         );
@@ -61,7 +57,7 @@ abstract contract KawalForkScenarios is KawalForkBase {
     }
 
     function test_fork_fixtureTrapProbeRefusedThenDirectSellFails() public {
-        KawalFixtureToken trap = _fixture("Kawal Fixture Trap (test, do not buy)", "KTRAP", 0);
+        KawalFixtureToken trap = _fixture(TRAP_NAME, TRAP_SYMBOL, 0);
         address[] memory path = _path(wqie, address(trap));
         vm.prank(DEMO);
         vm.expectRevert(KawalRouter.SellProbeFailed.selector);
