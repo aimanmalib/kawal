@@ -39,7 +39,18 @@ describe('POST /v1/simulate (recorded fork)', () => {
     expect(body.names[router]).toBe('QIEDEX router');
     expect(body.contracts[router]).toEqual({ verified: false, name: null });
     expect(body.contracts[qusdc].verified).toBe(true);
-    expect(body.warnings).toEqual([]);
+    // Facts of the recorded block: the pool price sits below the oracle value and the router source is unverified.
+    expect(body.warnings.map((w: { id: string }) => w.id)).toEqual(['R08', 'R11']);
+    expect(body.warnings[1]).toMatchObject({ level: 'info', subject: router, title: 'QIE sent to an unverified contract' });
+    expect(body.warnings[1].detail).toContain('QIEDEX router');
+  });
+
+  it('translates warnings for the caller language', async () => {
+    const { service } = replayService('approveUnlimited');
+    const app = buildApp({ config, service });
+    const res = await app.inject({ method: 'POST', url: '/v1/simulate', payload: all.approveUnlimited, headers: { 'accept-language': 'ms' } });
+    const r01 = res.json().warnings.find((w: { id: string }) => w.id === 'R01');
+    expect(r01).toMatchObject({ level: 'danger', levelLabel: 'Bahaya', title: 'Kelulusan tanpa had' });
   });
 
   it('reports a transfer tax: balance change smaller than the Transfer logs say', async () => {
@@ -55,6 +66,7 @@ describe('POST /v1/simulate (recorded fork)', () => {
     const { body } = await preview('swapReverts');
     expect(body).toMatchObject({ success: false, block: fixture.block });
     expect(body.revertReason).toContain('INSUFFICIENT_OUTPUT_AMOUNT');
+    expect(body.warnings.map((w: { id: string }) => w.id)).toEqual(['R10']);
     expect(BigInt(body.gasUsed)).toBeGreaterThan(0n);
     expect(body.tokens).toEqual([]);
   });
@@ -65,11 +77,14 @@ describe('POST /v1/simulate (recorded fork)', () => {
     expect(body.approvals).toEqual([
       expect.objectContaining({ token: qusdc, kind: 'erc20', spender: router, unlimited: true, approved: true, spenderHasCode: true, spenderVerified: false }),
     ]);
+    // Unlimited (R01) to an unverified contract (R04) escalates R01 to danger.
+    expect(body.warnings.map((w: { id: string; level: string }) => `${w.id}:${w.level}`)).toEqual(['R01:danger', 'R04:caution']);
   });
 
   it('does not fund the sender: insufficient funds is the answer', async () => {
     const { body } = await preview('unfunded');
     expect(body).toMatchObject({ success: false, assumeFunded: false, gasUsed: '0', block: fixture.block });
     expect(body.revertReason).toMatch(/insufficient funds/i);
+    expect(body.warnings).toEqual([expect.objectContaining({ id: 'R10', level: 'danger' })]);
   });
 });

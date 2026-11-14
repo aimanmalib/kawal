@@ -76,7 +76,39 @@ export const limitsSchema = z.object({
   explorer: z.object({ abiCacheHours: positiveInt, timeoutMs: positiveInt, maxLookupsPerPreview: z.number().int().min(0) }),
 });
 
+const level = z.enum(['info', 'caution', 'danger']);
+const steps = z.array(z.object({ minBps: positiveInt, level })).default([]);
+const plain = z.object({ level });
+const decimalString = z.string().regex(/^[0-9]+$/, 'expected a decimal integer string');
+const slot = z.string().regex(/^0x[0-9a-fA-F]{64}$/, 'expected a 32-byte hex slot');
+
+// PRD 4.5: exactly R01..R16; the object schema rejects missing ids and strict() rejects extra ones.
+export const rulesSchema = z.object({
+  _comment: z.string().optional(),
+  rules: z.strictObject({
+    R01: z.object({ level, escalatedLevel: level, unlimitedMin: decimalString }),
+    R02: plain,
+    R03: plain,
+    R04: plain,
+    R05: z.object({ level, maxRecipients: positiveInt }),
+    R06: z.object({ level, maxAgeSeconds: positiveInt }),
+    R07: z.object({ level, steps }),
+    R08: z.object({ level, minBps: positiveInt, steps }),
+    R09: z.object({ level, maxAgeSeconds: positiveInt }),
+    R10: plain,
+    R11: plain,
+    R12: plain,
+    R13: z.object({ level, functions: z.array(z.string().regex(/^\w+\([\w,[\]]*\)$/)).min(1), maxTokens: positiveInt }),
+    R14: z.object({ level, slots: z.record(z.string(), slot) }),
+    R15: z.object({ level, minLiquidityQie: decimalString, maxTokens: positiveInt }),
+    R16: z.object({ level, maxBlocksBehind: positiveInt }),
+  }),
+});
+
 export type Mainnet = z.infer<typeof mainnetSchema>;
+export type Rules = z.infer<typeof rulesSchema>['rules'];
+export type RuleId = keyof Rules;
+export type Level = z.infer<typeof level>;
 export type Limits = z.infer<typeof limitsSchema>;
 export interface Messages {
   [key: string]: string | Messages;
@@ -88,6 +120,7 @@ const messagesSchema: z.ZodType<Messages> = z.lazy(() =>
 export interface Config {
   mainnet: Mainnet;
   limits: Limits;
+  rules: Rules;
   i18n: Record<string, Messages>;
 }
 
@@ -125,11 +158,19 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
   for (const s of mainnet.stables) {
     if (!mainnet.tokens[s]) throw new ConfigError(`mainnet.json stables: unknown token key "${s}"`);
   }
+  const rules = readJson(join(dir, 'rules.json'), rulesSchema).rules;
   const i18nDir = join(dir, 'i18n');
   const i18n: Record<string, Messages> = {};
   for (const f of readdirSync(i18nDir).filter((n) => n.endsWith('.json')).sort()) {
     i18n[f.slice(0, -'.json'.length)] = readJson(join(i18nDir, f), messagesSchema);
   }
   if (!i18n.en) throw new ConfigError(`${i18nDir}: en.json is required (default language)`);
-  return { mainnet, limits, i18n };
+    for (const id of Object.keys(rules)) {
+    for (const part of ['title', 'detail']) {
+      if (typeof (i18n.en.rules as Messages | undefined)?.[id] !== 'object' || !((i18n.en.rules as Messages)[id] as Messages)[part]) {
+        throw new ConfigError(`i18n/en.json: missing rules.${id}.${part}`);
+      }
+    }
+  }
+  return { mainnet, limits, rules, i18n };
 }

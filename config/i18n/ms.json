@@ -16,5 +16,76 @@
     "rateLimited": "Terlalu banyak pratonton dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "invalidRequest": "Transaksi tidak sah: {detail}",
     "upstreamUnavailable": "RPC mainnet QIE tidak menjawab. Cuba lagi sebentar lagi."
+  },
+  "rules": {
+    "R01": {
+      "title": "Kelulusan tanpa had",
+      "detail": "Ini membenarkan {spender} memindahkan semua {token} anda, sekarang dan kemudian, tanpa bertanya lagi."
+    },
+    "R02": {
+      "title": "Kelulusan kepada dompet, bukan kontrak",
+      "detail": "{spender} tiada kod kontrak. Sesiapa yang memegang kunci itu boleh memindahkan {token} yang diluluskan pada bila-bila masa."
+    },
+    "R03": {
+      "title": "Kelulusan untuk semua item",
+      "detail": "{operator} boleh memindahkan setiap item {token} anda, termasuk yang anda terima kemudian."
+    },
+    "R04": {
+      "title": "Kontrak yang diluluskan tiada sumber disahkan",
+      "detail": "Kod sumber {spender} tidak disahkan di penjelajah, jadi apa yang ia buat dengan kelulusan itu tidak dapat dibaca."
+    },
+    "R05": {
+      "title": "Penerima kelihatan baharu",
+      "detail": "{address} belum pernah menghantar transaksi, tiada kod dan tiada QIE sebelum ini. Semak alamat itu sekali lagi."
+    },
+    "R06": {
+      "title": "Kontrak berusia kurang sehari",
+      "detail": "{address} dicipta {hours} jam lalu."
+    },
+    "R07": {
+      "title": "Cukai pindahan diukur",
+      "detail": "Pindahan {token} kehilangan {percent}% dalam perjalanan, diukur dalam pratonton ini."
+    },
+    "R08": {
+      "title": "Harga berbeza daripada oracle",
+      "detail": "Harga dagangan ini {percent}% lebih teruk daripada nilai QIE Oracle."
+    },
+    "R09": {
+      "title": "Harga oracle sudah lama",
+      "detail": "Harga QIE Oracle yang dipakai di sini kali terakhir dikemas kini {minutes} minit lalu."
+    },
+    "R10": {
+      "title": "Transaksi gagal",
+      "detail": "Pratonton dibatalkan (revert): {reason}"
+    },
+    "R11": {
+      "title": "QIE dihantar ke kontrak tidak disahkan",
+      "detail": "{address} menerima QIE tetapi kod sumbernya tidak disahkan di penjelajah."
+    },
+    "R12": {
+      "title": "Jualan percubaan gagal",
+      "detail": "Menjual {token} gagal dalam semakan token: {reason}"
+    },
+    "R13": {
+      "title": "Token ada kuasa pemilik",
+      "detail": "{token} ada pemilik dan fungsi seperti {functions}."
+    },
+    "R14": {
+      "title": "Kontrak boleh dinaik taraf",
+      "detail": "{address} ialah proksi; kodnya boleh diganti. Pelaksanaan semasa: {implementation}."
+    },
+    "R15": {
+      "title": "Kecairan rendah",
+      "detail": "Kolam utama {token} memegang nilai kira-kira {liquidity} QIE, di bawah {minimum} QIE."
+    },
+    "R16": {
+      "title": "Pratonton sudah lapuk",
+      "detail": "Pratonton ini berusia {blocks} blok. Segarkan sebelum menandatangani."
+    }
+  },
+  "levels": {
+    "info": "Info",
+    "caution": "Berhati-hati",
+    "danger": "Bahaya"
   }
 }

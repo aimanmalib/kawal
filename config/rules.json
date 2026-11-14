@@ -1,0 +1,42 @@
+{
+  "_comment": "Warning rules (PRD 4.5). Exactly these 16 ids. Levels: info | caution | danger. Text lives in config/i18n under rules.<id>.title / rules.<id>.detail. Thresholds in basis points (1% = 100) unless named otherwise.",
+  "rules": {
+    "R01": { "level": "caution", "escalatedLevel": "danger", "unlimitedMin": "57896044618658097711785492504343953926634992332820282019728792003956564819968" },
+    "R02": { "level": "danger" },
+    "R03": { "level": "caution" },
+    "R04": { "level": "caution" },
+    "R05": { "level": "info", "maxRecipients": 5 },
+    "R06": { "level": "caution", "maxAgeSeconds": 86400 },
+    "R07": { "level": "info", "steps": [{ "minBps": 1000, "level": "caution" }, { "minBps": 5000, "level": "danger" }] },
+    "R08": { "level": "caution", "minBps": 200, "steps": [{ "minBps": 1000, "level": "danger" }] },
+    "R09": { "level": "info", "maxAgeSeconds": 3600 },
+    "R10": { "level": "danger" },
+    "R11": { "level": "info" },
+    "R12": { "level": "danger" },
+    "R13": {
+      "level": "caution",
+      "functions": [
+        "mint(address,uint256)",
+        "mint(uint256)",
+        "pause()",
+        "blacklist(address)",
+        "addToBlacklist(address)",
+        "setBlacklist(address,bool)",
+        "setFee(uint256)",
+        "setTaxFee(uint256)",
+        "setFees(uint256,uint256)",
+        "setLiquidityFeePercent(uint256)"
+      ],
+      "maxTokens": 4
+    },
+    "R14": {
+      "level": "info",
+      "slots": {
+        "implementation": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "beacon": "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"
+      }
+    },
+    "R15": { "level": "info", "minLiquidityQie": "500", "maxTokens": 4 },
+    "R16": { "level": "info", "maxBlocksBehind": 5 }
+  }
+}

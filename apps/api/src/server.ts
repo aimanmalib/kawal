@@ -51,6 +51,7 @@ const service = new PreviewService({
     receiptPollMs: simulate.receiptPollMs,
     receiptWaitMs: simulate.receiptWaitMs,
     contracts,
+    rules: config.rules,
   },
 });
 

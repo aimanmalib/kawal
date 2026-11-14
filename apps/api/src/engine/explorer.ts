@@ -45,6 +45,7 @@ export class ExplorerAbis {
     this.db.exec(
       'CREATE TABLE IF NOT EXISTS contract_abi (address TEXT PRIMARY KEY, verified INTEGER NOT NULL, name TEXT, abi TEXT, fetched_at INTEGER NOT NULL)',
     );
+    this.db.exec('CREATE TABLE IF NOT EXISTS contract_created (address TEXT PRIMARY KEY, created_at INTEGER, fetched_at INTEGER NOT NULL)');
     this.fetcher = opts.fetcher ?? httpFetcher;
     this.now = opts.now ?? Date.now;
   }
@@ -73,6 +74,39 @@ export class ExplorerAbis {
       .prepare('INSERT OR REPLACE INTO contract_abi (address, verified, name, abi, fetched_at) VALUES (?, ?, ?, ?, ?)')
       .run(key, info.verified ? 1 : 0, info.name, info.abi ? JSON.stringify(info.abi) : null, this.now());
     return info;
+  }
+
+  /**
+   * Unix time the contract at `address` was created (from its creation transaction), or null when the
+   * explorer does not know or cannot be reached. A known time never changes, so it is kept without expiry.
+   */
+  async createdAt(address: string): Promise<number | null> {
+    const key = address.toLowerCase();
+    const row = this.db.prepare('SELECT created_at, fetched_at FROM contract_created WHERE address = ?').get(key) as
+      | { created_at: number | null; fetched_at: number }
+      | undefined;
+    if (row && (row.created_at !== null || this.now() - row.fetched_at < this.opts.cacheHours * 3_600_000)) return row.created_at;
+    let createdAt: number | null = null;
+    try {
+      const addr = await this.fetcher(`${this.opts.apiV2}/addresses/${key}`, this.opts.timeoutMs);
+      const body = (addr.body ?? {}) as Record<string, unknown>;
+      const hash = body.creation_transaction_hash ?? body.creation_tx_hash;
+      if (addr.status === 200 && typeof hash === 'string') {
+        const tx = await this.fetcher(`${this.opts.apiV2}/transactions/${hash}`, this.opts.timeoutMs);
+        const ts = (tx.body as Record<string, unknown> | null)?.timestamp;
+        const ms = typeof ts === 'string' ? Date.parse(ts) : NaN;
+        if (tx.status !== 200 || Number.isNaN(ms)) return null;
+        createdAt = Math.floor(ms / 1000);
+      } else if (addr.status !== 200 && addr.status !== 404) {
+        return null;
+      }
+    } catch {
+      return null;
+    }
+    this.db
+      .prepare('INSERT OR REPLACE INTO contract_created (address, created_at, fetched_at) VALUES (?, ?, ?)')
+      .run(key, createdAt, this.now());
+    return createdAt;
   }
 }
 

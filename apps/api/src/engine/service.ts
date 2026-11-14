@@ -4,6 +4,8 @@ import type { Mainnet } from '../config.js';
 import { simulateLimited } from './limited.js';
 import { PoolUnavailableError, UpstreamUnavailableError, type ForkLease } from './pool.js';
 import type { Preview, SimulateRequest } from './preview.js';
+import { evaluate } from '../rules/evaluate.js';
+import { emptyFacts } from '../rules/types.js';
 import type { RpcCall } from './rpc.js';
 import { simulateOnFork, type EngineOptions } from './simulate.js';
 
@@ -41,6 +43,8 @@ export class PreviewService {
     } catch (err) {
       if (!(err instanceof UpstreamUnavailableError) && !(err instanceof PoolUnavailableError)) throw err;
       preview = await simulateLimited(req, this.o.mainnet, this.o.rpc, this.o.rpcTimeoutMs);
+      const facts = emptyFacts(Math.floor(this.now() / 1000), req.value);
+      preview = { ...preview, warnings: evaluate(preview, facts, this.o.engine.rules, this.o.mainnet.qiedex.router) };
     }
     if (preview.mode === 'fork') this.remember(key, preview);
     return { ...preview, cached: false };

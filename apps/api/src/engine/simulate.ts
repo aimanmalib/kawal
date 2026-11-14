@@ -2,11 +2,14 @@
 // read the receipt and call trace, then compare balances at N with balances after. `from` is never funded
 // unless the caller asks (`assumeFunded`), so a sender short of gas is reported as it would happen.
 import { toHex, type Abi, type Hex } from 'viem';
-import type { Mainnet } from '../config.js';
+import type { Mainnet, Rules } from '../config.js';
+import { evaluate } from '../rules/evaluate.js';
+import { gatherFacts, type ContractSource } from '../rules/facts.js';
+import type { ContractInfo } from './explorer.js';
+import { emptyFacts } from '../rules/types.js';
 import { erc20Abi } from './abi.js';
 import { Chain } from './chain.js';
 import { decodeCall, decodeLog, decodeRevert, type RawLog } from './decode.js';
-import type { ContractInfo } from './explorer.js';
 import type { ForkLease } from './pool.js';
 import type {
   ApprovalChange,
@@ -35,7 +38,8 @@ export interface EngineOptions {
   receiptPollMs: number;
   receiptWaitMs: number;
   sleep?: (ms: number) => Promise<void>;
-  contracts?: { get(address: string): Promise<ContractInfo | null> };
+  contracts?: ContractSource;
+  rules: Rules;
   nowSeconds?: () => number;
 }
 
@@ -85,7 +89,8 @@ export async function simulateOnFork(lease: ForkLease, req: SimulateRequest, o: 
   } catch (err) {
     // Rejected before execution (for example insufficient funds for gas + value): report it as it is.
     if (!(err instanceof RpcError)) throw err;
-    return { ...base, success: false, revertReason: err.message.replace(/^eth_sendTransaction:\s*/, ''), gasUsed: '0' };
+    const rejected = { ...base, success: false, revertReason: err.message.replace(/^eth_sendTransaction:\s*/, ''), gasUsed: '0' };
+    return { ...rejected, warnings: evaluate(rejected, emptyFacts(now, req.value), o.rules, o.mainnet.qiedex.router) };
   }
 
   const receipt = await waitForReceipt(chain, hash, o);
@@ -115,7 +120,7 @@ export async function simulateOnFork(lease: ForkLease, req: SimulateRequest, o: 
     touched.map((a) => [a, { verified: infos[a]?.verified ?? null, name: infos[a]?.name ?? null }]),
   );
 
-  return {
+  const preview: Preview = {
     ...base,
     success,
     revertReason,
@@ -130,6 +135,8 @@ export async function simulateOnFork(lease: ForkLease, req: SimulateRequest, o: 
     usd,
     contracts,
   };
+  const facts = await gatherFacts(chain, preview, req.value, o.mainnet, o.rules, tagN, now, o.contracts);
+  return { ...preview, warnings: evaluate(preview, facts, o.rules, o.mainnet.qiedex.router) };
 }
 
 export function emptyPreview(mainnet: Mainnet, block: bigint, from: string, to: string | null, assumeFunded: boolean): Preview {
@@ -203,7 +210,7 @@ function touchedContracts(trace: TraceFrame, logs: RawLog[]): string[] {
   return [...seen];
 }
 
-async function lookupContracts(addresses: string[], source: EngineOptions['contracts']) {
+async function lookupContracts(addresses: string[], source: ContractSource | undefined) {
   const out: Record<string, ContractInfo | null> = {};
   if (!source) return out;
   const infos = await Promise.all(addresses.map((a) => source.get(a).catch(() => null)));
@@ -291,7 +298,7 @@ async function approvalChanges(
   events: EventEntry[],
   tagN: Hex,
   infos: Record<string, ContractInfo | null>,
-  source: EngineOptions['contracts'],
+  source: ContractSource | undefined,
 ): Promise<ApprovalChange[]> {
   const raw: Omit<ApprovalChange, 'spenderHasCode' | 'spenderVerified'>[] = [];
   for (const e of events) {

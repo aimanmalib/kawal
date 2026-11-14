@@ -69,4 +69,15 @@ describe('loadConfig', () => {
     const empty = copyConfig((d) => editJson(join(d, 'i18n', 'ms.json'), (m) => (m.app = { name: '' })));
     expect(() => loadConfig(empty)).toThrow(/ms\.json/);
   });
+
+  it('rules.json must hold exactly R01–R16 with valid levels, and every rule needs English text', () => {
+    const rule = (d: string, change: (r: Record<string, unknown>) => void) =>
+      editJson(join(d, 'rules.json'), (j) => change(j.rules as Record<string, unknown>));
+    expect(() => loadConfig(copyConfig((d) => rule(d, (r) => delete r.R16)))).toThrow(/rules\.R16/);
+    expect(() => loadConfig(copyConfig((d) => rule(d, (r) => (r.R17 = { level: 'info' }))))).toThrow(/R17/);
+    expect(() => loadConfig(copyConfig((d) => rule(d, (r) => (r.R02 = { level: 'severe' }))))).toThrow(/rules\.R02\.level/);
+    expect(() =>
+      loadConfig(copyConfig((d) => editJson(join(d, 'i18n', 'en.json'), (m) => delete (m.rules as Record<string, unknown>).R05))),
+    ).toThrow(/rules\.R05\.title/);
+  });
 });

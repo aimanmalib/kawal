@@ -2,6 +2,14 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Warning rules R01–R16
+
+- `config/rules.json` (exactly R01–R16, levels and thresholds) with English and Malay text; rules engine in
+  `apps/api/src/rules`; every `POST /v1/simulate` answer carries translated warnings (decision 0005).
+- Live suite re-recorded by hand at 20:58 UTC (`KAWAL_RECORD=1 … test:live`, anvil 1.8.7, block 11907895), 4 tests
+  passed. On that block the 1 QIE → QUSDC swap raised R08 (4.92% below the QIE Oracle value) and R11 (router
+  source not verified); the unlimited QUSDC approval raised R01 (danger) and R04; the failing swap raised R10.
+
 ## 2026-11-14 — Preview engine and POST /v1/simulate
 
 - `apps/api/src/engine`: preview on a fork (balances before/after, impersonation, receipt, call trace), decoding

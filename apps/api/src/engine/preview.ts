@@ -1,5 +1,6 @@
 // Shapes of a preview answer (PRD 4.4). Amounts are decimal strings (wei or token base units); `block` is
 // the fork block every "before" value was read at.
+import type { Warning } from '../rules/types.js';
 import type { UsdView } from './usd.js';
 
 export interface NativeChange {
@@ -80,7 +81,7 @@ export interface Preview {
   calls: CallFrame[];
   events: EventEntry[];
   /** Filled by the rules engine (config/rules.json). */
-  warnings: unknown[];
+  warnings: Warning[];
   names: Record<string, string>;
   usd: UsdView;
   /** Contracts the preview touched and whether the explorer has verified source (null = unknown). */

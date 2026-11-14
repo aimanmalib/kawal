@@ -16,5 +16,76 @@
     "rateLimited": "Too many previews from your network. Try again in {seconds} seconds.",
     "invalidRequest": "The transaction is not valid: {detail}",
     "upstreamUnavailable": "QIE mainnet RPC is not answering. Try again shortly."
+  },
+  "rules": {
+    "R01": {
+      "title": "Unlimited approval",
+      "detail": "This lets {spender} move all of your {token}, now and later, without asking again."
+    },
+    "R02": {
+      "title": "Approval to a wallet, not a contract",
+      "detail": "{spender} has no contract code. A person holding that key could move the approved {token} at any time."
+    },
+    "R03": {
+      "title": "Approval for all items",
+      "detail": "{operator} may move every item you hold in {token}, including ones you receive later."
+    },
+    "R04": {
+      "title": "Approved contract has no verified source",
+      "detail": "The source code of {spender} is not verified on the explorer, so what it does with the approval cannot be read."
+    },
+    "R05": {
+      "title": "Recipient looks new",
+      "detail": "{address} has never sent a transaction, has no code and held no QIE before this. Check the address once more."
+    },
+    "R06": {
+      "title": "Contract is less than a day old",
+      "detail": "{address} was created {hours} hours ago."
+    },
+    "R07": {
+      "title": "Measured transfer tax",
+      "detail": "Moving {token} lost {percent}% on the way, measured in this preview."
+    },
+    "R08": {
+      "title": "Price differs from the oracle",
+      "detail": "This trade's price is {percent}% worse than the QIE Oracle value."
+    },
+    "R09": {
+      "title": "Oracle price is old",
+      "detail": "The QIE Oracle price used here was last updated {minutes} minutes ago."
+    },
+    "R10": {
+      "title": "Transaction fails",
+      "detail": "The preview reverted: {reason}"
+    },
+    "R11": {
+      "title": "QIE sent to an unverified contract",
+      "detail": "{address} receives QIE but its source code is not verified on the explorer."
+    },
+    "R12": {
+      "title": "Test sale failed",
+      "detail": "Selling {token} failed in the token check: {reason}"
+    },
+    "R13": {
+      "title": "Token has owner powers",
+      "detail": "{token} has an owner and functions such as {functions}."
+    },
+    "R14": {
+      "title": "Upgradeable contract",
+      "detail": "{address} is a proxy; its code can be replaced. Current implementation: {implementation}."
+    },
+    "R15": {
+      "title": "Low liquidity",
+      "detail": "The main {token} pool holds about {liquidity} QIE of value, below {minimum} QIE."
+    },
+    "R16": {
+      "title": "Preview is out of date",
+      "detail": "This preview is {blocks} blocks old. Refresh it before signing."
+    }
+  },
+  "levels": {
+    "info": "Info",
+    "caution": "Caution",
+    "danger": "Danger"
   }
 }
