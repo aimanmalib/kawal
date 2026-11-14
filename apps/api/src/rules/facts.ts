@@ -44,11 +44,18 @@ async function readTarget(chain: Chain, p: Preview, rules: Rules, tag: Hex, sour
   const [info, createdAt, slots] = await Promise.all([
     known === undefined || known === null ? source?.get(address).catch(() => null) : Promise.resolve({ verified: known }),
     source?.createdAt ? source.createdAt(address).catch(() => null) : Promise.resolve(null),
-    Promise.all(Object.values(rules.R14.slots).map((s) => chain.call<Hex>('eth_getStorageAt', [address, s, tag]).catch(() => null))),
+    proxyTargetOf(chain, address, rules, tag),
   ]);
+  return { address, hasCode, verified: info?.verified ?? null, createdAt: createdAt ?? null, proxyTarget: slots };
+}
+
+/** Implementation or beacon address in an EIP-1967 slot at `tag` (R14), or null. */
+export async function proxyTargetOf(chain: Chain, address: string, rules: Rules, tag: Hex): Promise<string | null> {
+  const slots = await Promise.all(
+    Object.values(rules.R14.slots).map((s) => chain.call<Hex>('eth_getStorageAt', [address, s, tag]).catch(() => null)),
+  );
   const filled = slots.find((v) => v && BigInt(v) !== 0n);
-  const proxyTarget = filled ? lc(getAddress(`0x${filled.slice(-40)}`)) : null;
-  return { address, hasCode, verified: info?.verified ?? null, createdAt: createdAt ?? null, proxyTarget };
+  return filled ? lc(getAddress(`0x${filled.slice(-40)}`)) : null;
 }
 
 /** Who receives QIE or tokens from the sender in this preview. */
@@ -85,19 +92,23 @@ function tokensOf(p: Preview): string[] {
 }
 
 async function readOwnerPowers(chain: Chain, p: Preview, rules: Rules, tag: Hex): Promise<RuleFacts['ownerPowers']> {
-  const wanted = rules.R13.functions.map((sig) => ({ sig, push4: `63${toFunctionSelector(`function ${sig}`).slice(2)}` }));
   const rows = await Promise.all(
     tokensOf(p)
       .slice(0, rules.R13.maxTokens)
       .map(async (token) => {
-        const [code, owner] = await Promise.all([chain.code(token, tag), chain.read<string>(token, ownerAbi, 'owner', [], tag)]);
-        if (!owner || owner === zeroAddress) return null;
-        const body = code.toLowerCase();
-        const functions = wanted.filter((w) => body.includes(w.push4)).map((w) => w.sig);
-        return functions.length ? { token, owner: lc(owner), functions } : null;
+        const r = await ownerPowersOf(chain, token, rules, tag);
+        return r.owner && r.functions.length ? { token, owner: r.owner, functions: r.functions } : null;
       }),
   );
   return rows.filter((r): r is NonNullable<typeof r> => r !== null);
+}
+
+/** `owner()` (null when absent or zero) and the R13 owner-power functions whose selector the code pushes. */
+export async function ownerPowersOf(chain: Chain, token: string, rules: Rules, tag: Hex): Promise<{ owner: string | null; functions: string[] }> {
+  const [code, owner] = await Promise.all([chain.code(token, tag), chain.read<string>(token, ownerAbi, 'owner', [], tag)]);
+  const body = code.toLowerCase();
+  const functions = rules.R13.functions.filter((sig) => body.includes(`63${toFunctionSelector(`function ${sig}`).slice(2)}`));
+  return { owner: owner && owner !== zeroAddress ? lc(owner) : null, functions };
 }
 
 async function readLiquidity(chain: Chain, p: Preview, m: Mainnet, rules: Rules, tag: Hex): Promise<RuleFacts['liquidity']> {

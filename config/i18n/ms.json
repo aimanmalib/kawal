@@ -15,7 +15,9 @@
     "internal": "Berlaku ralat di pihak kami.",
     "rateLimited": "Terlalu banyak pratonton dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "invalidRequest": "Transaksi tidak sah: {detail}",
-    "upstreamUnavailable": "RPC mainnet QIE tidak menjawab. Cuba lagi sebentar lagi."
+    "upstreamUnavailable": "RPC mainnet QIE tidak menjawab. Cuba lagi sebentar lagi.",
+    "freshLimited": "Semakan token baharu dari rangkaian anda dibenarkan sekali seminit. Cuba lagi dalam {seconds} saat.",
+    "invalidAddress": "Itu bukan alamat token (0x diikuti 40 aksara heks)."
   },
   "rules": {
     "R01": {
@@ -87,5 +89,21 @@
     "info": "Info",
     "caution": "Berhati-hati",
     "danger": "Bahaya"
+  },
+  "token": {
+    "verdict": {
+      "1": "Tiada masalah ditemui",
+      "2": "Semak sebelum membeli",
+      "3": "Jualan nampak disekat atau dikenakan cukai tinggi"
+    },
+    "reasons": {
+      "noPool": "Tiada kolam QIEDEX dengan WQIE atau QUSDC ditemui, jadi beli dan jual tidak dapat dicuba.",
+      "sellFailed": "Jualan gagal dalam semakan: {reason}",
+      "severeTax": "Sehingga {percent}% diambil semasa beli, pindah atau jual.",
+      "tax": "Sehingga {percent}% diambil semasa beli, pindah atau jual.",
+      "ownerPowers": "Token ini ada pemilik yang boleh memanggil {functions}.",
+      "topHolder": "Satu alamat ({holder}) memegang {percent}% bekalan, tidak termasuk kolam.",
+      "unverified": "Kod sumber token tidak disahkan di penjelajah QIE."
+    }
   }
 }

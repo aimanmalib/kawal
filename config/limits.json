@@ -29,5 +29,28 @@
     "abiCacheHours": 24,
     "timeoutMs": 3000,
     "maxLookupsPerPreview": 8
+  },
+  "tokenCheck": {
+    "probeAddress": "0x000000000000000000000000000000000000ca1a",
+    "probeRecipient": "0x000000000000000000000000000000000000ca1b",
+    "probeFundingWei": "10000000000000000000",
+    "maxBuyWei": "1000000000000000000",
+    "maxReserveBps": 50,
+    "gasLimit": 3000000,
+    "cacheMinutes": 30,
+    "freshPerMinutePerIp": 1,
+    "maxCachedReports": 2000,
+    "topHolders": 10,
+    "deadAddresses": [
+      "0x0000000000000000000000000000000000000000",
+      "0x000000000000000000000000000000000000dead"
+    ],
+    "verdict": {
+      "severeTaxBps": 5000,
+      "cautionTaxBps": 1000,
+      "topHolderBps": 5000
+    },
+    "boardRefreshHours": 6,
+    "boardReadConcurrency": 3
   }
 }

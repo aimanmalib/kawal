@@ -41,6 +41,8 @@ export interface EngineOptions {
   contracts?: ContractSource;
   rules: Rules;
   nowSeconds?: () => number;
+  /** R12 facts for the tokens a preview touched, from token checks already cached (never starts one). */
+  sellChecks?: (tokens: string[]) => { token: string; sellable: boolean; reason: string | null }[];
 }
 
 interface TraceFrame {
@@ -56,8 +58,9 @@ interface TraceFrame {
   calls?: TraceFrame[];
 }
 
-interface Receipt {
+export interface Receipt {
   status: string;
+  blockNumber?: string;
   gasUsed: string;
   effectiveGasPrice?: string;
   logs: RawLog[];
@@ -136,6 +139,8 @@ export async function simulateOnFork(lease: ForkLease, req: SimulateRequest, o: 
     contracts,
   };
   const facts = await gatherFacts(chain, preview, req.value, o.mainnet, o.rules, tagN, now, o.contracts);
+  const checks = o.sellChecks?.(tokens.map((t) => t.token));
+  if (checks?.length) facts.sellChecks = checks;
   return { ...preview, warnings: evaluate(preview, facts, o.rules, o.mainnet.qiedex.router) };
 }
 
@@ -178,7 +183,11 @@ export function knownNames(m: Mainnet): Record<string, string> {
   return names;
 }
 
-async function waitForReceipt(chain: Chain, hash: string, o: EngineOptions): Promise<Receipt> {
+export async function waitForReceipt(
+  chain: Chain,
+  hash: string,
+  o: Pick<EngineOptions, 'sleep' | 'receiptWaitMs' | 'receiptPollMs'>,
+): Promise<Receipt> {
   const sleep = o.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const deadline = Date.now() + o.receiptWaitMs;
   for (;;) {

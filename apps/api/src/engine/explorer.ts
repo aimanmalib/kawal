@@ -108,6 +108,25 @@ export class ExplorerAbis {
       .run(key, createdAt, this.now());
     return createdAt;
   }
+
+  /**
+   * Largest holders of an ERC-20 token by the explorer's index (its latest view, not a pinned block), first
+   * page only. Null when the explorer cannot be reached; not cached here (the token report is).
+   */
+  async holders(token: string): Promise<{ address: string; value: bigint }[] | null> {
+    try {
+      const { status, body } = await this.fetcher(`${this.opts.apiV2}/tokens/${token.toLowerCase()}/holders`, this.opts.timeoutMs);
+      const items = (body as { items?: unknown } | null)?.items;
+      if (status !== 200 || !Array.isArray(items)) return null;
+      return items.flatMap((i: { address?: { hash?: unknown }; value?: unknown }) =>
+        typeof i?.address?.hash === 'string' && typeof i.value === 'string' && /^[0-9]+$/.test(i.value)
+          ? [{ address: i.address.hash.toLowerCase(), value: BigInt(i.value) }]
+          : [],
+      );
+    } catch {
+      return null;
+    }
+  }
 }
 
 function fromRow(row: Row): ContractInfo {

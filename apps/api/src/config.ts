@@ -74,6 +74,22 @@ export const limitsSchema = z.object({
   }),
   rateLimit: z.object({ simulatePerMinutePerIp: positiveInt, windowMs: positiveInt, maxTrackedIps: positiveInt }),
   explorer: z.object({ abiCacheHours: positiveInt, timeoutMs: positiveInt, maxLookupsPerPreview: z.number().int().min(0) }),
+  tokenCheck: z.object({
+    probeAddress: address,
+    probeRecipient: address,
+    probeFundingWei: z.string().regex(/^[1-9][0-9]*$/),
+    maxBuyWei: z.string().regex(/^[1-9][0-9]*$/),
+    maxReserveBps: positiveInt.max(10000),
+    gasLimit: positiveInt,
+    cacheMinutes: positiveInt,
+    freshPerMinutePerIp: positiveInt,
+    maxCachedReports: positiveInt,
+    topHolders: positiveInt.max(50),
+    deadAddresses: z.array(address),
+    verdict: z.object({ severeTaxBps: positiveInt.max(10000), cautionTaxBps: positiveInt.max(10000), topHolderBps: positiveInt.max(10000) }),
+    boardRefreshHours: positiveInt,
+    boardReadConcurrency: positiveInt.max(16),
+  }),
 });
 
 const level = z.enum(['info', 'caution', 'danger']);

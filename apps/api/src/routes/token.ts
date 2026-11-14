@@ -1,0 +1,43 @@
+// GET /v1/token/:address (PRD 4.6) and GET /v1/tokens (the board). `?fresh=1` skips the 30-minute cache
+// and is limited to `tokenCheck.freshPerMinutePerIp` per IP. Verdict and reasons are worded in the
+// caller's language; the report and its hash stay language-neutral.
+import type { FastifyInstance, FastifyRequest } from 'fastify';
+import type { Limits } from '../config.js';
+import { RateLimiter } from '../http/rate-limit.js';
+import type { Reason } from '../token/report.js';
+import type { TokenService } from '../token/service.js';
+
+const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+
+function words(req: FastifyRequest, reasons: Reason[]) {
+  return reasons.map((r) => ({ ...r, text: req.t(`token.reasons.${r.code}`, r.params) }));
+}
+
+export function registerToken(app: FastifyInstance, tokens: TokenService, limits: Limits): void {
+  const fresh = new RateLimiter(limits.tokenCheck.freshPerMinutePerIp, 60_000, limits.rateLimit.maxTrackedIps);
+  const cors = { 'access-control-allow-origin': '*' };
+
+  app.get('/v1/token/:address', async (req, reply) => {
+    reply.headers(cors);
+    const { address } = req.params as { address: string };
+    if (!ADDRESS.test(address)) return reply.code(400).send({ error: 'invalid_request', message: req.t('errors.invalidAddress') });
+    const wantFresh = (req.query as { fresh?: string }).fresh === '1';
+    if (wantFresh) {
+      const wait = fresh.take(req.ip);
+      if (wait > 0) {
+        return reply.code(429).header('retry-after', String(wait)).send({ error: 'rate_limited', message: req.t('errors.freshLimited', { seconds: wait }) });
+      }
+    }
+    const report = await tokens.check(address, wantFresh);
+    return { ...report, verdictLabel: req.t(`token.verdict.${report.verdict}`), reasons: words(req, report.reasons) };
+  });
+
+  app.get('/v1/tokens', async (req, reply) => {
+    reply.headers(cors);
+    const board = await tokens.list();
+    return {
+      ...board,
+      tokens: board.tokens.map((t) => (t.report ? { ...t, report: { ...t.report, verdictLabel: req.t(`token.verdict.${t.report.verdict}`) } } : t)),
+    };
+  });
+}

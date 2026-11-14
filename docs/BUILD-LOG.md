@@ -2,6 +2,14 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Token check and board
+
+- `GET /v1/token/:a` (buy → transfer → sell on a fork, static facts, verdict from config, `reportHash`, 30-minute
+  cache, `?fresh=1` once a minute per IP) and `GET /v1/tokens` (QIEDEX pools with WQIE or a stable); decision 0006.
+- Live suite recorded by hand at 21:27 UTC (`KAWAL_RECORD=1 … test/live/token.live.test.ts`, block 11908390),
+  4 tests passed: the WQIE-pool token measured 0/0/0 bps buy/transfer/sell tax (verdict 2 from static facts),
+  QUSDC 0/0/0 bps (verdict 1), WQIE itself has no route, and the board listed 20 tokens.
+
 ## 2026-11-15 — Warning rules R01–R16
 
 - `config/rules.json` (exactly R01–R16, levels and thresholds) with English and Malay text; rules engine in

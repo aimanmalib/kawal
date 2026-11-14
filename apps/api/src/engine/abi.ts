@@ -64,6 +64,7 @@ export const v2RouterAbi = parseAbi([
 export const v2FactoryAbi = parseAbi([
   'function getPair(address tokenA, address tokenB) view returns (address pair)',
   'function allPairsLength() view returns (uint256)',
+  'function allPairs(uint256) view returns (address)',
 ]);
 
 export const v2PairAbi = parseAbi([

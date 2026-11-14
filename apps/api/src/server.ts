@@ -6,6 +6,7 @@ import { ExplorerAbis } from './engine/explorer.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
 import { PreviewService } from './engine/service.js';
+import { TokenService } from './token/service.js';
 
 const config = loadConfig();
 const { pool: p, simulate, explorer: ex } = config.limits;
@@ -33,6 +34,21 @@ const contracts = new ExplorerAbis({
   dbFile: dataDir ? join(dataDir, 'explorer-abi.sqlite') : ':memory:',
 });
 
+const tokens = new TokenService({
+  pool,
+  upstreamUrl: config.mainnet.rpc[0]!,
+  check: {
+    mainnet: config.mainnet,
+    rules: config.rules,
+    tokenCheck: config.limits.tokenCheck,
+    rpc: httpRpc,
+    rpcTimeoutMs: p.rpcTimeoutMs,
+    receiptWaitMs: simulate.receiptWaitMs,
+    receiptPollMs: simulate.receiptPollMs,
+    source: contracts,
+  },
+});
+
 const service = new PreviewService({
   pool,
   mainnet: config.mainnet,
@@ -52,6 +68,7 @@ const service = new PreviewService({
     receiptWaitMs: simulate.receiptWaitMs,
     contracts,
     rules: config.rules,
+    sellChecks: (t) => tokens.sellChecks(t),
   },
 });
 
@@ -60,6 +77,7 @@ const app = buildApp({
   config,
   pool,
   service,
+  tokens,
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,
   trustProxy: trustProxy || false,
@@ -74,5 +92,11 @@ const shutdown = async () => {
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
 
-pool.start().catch((err: Error) => app.log.error({ err }, 'preview pool failed to start'));
+// The board is rebuilt and its tokens checked on the refresh period, one fork run at a time.
+const sweepMs = config.limits.tokenCheck.boardRefreshHours * 3_600_000;
+const sweep = () => tokens.sweep().catch((err: Error) => app.log.warn({ err }, 'token board sweep failed'));
+const sweepTimer = setInterval(sweep, sweepMs);
+sweepTimer.unref();
+
+pool.start().then(sweep, (err: Error) => app.log.error({ err }, 'preview pool failed to start'));
 await app.listen({ host: process.env.HOST ?? '127.0.0.1', port: Number(process.env.PORT ?? 8080) });
