@@ -16,7 +16,7 @@ limited disk and CPU, and must stay up for 90 days after the event.
 - **API and engine**: Node 22 + TypeScript + Fastify + viem + better-sqlite3 in `apps/api`. Previews run on local
   `anvil` forks of QIE mainnet.
 - **Web**: Vite + React + TypeScript in `apps/web`, built to static files and served by the API. No Next.js.
-- **SDK**: `packages/sdk` (`kawal-sdk`), viem as a peer dependency, shipped as a tarball (no npm publish).
+- **SDK**: `packages/sdk` (`kawal-sdk`), viem as a peer dependency, shipped as a tarball from the site and the release page, not through the npm registry.
 - **Workspace**: pnpm workspaces (`apps/*`, `packages/*`); versions pinned in `pnpm-lock.yaml`.
 - **Configuration**: values that may change (addresses, rules, limits, UI text in English and Malay) live in
   `config/*.json`. Code reads them; code does not hold them.
