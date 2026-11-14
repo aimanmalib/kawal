@@ -105,6 +105,10 @@ contract MockFeed {
         return dec;
     }
 
+    function setAnswer(int256 a) external {
+        answer = a;
+    }
+
     function latestRoundData() external view returns (uint80, int256, uint256, uint256, uint80) {
         return (7, answer, updatedAt, updatedAt, 7);
     }
