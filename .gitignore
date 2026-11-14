@@ -33,3 +33,8 @@ contracts/lcov.info
 # Browser test output
 test-results/
 playwright-report/
+
+# Deploy state on the host
+/deploy/CURRENT_TAG
+/deploy/PREVIOUS_TAG
+/deploy/.uptime-state*

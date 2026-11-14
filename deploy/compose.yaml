@@ -1,0 +1,30 @@
+# Kawal on one host behind its reverse proxy: kawal-api serves the API, the web app and the preview forks.
+# No published port and no secrets: the site only reads the chain. Run through deploy/deploy.sh, which
+# sources deploy/hos.env (host values, not tracked) first.
+# The watcher service (kawal-watch, 0.25 CPU / 256 MB) joins this file when it exists.
+name: kawal
+services:
+  kawal-api:
+    image: kawal:${KAWAL_TAG:?}
+    container_name: kawal-api
+    restart: unless-stopped
+    environment:
+      KAWAL_VERSION: ${KAWAL_COMMIT:?}
+      KAWAL_TAG: ${KAWAL_TAG:?}
+      KAWAL_TRUST_PROXY: ${KAWAL_TRUST_PROXY:?set KAWAL_TRUST_PROXY in deploy/hos.env}
+      TZ: UTC
+    volumes:
+      - ${KAWAL_DATA_DIR:?set KAWAL_DATA_DIR in deploy/hos.env}:/data
+    read_only: true
+    # anvil keeps its fork cache under $HOME/.foundry: memory only, gone on restart.
+    tmpfs:
+      - /tmp:size=64m
+      - /home/node/.foundry:size=256m,uid=1000,gid=1000
+    cpus: 0.75
+    mem_limit: 1g
+    networks: [proxy]
+
+networks:
+  proxy:
+    name: ${KAWAL_NETWORK:?set KAWAL_NETWORK in deploy/hos.env}
+    external: true

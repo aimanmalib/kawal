@@ -1,0 +1,35 @@
+# Route for the public host name to the kawal-api container. deploy/deploy.sh fills the @…@ values from
+# deploy/hos.env and copies the result into the proxy's dynamic configuration folder.
+# HTML is sent with `Cache-Control: no-transform`, so a CDN in front does not compress it: the
+# `compress` middleware here does, and its default 1024-byte floor would skip the small index page,
+# so the floor is lowered. Plain http redirects to https.
+http:
+  routers:
+    kawal:
+      entryPoints: [https]
+      rule: Host(`@DOMAIN@`)
+      service: kawal-svc
+      middlewares: [kawal-compress]
+      tls:
+        certResolver: @CERT_RESOLVER@
+      priority: 100
+    kawal-http:
+      entryPoints: [http]
+      rule: Host(`@DOMAIN@`)
+      service: kawal-svc
+      middlewares: [kawal-https]
+      priority: 100
+  middlewares:
+    kawal-compress:
+      compress:
+        minResponseBodyBytes: 256
+        excludedContentTypes: [image/png, image/jpeg, image/webp, font/woff2]
+    kawal-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+  services:
+    kawal-svc:
+      loadBalancer:
+        servers:
+          - url: http://kawal-api:8080

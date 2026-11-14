@@ -5,6 +5,8 @@ import { createI18n, type I18n, type Translate } from './i18n.js';
 import type { PreviewService } from './engine/service.js';
 import { registerSimulate } from './routes/simulate.js';
 import { registerToken } from './routes/token.js';
+import { clientIpResolver } from './http/client-ip.js';
+import { registerWeb, type WebOptions } from './http/web.js';
 import type { TokenService } from './token/service.js';
 import { JobTimeoutError, PoolBusyError, PoolUnavailableError, type AnvilPool } from './engine/pool.js';
 
@@ -12,6 +14,8 @@ declare module 'fastify' {
   interface FastifyRequest {
     t: Translate;
     locale: string;
+    /** Client address for rate limits (the CDN's client header when the peer is the CDN). */
+    clientIp: string;
   }
 }
 
@@ -24,18 +28,23 @@ export interface AppDeps {
   logger?: boolean;
   /** Fastify trustProxy: address or CIDR list of the reverse proxy, so rate limits see the client IP. */
   trustProxy?: boolean | string;
+  /** Built web app to serve; omitted in tests that only exercise the API. */
+  web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, version = 'dev', logger = false, trustProxy = false }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
   app.decorateRequest('t', null as unknown as Translate);
   app.decorateRequest('locale', '');
+  app.decorateRequest('clientIp', '');
+  const clientIp = clientIpResolver({ trustedRanges: config.limits.proxy.cloudflareRanges, header: config.limits.proxy.clientIpHeader });
   app.addHook('onRequest', async (req) => {
     const query = req.query as { lang?: string } | undefined;
     req.locale = i18n.pick(query?.lang, req.headers['accept-language']);
     req.t = i18n.translator(req.locale);
+    req.clientIp = clientIp(req);
   });
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
@@ -73,6 +82,7 @@ export function buildApp({ config, pool, service, tokens, version = 'dev', logge
 
   if (service) registerSimulate(app, service, config.limits);
   if (tokens) registerToken(app, tokens, config.limits);
+  if (web) registerWeb(app, { ...web, ...config.limits.web });
 
   return app;
 }

@@ -1,0 +1,115 @@
+// Serves the built web app (apps/web/dist) from memory: hashed assets cached for a year, the HTML
+// page never cached and never transformed by the CDN (`no-transform`), every page under a strict
+// Content-Security-Policy. App routes get index.html with 200; any other path gets it with 404 so the
+// app shows its not-found page and crawlers see the right status. /token/<address> pages carry their
+// own Open Graph title, written as escaped text.
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, relative, sep } from 'node:path';
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { Translate } from '../i18n.js';
+
+export interface WebOptions {
+  dir: string;
+  assetMaxAgeSeconds: number;
+  fileMaxAgeSeconds: number;
+  contentSecurityPolicy: string;
+  /** Full commit hash of the running build, served at /version.json. */
+  commit: string;
+  tag: string;
+}
+
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.json': 'application/json; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
+  '.woff2': 'font/woff2',
+};
+
+/** Paths the web app renders; everything else is its 404 page. */
+const APP_ROUTES = [/^\/$/, /^\/tx\/?$/, /^\/tokens\/?$/, /^\/token\/[^/]+\/?$/];
+const TOKEN_ROUTE = /^\/token\/(0x[0-9a-fA-F]{40})\/?$/;
+
+interface StaticFile {
+  body: Buffer;
+  type: string;
+  cache: string;
+}
+
+export function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+
+export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
+  const files = new Map<string, StaticFile>();
+  let template = '';
+  for (const full of walk(opts.dir)) {
+    const path = '/' + relative(opts.dir, full).split(sep).join('/');
+    if (path === '/index.html') {
+      template = readFileSync(full, 'utf8');
+      continue;
+    }
+    const immutable = path.startsWith('/assets/');
+    files.set(path, {
+      body: readFileSync(full),
+      type: TYPES[extname(path)] ?? 'application/octet-stream',
+      cache: immutable ? `public, max-age=${opts.assetMaxAgeSeconds}, immutable` : `public, max-age=${opts.fileMaxAgeSeconds}`,
+    });
+  }
+  if (!template) throw new Error(`${opts.dir}/index.html is missing: build the web app first`);
+
+  const security = (reply: FastifyReply) =>
+    reply
+      .header('content-security-policy', opts.contentSecurityPolicy)
+      .header('x-content-type-options', 'nosniff')
+      .header('referrer-policy', 'strict-origin-when-cross-origin');
+
+  const page = (req: FastifyRequest, reply: FastifyReply) => {
+    const path = req.url.split('?')[0]!;
+    const known = APP_ROUTES.some((r) => r.test(path));
+    security(reply)
+      .code(known ? 200 : 404)
+      .header('cache-control', 'no-cache, no-transform')
+      .type('text/html; charset=utf-8');
+    return reply.send(renderPage(template, path, req.t));
+  };
+
+  app.get('/version.json', async (_req, reply) =>
+    reply.header('cache-control', 'no-store').send({ commit: opts.commit, tag: opts.tag }),
+  );
+
+  app.get('/*', async (req, reply) => {
+    const path = req.url.split('?')[0]!;
+    if (path.startsWith('/v1/')) {
+      return reply.code(404).send({ error: 'not_found', message: req.t('errors.notFound') });
+    }
+    const file = files.get(path);
+    if (!file) return page(req, reply);
+    return security(reply).header('cache-control', file.cache).type(file.type).send(file.body);
+  });
+}
+
+/** index.html with the Open Graph tags for this path inserted before </head>. */
+export function renderPage(template: string, path: string, t: Translate): string {
+  const token = TOKEN_ROUTE.exec(path)?.[1];
+  const title = token ? t('web.og.tokenTitle', { address: token }) : t('web.og.title');
+  const tags = [
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="Kawal" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(t('web.og.description'))}" />`,
+  ].join('\n    ');
+  return template.replace('</head>', `    ${tags}\n  </head>`);
+}

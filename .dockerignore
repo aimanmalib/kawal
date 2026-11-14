@@ -1,0 +1,19 @@
+# Only what the image build reads; everything else (secrets, host values, local data, notes) stays out.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!config/**
+!apps/api/package.json
+!apps/api/tsconfig*.json
+!apps/api/src/**
+!apps/web/package.json
+!apps/web/tsconfig*.json
+!apps/web/index.html
+!apps/web/vite.config.ts
+!apps/web/src/**
+!apps/web/public/**
+**/node_modules
+**/dist
+**/*.env

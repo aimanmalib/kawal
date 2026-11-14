@@ -90,6 +90,16 @@ export const limitsSchema = z.object({
     boardRefreshHours: positiveInt,
     boardReadConcurrency: positiveInt.max(16),
   }),
+  web: z.object({
+    assetMaxAgeSeconds: positiveInt,
+    fileMaxAgeSeconds: positiveInt,
+    contentSecurityPolicy: z.string().min(1),
+  }),
+  proxy: z.object({
+    /** Peers whose `clientIpHeader` is believed (the CDN in front of the site). */
+    cloudflareRanges: z.array(z.string().regex(/^[0-9a-f:.]+\/\d{1,3}$/i)).min(1),
+    clientIpHeader: z.string().regex(/^[a-z0-9-]+$/),
+  }),
 });
 
 const level = z.enum(['info', 'caution', 'danger']);

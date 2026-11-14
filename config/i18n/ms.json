@@ -240,6 +240,11 @@
     "notFound": {
       "title": "Tiada apa di sini",
       "body": "Halaman itu tidak wujud. Mula dari laman utama."
+    },
+    "og": {
+      "title": "Kawal · lihat apa transaksi QIE akan buat",
+      "description": "Tampal transaksi atau alamat token. Kawal menjalankannya pada salinan mainnet QIE dan menunjukkan apa yang berubah sebelum anda menandatangan.",
+      "tokenTitle": "Kawal · semakan token {address}"
     }
   }
 }

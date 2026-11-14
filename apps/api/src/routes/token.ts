@@ -23,7 +23,7 @@ export function registerToken(app: FastifyInstance, tokens: TokenService, limits
     if (!ADDRESS.test(address)) return reply.code(400).send({ error: 'invalid_request', message: req.t('errors.invalidAddress') });
     const wantFresh = (req.query as { fresh?: string }).fresh === '1';
     if (wantFresh) {
-      const wait = fresh.take(req.ip);
+      const wait = fresh.take(req.clientIp);
       if (wait > 0) {
         return reply.code(429).header('retry-after', String(wait)).send({ error: 'rate_limited', message: req.t('errors.freshLimited', { seconds: wait }) });
       }

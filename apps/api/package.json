@@ -6,11 +6,13 @@
   "license": "MIT",
   "main": "src/server.ts",
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "dev": "tsx src/server.ts",
     "lint": "eslint src test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --reporter=dot",
-    "test:live": "vitest run --config vitest.live.config.ts"
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "start": "node dist/server.js"
   },
   "dependencies": {
     "fastify": "5.12.8",

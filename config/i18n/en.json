@@ -240,6 +240,11 @@
     "notFound": {
       "title": "Nothing here",
       "body": "That page does not exist. Start from the home page."
+    },
+    "og": {
+      "title": "Kawal · see what a QIE transaction will do",
+      "description": "Paste a transaction or a token address. Kawal runs it on a copy of QIE mainnet and shows what would change before you sign.",
+      "tokenTitle": "Kawal · token check {address}"
     }
   }
 }

@@ -81,6 +81,10 @@ const app = buildApp({
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,
   trustProxy: trustProxy || false,
+  // KAWAL_WEB_DIR = the built web app (the container sets it); without it only the API is served.
+  web: process.env.KAWAL_WEB_DIR
+    ? { dir: process.env.KAWAL_WEB_DIR, commit: process.env.KAWAL_VERSION ?? 'dev', tag: process.env.KAWAL_TAG ?? 'dev' }
+    : undefined,
 });
 
 const shutdown = async () => {
