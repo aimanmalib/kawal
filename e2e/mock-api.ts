@@ -66,6 +66,14 @@ function approvalsReport(lang: string, who: string) {
   return r;
 }
 
+/** GET /v1/lend/:owner: a real borrower recorded at a pinned block; `idle.qie` has no position. */
+function lendReport(who: string) {
+  const r = fixture('lend');
+  r.name = who.endsWith('.qie') ? who : null;
+  if (who === 'idle.qie') return { ...r, active: false, markets: r.markets.map((m: object) => ({ ...m, supplied: '0', borrowed: '0' })), health: null, borrowedUsd: 0, suppliedUsd: 0 };
+  return r;
+}
+
 export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promise<Seen> {
   const seen: Seen = { simulate: [] };
   await page.route('**/v1/**', async (route) => {
@@ -101,6 +109,8 @@ export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promis
       return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'name_not_found', message: t(lang, 'errors.nameNotFound', { name: owner }) }) });
     }
     if (owner) return json(approvalsReport(lang, owner));
+    const lendOwner = /^\/v1\/lend\/([^/]+)$/.exec(url.pathname)?.[1];
+    if (lendOwner) return json(lendReport(lendOwner));
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
       b.tokens = b.tokens.map((e: { report: { verdict: number } | null }) => (e.report ? { ...e, report: { ...e.report, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e));

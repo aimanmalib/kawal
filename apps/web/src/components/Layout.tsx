@@ -52,12 +52,13 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
   const { t, locale, setLocale } = useT();
   const here = (p: string) => (route.page === p ? 'page' : undefined);
   const swap = useSwapConfig(locale);
-  // On a narrow screen the nav row scrolls; keep the current page's link in view (the row only, not the page).
+  // On a narrow screen the nav row scrolls; keep the current page's link in view (the row only, not the page),
+  // again after a language switch changes the link widths.
   useEffect(() => {
     const nav = document.querySelector<HTMLElement>('.nav');
     const link = nav?.querySelector<HTMLElement>('a[aria-current="page"]');
     if (nav && link) nav.scrollLeft = Math.max(0, link.offsetLeft - nav.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2);
-  }, [route.page]);
+  }, [route.page, locale]);
   return (
     <div className="frame">
       <a className="skip" href="#main">
@@ -78,6 +79,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             </Link>
             <Link href="/approvals" aria-current={here('approvals')}>
               {t('web.nav.approvals')}
+            </Link>
+            <Link href="/lend" aria-current={here('lend')}>
+              {t('web.nav.lend')}
             </Link>
             <Link href="/watch" aria-current={here('watch')}>
               {t('web.nav.watch')}

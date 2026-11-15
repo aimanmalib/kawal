@@ -206,3 +206,45 @@ export const createWatch = (input: { address: string; webhook: string }, lang: s
 export const stopWatch = (id: string, token: string, lang: string) =>
   request<null>('/v1/watch/' + encodeURIComponent(id), lang, { method: 'DELETE', headers: { authorization: 'Bearer ' + token } });
 export const watchFeed = (id: string, lang: string) => request<ApiFeed>('/v1/watch/' + encodeURIComponent(id) + '/feed', lang);
+
+/** GET /v1/lend/:owner (PRD 4.9): the fields the page shows. USD values use QIELend's own oracle. */
+export interface ApiLend {
+  account: string;
+  name: string | null;
+  block: number;
+  active: boolean;
+  markets: ApiLendMarket[];
+  health: number | null;
+  healthAlertBelow: number;
+  partial: boolean;
+  qiePriceUsd: number | null;
+  liquidationQiePrice: number | null;
+  shortfallUsd: number | null;
+  suppliedUsd: number;
+  borrowedUsd: number;
+  collateralUsd: number;
+  scenario: LendScenario;
+  slider: { minPct: number; maxPct: number; stepPct: number };
+}
+
+export interface ApiLendMarket {
+  market: string;
+  symbol: string;
+  decimals: number;
+  entered: boolean;
+  collateralFactorBps: number;
+  /** Underlying base units (decimal strings) and their USD value; USD is null without a price. */
+  supplied: string;
+  suppliedUsd: number | null;
+  borrowed: string;
+  borrowedUsd: number | null;
+}
+
+export interface LendScenario {
+  collateralQie: number;
+  collateralOther: number;
+  borrowQie: number;
+  borrowOther: number;
+}
+
+export const lend = (owner: string, lang: string) => request<ApiLend>('/v1/lend/' + encodeURIComponent(owner), lang);

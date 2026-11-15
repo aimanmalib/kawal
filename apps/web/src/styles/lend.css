@@ -1,0 +1,143 @@
+/* QIELend page (PRD 4.9): summary figures, market cards and the "if QIE moves" slider. Tokens only. */
+.lend-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.lend-summary > div {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.lend-summary dt,
+.lend-kv dt {
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
+.lend-summary dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.lend-health {
+  grid-column: 1 / -1;
+}
+
+.lend-health dd {
+  font-size: var(--step-2);
+  color: inherit;
+}
+
+.lend-health.tone-caution {
+  border-color: var(--caution);
+  background: var(--caution-soft);
+}
+
+.lend-health.tone-danger {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.lend-liq {
+  margin: 0;
+  color: var(--text);
+}
+
+.lend-markets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lend-market {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.lend-market-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.lend-symbol {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lend-tag-off {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.lend-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.lend-kv dd {
+  display: grid;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.lend-slider {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.lend-slider h2 {
+  margin: 0;
+  font-size: var(--step-1);
+}
+
+.lend-slider input[type='range'] {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--accent);
+}
+
+.lend-slider-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.lend-slider-out.tone-ok {
+  color: var(--text);
+}
+
+@media (min-width: 40rem) {
+  .lend-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lend-health {
+    grid-column: auto;
+  }
+}

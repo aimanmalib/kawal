@@ -1,62 +1,15 @@
 // Approvals (PRD 4.7): paste an address or a `.qie` name and see every approval it still holds, read from the
 // chain now, with R01–R04 and a revoke that is previewed before the owner's wallet signs it. No wallet is
 // needed to look.
-import { useState, type FormEvent } from 'react';
 import { ApprovalRow } from '../components/ApprovalRow';
 import { Icon } from '../components/Icon';
 import { Outbound } from '../components/Link';
+import { OwnerSearch } from '../components/OwnerSearch';
 import { approvals, type ApiApprovals } from '../lib/api';
-import { chain, explorerAddress, explorerBlock } from '../lib/chain';
-import { classify } from '../lib/classify';
+import { explorerAddress, explorerBlock } from '../lib/chain';
 import { groupInt } from '../lib/format';
 import { useT } from '../lib/locale';
-import { navigate } from '../lib/router';
 import { useFetch } from '../lib/useFetch';
-
-function Search({ initial }: { initial: string }) {
-  const { t } = useT();
-  const [value, setValue] = useState(initial);
-  const [bad, setBad] = useState(false);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const input = classify(value, chain.tld);
-    if (input.kind === 'address' || input.kind === 'name') return navigate('/approvals/' + input.value);
-    setBad(true);
-    document.getElementById('approvals-owner')?.focus();
-  };
-  return (
-    <form className="omni" onSubmit={submit} role="search">
-      <label htmlFor="approvals-owner" className="sr-only">
-        {t('web.approvals.label')}
-      </label>
-      <input
-        id="approvals-owner"
-        className="input mono"
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-          setBad(false);
-        }}
-        placeholder={t('web.approvals.placeholder', { tld: chain.tld })}
-        autoComplete="off"
-        autoCapitalize="off"
-        autoCorrect="off"
-        spellCheck={false}
-        aria-invalid={bad || undefined}
-        aria-describedby={bad ? 'approvals-owner-err' : undefined}
-      />
-      <button type="submit" className="btn btn-accent">
-        {t('web.approvals.go')}
-        <Icon name="arrow" />
-      </button>
-      {bad && (
-        <p id="approvals-owner-err" className="field-err" role="alert">
-          {t('web.approvals.invalid', { tld: chain.tld })}
-        </p>
-      )}
-    </form>
-  );
-}
 
 function Report({ r }: { r: ApiApprovals }) {
   const { t } = useT();
@@ -122,7 +75,7 @@ export function Approvals({ owner }: { owner: string | null }) {
     <div className="page">
       <h1 className="display">{t('web.approvals.title')}</h1>
       <p className="lede">{t('web.approvals.lede')}</p>
-      <Search initial={owner ?? ''} />
+      <OwnerSearch ns="approvals" initial={owner ?? ''} />
       {owner && <Loaded owner={owner} />}
     </div>
   );

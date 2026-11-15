@@ -1,0 +1,51 @@
+// /lend against a recorded QIELend borrower: a name in the search box, health and the liquidation price,
+// the "if QIE moves" slider crossing into liquidation, Malay text, an idle address, no side scroll at 320 px.
+import { expect, test, type Page } from '@playwright/test';
+import { join } from 'node:path';
+import { mockApi } from './mock-api';
+
+const shots = process.env.AUTOPILOT_BUKTI_DIR;
+const shot = async (page: Page, name: string, project: string) => {
+  if (shots) await page.screenshot({ path: join(shots, `kawal-p3c-${project}-${name}.png`), fullPage: true });
+};
+async function noSideScroll(page: Page, where: string) {
+  const s = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  expect(s.scroll, where).toBeLessThanOrEqual(s.client);
+}
+
+test('a borrower shows health, the liquidation price and the slider', async ({ page }, info) => {
+  await mockApi(page);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/lend');
+  await page.locator('#lend-owner').fill('alice.qie');
+  await page.locator('#lend-owner').press('Enter');
+  await expect(page).toHaveURL(/\/lend\/alice\.qie$/);
+  await expect(page.getByTestId('lend-report')).toContainText('alice.qie');
+  await expect(page.getByTestId('lend-health')).toHaveText('2.27');
+  await expect(page.getByTestId('lend-liq')).toContainText('falls to $0.0679');
+  await expect(page.getByTestId('lend-markets').locator('li')).toHaveCount(3);
+  await noSideScroll(page, 'report at 320 px');
+  await shot(page, 'report', info.project.name);
+
+  const out = page.getByTestId('lend-slider-out');
+  await expect(out).toContainText('2.27');
+  await page.getByTestId('lend-slider').fill('-60');
+  await expect(out).toContainText('0.91');
+  await expect(out).toContainText('liquidation possible');
+  await expect(out).toHaveClass(/tone-danger/);
+  await shot(page, 'slider', info.project.name);
+
+  await page.getByRole('button', { name: 'MS' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kesihatan pinjaman');
+  await expect(page.getByTestId('lend-liq')).toContainText('jatuh ke $0.0679');
+  await noSideScroll(page, 'Malay at 320 px');
+});
+
+test('an idle address and a bad input', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/lend/idle.qie');
+  await expect(page.getByTestId('lend-none')).toBeVisible();
+  await page.locator('#lend-owner').fill('not an address');
+  await page.locator('#lend-owner').press('Enter');
+  await expect(page.locator('#lend-owner-err')).toBeVisible();
+});
