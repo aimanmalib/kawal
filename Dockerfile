@@ -21,11 +21,15 @@ WORKDIR /src
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter @kawal/api... --filter @kawal/web...
+COPY packages/sdk/package.json packages/sdk/
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter @kawal/api... --filter @kawal/web... --filter kawal-sdk...
 COPY tsconfig.base.json ./
 COPY config config
 COPY apps apps
+COPY packages packages
 RUN pnpm --filter @kawal/web build && pnpm --filter @kawal/api build
+# The SDK tarball the site serves at /sdk/kawal-sdk-<version>.tgz.
+RUN pnpm --filter kawal-sdk run pack:site /src/apps/web/dist/sdk
 # Runtime dependencies of the API only.
 RUN rm -rf node_modules apps/*/node_modules \
   && pnpm install --frozen-lockfile --ignore-scripts --prod --filter @kawal/api...

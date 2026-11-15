@@ -2,6 +2,14 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — kawal-sdk 0.1.0
+
+- `packages/sdk`: API client, `wrapProvider` with a bilingual preview dialog (fail-open after 8 s, `failClosed`
+  option) and `kawal-sdk/registry` (viem chain, addresses and ABIs generated from `config/mainnet.json`), decision 0018.
+- The packed tarball installed into an empty project loads from both `import` and `require`; the dialog passes in
+  WebKit iPhone 13 and Chromium at 320 px, with a token symbol that is an HTML tag shown as plain text.
+- Served at `/sdk/kawal-sdk-0.1.0.tgz`; two examples in `examples/`.
+
 ## 2026-11-15 — A4, network status and usage counts
 
 - Watch A4: when a token's check verdict gets worse, every watched address still holding it is alerted (decision 0017).

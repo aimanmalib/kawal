@@ -29,6 +29,7 @@ const TYPES: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json',
   '.woff2': 'font/woff2',
+  '.tgz': 'application/gzip',
 };
 
 /** Paths the web app renders; everything else is its 404 page. */
@@ -62,11 +63,9 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       continue;
     }
     const immutable = path.startsWith('/assets/');
-    files.set(path, {
-      body: readFileSync(full),
-      type: TYPES[extname(path)] ?? 'application/octet-stream',
-      cache: immutable ? `public, max-age=${opts.assetMaxAgeSeconds}, immutable` : `public, max-age=${opts.fileMaxAgeSeconds}`,
-    });
+    // SDK tarballs are never cached by the CDN, so every download reaches /v1/stats (K16).
+    const cache = path.startsWith('/sdk/') ? 'no-store' : immutable ? `public, max-age=${opts.assetMaxAgeSeconds}, immutable` : `public, max-age=${opts.fileMaxAgeSeconds}`;
+    files.set(path, { body: readFileSync(full), type: TYPES[extname(path)] ?? 'application/octet-stream', cache });
   }
   if (!template) throw new Error(`${opts.dir}/index.html is missing: build the web app first`);
 

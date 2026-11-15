@@ -1,0 +1,22 @@
+{
+  "title": "Sebelum anda menandatangani",
+  "willSucceed": "Pratonton pada blok {block}: transaksi ini sepatutnya berjaya.",
+  "willFail": "Pratonton pada blok {block}: transaksi ini akan gagal ({reason}).",
+  "unknownReason": "tiada sebab diberi",
+  "limited": "Pratonton terhad: sesetengah nilai tidak dapat diukur.",
+  "changes": "Apa yang berubah untuk anda",
+  "noChanges": "Tiada perubahan baki untuk alamat anda.",
+  "approvalUnlimited": "Kelulusan tanpa had {token} kepada {spender}",
+  "approvalSet": "Kelulusan {token} kepada {spender}",
+  "approvalRemoved": "Kelulusan {token} kepada {spender} dibatalkan",
+  "warnings": "Amaran",
+  "level.info": "Maklumat",
+  "level.caution": "Berhati-hati",
+  "level.danger": "Bahaya",
+  "cancel": "Batal",
+  "continue": "Teruskan ke dompet",
+  "unavailable": "Pratonton Kawal tidak tersedia ({reason}); transaksi diteruskan tanpanya.",
+  "rejected": "Transaksi dibatalkan selepas pratonton Kawal.",
+  "blocked": "Transaksi dihentikan: pratonton Kawal tidak tersedia ({reason}).",
+  "poweredBy": "Pratonton oleh Kawal"
+}

@@ -18,6 +18,8 @@ beforeAll(async () => {
   writeFileSync(join(dir, 'index.html'), '<!doctype html><html><head><title>Kawal</title></head><body><div id="root"></div></body></html>');
   writeFileSync(join(dir, 'assets', 'index-abc.js'), 'console.log(1)');
   writeFileSync(join(dir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  mkdirSync(join(dir, 'sdk'));
+  writeFileSync(join(dir, 'sdk', 'kawal-sdk-9.9.9.tgz'), Buffer.from([0x1f, 0x8b]));
   app = buildApp({ config, web: { dir, commit: 'f'.repeat(40), tag: 'fffffff-202611150000' } });
   await app.ready();
 });
@@ -55,6 +57,14 @@ describe('web app serving', () => {
     expect(js.headers['cache-control']).toBe(`public, max-age=${config.limits.web.assetMaxAgeSeconds}, immutable`);
     const icon = await app.inject('/favicon.svg');
     expect(icon.headers['cache-control']).toBe(`public, max-age=${config.limits.web.fileMaxAgeSeconds}`);
+  });
+
+  it('serves the SDK tarball as gzip that the CDN never caches, so each download is counted', async () => {
+    const res = await app.inject('/sdk/kawal-sdk-9.9.9.tgz');
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toBe('application/gzip');
+    expect(res.headers['cache-control']).toBe('no-store');
+    expect(res.rawPayload.subarray(0, 2)).toEqual(Buffer.from([0x1f, 0x8b]));
   });
 
   it('puts the token address in the Open Graph title of a token page', async () => {

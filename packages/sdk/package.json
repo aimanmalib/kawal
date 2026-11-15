@@ -1,0 +1,50 @@
+{
+  "name": "kawal-sdk",
+  "version": "0.1.0",
+  "description": "Preview what a QIE transaction will do before it is signed: client for the Kawal API, an EIP-1193 provider wrapper and a typed QIE Mainnet registry.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://kawal.sasateguh.com/docs",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    },
+    "./registry": {
+      "types": "./dist/types/registry/index.d.ts",
+      "import": "./dist/esm/registry.js",
+      "require": "./dist/cjs/registry.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "gen": "node scripts/gen-registry.mjs",
+    "build": "node scripts/build.mjs",
+    "pack:site": "node scripts/build.mjs --pack",
+    "lint": "eslint src test scripts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --reporter=dot"
+  },
+  "peerDependencies": {
+    "viem": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "viem": "2.57.19",
+    "vitest": "5.1.0"
+  }
+}

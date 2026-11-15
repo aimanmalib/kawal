@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "kawal-sdk": [
+        "./src/index.ts"
+      ],
+      "kawal-sdk/registry": [
+        "./src/registry/index.ts"
+      ],
+      "viem": [
+        "./node_modules/viem/_types/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test",
+    "../../examples"
+  ]
+}

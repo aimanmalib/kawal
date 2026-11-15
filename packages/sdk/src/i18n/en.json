@@ -1,0 +1,22 @@
+{
+  "title": "Before you sign",
+  "willSucceed": "Preview at block {block}: this transaction should succeed.",
+  "willFail": "Preview at block {block}: this transaction would fail ({reason}).",
+  "unknownReason": "no reason given",
+  "limited": "Limited preview: some values could not be measured.",
+  "changes": "What changes for you",
+  "noChanges": "No balance changes for your address.",
+  "approvalUnlimited": "Unlimited approval of {token} to {spender}",
+  "approvalSet": "Approval of {token} to {spender}",
+  "approvalRemoved": "Approval of {token} to {spender} is removed",
+  "warnings": "Warnings",
+  "level.info": "Info",
+  "level.caution": "Caution",
+  "level.danger": "Danger",
+  "cancel": "Cancel",
+  "continue": "Continue to wallet",
+  "unavailable": "Kawal preview unavailable ({reason}); the transaction continues without it.",
+  "rejected": "Transaction cancelled after the Kawal preview.",
+  "blocked": "Transaction stopped: the Kawal preview is unavailable ({reason}).",
+  "poweredBy": "Preview by Kawal"
+}

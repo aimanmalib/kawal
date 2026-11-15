@@ -14,6 +14,11 @@
 !apps/web/vite.config.ts
 !apps/web/src/**
 !apps/web/public/**
+!packages/sdk/package.json
+!packages/sdk/README.md
+!packages/sdk/tsconfig*.json
+!packages/sdk/scripts/build.mjs
+!packages/sdk/src/**
 **/node_modules
 **/dist
 **/*.env
