@@ -3,10 +3,11 @@ import { statSync } from 'node:fs';
 import { loadConfig } from './config.js';
 
 const { heartbeatFile, heartbeatMaxAgeSeconds } = loadConfig().limits.watch;
-let fresh = false;
-try {
-  fresh = Date.now() - statSync(heartbeatFile).mtimeMs < heartbeatMaxAgeSeconds * 1000;
-} catch {
-  fresh = false;
-}
-process.exit(fresh ? 0 : 1);
+const age = (() => {
+  try {
+    return Date.now() - statSync(heartbeatFile).mtimeMs;
+  } catch {
+    return Infinity;
+  }
+})();
+process.exit(age < heartbeatMaxAgeSeconds * 1000 ? 0 : 1);
