@@ -143,3 +143,33 @@ export interface ApiQuote {
 export const swapConfig = (lang: string) => request<ApiSwapConfig>('/v1/swap/config', lang);
 export const swapQuote = (input: { from: string; tokenOut: string; amountIn: string }, lang: string) =>
   request<ApiQuote>('/v1/swap/quote', lang, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) });
+
+/** The fields of one GET /v1/approvals item that the page shows (the answer carries a few more). */
+export interface ApiApproval {
+  token: string;
+  symbol: string | null;
+  decimals: number | null;
+  kind: 'erc20' | 'operator';
+  amount: string | null;
+  unlimited: boolean;
+  spender: string;
+  spenderName: string | null;
+  spenderHasCode: boolean | null;
+  spenderVerified: boolean | null;
+  grantedBlock: number;
+  ageSeconds: number;
+  warnings: ApiWarning[];
+  revoke: { to: string; data: string };
+}
+
+export interface ApiApprovals {
+  owner: string;
+  name: string | null;
+  block: number;
+  items: ApiApproval[];
+  cleared: number;
+  unreadable: number;
+  truncated: boolean;
+}
+
+export const approvals = (owner: string, lang: string) => request<ApiApprovals>('/v1/approvals/' + encodeURIComponent(owner), lang);

@@ -24,7 +24,7 @@ export function Home() {
       case 'hash':
         return setNote(t('web.home.hashLater'));
       case 'name':
-        return setNote(t('web.home.nameLater'));
+        return navigate('/approvals/' + input.value);
       case 'empty':
         return setNote(t('web.home.empty'));
       default:

@@ -70,6 +70,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             <Link href="/tokens" aria-current={here('tokens') ?? here('token')}>
               {t('web.nav.tokens')}
             </Link>
+            <Link href="/approvals" aria-current={here('approvals')}>
+              {t('web.nav.approvals')}
+            </Link>
             {swap.kind === 'open' && (
               <Link href="/swap" aria-current={here('swap')}>
                 {t('web.nav.swap')}

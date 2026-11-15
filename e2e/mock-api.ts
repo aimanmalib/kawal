@@ -51,6 +51,21 @@ function swapQuote(lang: string, body: { from: string; tokenOut: string; amountI
   };
 }
 
+/** GET /v1/approvals/:owner: `empty.qie` holds nothing, `nobody.qie` is unregistered, anything else holds the fixture. */
+export const NAMED_OWNER = '0x4ddb5933824e9b77ad213eacca9f717eda3b0030';
+function approvalsReport(lang: string, who: string) {
+  const name = who.endsWith('.qie') ? who : null;
+  const r = fixture('approvals');
+  r.owner = name ? NAMED_OWNER : who.toLowerCase();
+  r.name = name;
+  if (who === 'empty.qie') r.items = [];
+  r.items = r.items.map((i: { warnings: { id: string; level: string; params: Record<string, string> }[] }) => ({
+    ...i,
+    warnings: i.warnings.map((w) => ({ ...w, levelLabel: t(lang, 'levels.' + w.level), title: t(lang, `rules.${w.id}.title`, w.params), detail: t(lang, `rules.${w.id}.detail`, w.params) })),
+  }));
+  return r;
+}
+
 export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promise<Seen> {
   const seen: Seen = { simulate: [] };
   await page.route('**/v1/**', async (route) => {
@@ -81,6 +96,11 @@ export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promis
         reasons: r.reasons.map((x: { code: string; params: Record<string, string> }) => ({ ...x, text: t(lang, 'token.reasons.' + x.code, x.params) })),
       });
     }
+    const owner = /^\/v1\/approvals\/([^/]+)$/.exec(url.pathname)?.[1];
+    if (owner === 'nobody.qie') {
+      return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'name_not_found', message: t(lang, 'errors.nameNotFound', { name: owner }) }) });
+    }
+    if (owner) return json(approvalsReport(lang, owner));
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
       b.tokens = b.tokens.map((e: { report: { verdict: number } | null }) => (e.report ? { ...e, report: { ...e.report, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e));

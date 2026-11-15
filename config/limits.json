@@ -75,6 +75,17 @@
       "wbnb"
     ]
   },
+  "approvals": {
+    "fromBlock": 0,
+    "explorerPageSize": 1000,
+    "maxExplorerRequests": 24,
+    "maxPairs": 120,
+    "readConcurrency": 4,
+    "cacheSeconds": 60,
+    "maxCachedOwners": 1000,
+    "revokeWaitBlocks": 20,
+    "perMinutePerIp": 20
+  },
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,

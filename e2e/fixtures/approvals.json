@@ -1,0 +1,45 @@
+{
+  "block": 11912298,
+  "cleared": 7,
+  "unreadable": 0,
+  "truncated": false,
+  "items": [
+    {
+      "kind": "erc20",
+      "token": "0x00000000000000000000000000000000000000a0",
+      "symbol": "<img src=x onerror=alert(1)>",
+      "decimals": 18,
+      "spender": "0x00000000000000000000000000000000000000e1",
+      "spenderName": null,
+      "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "unlimited": true,
+      "spenderHasCode": false,
+      "spenderVerified": null,
+      "grantedBlock": 11000000,
+      "grantedAt": 1763000000,
+      "ageSeconds": 432000,
+      "warnings": [
+        { "id": "R01", "level": "danger", "subject": "0x00000000000000000000000000000000000000e1", "params": { "token": "IMG", "spender": "0x00000000000000000000000000000000000000e1", "operator": "0x00000000000000000000000000000000000000e1" } },
+        { "id": "R02", "level": "danger", "subject": "0x00000000000000000000000000000000000000e1", "params": { "token": "IMG", "spender": "0x00000000000000000000000000000000000000e1", "operator": "0x00000000000000000000000000000000000000e1" } }
+      ],
+      "revoke": { "to": "0x00000000000000000000000000000000000000a0", "data": "0x095ea7b300000000000000000000000000000000000000000000000000000000000000e10000000000000000000000000000000000000000000000000000000000000000" }
+    },
+    {
+      "kind": "erc20",
+      "token": "@qusdc",
+      "symbol": "QUSDC",
+      "decimals": 6,
+      "spender": "0x00000000000000000000000000000000000000d1",
+      "spenderName": "UniswapV2Router02",
+      "amount": "5000000",
+      "unlimited": false,
+      "spenderHasCode": true,
+      "spenderVerified": true,
+      "grantedBlock": 11900000,
+      "grantedAt": 1763400000,
+      "ageSeconds": 7300,
+      "warnings": [],
+      "revoke": { "to": "@qusdc", "data": "0x095ea7b300000000000000000000000000000000000000000000000000000000000000d10000000000000000000000000000000000000000000000000000000000000000" }
+    }
+  ]
+}

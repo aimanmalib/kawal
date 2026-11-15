@@ -6,6 +6,7 @@ import type { PreviewService } from './engine/service.js';
 import { registerSimulate } from './routes/simulate.js';
 import { registerToken } from './routes/token.js';
 import { registerSwap } from './routes/swap.js';
+import { registerApprovals, type ApprovalsDeps } from './routes/approvals.js';
 import type { QuoteService } from './swap/quote.js';
 import { clientIpResolver } from './http/client-ip.js';
 import { registerWeb, type WebOptions } from './http/web.js';
@@ -28,6 +29,8 @@ export interface AppDeps {
   tokens?: TokenService;
   /** Guarded swap quotes; /v1/swap/* answers 404 without it or without a router address in config. */
   quotes?: QuoteService;
+  /** GET /v1/approvals/:owner; absent = 404. */
+  approvals?: ApprovalsDeps;
   version?: string;
   logger?: boolean;
   /** Fastify trustProxy: address or CIDR list of the reverse proxy, so rate limits see the client IP. */
@@ -36,7 +39,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, quotes, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, quotes, approvals, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -90,6 +93,7 @@ export function buildApp({ config, pool, service, tokens, quotes, version = 'dev
   if (service) registerSimulate(app, service, config.limits);
   if (tokens) registerToken(app, tokens, config.limits);
   registerSwap(app, quotes, config);
+  if (approvals) registerApprovals(app, approvals, config);
   if (web) registerWeb(app, { ...web, ...config.limits.web });
 
   return app;

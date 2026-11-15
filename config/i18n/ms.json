@@ -19,7 +19,11 @@
     "freshLimited": "Semakan token baharu dari rangkaian anda dibenarkan sekali seminit. Cuba lagi dalam {seconds} saat.",
     "invalidAddress": "Itu bukan alamat token (0x diikuti 40 aksara heks).",
     "swapUnavailable": "Tukaran terkawal belum dibuka: penghala Kawal belum ada di QIE mainnet.",
-    "swapNoRoute": "QIEDEX tiada kolam dari QIE ke token ini."
+    "swapNoRoute": "QIEDEX tiada kolam dari QIE ke token ini.",
+    "invalidOwner": "Itu bukan alamat dompet (0x diikuti 40 aksara heks) atau nama.{tld}.",
+    "nameNotFound": "{name} tidak berdaftar.",
+    "approvalsLimited": "Terlalu banyak semakan kelulusan dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
+    "explorerUnavailable": "Penjelajah QIE tidak menjawab, jadi sejarah kelulusan tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
   },
   "rules": {
     "R01": {
@@ -124,7 +128,8 @@
       "preview": "Pratonton",
       "tokens": "Token",
       "skip": "Langkau ke kandungan",
-      "swap": "Tukar"
+      "swap": "Tukar",
+      "approvals": "Kelulusan"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -146,8 +151,7 @@
       "examples": "Cuba satu",
       "empty": "Tampal alamat atau data transaksi dahulu.",
       "unknown": "Itu bukan alamat (0x + 40 aksara heks) atau data transaksi (0x + heks).",
-      "hashLater": "Mencari transaksi yang sudah dihantar melalui hash belum tersedia. Tampal from, to dan data di halaman Pratonton.",
-      "nameLater": "Carian nama belum tersedia. Tampal alamat 0x."
+      "hashLater": "Mencari transaksi yang sudah dihantar melalui hash belum tersedia. Tampal from, to dan data di halaman Pratonton."
     },
     "examples": {
       "approve": {
@@ -291,6 +295,43 @@
       "rejected": "Dompet tidak menghantar transaksi.",
       "wrongChain": "Tukar dompet ke QIE Mainnet dahulu.",
       "preview": "Pratonton penuh panggilan yang akan anda tandatangani"
+    },
+    "approvals": {
+      "title": "Kelulusan",
+      "lede": "Setiap token dan koleksi yang alamat ini masih benarkan alamat lain belanjakan, dibaca dari rantaian sekarang. Membatalkan ialah transaksi yang ditandatangani dompet anda sendiri; Kawal mempratontonnya dahulu.",
+      "label": "Alamat dompet atau nama",
+      "placeholder": "Alamat 0x… atau nama.{tld}",
+      "go": "Papar kelulusan",
+      "invalid": "Tampal alamat dompet (0x + 40 aksara heks) atau nama.{tld}.",
+      "loading": "Membaca sejarah kelulusan…",
+      "nameNote": "{name} menunjuk ke alamat ini. Nama untuk paparan sahaja; alamat itulah yang dikira.",
+      "summary": "{count} kelulusan terbuka.",
+      "none": "Tiada kelulusan terbuka. Tiada apa boleh berbelanja dari alamat ini tanpa tandatangan baharu.",
+      "cleared": "{count} kelulusan terdahulu sudah kembali ke sifar.",
+      "unreadable": "{count} kelulusan tidak dapat dibaca sekarang dan tidak dipaparkan.",
+      "truncated": "Alamat ini ada sejarah kelulusan lebih panjang daripada satu semakan boleh baca, jadi beberapa kelulusan lama mungkin tiada.",
+      "token": "Token",
+      "spender": "Boleh berbelanja",
+      "amount": "Had",
+      "unlimited": "Tanpa had",
+      "operator": "Setiap item dalam koleksi",
+      "granted": "Diberi {age} lalu, blok {block}",
+      "days": "{n} h",
+      "hours": "{n} j",
+      "minutes": "{n} min",
+      "noCode": "Tiada kod kontrak: dompet biasa",
+      "unverified": "Kod sumber kontrak tidak disahkan",
+      "verified": "Kontrak disahkan",
+      "revoke": "Pratonton batal",
+      "previewing": "Mempratonton…",
+      "previewTitle": "Jika alamat ini menandatangani pembatalan",
+      "sign": "Tandatangan batal",
+      "connect": "Sambung dompet yang memiliki alamat ini untuk menandatangan.",
+      "wrongAccount": "Dompet yang bersambung ialah {account}, bukan alamat ini.",
+      "sent": "Pembatalan dihantar. Menunggu blok…",
+      "confirmed": "Pembatalan disahkan. Muat semula untuk membaca kelulusan sekali lagi.",
+      "failed": "Transaksi pembatalan gagal di rantaian.",
+      "previewFailed": "Pratonton tidak dapat dijalankan. {message}"
     }
   }
 }

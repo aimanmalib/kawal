@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Approvals list and revoke
+
+- `GET /v1/approvals/:owner` (address or `name.qie`): explorer getLogs split on full pages, current values at one
+  block, R01–R04 shared with the preview, age, the exact revoke transaction (decision 0014). `/approvals` page with
+  revoke previewed through `POST /v1/simulate` before the owner signs; the home box sends names there.
+- Live check at 01:23 UTC (`test/live/approvals.live.test.ts`): a QIEDEX user at block 11912298 had 9 open and 7
+  cleared approvals; revoking the first was previewed on an anvil fork (success, approval set back to zero).
+  `qkulk75527.qie` resolved through the registry; an unregistered name answered 404.
+
 ## 2026-11-15 — Guarded swap quote and /swap (beta)
 
 - `POST /v1/swap/quote` and `GET /v1/swap/config` (buys, QIE → token): measure the KawalRouter call on a fork,

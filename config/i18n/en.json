@@ -19,7 +19,11 @@
     "freshLimited": "A fresh token check from your network is allowed once a minute. Try again in {seconds} seconds.",
     "invalidAddress": "That is not a token address (0x followed by 40 hex characters).",
     "swapUnavailable": "Guarded swaps are not open yet: the Kawal router is not on QIE mainnet.",
-    "swapNoRoute": "QIEDEX has no pool from QIE to this token."
+    "swapNoRoute": "QIEDEX has no pool from QIE to this token.",
+    "invalidOwner": "That is not a wallet address (0x followed by 40 hex characters) or a name.{tld}.",
+    "nameNotFound": "{name} is not registered.",
+    "approvalsLimited": "Too many approval lookups from your network. Try again in {seconds} seconds.",
+    "explorerUnavailable": "The QIE explorer did not answer, so the approval history cannot be read right now. Try again shortly."
   },
   "rules": {
     "R01": {
@@ -124,7 +128,8 @@
       "preview": "Preview",
       "tokens": "Tokens",
       "skip": "Skip to content",
-      "swap": "Swap"
+      "swap": "Swap",
+      "approvals": "Approvals"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -146,8 +151,7 @@
       "examples": "Try one",
       "empty": "Paste an address or transaction data first.",
       "unknown": "That does not look like an address (0x + 40 hex characters) or transaction data (0x + hex).",
-      "hashLater": "Looking up a sent transaction by its hash is not available yet. Paste its from, to and data on the Preview page instead.",
-      "nameLater": "Name lookup is not available yet. Paste the 0x address instead."
+      "hashLater": "Looking up a sent transaction by its hash is not available yet. Paste its from, to and data on the Preview page instead."
     },
     "examples": {
       "approve": {
@@ -291,6 +295,43 @@
       "rejected": "The wallet did not send the transaction.",
       "wrongChain": "Switch the wallet to QIE Mainnet first.",
       "preview": "Full preview of the call you will sign"
+    },
+    "approvals": {
+      "title": "Approvals",
+      "lede": "Every token and collection this address still lets another address spend, read from the chain now. Revoking is a transaction your own wallet signs; Kawal previews it first.",
+      "label": "Wallet address or name",
+      "placeholder": "0x… address or name.{tld}",
+      "go": "Show approvals",
+      "invalid": "Paste a wallet address (0x + 40 hex characters) or a name.{tld}.",
+      "loading": "Reading the approval history…",
+      "nameNote": "{name} points to this address. Names are for display only; the address is what counts.",
+      "summary": "{count} open approvals.",
+      "none": "No open approvals. Nothing can spend from this address without a new signature.",
+      "cleared": "{count} earlier approvals are already back to zero.",
+      "unreadable": "{count} approvals could not be read right now and are not shown.",
+      "truncated": "This address has more approval history than one lookup reads, so some older approvals may be missing.",
+      "token": "Token",
+      "spender": "Can spend",
+      "amount": "Allowance",
+      "unlimited": "Unlimited",
+      "operator": "Every item in the collection",
+      "granted": "Granted {age} ago, block {block}",
+      "days": "{n} d",
+      "hours": "{n} h",
+      "minutes": "{n} min",
+      "noCode": "No contract code: a plain wallet",
+      "unverified": "Contract source not verified",
+      "verified": "Verified contract",
+      "revoke": "Preview revoke",
+      "previewing": "Previewing…",
+      "previewTitle": "If this address signs the revoke",
+      "sign": "Sign revoke",
+      "connect": "Connect the wallet that owns this address to sign.",
+      "wrongAccount": "The connected wallet is {account}, not this address.",
+      "sent": "Revoke sent. Waiting for a block…",
+      "confirmed": "Revoke confirmed. Reload to read the approvals again.",
+      "failed": "The revoke transaction failed on chain.",
+      "previewFailed": "The preview could not be run. {message}"
     }
   }
 }

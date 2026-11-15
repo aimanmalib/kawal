@@ -109,6 +109,22 @@ export const limitsSchema = z.object({
     gasLimit: positiveInt,
     tokens: z.array(z.string().regex(/^[a-zA-Z]\w*$/)),
   }),
+  approvals: z.object({
+    /** First block searched for Approval / ApprovalForAll logs. */
+    fromBlock: z.number().int().min(0),
+    /** Most rows the explorer's getLogs returns in one answer; a full page means the window is split. */
+    explorerPageSize: positiveInt,
+    /** Most explorer requests one scan may make; past it the answer says `truncated`. */
+    maxExplorerRequests: positiveInt,
+    /** Most (token, spender) pairs read and listed. */
+    maxPairs: positiveInt,
+    readConcurrency: positiveInt,
+    cacheSeconds: z.number().int().min(0),
+    maxCachedOwners: positiveInt,
+    /** Blocks the page waits for a revoke receipt before it stops polling. */
+    revokeWaitBlocks: positiveInt,
+    perMinutePerIp: positiveInt,
+  }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,
     fileMaxAgeSeconds: positiveInt,

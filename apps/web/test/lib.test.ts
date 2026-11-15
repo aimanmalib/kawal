@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { classify } from '../src/lib/classify';
-import { bpsToPercent, formatUnits, shortAddress, signed, usd } from '../src/lib/format';
+import { ageParts, bpsToPercent, formatUnits, shortAddress, signed, usd } from '../src/lib/format';
 import { parseRoute } from '../src/lib/router';
 import { examples } from '../src/lib/examples';
 import { validate } from '../src/pages/Tx';
@@ -72,5 +72,20 @@ describe('transaction form', () => {
     });
     expect(validate({ from: A, to: '', data: '', value: '', assumeFunded: false })).toEqual({});
     expect(validate({ from: A, to: A, data: '0x', value: '0x0de0b6b3a7640000', assumeFunded: true })).toEqual({});
+  });
+});
+
+describe('approvals page helpers', () => {
+  it('routes /approvals with and without an owner, refusing odd characters', () => {
+    expect(parseRoute('/approvals')).toEqual({ page: 'approvals', owner: null });
+    expect(parseRoute('/approvals/alice.qie')).toEqual({ page: 'approvals', owner: 'alice.qie' });
+    expect(parseRoute('/approvals/0x2d0aecc715e105bc223110387f73c35b04d3d2e6/')).toEqual({ page: 'approvals', owner: '0x2d0aecc715e105bc223110387f73c35b04d3d2e6' });
+    expect(parseRoute('/approvals/%3Cb%3E')).toEqual({ page: 'notFound' });
+  });
+
+  it('words an age in its largest whole unit', () => {
+    expect(ageParts(30)).toEqual({ unit: 'minutes', n: 1 });
+    expect(ageParts(7_200)).toEqual({ unit: 'hours', n: 2 });
+    expect(ageParts(3 * 86_400 + 5)).toEqual({ unit: 'days', n: 3 });
   });
 });

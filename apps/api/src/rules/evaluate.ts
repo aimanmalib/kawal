@@ -2,6 +2,7 @@
 // Levels and thresholds come from config/rules.json; nothing here holds a number a user might want changed.
 import type { Level, Rules } from '../config.js';
 import type { Preview } from '../engine/preview.js';
+import { approvalWarnings } from './approval.js';
 import { oraclePriceGap } from './price.js';
 import { measuredTaxes } from './tax.js';
 import type { RuleFacts, Warning } from './types.js';
@@ -26,18 +27,11 @@ export function evaluate(p: Preview, f: RuleFacts, rules: Rules, router: string)
   if (!p.success) push('R10', rules.R10.level, p.to, { reason: p.revertReason ?? 'reverted' });
 
   // R01–R04: approvals granted by this transaction.
-  const unlimitedMin = BigInt(rules.R01.unlimitedMin);
   for (const a of p.approvals) {
     if (!a.approved) continue;
-    const r02 = !a.spenderHasCode;
-    const r04 = a.spenderHasCode && a.spenderVerified === false;
     const params = { token: name(a.token), spender: name(a.spender), operator: name(a.spender) };
-    if (a.kind === 'erc20' && a.amount !== null && BigInt(a.amount) >= unlimitedMin) {
-      push('R01', r02 || r04 ? rules.R01.escalatedLevel : rules.R01.level, a.spender, params);
-    }
-    if (r02) push('R02', rules.R02.level, a.spender, params);
-    if (a.kind === 'operator') push('R03', rules.R03.level, a.spender, params);
-    if (r04) push('R04', rules.R04.level, a.spender, params);
+    const amount = a.kind === 'erc20' && a.amount !== null ? BigInt(a.amount) : null;
+    out.push(...approvalWarnings({ kind: a.kind, spender: a.spender, amount, spenderHasCode: a.spenderHasCode, spenderVerified: a.spenderVerified }, rules, params));
   }
 
   // R05: a recipient that has never been used.

@@ -5,6 +5,7 @@ import { zeroAddress } from 'viem';
 import type { Mainnet } from '../config.js';
 import { v2FactoryAbi, v2PairAbi } from '../engine/abi.js';
 import { Chain } from '../engine/chain.js';
+import { mapLimited } from '../engine/map-limited.js';
 import type { PoolLike } from '../engine/service.js';
 import { checkToken, type CheckOptions } from './check.js';
 import { reportHash, type TokenReport } from './report.js';
@@ -123,20 +124,6 @@ export class TokenService {
     while (this.cache.size >= this.o.check.tokenCheck.maxCachedReports) this.cache.delete(this.cache.keys().next().value!);
     this.cache.set(key, r);
   }
-}
-
-/** Runs `fn` over `items` with at most `limit` in flight (the public RPC answers HTTP 429 to bursts). */
-async function mapLimited<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const out: R[] = new Array(items.length);
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) {
-      const i = next++;
-      out[i] = await fn(items[i]!);
-    }
-  };
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return out;
 }
 
 /** Tokens paired with WQIE or a stable, by token. `complete` is false when any pair could not be read. */

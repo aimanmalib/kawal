@@ -1,0 +1,108 @@
+/* Approvals page (PRD 4.7): one card per open approval, revoke preview inside it. Tokens only. */
+.approvals-head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.approvals-head .addr {
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
+.approvals-head .stamp {
+  margin-inline-start: var(--space-1);
+}
+
+.approvals-name {
+  margin: 0;
+  color: var(--text);
+}
+
+.approvals {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.approval {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.approval-main {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.approval-token {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.approval-sym {
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.approval-facts {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+}
+
+.approval-facts dt {
+  white-space: nowrap;
+}
+
+.approval-facts dd {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.approval-note {
+  color: var(--text-3);
+}
+
+.approval-actions:empty {
+  display: none;
+}
+
+.approval-preview {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.approval-preview > .btn {
+  justify-self: start;
+}
+
+.approvals-notes {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.approvals-notes p {
+  margin: 0;
+}
+
+.alert.tone-ok {
+  background: var(--ok-soft);
+}

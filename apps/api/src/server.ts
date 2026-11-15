@@ -2,7 +2,11 @@
 import { join } from 'node:path';
 import { loadConfig } from './config.js';
 import { buildApp } from './app.js';
-import { ExplorerAbis } from './engine/explorer.js';
+import { ExplorerAbis, httpFetcher } from './engine/explorer.js';
+import { Chain } from './engine/chain.js';
+import { chainReader } from './approvals/reader.js';
+import { resolveName } from './approvals/names.js';
+import { ApprovalService } from './approvals/service.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
 import { PreviewService } from './engine/service.js';
@@ -82,6 +86,18 @@ const service = new PreviewService({
   engine,
 });
 
+const upstream = new Chain(config.mainnet.rpc[0]!, httpRpc, p.rpcTimeoutMs);
+const approvals = {
+  service: new ApprovalService({
+    rules: config.rules,
+    limits: config.limits.approvals,
+    reader: chainReader(upstream, config.mainnet.kawal.lens, config.limits.approvals.readConcurrency),
+    logs: { api: config.mainnet.explorer.api, fetcher: httpFetcher, timeoutMs: ex.timeoutMs },
+    contracts,
+  }),
+  resolve: (label: string) => resolveName(upstream, config.mainnet.names.registry, label, config.mainnet.names.tld),
+};
+
 const trustProxy = process.env.KAWAL_TRUST_PROXY;
 const app = buildApp({
   config,
@@ -89,6 +105,7 @@ const app = buildApp({
   service,
   quotes,
   tokens,
+  approvals,
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,
   trustProxy: trustProxy || false,

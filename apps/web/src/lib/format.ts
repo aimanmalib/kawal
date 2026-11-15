@@ -39,3 +39,10 @@ export function usd(n: number): string {
   const [w = '0', f] = abs.toFixed(digits).split('.');
   return (n < 0 ? '−' : '') + '$' + group(w) + (f ? '.' + f : '');
 }
+
+/** Largest whole unit of an age in seconds: days, else hours, else minutes (at least 1). */
+export function ageParts(seconds: number): { unit: 'days' | 'hours' | 'minutes'; n: number } {
+  if (seconds >= 86_400) return { unit: 'days', n: Math.floor(seconds / 86_400) };
+  if (seconds >= 3_600) return { unit: 'hours', n: Math.floor(seconds / 3_600) };
+  return { unit: 'minutes', n: Math.max(1, Math.floor(seconds / 60)) };
+}
