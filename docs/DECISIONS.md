@@ -1,0 +1,27 @@
+# Design decisions
+
+Each design decision is recorded as a short file in [`decisions/`](decisions/); this table lists them in order.
+
+| No. | Decision | Status | Date |
+|---|---|---|---|
+| [0001](decisions/0001-stack-and-layout.md) | Stack and repository layout | accepted | 2026-11-15 |
+| [0002](decisions/0002-mainnet-spike-findings.md) | Mainnet spike findings and Solidity dependencies | accepted | 2026-11-15 |
+| [0003](decisions/0003-api-skeleton-and-anvil-pool.md) | API skeleton, configuration loading and the anvil pool | accepted | 2026-11-15 |
+| [0004](decisions/0004-preview-engine.md) | Preview engine and POST /v1/simulate | accepted | 2026-11-15 |
+| [0005](decisions/0005-warning-rules.md) | Warning rules R01–R16 | accepted | 2026-11-15 |
+| [0006](decisions/0006-token-check.md) | Token check and token board before KawalLens | accepted | 2026-11-15 |
+| [0007](decisions/0007-web-app.md) | Web app: static React build, text and chain facts from config | accepted | 2026-11-15 |
+| [0008](decisions/0008-deploy.md) | Deploy: one container behind the host proxy | accepted | 2026-11-14 |
+| [0009](decisions/0009-attest-and-lens-contracts.md) | KawalAttest and KawalLens: input rules and tolerant reads | accepted | 2026-11-15 |
+| [0010](decisions/0010-guarded-router.md) | KawalRouter: input checks, measurements and rounding | accepted | 2026-11-15 |
+| [0011](decisions/0011-fixture-token-and-contract-test-layers.md) | Fixture token rules and the contract test layers | accepted | 2026-11-15 |
+| [0012](decisions/0012-deploy-and-evidence-scripts.md) | Deploy and evidence scripts, rehearsed on a fork | accepted | 2026-11-15 |
+| [0013](decisions/0013-guarded-swap-quote-and-page.md) | Guarded swap quote and the /swap page | accepted | 2026-11-15 |
+| [0014](decisions/0014-approvals-list-and-revoke.md) | Approvals list and revoke | accepted | 2026-11-15 |
+| [0015](decisions/0015-watch-subscriptions-and-alerts.md) | Watch: subscriptions, feeds, webhooks and alerts | accepted | 2026-11-15 |
+| [0016](decisions/0016-qielend-health-and-a3.md) | QIELend health page and the A3 watch alert | accepted | 2026-11-15 |
+| [0017](decisions/0017-a4-status-and-stats.md) | A4 held-token alert, /status and /stats | accepted | 2026-11-15 |
+| [0018](decisions/0018-sdk-packaging-and-provider-wrapper.md) | kawal-sdk: packaging, registry and the provider wrapper | accepted | 2026-11-15 |
+| [0019](decisions/0019-openapi-and-docs-page.md) | /openapi.json and the /docs page | accepted | 2026-11-15 |
+
+A new decision adds a file in `decisions/` and a row here.
