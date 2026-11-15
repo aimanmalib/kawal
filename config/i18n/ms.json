@@ -129,7 +129,8 @@
       "tokens": "Token",
       "skip": "Langkau ke kandungan",
       "swap": "Tukar",
-      "approvals": "Kelulusan"
+      "approvals": "Kelulusan",
+      "watch": "Pantau"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -332,6 +333,65 @@
       "confirmed": "Pembatalan disahkan. Muat semula untuk membaca kelulusan sekali lagi.",
       "failed": "Transaksi pembatalan gagal di rantaian.",
       "previewFailed": "Pratonton tidak dapat dijalankan. {message}"
+    },
+    "watch": {
+      "title": "Pantau",
+      "lede": "Dapatkan makluman bila sesuatu alamat memberi kelulusan baharu atau menghantar dana keluar, dan bila harga pasaran QIE lari daripada oracle. Tiada akaun: anda mendapat alamat suapan, dan webhook jika mahu.",
+      "address": "Alamat untuk dipantau",
+      "addressHint": "Alamat 0x… atau nama.{tld}",
+      "webhook": "Webhook (pilihan)",
+      "webhookHint": "URL https:// awam. Setiap amaran dihantar (POST) sebagai JSON, ditandatangani dengan rahsia yang dipapar sekali di bawah.",
+      "start": "Mula pantau",
+      "creating": "Mencipta pantauan…",
+      "invalid": "Tampal alamat dompet (0x + 40 aksara heks) atau nama.{tld}.",
+      "watching": "Kini memantau",
+      "once": "Simpan token padam dan rahsia webhook sekarang. Ia dipapar sekali sahaja dan Kawal hanya menyimpan cincangan token itu.",
+      "id": "ID pantauan",
+      "token": "Token padam",
+      "secret": "Rahsia webhook",
+      "signature": "Pengepala tandatangan",
+      "feedJson": "Suapan JSON",
+      "feedAtom": "Suapan Atom (pembaca suapan)",
+      "alerts": "Amaran untuk alamat ini",
+      "noAlerts": "Belum ada amaran. Blok baharu dibaca setiap {seconds} saat.",
+      "market": "Amaran pasaran",
+      "marketLede": "Untuk semua: harga QIE di QIEDEX berbeza lebih {pct}% daripada QIE Oracle, dan suapan oracle lebih tua daripada {hours} jam.",
+      "noMarket": "Tiada amaran pasaran.",
+      "kinds": "Apa yang dipantau",
+      "kindA1": "Kelulusan baharu dari alamat ini, bersama amaran kelulusan",
+      "kindA2": "QIE atau token keluar dari alamat ini",
+      "stop": "Hentikan pantauan",
+      "stopHint": "Tampal ID pantauan dan token padam yang anda simpan.",
+      "stopButton": "Henti pantau",
+      "stopped": "Dihentikan. Pantauan dan amarannya dipadam.",
+      "stopFailed": "ID pantauan tidak dikenali atau token padam salah."
+    }
+  },
+  "watch": {
+    "feedTitle": "Amaran Kawal untuk {address}",
+    "globalTitle": "Amaran pasaran Kawal (QIE mainnet)",
+    "flags": "Bendera: {flags}",
+    "alerts": {
+      "A1": "Kelulusan baharu pada token {token}: {spender} kini boleh membelanjakan dari {owner}",
+      "A2": "Pindahan token keluar dari {from} ke {to}",
+      "A2native": "Pindahan QIE keluar dari {from} ke {to}",
+      "A5": "QIEDEX menilai QIE pada {dexPrice} USD, berbeza {devPct}% daripada harga oracle {oraclePrice} USD",
+      "A6": "Suapan oracle {feed} kali terakhir dikemas kini {ageHours} j lalu (had {limitHours} j)"
+    },
+    "errors": {
+      "address": "Berikan alamat dompet (0x + 40 aksara heks) atau nama.{tld} yang berdaftar.",
+      "webhook": {
+        "invalid": "Webhook bukan URL yang sah.",
+        "scheme": "Webhook mesti menggunakan https://.",
+        "credentials": "Buang nama pengguna atau kata laluan daripada URL webhook.",
+        "port": "Webhook hanya boleh menggunakan port {ports}.",
+        "host": "Hos webhook mesti nama domain awam.",
+        "private": "Webhook menghala ke alamat persendirian, tempatan atau terpelihara. Hanya alamat awam diterima.",
+        "unresolved": "Hos webhook tidak dapat dileraikan."
+      },
+      "daily": "Rangkaian ini sudah membuat {limit} langganan dalam 24 jam lepas. Cuba lagi esok.",
+      "full": "Kawal tidak menerima langganan baharu buat masa ini.",
+      "token": "Langganan tidak dikenali atau token padam salah."
     }
   }
 }

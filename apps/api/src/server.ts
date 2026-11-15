@@ -14,6 +14,7 @@ import { TokenService } from './token/service.js';
 import { QuoteService } from './swap/quote.js';
 import { swapRouter } from './routes/swap.js';
 import type { EngineOptions } from './engine/simulate.js';
+import { WatchStore } from './watch/store.js';
 
 const config = loadConfig();
 const { pool: p, simulate, explorer: ex } = config.limits;
@@ -98,6 +99,9 @@ const approvals = {
   resolve: (label: string) => resolveName(upstream, config.mainnet.names.registry, label, config.mainnet.names.tld),
 };
 
+// Subscriptions live in the file the kawal-watch process reads; without a data dir they stay in memory.
+const watchStore = new WatchStore(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
+
 const trustProxy = process.env.KAWAL_TRUST_PROXY;
 const app = buildApp({
   config,
@@ -106,6 +110,7 @@ const app = buildApp({
   quotes,
   tokens,
   approvals,
+  watch: { store: watchStore, resolve: approvals.resolve },
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,
   trustProxy: trustProxy || false,
@@ -119,6 +124,7 @@ const shutdown = async () => {
   await app.close();
   await pool.stop();
   contracts.close();
+  watchStore.close();
   process.exit(0);
 };
 process.once('SIGTERM', shutdown);

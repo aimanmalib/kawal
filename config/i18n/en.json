@@ -129,7 +129,8 @@
       "tokens": "Tokens",
       "skip": "Skip to content",
       "swap": "Swap",
-      "approvals": "Approvals"
+      "approvals": "Approvals",
+      "watch": "Watch"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -332,6 +333,65 @@
       "confirmed": "Revoke confirmed. Reload to read the approvals again.",
       "failed": "The revoke transaction failed on chain.",
       "previewFailed": "The preview could not be run. {message}"
+    },
+    "watch": {
+      "title": "Watch",
+      "lede": "Get told when an address grants a new approval or sends funds out, and when QIE's market prices drift from the oracle. No account: you get a feed address, and a webhook if you want one.",
+      "address": "Address to watch",
+      "addressHint": "0x… address or name.{tld}",
+      "webhook": "Webhook (optional)",
+      "webhookHint": "A public https:// URL. Each alert is POSTed as JSON, signed with a secret shown once below.",
+      "start": "Start watching",
+      "creating": "Creating the watch…",
+      "invalid": "Paste a wallet address (0x + 40 hex characters) or a name.{tld}.",
+      "watching": "Now watching",
+      "once": "Save the delete token and the webhook secret now. They are shown only once and Kawal keeps only a hash of the token.",
+      "id": "Watch ID",
+      "token": "Delete token",
+      "secret": "Webhook secret",
+      "signature": "Signature header",
+      "feedJson": "JSON feed",
+      "feedAtom": "Atom feed (feed readers)",
+      "alerts": "Alerts for this address",
+      "noAlerts": "No alerts yet. New blocks are read every {seconds} seconds.",
+      "market": "Market alerts",
+      "marketLede": "For everyone: QIEDEX's QIE price more than {pct}% away from the QIE Oracle, and oracle feeds older than {hours} hours.",
+      "noMarket": "No market alerts.",
+      "kinds": "What is watched",
+      "kindA1": "A new approval from this address, with the approval warnings",
+      "kindA2": "QIE or tokens leaving this address",
+      "stop": "Stop a watch",
+      "stopHint": "Paste the watch ID and the delete token you saved.",
+      "stopButton": "Stop watching",
+      "stopped": "Stopped. The watch and its alerts are deleted.",
+      "stopFailed": "Unknown watch ID or wrong delete token."
+    }
+  },
+  "watch": {
+    "feedTitle": "Kawal alerts for {address}",
+    "globalTitle": "Kawal market alerts (QIE mainnet)",
+    "flags": "Flags: {flags}",
+    "alerts": {
+      "A1": "New approval on token {token}: {spender} may now spend from {owner}",
+      "A2": "Outgoing token transfer from {from} to {to}",
+      "A2native": "Outgoing QIE transfer from {from} to {to}",
+      "A5": "QIEDEX prices QIE at {dexPrice} USD, {devPct}% away from the oracle price {oraclePrice} USD",
+      "A6": "Oracle feed {feed} was last updated {ageHours} h ago (limit {limitHours} h)"
+    },
+    "errors": {
+      "address": "Give a wallet address (0x + 40 hex characters) or a name.{tld} that is registered.",
+      "webhook": {
+        "invalid": "The webhook is not a valid URL.",
+        "scheme": "Webhooks must use https://.",
+        "credentials": "Remove the user name or password from the webhook URL.",
+        "port": "Webhooks may only use port {ports}.",
+        "host": "The webhook host must be a public domain name.",
+        "private": "The webhook points to a private, local or reserved address. Only public addresses are accepted.",
+        "unresolved": "The webhook host does not resolve."
+      },
+      "daily": "This network made {limit} subscriptions in the last 24 hours. Try again tomorrow.",
+      "full": "Kawal is not taking new subscriptions right now.",
+      "token": "Unknown subscription or wrong delete token."
     }
   }
 }

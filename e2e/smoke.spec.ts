@@ -103,7 +103,7 @@ test('a wallet found by EIP-6963 connects and adds QIE mainnet', async ({ page }
 
 test('no page scrolls sideways at 320 px, header included', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['/', '/tx?data=0x' + 'ab'.repeat(200), '/token/' + QUSDC, '/tokens', '/nope']) {
+  for (const path of ['/', '/tx?data=0x' + 'ab'.repeat(200), '/token/' + QUSDC, '/tokens', '/watch', '/nope']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => window.scrollTo(0, 400));

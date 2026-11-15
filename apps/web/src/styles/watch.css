@@ -1,0 +1,116 @@
+/* Watch page (PRD 4.8): subscribe form, one-time secrets, alert feeds. Tokens only. */
+.watch-kinds {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-2);
+}
+
+.watch-kinds .mono {
+  color: var(--text);
+  margin-inline-end: var(--space-1);
+}
+
+.alert.tone-caution {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  background: var(--caution-soft);
+}
+
+.alert.tone-caution span {
+  color: var(--text);
+}
+
+.kv {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.kv-row {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.kv-row dt {
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
+.kv-row dd {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  font-size: var(--step--1);
+  user-select: all;
+}
+
+.watch-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.feed {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid currentColor;
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.feed-item .stamp {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (min-width: 40rem) {
+  .feed-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .feed-item .stamp {
+    grid-column: auto;
+  }
+}
+
+.feed-title {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.watch-market,
+.watch-stop {
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.watch-stop-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .watch-stop-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  }
+}

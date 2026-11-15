@@ -135,6 +135,34 @@ export const limitsSchema = z.object({
     cloudflareRanges: z.array(z.string().regex(/^[0-9a-f:.]+\/\d{1,3}$/i)).min(1),
     clientIpHeader: z.string().regex(/^[a-z0-9-]+$/),
   }),
+  /** The watcher (PRD 4.8): polling, subscription limits, webhook delivery and alert thresholds. */
+  watch: z.object({
+    pollMs: positiveInt,
+    /** A5/A6 (market-wide) checks run on this slower period. */
+    marketPollMs: positiveInt,
+    /** Most blocks read in one tick while catching up. */
+    maxBlocksPerTick: positiveInt,
+    /** Watched addresses OR-ed into one eth_getLogs topic filter. */
+    addressesPerLogFilter: positiveInt,
+    blockReadConcurrency: positiveInt,
+    subscriptionsPerIpPerDay: positiveInt,
+    maxSubscriptions: positiveInt,
+    feedItems: positiveInt,
+    retentionDays: positiveInt,
+    webhook: z.object({
+      attempts: positiveInt,
+      timeoutMs: positiveInt,
+      /** Wait before retry n (index 0 = before the 2nd attempt). */
+      retryAfterMs: z.array(positiveInt),
+      ports: z.array(z.number().int().min(1).max(65535)).min(1),
+    }),
+    oracleDevBps: positiveInt,
+    oracleMaxAgeSeconds: positiveInt,
+    dexProbeWei: z.string().regex(/^[0-9]+$/),
+    dexQuoteToken: z.string(),
+    heartbeatFile: z.string().min(1),
+    heartbeatMaxAgeSeconds: positiveInt,
+  }),
 });
 
 const level = z.enum(['info', 'caution', 'danger']);

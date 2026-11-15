@@ -1,5 +1,5 @@
 // Page frame: wordmark, the two main places, language switch and wallet. No glass, no blur: a solid header.
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { locales } from '../lib/i18n';
 import { useT } from '../lib/locale';
 import { shortAddress } from '../lib/format';
@@ -52,6 +52,12 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
   const { t, locale, setLocale } = useT();
   const here = (p: string) => (route.page === p ? 'page' : undefined);
   const swap = useSwapConfig(locale);
+  // On a narrow screen the nav row scrolls; keep the current page's link in view (the row only, not the page).
+  useEffect(() => {
+    const nav = document.querySelector<HTMLElement>('.nav');
+    const link = nav?.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (nav && link) nav.scrollLeft = Math.max(0, link.offsetLeft - nav.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2);
+  }, [route.page]);
   return (
     <div className="frame">
       <a className="skip" href="#main">
@@ -72,6 +78,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             </Link>
             <Link href="/approvals" aria-current={here('approvals')}>
               {t('web.nav.approvals')}
+            </Link>
+            <Link href="/watch" aria-current={here('watch')}>
+              {t('web.nav.watch')}
             </Link>
             {swap.kind === 'open' && (
               <Link href="/swap" aria-current={here('swap')}>

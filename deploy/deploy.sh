@@ -73,7 +73,7 @@ export KAWAL_TAG=$TAG KAWAL_COMMIT
 old_id=$(docker inspect -f '{{.Image}}' "$CTR" 2>/dev/null || true)
 
 mkdir -p "$KAWAL_DATA_DIR"
-$DC up -d --force-recreate kawal-api
+$DC up -d --force-recreate kawal-api kawal-watch
 echo "$TAG" > CURRENT_TAG
 
 route=$(mktemp)
@@ -94,6 +94,8 @@ for _ in $(seq 9); do
   [ "$code" = 200 ] && [ "$live" = "$KAWAL_COMMIT" ] && break
   sleep 10
 done
-echo "tag $TAG · public /healthz $code · live commit ${live:-?}"
+watch=starting
+for _ in $(seq 12); do watch=$(docker inspect -f '{{.State.Health.Status}}' kawal-watch 2>/dev/null || echo missing); [ "$watch" = healthy ] && break; sleep 10; done
+echo "tag $TAG · public /healthz $code · live commit ${live:-?} · kawal-watch $watch"
 [ "$code" = 200 ] && [ "$live" = "$KAWAL_COMMIT" ] || { echo "public site is not serving $TAG yet: check the certificate and route; undo with deploy/deploy.sh --rollback"; exit 1; }
 [ "$no_rollback" = 0 ] || { echo "live, but no rollback image is held (warning above)"; exit 1; }

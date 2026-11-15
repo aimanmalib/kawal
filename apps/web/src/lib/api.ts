@@ -173,3 +173,36 @@ export interface ApiApprovals {
 }
 
 export const approvals = (owner: string, lang: string) => request<ApiApprovals>('/v1/approvals/' + encodeURIComponent(owner), lang);
+
+export interface ApiWatch {
+  id: string;
+  address: string;
+  name: string | null;
+  token: string;
+  webhook: { url: string; secret: string; signature: string } | null;
+  feeds: { json: string; atom: string };
+}
+
+export interface ApiFeedItem {
+  id: number;
+  code: string;
+  block: number;
+  tx: string | null;
+  link: string;
+  title: string;
+  level: string;
+  created: string;
+}
+
+export interface ApiFeed {
+  id: string;
+  title: string;
+  items: ApiFeedItem[];
+}
+
+const json = (body: unknown) => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+export const createWatch = (input: { address: string; webhook: string }, lang: string) =>
+  request<ApiWatch>('/v1/watch', lang, json({ address: input.address, webhook: input.webhook || undefined }));
+export const stopWatch = (id: string, token: string, lang: string) =>
+  request<null>('/v1/watch/' + encodeURIComponent(id), lang, { method: 'DELETE', headers: { authorization: 'Bearer ' + token } });
+export const watchFeed = (id: string, lang: string) => request<ApiFeed>('/v1/watch/' + encodeURIComponent(id) + '/feed', lang);

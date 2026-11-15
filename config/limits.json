@@ -117,5 +117,33 @@
       "2c0f:f248::/32"
     ],
     "clientIpHeader": "cf-connecting-ip"
+  },
+  "watch": {
+    "pollMs": 15000,
+    "marketPollMs": 300000,
+    "maxBlocksPerTick": 120,
+    "addressesPerLogFilter": 100,
+    "blockReadConcurrency": 4,
+    "subscriptionsPerIpPerDay": 10,
+    "maxSubscriptions": 5000,
+    "feedItems": 50,
+    "retentionDays": 30,
+    "webhook": {
+      "attempts": 3,
+      "timeoutMs": 5000,
+      "retryAfterMs": [
+        30000,
+        120000
+      ],
+      "ports": [
+        443
+      ]
+    },
+    "oracleDevBps": 500,
+    "oracleMaxAgeSeconds": 43200,
+    "dexProbeWei": "1000000000000000000",
+    "dexQuoteToken": "qusdc",
+    "heartbeatFile": "/tmp/kawal-watch.beat",
+    "heartbeatMaxAgeSeconds": 120
   }
 }

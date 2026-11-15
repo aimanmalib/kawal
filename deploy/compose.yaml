@@ -1,7 +1,7 @@
 # Kawal on one host behind its reverse proxy: kawal-api serves the API, the web app and the preview forks.
 # No published port and no secrets: the site only reads the chain. Run through deploy/deploy.sh, which
 # sources deploy/hos.env (host values, not tracked) first.
-# The watcher service (kawal-watch, 0.25 CPU / 256 MB) joins this file when it exists.
+# kawal-watch reads new blocks for watch subscriptions and sends webhooks; it shares /data (watch.sqlite) with the API.
 name: kawal
 services:
   kawal-api:
@@ -22,6 +22,28 @@ services:
       - /home/node/.foundry:size=256m,uid=1000,gid=1000
     cpus: 0.75
     mem_limit: 1g
+    networks: [proxy]
+
+  kawal-watch:
+    image: kawal:${KAWAL_TAG:?}
+    container_name: kawal-watch
+    restart: unless-stopped
+    command: ["node", "apps/api/dist/watch-main.js"]
+    environment:
+      TZ: UTC
+    volumes:
+      - ${KAWAL_DATA_DIR:?set KAWAL_DATA_DIR in deploy/hos.env}:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    healthcheck:
+      test: ["CMD", "node", "apps/api/dist/watch-health.js"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    cpus: 0.25
+    mem_limit: 256m
     networks: [proxy]
 
 networks:
