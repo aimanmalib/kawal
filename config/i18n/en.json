@@ -25,7 +25,8 @@
     "approvalsLimited": "Too many approval lookups from your network. Try again in {seconds} seconds.",
     "explorerUnavailable": "The QIE explorer did not answer, so the approval history cannot be read right now. Try again shortly.",
     "lendLimited": "Too many lending lookups from your network. Try again in {seconds} seconds.",
-    "lendUnavailable": "QIELend could not be read right now. Try again shortly."
+    "lendUnavailable": "QIELend could not be read right now. Try again shortly.",
+    "statusUnavailable": "Network status could not be read right now. Try again shortly."
   },
   "rules": {
     "R01": {
@@ -133,7 +134,9 @@
       "swap": "Swap",
       "approvals": "Approvals",
       "watch": "Watch",
-      "lend": "Lending"
+      "lend": "Lending",
+      "status": "Network status",
+      "stats": "Usage"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -396,11 +399,63 @@
       "kindA1": "A new approval from this address, with the approval warnings",
       "kindA2": "QIE or tokens leaving this address",
       "kindA3": "QIELend health under {limit}, or a shortfall (checked every {minutes} minutes)",
+      "kindA4": "A token you hold gets a worse check result (checked every {minutes} minutes)",
       "stop": "Stop a watch",
       "stopHint": "Paste the watch ID and the delete token you saved.",
       "stopButton": "Stop watching",
       "stopped": "Stopped. The watch and its alerts are deleted.",
       "stopFailed": "Unknown watch ID or wrong delete token."
+    },
+    "status": {
+      "title": "Network status",
+      "lede": "What QIE mainnet looks like from Kawal right now: each public RPC endpoint, how old each oracle feed is, and how the QIEDEX price of QIE compares with the QIE Oracle.",
+      "loading": "Reading the network…",
+      "rpc": "RPC endpoints",
+      "noAnswer": "No answer",
+      "height": "Block {block}",
+      "latency": "{ms} ms",
+      "feeds": "Oracle feeds",
+      "feedsLede": "Time since each feed last updated. Kawal's watcher posts a market note when a feed is older than {hours} h.",
+      "unread": "Could not be read",
+      "updated": "Updated",
+      "days": "{n} d ago",
+      "hours": "{n} h ago",
+      "minutes": "{n} min ago",
+      "pastLine": "older than {hours} h",
+      "qie": "QIE price",
+      "oracle": "QIE Oracle",
+      "dex": "QIEDEX (selling 1 WQIE)",
+      "diff": "QIEDEX vs oracle",
+      "diffLede": "Kawal's watcher posts a market note when the difference is more than {pct}%.",
+      "atBlock": "Read at block",
+      "cadence": "Read again at most every {seconds} s."
+    },
+    "stats": {
+      "title": "Usage",
+      "lede": "Real use of Kawal, counted as it happens. Requests from Kawal's own machines and test runs are not counted, and swaps from the project's own wallets are shown apart as internal.",
+      "loading": "Reading the counters…",
+      "since": "Counting since {day} (UTC).",
+      "nothingYet": "Nothing has been counted yet.",
+      "requests": "Requests",
+      "counters": {
+        "previews": "Transaction previews",
+        "tokenChecks": "Token checks",
+        "swapQuotes": "Guarded swap quotes",
+        "approvalReads": "Approval lists",
+        "lendReads": "Lending health reads",
+        "subscriptions": "Watch subscriptions made",
+        "sdkDownloads": "SDK downloads"
+      },
+      "uniqueTokens": "Different tokens checked",
+      "swapsTitle": "Guarded swaps on chain",
+      "swaps": "Swaps",
+      "wallets": "Different wallets",
+      "internalSwaps": "Internal (project wallets)",
+      "notDeployed": "The swap router is not on QIE mainnet yet, so there are no guarded swaps to count.",
+      "swapsUnread": "The router's events could not be read right now.",
+      "daily": "Requests per day (last {days} days, UTC)",
+      "excludedTitle": "What is left out",
+      "excluded": "Not counted: requests from private and loopback addresses (the server itself, its containers and test runs) and requests marked internal. Failed requests are not counted. Swaps from these project wallets are counted apart:"
     }
   },
   "watch": {
@@ -413,6 +468,7 @@
       "A2native": "Outgoing QIE transfer from {from} to {to}",
       "A3": "QIELend health of {account} is {health}, under {limit}",
       "A3shortfall": "{account} has a QIELend shortfall of {shortfallUsd} USD and can be liquidated",
+      "A4": "{owner} holds {token}; its check went from \"{fromText}\" to \"{toText}\"",
       "A5": "QIEDEX prices QIE at {dexPrice} USD, {devPct}% away from the oracle price {oraclePrice} USD",
       "A6": "Oracle feed {feed} was last updated {ageHours} h ago (limit {limitHours} h)"
     },

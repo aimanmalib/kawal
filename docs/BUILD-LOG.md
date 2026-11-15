@@ -2,6 +2,13 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — A4, network status and usage counts
+
+- Watch A4: when a token's check verdict gets worse, every watched address still holding it is alerted (decision 0017).
+- `GET /v1/status` and `/status`: each RPC endpoint's height and latency, oracle feed ages, QIEDEX vs oracle price.
+- `GET /v1/stats` and `/stats`: public requests counted per day, internal traffic left out; guarded swaps will come
+  from the router's events once it is on mainnet. Both pages are linked from the footer.
+
 ## 2026-11-15 — QIELend health and the A3 alert
 
 - `GET /v1/lend/:owner` (address or `name.qie`) and the `/lend` page: supplies, borrows, health factor, the QIE price

@@ -16,6 +16,10 @@ import { QuoteService } from './swap/quote.js';
 import { swapRouter } from './routes/swap.js';
 import type { EngineOptions } from './engine/simulate.js';
 import { WatchStore } from './watch/store.js';
+import { VerdictLog } from './watch/verdicts.js';
+import { StatusService } from './status/status.js';
+import { SwapCounter } from './stats/swaps.js';
+import { UsageStore } from './stats/usage.js';
 
 const config = loadConfig();
 const { pool: p, simulate, explorer: ex } = config.limits;
@@ -43,8 +47,11 @@ const contracts = new ExplorerAbis({
   dbFile: dataDir ? join(dataDir, 'explorer-abi.sqlite') : ':memory:',
 });
 
+// Verdicts go to the file kawal-watch reads for A4 (held token got worse).
+const verdicts = new VerdictLog(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
 const tokens = new TokenService({
   pool,
+  onReport: (token, verdict, block) => verdicts.record(token, verdict, block),
   upstreamUrl: config.mainnet.rpc[0]!,
   check: {
   mainnet: config.mainnet,
@@ -103,6 +110,14 @@ const approvals = {
 // Subscriptions live in the file the kawal-watch process reads; without a data dir they stay in memory.
 const watchStore = new WatchStore(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
 
+// Request counters for /v1/stats (no IPs or bodies are stored).
+const usage = new UsageStore(dataDir ? join(dataDir, 'usage.sqlite') : ':memory:');
+const status = {
+  status: new StatusService({ mainnet: config.mainnet, limits: config.limits, rpc: httpRpc }),
+  usage,
+  swaps: new SwapCounter(upstream, config.mainnet.kawal, config.limits.stats.logChunkBlocks),
+};
+
 const trustProxy = process.env.KAWAL_TRUST_PROXY;
 const app = buildApp({
   config,
@@ -113,6 +128,8 @@ const app = buildApp({
   approvals,
   watch: { store: watchStore, resolve: approvals.resolve },
   lend: { service: new LendService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.lend }), resolve: approvals.resolve },
+  status,
+  usage,
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,
   trustProxy: trustProxy || false,
@@ -127,6 +144,8 @@ const shutdown = async () => {
   await pool.stop();
   contracts.close();
   watchStore.close();
+  verdicts.close();
+  usage.close();
   process.exit(0);
 };
 process.once('SIGTERM', shutdown);

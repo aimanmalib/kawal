@@ -1,0 +1,15 @@
+{
+  "checkedAt": 1763190000000,
+  "endpoints": [
+    { "host": "rpc-a.example", "height": 11920000, "latencyMs": 412 },
+    { "host": "rpc-b.example", "height": null, "latencyMs": null }
+  ],
+  "block": 11920000,
+  "feeds": [
+    { "feed": "QIE", "ageSeconds": 1800 },
+    { "feed": "BTC", "ageSeconds": 90000 },
+    { "feed": "SOL", "ageSeconds": null }
+  ],
+  "qie": { "oracle": 0.0948, "dex": 0.09, "diffBps": -506 },
+  "limits": { "oracleMaxAgeSeconds": 43200, "oracleDevBps": 500, "cacheSeconds": 30 }
+}

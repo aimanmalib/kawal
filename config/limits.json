@@ -156,6 +156,27 @@
     "dexProbeWei": "1000000000000000000",
     "dexQuoteToken": "qusdc",
     "heartbeatFile": "/tmp/kawal-watch.beat",
-    "heartbeatMaxAgeSeconds": 120
+    "heartbeatMaxAgeSeconds": 120,
+    "holdingReadsPerCheck": 400
+  },
+  "status": {
+    "cacheSeconds": 30,
+    "rpcTimeoutMs": 5000
+  },
+  "stats": {
+    "cacheSeconds": 300,
+    "days": 14,
+    "count": {
+      "POST /v1/simulate": "previews",
+      "GET /v1/token/:address": "tokenChecks",
+      "POST /v1/swap/quote": "swapQuotes",
+      "GET /v1/approvals/:owner": "approvalReads",
+      "GET /v1/lend/:owner": "lendReads",
+      "POST /v1/watch": "subscriptions",
+      "GET /sdk/*": "sdkDownloads"
+    },
+    "internalRanges": ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "::1/128", "fc00::/7"],
+    "internalHeader": "x-kawal-internal",
+    "logChunkBlocks": 5000
   }
 }

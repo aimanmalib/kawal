@@ -47,6 +47,10 @@ export const mainnetSchema = z.object({
     attest: nullableAddress,
     lens: nullableAddress,
     fixtures: z.record(z.string(), nullableAddress),
+    /** Block the router was deployed in; /stats reads GuardedSwap events from here. */
+    routerBlock: z.number().int().nonnegative().nullable().default(null),
+    /** The project's own wallets (deployer, attester, demo): their swaps are counted apart as internal (K16). */
+    internalWallets: z.array(address).default([]),
   }),
 });
 
@@ -178,6 +182,27 @@ export const limitsSchema = z.object({
     dexQuoteToken: z.string(),
     heartbeatFile: z.string().min(1),
     heartbeatMaxAgeSeconds: positiveInt,
+    /** A4: most balanceOf reads (watched address x token whose verdict got worse) in one market check. */
+    holdingReadsPerCheck: positiveInt,
+  }),
+  /** GET /v1/status (PRD 4.11): one reading shared by every request for `cacheSeconds`. */
+  status: z.object({
+    cacheSeconds: positiveInt,
+    rpcTimeoutMs: positiveInt,
+  }),
+  /** GET /v1/stats (PRD 4.11, K16): real use only. */
+  stats: z.object({
+    cacheSeconds: positiveInt,
+    /** Days shown per counter on the page. */
+    days: positiveInt,
+    /** "METHOD /route" (the Fastify route pattern, or a path prefix ending in `*`) → counter name; answers below 400 count. */
+    count: z.record(z.string().regex(/^(GET|POST|DELETE) \/\S*$/), z.string().regex(/^[a-zA-Z]+$/)),
+    /** Requests from these ranges (the host, containers, test runs) are internal and never counted. */
+    internalRanges: z.array(z.string().regex(/^[0-9a-f:.]+\/\d{1,3}$/i)),
+    /** A request carrying this header is internal (smoke tests and the uptime check send it). */
+    internalHeader: z.string().regex(/^[a-z0-9-]+$/),
+    /** Block span of one eth_getLogs call when counting GuardedSwap events. */
+    logChunkBlocks: positiveInt,
   }),
 });
 

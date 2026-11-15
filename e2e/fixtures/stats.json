@@ -1,0 +1,18 @@
+{
+  "generatedAt": 1763190000000,
+  "since": "2026-11-14",
+  "counters": { "previews": 12, "tokenChecks": 7, "swapQuotes": 0, "approvalReads": 3, "lendReads": 2, "subscriptions": 1, "sdkDownloads": 0 },
+  "uniqueTokens": 5,
+  "daily": [
+    { "day": "2026-11-14", "kind": "previews", "n": 4 },
+    { "day": "2026-11-15", "kind": "previews", "n": 8 },
+    { "day": "2026-11-15", "kind": "tokenChecks", "n": 7 }
+  ],
+  "days": 14,
+  "swaps": { "deployed": false },
+  "excludes": {
+    "internalRanges": ["127.0.0.0/8"],
+    "internalHeader": "x-kawal-internal",
+    "internalWallets": ["0x00000000000000000000000000000000000000a1", "0x00000000000000000000000000000000000000a2"]
+  }
+}

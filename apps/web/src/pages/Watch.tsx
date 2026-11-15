@@ -201,6 +201,7 @@ export function Watch() {
         <li><span className="mono">A1</span> {t('web.watch.kindA1')}</li>
         <li><span className="mono">A2</span> {t('web.watch.kindA2')}</li>
         <li><span className="mono">A3</span> {t('web.watch.kindA3', { limit: lim.lendHealthMin.toFixed(2), minutes: Math.round(lim.marketPollMs / 60_000) })}</li>
+        <li><span className="mono">A4</span> {t('web.watch.kindA4', { minutes: Math.round(lim.marketPollMs / 60_000) })}</li>
       </ul>
       {created ? <Created w={created} /> : <Subscribe onCreated={setCreated} />}
       <section className="watch-market" aria-labelledby="watch-market-h">

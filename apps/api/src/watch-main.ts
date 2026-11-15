@@ -1,4 +1,4 @@
-// Process entry for kawal-watch (PRD 4.8): blocks every `pollMs`, A5/A6 every `marketPollMs`, webhook
+// Process entry for kawal-watch (PRD 4.8): blocks every `pollMs`, A3–A6 every `marketPollMs`, webhook
 // deliveries after each tick. Shares watch.sqlite with the API. A heartbeat file is touched after each
 // successful tick so the container health check can tell a stuck loop from a running one.
 import { writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { Chain } from './engine/chain.js';
 import { ExplorerAbis } from './engine/explorer.js';
 import { httpRpc } from './engine/rpc.js';
 import { WatchStore } from './watch/store.js';
+import { VerdictLog } from './watch/verdicts.js';
 import { Watcher } from './watch/watcher.js';
 import { httpsPoster } from './watch/webhook.js';
 
@@ -15,6 +16,7 @@ const config = loadConfig();
 const lim = config.limits.watch;
 const dataDir = process.env.KAWAL_DATA_DIR;
 const store = new WatchStore(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
+const verdicts = new VerdictLog(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
 const contracts = new ExplorerAbis({
   apiV2: config.mainnet.explorer.apiV2,
   cacheHours: config.limits.explorer.abiCacheHours,
@@ -22,7 +24,7 @@ const contracts = new ExplorerAbis({
   dbFile: dataDir ? join(dataDir, 'watch-abi.sqlite') : ':memory:',
 });
 const chain = new Chain(config.mainnet.rpc[0]!, httpRpc, config.limits.pool.rpcTimeoutMs);
-const watcher = new Watcher({ chain, store, mainnet: config.mainnet, rules: config.rules, limits: lim, lend: config.limits.lend, contracts, post: httpsPoster() });
+const watcher = new Watcher({ chain, store, mainnet: config.mainnet, rules: config.rules, limits: lim, lend: config.limits.lend, contracts, post: httpsPoster(), verdicts });
 
 const log = (msg: string, extra: Record<string, unknown> = {}) => process.stdout.write(JSON.stringify({ time: new Date().toISOString(), msg, ...extra }) + '\n');
 
@@ -52,6 +54,7 @@ const timers = [setInterval(tick, lim.pollMs), setInterval(market, lim.marketPol
 const shutdown = () => {
   timers.forEach(clearInterval);
   store.close();
+  verdicts.close();
   contracts.close();
   process.exit(0);
 };

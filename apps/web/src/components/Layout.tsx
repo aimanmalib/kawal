@@ -109,6 +109,14 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       </main>
       <footer className="ftr">
         <p>{t('web.footer.what')}</p>
+        <p className="ftr-links">
+          <Link href="/status" aria-current={here('status')}>
+            {t('web.nav.status')}
+          </Link>
+          <Link href="/stats" aria-current={here('stats')}>
+            {t('web.nav.stats')}
+          </Link>
+        </p>
         <p className="ftr-small">{t('web.footer.disclaimer')}</p>
       </footer>
     </div>

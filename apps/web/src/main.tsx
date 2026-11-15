@@ -8,6 +8,7 @@ import './styles/pages.css';
 import './styles/approvals.css';
 import './styles/watch.css';
 import './styles/lend.css';
+import './styles/status.css';
 import { Layout } from './components/Layout';
 import { Link } from './components/Link';
 import { LocaleProvider, useT } from './lib/locale';
@@ -20,6 +21,8 @@ import { Swap } from './pages/Swap';
 import { Approvals } from './pages/Approvals';
 import { Watch } from './pages/Watch';
 import { Lend } from './pages/Lend';
+import { Stats } from './pages/Stats';
+import { Status } from './pages/Status';
 import { Tx } from './pages/Tx';
 
 function NotFound() {
@@ -47,6 +50,8 @@ function App() {
       {route.page === 'approvals' && <Approvals key={route.owner ?? ''} owner={route.owner} />}
       {route.page === 'lend' && <Lend key={route.owner ?? ''} owner={route.owner} />}
       {route.page === 'watch' && <Watch />}
+      {route.page === 'status' && <Status />}
+      {route.page === 'stats' && <Stats />}
       {route.page === 'notFound' && <NotFound />}
     </Layout>
   );

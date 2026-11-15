@@ -248,3 +248,27 @@ export interface LendScenario {
 }
 
 export const lend = (owner: string, lang: string) => request<ApiLend>('/v1/lend/' + encodeURIComponent(owner), lang);
+
+export interface ApiStatus {
+  checkedAt: number;
+  endpoints: { host: string; height: number | null; latencyMs: number | null }[];
+  block: number | null;
+  feeds: { feed: string; ageSeconds: number | null }[];
+  qie: { oracle: number | null; dex: number | null; diffBps: number | null };
+  limits: { oracleMaxAgeSeconds: number; oracleDevBps: number; cacheSeconds: number };
+}
+
+export const networkStatus = (lang: string) => request<ApiStatus>('/v1/status', lang);
+
+export interface ApiStats {
+  generatedAt: number;
+  since: string | null;
+  counters: Record<string, number>;
+  uniqueTokens: number;
+  daily: { day: string; kind: string; n: number }[];
+  days: number;
+  swaps: { deployed: false } | { deployed: true; swaps: number; wallets: number; internalSwaps: number; toBlock: number } | null;
+  excludes: { internalRanges: string[]; internalHeader: string; internalWallets: string[] };
+}
+
+export const usageStats = (lang: string) => request<ApiStats>('/v1/stats', lang);

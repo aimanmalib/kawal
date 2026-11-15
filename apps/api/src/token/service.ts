@@ -28,6 +28,8 @@ export interface TokenServiceOptions {
   check: CheckOptions;
   /** Upstream RPC for board reads at the chain head (not a fork). */
   upstreamUrl: string;
+  /** Called with every finished check (A4 keeps the verdict history); errors in it are ignored. */
+  onReport?: (token: string, verdict: number, block: number) => void;
   now?: () => number;
 }
 
@@ -59,6 +61,11 @@ export class TokenService {
         .then((report) => {
           const done = { ...report, reportHash: reportHash(report), checkedAt: this.now() };
           this.remember(key, done);
+          try {
+            this.o.onReport?.(key, done.verdict, done.block);
+          } catch {
+            // The verdict history is best effort; the report itself is still answered.
+          }
           return done;
         })
         .finally(() => this.inflight.delete(key));

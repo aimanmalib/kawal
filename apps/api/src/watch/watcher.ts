@@ -12,6 +12,8 @@ import { lendAlerts, marketAlerts, readMarket } from './market.js';
 import { lendReport } from '../lend/health.js';
 import { readLend } from '../lend/reader.js';
 import type { NewAlert, WatchStore } from './store.js';
+import type { VerdictLog } from './verdicts.js';
+import { holdingAlerts } from './holdings.js';
 import { deliver, type Poster } from './webhook.js';
 
 export interface WatcherDeps {
@@ -23,6 +25,8 @@ export interface WatcherDeps {
   lend: Limits['lend'];
   contracts: { get(address: string): Promise<ContractInfo | null> };
   post: Poster;
+  /** Token verdict history written by the API; without it A4 is off. */
+  verdicts?: Pick<VerdictLog, 'changesAfter' | 'lastSeq'>;
   now?: () => number;
 }
 
@@ -98,13 +102,15 @@ export class Watcher {
     });
   }
 
-  /** A5/A6 for the global feed, then A3 for watched addresses. */
+  /** A5/A6 for the global feed, then A3 and A4 for watched addresses. */
   async market(): Promise<number> {
     const latest = Number(BigInt(await this.d.chain.call<string>('eth_blockNumber', [])));
     const reading = await readMarket(this.d.chain, this.d.mainnet, this.d.limits, latest, Math.floor(this.now() / 1000));
     const store = this.d.store;
     const state = { get: (n: string) => store.getState(`market:${n}`), set: (n: string, v: string) => store.setState(`market:${n}`, v) };
-    return store.addAlerts([...marketAlerts(reading, this.d.limits, state), ...(await this.lendCheck(latest, state))]);
+    const lend = await this.lendCheck(latest, state);
+    const held = this.d.verdicts ? await holdingAlerts({ ...this.d, verdicts: this.d.verdicts, watched: store.watched() }, latest, state) : [];
+    return store.addAlerts([...marketAlerts(reading, this.d.limits, state), ...lend, ...held]);
   }
 
   /**

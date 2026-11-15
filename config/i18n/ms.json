@@ -25,7 +25,8 @@
     "approvalsLimited": "Terlalu banyak semakan kelulusan dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "explorerUnavailable": "Penjelajah QIE tidak menjawab, jadi sejarah kelulusan tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
     "lendLimited": "Terlalu banyak semakan pinjaman dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
-    "lendUnavailable": "QIELend tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
+    "lendUnavailable": "QIELend tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
+    "statusUnavailable": "Status rangkaian tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
   },
   "rules": {
     "R01": {
@@ -133,7 +134,9 @@
       "swap": "Tukar",
       "approvals": "Kelulusan",
       "watch": "Pantau",
-      "lend": "Pinjaman"
+      "lend": "Pinjaman",
+      "status": "Status rangkaian",
+      "stats": "Penggunaan"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -396,11 +399,63 @@
       "kindA1": "Kelulusan baharu dari alamat ini, bersama amaran kelulusan",
       "kindA2": "QIE atau token keluar dari alamat ini",
       "kindA3": "Kesihatan QIELend di bawah {limit}, atau kekurangan (disemak setiap {minutes} minit)",
+      "kindA4": "Token yang anda pegang mendapat keputusan semakan lebih buruk (disemak setiap {minutes} minit)",
       "stop": "Hentikan pantauan",
       "stopHint": "Tampal ID pantauan dan token padam yang anda simpan.",
       "stopButton": "Henti pantau",
       "stopped": "Dihentikan. Pantauan dan amarannya dipadam.",
       "stopFailed": "ID pantauan tidak dikenali atau token padam salah."
+    },
+    "status": {
+      "title": "Status rangkaian",
+      "lede": "Keadaan rangkaian utama QIE dilihat dari Kawal sekarang: setiap titik hujung RPC awam, umur setiap suapan oracle, dan perbandingan harga QIE di QIEDEX dengan QIE Oracle.",
+      "loading": "Membaca rangkaian…",
+      "rpc": "Titik hujung RPC",
+      "noAnswer": "Tiada jawapan",
+      "height": "Blok {block}",
+      "latency": "{ms} ms",
+      "feeds": "Suapan oracle",
+      "feedsLede": "Masa sejak setiap suapan kali terakhir dikemas kini. Pemantau Kawal menyiarkan nota pasaran bila suapan lebih tua daripada {hours} j.",
+      "unread": "Tidak dapat dibaca",
+      "updated": "Dikemas kini",
+      "days": "{n} h lalu",
+      "hours": "{n} j lalu",
+      "minutes": "{n} min lalu",
+      "pastLine": "lebih tua daripada {hours} j",
+      "qie": "Harga QIE",
+      "oracle": "QIE Oracle",
+      "dex": "QIEDEX (menjual 1 WQIE)",
+      "diff": "QIEDEX lawan oracle",
+      "diffLede": "Pemantau Kawal menyiarkan nota pasaran bila perbezaannya lebih daripada {pct}%.",
+      "atBlock": "Dibaca pada blok",
+      "cadence": "Dibaca semula paling kerap setiap {seconds} s."
+    },
+    "stats": {
+      "title": "Penggunaan",
+      "lede": "Penggunaan sebenar Kawal, dikira semasa berlaku. Permintaan dari mesin dan ujian Kawal sendiri tidak dikira, dan tukaran dari dompet projek sendiri ditunjukkan berasingan sebagai dalaman.",
+      "loading": "Membaca kiraan…",
+      "since": "Dikira sejak {day} (UTC).",
+      "nothingYet": "Belum ada apa-apa yang dikira.",
+      "requests": "Permintaan",
+      "counters": {
+        "previews": "Pratonton transaksi",
+        "tokenChecks": "Semakan token",
+        "swapQuotes": "Sebut harga tukaran terkawal",
+        "approvalReads": "Senarai kelulusan",
+        "lendReads": "Bacaan kesihatan pinjaman",
+        "subscriptions": "Langganan pantau dibuat",
+        "sdkDownloads": "Muat turun SDK"
+      },
+      "uniqueTokens": "Token berbeza disemak",
+      "swapsTitle": "Tukaran terkawal di rantaian",
+      "swaps": "Tukaran",
+      "wallets": "Dompet berbeza",
+      "internalSwaps": "Dalaman (dompet projek)",
+      "notDeployed": "Penghala tukaran belum ada di rangkaian utama QIE, jadi belum ada tukaran terkawal untuk dikira.",
+      "swapsUnread": "Peristiwa penghala tidak dapat dibaca sekarang.",
+      "daily": "Permintaan sehari ({days} hari lepas, UTC)",
+      "excludedTitle": "Apa yang tidak dikira",
+      "excluded": "Tidak dikira: permintaan dari alamat peribadi dan gelung balik (pelayan sendiri, kontenanya dan larian ujian) serta permintaan bertanda dalaman. Permintaan yang gagal tidak dikira. Tukaran dari dompet projek ini dikira berasingan:"
     }
   },
   "watch": {
@@ -413,6 +468,7 @@
       "A2native": "Pindahan QIE keluar dari {from} ke {to}",
       "A3": "Kesihatan QIELend {account} ialah {health}, di bawah {limit}",
       "A3shortfall": "{account} mempunyai kekurangan QIELend {shortfallUsd} USD dan boleh dicairkan",
+      "A4": "{owner} memegang {token}; semakannya berubah dari \"{fromText}\" ke \"{toText}\"",
       "A5": "QIEDEX menilai QIE pada {dexPrice} USD, berbeza {devPct}% daripada harga oracle {oraclePrice} USD",
       "A6": "Suapan oracle {feed} kali terakhir dikemas kini {ageHours} j lalu (had {limitHours} j)"
     },

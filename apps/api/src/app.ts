@@ -10,6 +10,9 @@ import { registerApprovals, type ApprovalsDeps } from './routes/approvals.js';
 import { registerWatch, type WatchDeps } from './routes/watch.js';
 import { registerLend, type LendDeps } from './routes/lend.js';
 import type { QuoteService } from './swap/quote.js';
+import { registerStatus, type StatusDeps } from './routes/status.js';
+import { registerUsageCounter } from './stats/count.js';
+import type { UsageStore } from './stats/usage.js';
 import { clientIpResolver } from './http/client-ip.js';
 import { registerWeb, type WebOptions } from './http/web.js';
 import type { TokenService } from './token/service.js';
@@ -37,6 +40,10 @@ export interface AppDeps {
   watch?: WatchDeps;
   /** GET /v1/lend/:owner; absent = 404. */
   lend?: LendDeps;
+  /** GET /v1/status and /v1/stats; absent = 404. */
+  status?: StatusDeps;
+  /** Usage counters for /v1/stats; absent = nothing is counted. */
+  usage?: Pick<UsageStore, 'bump' | 'sawToken'>;
   version?: string;
   logger?: boolean;
   /** Fastify trustProxy: address or CIDR list of the reverse proxy, so rate limits see the client IP. */
@@ -45,7 +52,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, lend, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, lend, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -59,6 +66,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
     req.t = i18n.translator(req.locale);
     req.clientIp = clientIp(req);
   });
+  if (usage) registerUsageCounter(app, usage, config.limits.stats);
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     if (err instanceof PoolBusyError) {
@@ -102,6 +110,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
   if (approvals) registerApprovals(app, approvals, config);
   if (watch) registerWatch(app, watch, config);
   if (lend) registerLend(app, lend, config);
+  if (status) registerStatus(app, status, config);
   if (web) registerWeb(app, { ...web, ...config.limits.web });
 
   return app;

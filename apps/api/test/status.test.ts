@@ -1,0 +1,149 @@
+// /v1/status and /v1/stats offline: endpoint heights and latency with one endpoint down, the QIEDEX/oracle
+// difference, the server-side cache; request counting that skips internal traffic and failures (K16); and
+// GuardedSwap events counted with the project's own wallets apart.
+import { describe, expect, it } from 'vitest';
+import { encodeAbiParameters, encodeEventTopics, encodeFunctionResult, pad } from 'viem';
+import { buildApp } from '../src/app.js';
+import { loadConfig, type Config } from '../src/config.js';
+import { oracleAbi, v2RouterAbi } from '../src/engine/abi.js';
+import { Chain } from '../src/engine/chain.js';
+import type { RpcCall } from '../src/engine/rpc.js';
+import { counterFor } from '../src/stats/count.js';
+import { SwapCounter } from '../src/stats/swaps.js';
+import { UsageStore } from '../src/stats/usage.js';
+import { StatusService } from '../src/status/status.js';
+import { routerAbi } from '../src/swap/abi.js';
+
+const config = loadConfig();
+const NOW = 1_800_000_000;
+
+function statusRpc(calls: string[]): RpcCall {
+  const qieFeed = config.mainnet.oracle.feeds.QIE!.toLowerCase();
+  return async (url, method, params) => {
+    calls.push(`${new URL(url).host} ${method}`);
+    if (url === config.mainnet.rpc[1]) throw new Error('down');
+    if (method === 'eth_blockNumber') return '0x64';
+    const call = params[0] as { to: string };
+    if (call.to.toLowerCase() === config.mainnet.qiedex.router.toLowerCase()) {
+      return encodeFunctionResult({ abi: v2RouterAbi, functionName: 'getAmountsOut', result: [10n ** 18n, 95_000n] });
+    }
+    const age = call.to.toLowerCase() === qieFeed ? 120 : 7200;
+    return encodeFunctionResult({ abi: oracleAbi, functionName: 'latestRoundData', result: [1n, 10_000_000n, 0n, BigInt(NOW - age), 1n] });
+  };
+}
+
+describe('StatusService', () => {
+  it('reports each endpoint, feed ages and the QIEDEX/oracle difference, and caches one reading', async () => {
+    const calls: string[] = [];
+    let now = NOW * 1000;
+    const s = new StatusService({ mainnet: config.mainnet, limits: config.limits, rpc: statusRpc(calls), now: () => now });
+    const r = await s.get();
+    expect(r.endpoints).toHaveLength(config.mainnet.rpc.length);
+    expect(r.endpoints[0]).toMatchObject({ height: 100, latencyMs: 0 });
+    expect(r.endpoints[1]).toMatchObject({ height: null, latencyMs: null });
+    expect(r.endpoints.every((e) => !('url' in e))).toBe(true);
+    expect(r.block).toBe(100);
+    expect(r.feeds.find((f) => f.feed === 'QIE')?.ageSeconds).toBe(120);
+    expect(r.qie).toEqual({ oracle: 0.1, dex: 0.095, diffBps: -500 });
+    expect(r.limits).toEqual({ oracleMaxAgeSeconds: config.limits.watch.oracleMaxAgeSeconds, oracleDevBps: config.limits.watch.oracleDevBps, cacheSeconds: config.limits.status.cacheSeconds });
+    const n = calls.length;
+    await s.get();
+    expect(calls.length).toBe(n);
+    now += config.limits.status.cacheSeconds * 1000;
+    await s.get();
+    expect(calls.length).toBeGreaterThan(n);
+  });
+
+  it('answers with no block when every endpoint is down', async () => {
+    const rpc: RpcCall = async () => {
+      throw new Error('down');
+    };
+    const r = await new StatusService({ mainnet: config.mainnet, limits: config.limits, rpc, now: () => NOW * 1000 }).get();
+    expect(r.block).toBeNull();
+    expect(r.qie.diffBps).toBeNull();
+    expect(r.feeds.every((f) => f.ageSeconds === null)).toBe(true);
+  });
+});
+
+describe('counterFor', () => {
+  it('matches route patterns exactly and prefixes ending in *', () => {
+    const c = counterFor({ 'GET /v1/token/:address': 'tokenChecks', 'GET /sdk/*': 'sdkDownloads' });
+    expect(c('GET', '/v1/token/:address', '/v1/token/0xabc')).toBe('tokenChecks');
+    expect(c('POST', '/v1/token/:address', '/v1/token/0xabc')).toBeNull();
+    expect(c('GET', '/*', '/sdk/kawal-sdk-0.1.0.tgz')).toBe('sdkDownloads');
+    expect(c('GET', '/*', '/sdkx')).toBeNull();
+  });
+});
+
+const ROUTER = '0x00000000000000000000000000000000000000c0';
+const USER = '0x00000000000000000000000000000000000000d1';
+
+function swapLog(user: string) {
+  const topics = encodeEventTopics({ abi: routerAbi, eventName: 'GuardedSwap', args: { user: user as `0x${string}`, tokenIn: pad('0x01', { size: 20 }), tokenOut: pad('0x02', { size: 20 }) } });
+  const data = encodeAbiParameters(
+    [{ type: 'address' }, { type: 'uint256' }, { type: 'uint256' }, { type: 'uint16' }, { type: 'uint16' }, { type: 'uint16' }, { type: 'uint16' }],
+    [user as `0x${string}`, 1n, 1n, 0, 0, 0, 0],
+  );
+  return { topics, data };
+}
+
+describe('SwapCounter', () => {
+  it('is null until the router is on mainnet', async () => {
+    const c = new SwapCounter(new Chain('x', async () => '0x1', 1000), config.mainnet.kawal, 10);
+    expect(await c.read()).toBeNull();
+  });
+
+  it('counts swaps and distinct wallets, project wallets apart, reading each block range once', async () => {
+    const internal = config.mainnet.kawal.internalWallets[0]!;
+    const ranges: string[] = [];
+    let head = 25;
+    const rpc: RpcCall = async (_u, method, params) => {
+      if (method === 'eth_blockNumber') return '0x' + head.toString(16);
+      const f = params[0] as { fromBlock: string; toBlock: string };
+      ranges.push(`${Number(f.fromBlock)}-${Number(f.toBlock)}`);
+      return Number(f.fromBlock) === 10 ? [swapLog(USER), swapLog(USER), swapLog(internal)] : [];
+    };
+    const kawal = { ...config.mainnet.kawal, router: ROUTER, routerBlock: 10 };
+    const c = new SwapCounter(new Chain('x', rpc, 1000), kawal, 10);
+    expect(await c.read()).toEqual({ swaps: 2, wallets: 1, internalSwaps: 1, toBlock: 25 });
+    expect(ranges).toEqual(['10-19', '20-25']);
+    head = 27;
+    await c.read();
+    expect(ranges.slice(2)).toEqual(['26-27']);
+  });
+});
+
+describe('/v1/stats and request counting', () => {
+  const setup = () => {
+    const cfg: Config = { ...config, limits: { ...config.limits, stats: { ...config.limits.stats, count: { 'GET /v1/i18n/:locale': 'i18nReads' } } } };
+    const usage = new UsageStore(':memory:', () => NOW * 1000);
+    const status = { status: { get: async () => ({}) as never }, usage, swaps: { read: async () => null } };
+    return { app: buildApp({ config: cfg, usage, status }), usage };
+  };
+
+  it('counts public answers only: not internal addresses, the internal header or failures', async () => {
+    const { app } = setup();
+    await app.inject({ url: '/v1/i18n/en', remoteAddress: '8.8.8.8' });
+    await app.inject({ url: '/v1/i18n/ms', remoteAddress: '8.8.4.4' });
+    await app.inject({ url: '/v1/i18n/en', remoteAddress: '127.0.0.1' });
+    await app.inject({ url: '/v1/i18n/en', remoteAddress: '172.18.0.5' });
+    await app.inject({ url: '/v1/i18n/en', remoteAddress: '8.8.8.8', headers: { [config.limits.stats.internalHeader]: '1' } });
+    await app.inject({ url: '/v1/i18n/xx', remoteAddress: '8.8.8.8' }); // 404
+    const res = await app.inject({ url: '/v1/stats', remoteAddress: '8.8.8.8' });
+    expect(res.statusCode).toBe(200);
+    const body = res.json();
+    expect(body.counters).toEqual({ i18nReads: 2 });
+    expect(body.since).toBe(new Date(NOW * 1000).toISOString().slice(0, 10));
+    expect(body.daily).toEqual([{ day: body.since, kind: 'i18nReads', n: 2 }]);
+    expect(body.swaps).toEqual({ deployed: false });
+    expect(body.excludes.internalWallets).toEqual(config.mainnet.kawal.internalWallets);
+  });
+
+  it('answers /v1/status with 503 when the reading fails', async () => {
+    const usage = new UsageStore(':memory:');
+    const app = buildApp({ config, usage, status: { status: { get: async () => Promise.reject(new Error('x')) }, usage, swaps: { read: async () => null } } });
+    const res = await app.inject({ url: '/v1/status?lang=ms' });
+    expect(res.statusCode).toBe(503);
+    expect(res.json()).toEqual({ error: 'status_unavailable', message: (config.i18n.ms!.errors as Record<string, string>).statusUnavailable });
+  });
+});
