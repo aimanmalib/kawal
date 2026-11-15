@@ -141,3 +141,19 @@
     grid-column: auto;
   }
 }
+
+.lend-level {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  font-size: var(--step-0);
+  font-weight: 600;
+}
+
+.lend-health.tone-caution .lend-level {
+  color: var(--caution);
+}
+
+.lend-health.tone-danger .lend-level {
+  color: var(--danger);
+}

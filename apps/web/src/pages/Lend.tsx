@@ -14,6 +14,18 @@ import { useFetch } from '../lib/useFetch';
 
 const fmtHealth = (h: number | null, none: string) => (h === null ? none : h >= 100 ? '≥ 100' : h.toFixed(2));
 
+/** Levels are never colour alone (DESIGN.md): a caution or danger health carries its shape icon and a written label. */
+function HealthLevel({ tone, line }: { tone: ReturnType<typeof healthTone>; line: number }) {
+  const { t } = useT();
+  if (tone === 'ok') return null;
+  return (
+    <span className="lend-level" data-testid={`lend-level-${tone}`}>
+      <Icon name={tone} />
+      <span>{t(tone === 'danger' ? 'web.lend.levelDanger' : 'web.lend.levelCaution', { line: line.toFixed(2) })}</span>
+    </span>
+  );
+}
+
 function Slider({ r }: { r: ApiLend }) {
   const { t } = useT();
   const id = useId();
@@ -44,7 +56,7 @@ function Slider({ r }: { r: ApiLend }) {
         <span>
           {t('web.lend.healthBecomes')} <strong className="mono">{fmtHealth(health, t('web.lend.noBorrow'))}</strong>
         </span>
-        {tone === 'danger' && <span>{t('web.lend.wouldLiquidate')}</span>}
+        <HealthLevel tone={tone} line={r.healthAlertBelow} />
       </p>
     </section>
   );
@@ -123,6 +135,9 @@ function Report({ r }: { r: ApiLend }) {
               <dt>{t('web.lend.health')}</dt>
               <dd className="mono" data-testid="lend-health">
                 {fmtHealth(r.health, t('web.lend.noBorrow'))}
+              </dd>
+              <dd>
+                <HealthLevel tone={tone} line={r.healthAlertBelow} />
               </dd>
             </div>
             <div>

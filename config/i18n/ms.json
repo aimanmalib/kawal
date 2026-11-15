@@ -364,7 +364,8 @@
       "ifQie": "QIE {pct}%",
       "qieAt": "QIE pada {price}",
       "healthBecomes": "faktor kesihatan",
-      "wouldLiquidate": "boleh dicairkan",
+      "levelCaution": "Di bawah garis amaran {line}",
+      "levelDanger": "Boleh dicairkan",
       "partial": "Satu pasaran yang ada kedudukan tiada harga, jadi jumlah dan kesihatan tidak dipapar sepenuhnya.",
       "source": "Harga dari oracle harga QIELend, sama seperti yang digunakan kontrak pinjaman. Kesihatan = had pinjaman ÷ pinjaman; di bawah 1.00 kedudukan boleh dicairkan. Pantau Kawal memberi amaran di bawah {line}."
     },

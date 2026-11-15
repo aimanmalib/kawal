@@ -66,11 +66,14 @@ function approvalsReport(lang: string, who: string) {
   return r;
 }
 
-/** GET /v1/lend/:owner: a real borrower recorded at a pinned block; `idle.qie` has no position. */
+/** GET /v1/lend/:owner: a real borrower recorded at a pinned block; `idle.qie` has no position; `thin.qie` and
+ *  `under.qie` are the same borrower with the health put under the alert line and under 1 (level display only). */
 function lendReport(who: string) {
   const r = fixture('lend');
   r.name = who.endsWith('.qie') ? who : null;
   if (who === 'idle.qie') return { ...r, active: false, markets: r.markets.map((m: object) => ({ ...m, supplied: '0', borrowed: '0' })), health: null, borrowedUsd: 0, suppliedUsd: 0 };
+  if (who === 'thin.qie') return { ...r, health: 1.1 };
+  if (who === 'under.qie') return { ...r, health: 0.95 };
   return r;
 }
 

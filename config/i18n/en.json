@@ -364,7 +364,8 @@
       "ifQie": "QIE {pct}%",
       "qieAt": "QIE at {price}",
       "healthBecomes": "health factor",
-      "wouldLiquidate": "liquidation possible",
+      "levelCaution": "Under the alert line {line}",
+      "levelDanger": "Can be liquidated",
       "partial": "A market with a position had no price, so totals and health are not shown in full.",
       "source": "Prices come from the QIELend price oracle, the same one the lending contract uses. Health = borrow limit ÷ borrowed; under 1.00 the position can be liquidated. Kawal Watch alerts under {line}."
     },
