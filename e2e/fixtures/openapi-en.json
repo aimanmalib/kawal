@@ -1,0 +1,1168 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kawal API",
+    "version": "test",
+    "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate and /v1/swap/quote answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "preview",
+      "description": "Transaction preview"
+    },
+    {
+      "name": "tokens",
+      "description": "Token checks"
+    },
+    {
+      "name": "swap",
+      "description": "Guarded swap"
+    },
+    {
+      "name": "wallet",
+      "description": "Wallet health"
+    },
+    {
+      "name": "watch",
+      "description": "Watch alerts"
+    },
+    {
+      "name": "network",
+      "description": "Network and usage"
+    },
+    {
+      "name": "meta",
+      "description": "About this API"
+    }
+  ],
+  "paths": {
+    "/v1/simulate": {
+      "post": {
+        "operationId": "simulateTransaction",
+        "tags": [
+          "preview"
+        ],
+        "summary": "Preview a transaction",
+        "description": "Runs the transaction on a private copy of the latest QIE block and returns balance changes, approvals, events, the call tree and warnings in plain language. Nothing is sent to the chain. At most 30 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "to": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{40}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "data": {
+                    "type": "string",
+                    "maxLength": 131074,
+                    "pattern": "^0x([0-9a-fA-F]{2})*$"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{1,64}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,78}$"
+                      }
+                    ]
+                  },
+                  "gas": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{1,64}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,78}$"
+                      }
+                    ]
+                  },
+                  "assumeFunded": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "from"
+                ]
+              }
+            }
+          }
+        },
+        "x-rate-limit": {
+          "perMinute": 30
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after. / Too many previews are waiting; try again in a few seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The preview took too long.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/token/{address}": {
+      "get": {
+        "operationId": "checkToken",
+        "tags": [
+          "tokens"
+        ],
+        "summary": "Check a token",
+        "description": "Buys, transfers and sells a small amount on a fork and reports measured taxes, holder facts and a verdict, with the block it was measured at. At most 1 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "description": "Token contract address.",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "1 = run a new check instead of the cached one (rate limited).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 1
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The preview took too long.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tokens": {
+      "get": {
+        "operationId": "listTokens",
+        "tags": [
+          "tokens"
+        ],
+        "summary": "List checked tokens",
+        "description": "The token board: every token with a QIEDEX pair and its latest verdict.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swap/config": {
+      "get": {
+        "operationId": "swapConfig",
+        "tags": [
+          "swap"
+        ],
+        "summary": "Guarded swap settings",
+        "description": "Router address, size cap and tokens on offer. Answers 404 while guarded swaps are closed.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Guarded swaps are not open.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swap/quote": {
+      "post": {
+        "operationId": "quoteGuardedSwap",
+        "tags": [
+          "swap"
+        ],
+        "summary": "Quote a guarded swap",
+        "description": "Previews a swap through KawalRouter and returns the preview with a transaction ready to sign whose limits enforce what the preview showed. At most 10 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "tokenOut": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "amountIn": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,78}$"
+                  }
+                },
+                "required": [
+                  "from",
+                  "tokenOut",
+                  "amountIn"
+                ]
+              }
+            }
+          }
+        },
+        "x-rate-limit": {
+          "perMinute": 10
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Guarded swaps are not open.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The preview took too long.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{owner}": {
+      "get": {
+        "operationId": "listApprovals",
+        "tags": [
+          "wallet"
+        ],
+        "summary": "List approvals",
+        "description": "Token approvals a wallet has given, with spender facts and warnings, and a revoke transaction for each. At most 20 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Wallet address or a name.qie name.",
+            "schema": {
+              "type": "string",
+              "maxLength": 253,
+              "description": "0x address or name.qie"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/lend/{owner}": {
+      "get": {
+        "operationId": "lendHealth",
+        "tags": [
+          "wallet"
+        ],
+        "summary": "QIELend health",
+        "description": "Collateral, borrowing and how far QIE can move before a QIELend position can be liquidated. At most 20 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Wallet address or a name.qie name.",
+            "schema": {
+              "type": "string",
+              "maxLength": 253,
+              "description": "0x address or name.qie"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch": {
+      "post": {
+        "operationId": "createWatch",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Watch a wallet",
+        "description": "Creates a subscription without an account. Alerts arrive in a JSON or Atom feed and, if given, an HTTPS webhook signed with HMAC. At most 10 a day per client IP.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "address"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "maxLength": 253,
+                    "description": "0x address or name.qie"
+                  },
+                  "webhook": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2048,
+                    "description": "https only"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": {
+          "perDay": 10
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The delete token and webhook secret are shown only in this answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch/{id}": {
+      "delete": {
+        "operationId": "deleteWatch",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Stop watching",
+        "description": "Deletes a subscription. Needs its delete token as a bearer token.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "deleteToken": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch/{id}/feed": {
+      "get": {
+        "operationId": "watchFeed",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Alert feed (JSON)",
+        "description": "Latest alerts for a subscription; id \"global\" gives market-wide notes.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch/{id}/feed.atom": {
+      "get": {
+        "operationId": "watchFeedAtom",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Alert feed (Atom)",
+        "description": "The same alerts as an Atom feed for feed readers.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/atom+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "operationId": "networkStatus",
+        "tags": [
+          "network"
+        ],
+        "summary": "Network status",
+        "description": "Each public RPC endpoint's height and latency, oracle feed ages, and the QIEDEX price of QIE against the QIE Oracle.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stats": {
+      "get": {
+        "operationId": "usageStats",
+        "tags": [
+          "network"
+        ],
+        "summary": "Usage counts",
+        "description": "Real usage counts. The project's own test traffic and wallets are left out.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/i18n/{locale}": {
+      "get": {
+        "operationId": "messages",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Interface text",
+        "description": "All interface text for one language.",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "path",
+            "required": true,
+            "description": "Locale code.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "openApi",
+        "tags": [
+          "meta"
+        ],
+        "summary": "This document",
+        "description": "OpenAPI 3.1 description of the API.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "deleteToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The delete token returned once when the subscription was created."
+      }
+    }
+  },
+  "x-kawal": {
+    "chainId": 1990,
+    "limits": {
+      "simulateTimeoutSeconds": 20,
+      "simulateMaxDataBytes": 65536,
+      "swapMaxAmountWei": "2000000000000000000000",
+      "swapDefaultSlipBps": 100,
+      "watchFeedItems": 50,
+      "watchRetentionDays": 30,
+      "oracleMaxAgeSeconds": 86400
+    }
+  }
+}

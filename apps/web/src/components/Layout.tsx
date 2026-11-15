@@ -116,6 +116,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <Link href="/stats" aria-current={here('stats')}>
             {t('web.nav.stats')}
           </Link>
+          <Link href="/docs" aria-current={here('docs')}>
+            {t('web.nav.docs')}
+          </Link>
         </p>
         <p className="ftr-small">{t('web.footer.disclaimer')}</p>
       </footer>

@@ -1,0 +1,121 @@
+/* /docs: reference reading. Long addresses and paths wrap; code blocks scroll inside themselves, never the page. */
+/* .page is a grid: its items must be allowed to shrink below the width of a code line. */
+.docs > * {
+  min-width: 0;
+}
+
+.docs-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-block: 1px solid var(--line);
+}
+
+.docs-block {
+  margin-top: var(--space-4);
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.docs-block h2 {
+  margin-bottom: var(--space-3);
+}
+
+.docs-block h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--step-0);
+}
+
+.docs-code {
+  max-width: 100%;
+  min-width: 0;
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.docs-code code {
+  white-space: pre;
+}
+
+.docs-ops,
+.docs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.docs-ops li,
+.docs-list li {
+  min-width: 0;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-ops p {
+  margin: 0;
+}
+
+.docs-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.docs-method {
+  min-width: 3.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.docs-path {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.docs-ops .docs-summary {
+  margin-top: var(--space-1);
+  font-weight: 600;
+}
+
+.docs-addr {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.docs-addr > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-addr dt {
+  color: var(--text-2);
+}
+
+.docs-addr dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.docs-note {
+  color: var(--caution);
+}
+
+@media (min-width: 40rem) {
+  .docs-addr > div {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}

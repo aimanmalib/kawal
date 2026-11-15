@@ -136,7 +136,8 @@
       "watch": "Pantau",
       "lend": "Pinjaman",
       "status": "Status rangkaian",
-      "stats": "Penggunaan"
+      "stats": "Penggunaan",
+      "docs": "Pembangun"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -456,6 +457,49 @@
       "daily": "Permintaan sehari ({days} hari lepas, UTC)",
       "excludedTitle": "Apa yang tidak dikira",
       "excluded": "Tidak dikira: permintaan dari alamat peribadi dan gelung balik (pelayan sendiri, kontenanya dan larian ujian) serta permintaan bertanda dalaman. Permintaan yang gagal tidak dikira. Tukaran dari dompet projek ini dikira berasingan:"
+    },
+    "docs": {
+      "title": "Dokumentasi pembangun",
+      "lede": "Semua yang Kawal buat di laman ini juga tersedia sebagai API dan pakej TypeScript kecil. Tiada akaun atau kunci diperlukan.",
+      "toc": "Dalam halaman ini",
+      "sdk": "SDK",
+      "sdkLede": "kawal-sdk dimuat turun dari laman ini, bukan dari npm. Ia berjalan dalam Node 18+ dan dalam pelayar, dengan viem sebagai kebergantungan rakan.",
+      "install": "Pasang",
+      "example": "Pratonton setiap transaksi yang dApp anda minta dompet tandatangani:",
+      "exampleNote": "Jika Kawal tidak menjawab dalam 8 saat, permintaan diteruskan ke dompet. Beri failClosed: true untuk menghentikannya.",
+      "api": "API REST",
+      "apiLede": "URL asas {base}. Huraian penuh:",
+      "rate": "Had",
+      "contracts": "Alamat kontrak",
+      "contractsLede": "Alamat yang sama disertakan dalam kawal-sdk/registry, bertaip, bersama ABI kontrak Kawal.",
+      "notDeployed": "belum dilancarkan",
+      "groupKawal": "Kawal",
+      "groupQie": "Kontrak QIE yang dibaca Kawal",
+      "groupTokens": "Token",
+      "router": "KawalRouter (tukaran terkawal)",
+      "attest": "KawalAttest (keputusan token)",
+      "lens": "KawalLens (bacaan berkelompok)",
+      "qiedexRouter": "Router QIEDEX",
+      "qiedexFactory": "Kilang QIEDEX",
+      "comptroller": "Comptroller QIELend",
+      "names": "Daftar nama .qie",
+      "limits": "Had",
+      "limitTimeout": "Pratonton berhenti selepas {seconds} s.",
+      "limitData": "Calldata sehingga {kb} KB.",
+      "limitSwap": "Tukaran terkawal sehingga {qie} QIE setiap satu, gelinciran lalai {pct}%.",
+      "limitFeed": "Suapan pantau menyimpan {n} amaran terkini selama {days} hari.",
+      "limitOracle": "Tukaran terkawal menolak harga oracle yang lebih lama daripada {hours} j.",
+      "limitations": "Batasan",
+      "loading": "Membaca huraian API…",
+      "error": "Huraian API tidak dapat dibaca. Cuba lagi kemudian.",
+      "limitation": {
+        "fork": "Pratonton berjalan atas salinan peribadi blok terkini. Apa-apa yang berubah di rantaian sebelum transaksi anda dimasukkan boleh mengubah hasilnya.",
+        "names": "Panggilan dinamakan dari kod sumber yang disahkan di penjelajah QIE, ABI terbina Kawal dan jadual pemilih sendiri. Kontrak yang tidak disahkan menunjukkan pemilih fungsi mentah.",
+        "tokenCheck": "Semakan token ialah satu beli, pindah dan jual pada satu blok. Kontrak boleh berkelakuan lain kemudian.",
+        "oracle": "Suapan QIE Oracle boleh berumur beberapa jam; halaman status rangkaian menunjukkan umur setiap suapan.",
+        "readOnly": "Kawal hanya membaca. Ia tidak pernah memegang dana atau kunci; tukaran terkawal ditandatangani dalam dompet anda sendiri.",
+        "beta": "Tukaran terkawal masih beta. Tiada apa di sini nasihat kewangan."
+      }
     }
   },
   "watch": {
@@ -486,6 +530,106 @@
       "daily": "Rangkaian ini sudah membuat {limit} langganan dalam 24 jam lepas. Cuba lagi esok.",
       "full": "Kawal tidak menerima langganan baharu buat masa ini.",
       "token": "Langganan tidak dikenali atau token padam salah."
+    }
+  },
+  "api": {
+    "openapi": {
+      "title": "API Kawal",
+      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate dan /v1/swap/quote menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+      "limitPerMinute": "Paling banyak {n} permintaan seminit bagi setiap IP pelanggan.",
+      "limitPerDay": "Paling banyak {n} sehari bagi setiap IP pelanggan.",
+      "deleteToken": "Token padam yang dipulangkan sekali semasa langganan dicipta.",
+      "tags": {
+        "preview": "Pratonton transaksi",
+        "tokens": "Semakan token",
+        "swap": "Tukaran terkawal",
+        "wallet": "Kesihatan dompet",
+        "watch": "Amaran pantau",
+        "network": "Rangkaian dan penggunaan",
+        "meta": "Tentang API ini"
+      },
+      "params": {
+        "lang": "Bahasa teks dalam jawapan.",
+        "address": "Alamat kontrak token.",
+        "owner": "Alamat dompet atau nama name.qie.",
+        "id": "Id langganan.",
+        "locale": "Kod bahasa.",
+        "fresh": "1 = jalankan semakan baharu, bukan yang dicache (dihadkan)."
+      },
+      "responses": {
+        "ok": "Berjaya.",
+        "created": "Dicipta. Token padam dan rahsia webhook hanya ditunjukkan dalam jawapan ini.",
+        "deleted": "Dipadam.",
+        "bad": "Permintaan tidak sah.",
+        "notFound": "Tidak dijumpai.",
+        "closed": "Tukaran terkawal belum dibuka.",
+        "limited": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+        "busy": "Terlalu banyak pratonton sedang menunggu; cuba lagi dalam beberapa saat.",
+        "timeout": "Pratonton mengambil masa terlalu lama.",
+        "unavailable": "RPC QIE atau penjelajah tidak menjawab."
+      },
+      "ops": {
+        "simulateTransaction": {
+          "summary": "Pratonton transaksi",
+          "description": "Menjalankan transaksi atas salinan peribadi blok QIE terkini dan memulangkan perubahan baki, kelulusan, peristiwa, pokok panggilan dan amaran dalam bahasa biasa. Tiada apa dihantar ke rantaian."
+        },
+        "checkToken": {
+          "summary": "Semak token",
+          "description": "Membeli, memindah dan menjual jumlah kecil atas fork, lalu melaporkan cukai yang diukur, fakta pemegang dan keputusan, bersama blok ukuran."
+        },
+        "listTokens": {
+          "summary": "Senarai token disemak",
+          "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya."
+        },
+        "swapConfig": {
+          "summary": "Tetapan tukaran terkawal",
+          "description": "Alamat router, had saiz dan token yang ditawarkan. Menjawab 404 selagi tukaran terkawal ditutup."
+        },
+        "quoteGuardedSwap": {
+          "summary": "Sebut harga tukaran terkawal",
+          "description": "Mempratonton tukaran melalui KawalRouter dan memulangkan pratonton bersama transaksi sedia ditandatangani yang hadnya menguatkuasakan apa yang ditunjukkan pratonton."
+        },
+        "listApprovals": {
+          "summary": "Senarai kelulusan",
+          "description": "Kelulusan token yang diberi sesebuah dompet, dengan fakta pembelanja dan amaran, serta transaksi batal bagi setiap satu."
+        },
+        "lendHealth": {
+          "summary": "Kesihatan QIELend",
+          "description": "Cagaran, pinjaman dan sejauh mana QIE boleh bergerak sebelum kedudukan QIELend boleh dicairkan."
+        },
+        "createWatch": {
+          "summary": "Pantau dompet",
+          "description": "Mencipta langganan tanpa akaun. Amaran sampai dalam suapan JSON atau Atom dan, jika diberi, webhook HTTPS yang ditandatangani HMAC."
+        },
+        "deleteWatch": {
+          "summary": "Henti pantau",
+          "description": "Memadam langganan. Perlu token padamnya sebagai token bearer."
+        },
+        "watchFeed": {
+          "summary": "Suapan amaran (JSON)",
+          "description": "Amaran terkini bagi langganan; id \"global\" memberi nota seluruh pasaran."
+        },
+        "watchFeedAtom": {
+          "summary": "Suapan amaran (Atom)",
+          "description": "Amaran yang sama sebagai suapan Atom untuk pembaca suapan."
+        },
+        "networkStatus": {
+          "summary": "Status rangkaian",
+          "description": "Ketinggian dan kependaman setiap titik hujung RPC awam, umur suapan oracle, dan harga QIEDEX bagi QIE berbanding QIE Oracle."
+        },
+        "usageStats": {
+          "summary": "Kiraan penggunaan",
+          "description": "Kiraan penggunaan sebenar. Trafik ujian dan dompet projek sendiri dikecualikan."
+        },
+        "messages": {
+          "summary": "Teks antara muka",
+          "description": "Semua teks antara muka bagi satu bahasa."
+        },
+        "openApi": {
+          "summary": "Dokumen ini",
+          "description": "Huraian OpenAPI 3.1 bagi API ini."
+        }
+      }
     }
   }
 }

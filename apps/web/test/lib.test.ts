@@ -45,6 +45,7 @@ describe('routes', () => {
     expect(parseRoute('/')).toEqual({ page: 'home' });
     expect(parseRoute('/tx/')).toEqual({ page: 'tx' });
     expect(parseRoute('/tokens')).toEqual({ page: 'tokens' });
+    expect(parseRoute('/docs/')).toEqual({ page: 'docs' });
     expect(parseRoute('/token/' + A)).toEqual({ page: 'token', address: A });
     expect(parseRoute('/token/0x12')).toEqual({ page: 'notFound' });
     expect(parseRoute('/admin')).toEqual({ page: 'notFound' });

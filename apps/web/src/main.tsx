@@ -9,6 +9,7 @@ import './styles/approvals.css';
 import './styles/watch.css';
 import './styles/lend.css';
 import './styles/status.css';
+import './styles/docs.css';
 import { Layout } from './components/Layout';
 import { Link } from './components/Link';
 import { LocaleProvider, useT } from './lib/locale';
@@ -24,6 +25,7 @@ import { Lend } from './pages/Lend';
 import { Stats } from './pages/Stats';
 import { Status } from './pages/Status';
 import { Tx } from './pages/Tx';
+import { Docs } from './pages/Docs';
 
 function NotFound() {
   const { t } = useT();
@@ -52,6 +54,7 @@ function App() {
       {route.page === 'watch' && <Watch />}
       {route.page === 'status' && <Status />}
       {route.page === 'stats' && <Stats />}
+      {route.page === 'docs' && <Docs />}
       {route.page === 'notFound' && <NotFound />}
     </Layout>
   );

@@ -1,0 +1,1168 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API Kawal",
+    "version": "test",
+    "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate dan /v1/swap/quote menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "preview",
+      "description": "Pratonton transaksi"
+    },
+    {
+      "name": "tokens",
+      "description": "Semakan token"
+    },
+    {
+      "name": "swap",
+      "description": "Tukaran terkawal"
+    },
+    {
+      "name": "wallet",
+      "description": "Kesihatan dompet"
+    },
+    {
+      "name": "watch",
+      "description": "Amaran pantau"
+    },
+    {
+      "name": "network",
+      "description": "Rangkaian dan penggunaan"
+    },
+    {
+      "name": "meta",
+      "description": "Tentang API ini"
+    }
+  ],
+  "paths": {
+    "/v1/simulate": {
+      "post": {
+        "operationId": "simulateTransaction",
+        "tags": [
+          "preview"
+        ],
+        "summary": "Pratonton transaksi",
+        "description": "Menjalankan transaksi atas salinan peribadi blok QIE terkini dan memulangkan perubahan baki, kelulusan, peristiwa, pokok panggilan dan amaran dalam bahasa biasa. Tiada apa dihantar ke rantaian. Paling banyak 30 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "to": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{40}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "data": {
+                    "type": "string",
+                    "maxLength": 131074,
+                    "pattern": "^0x([0-9a-fA-F]{2})*$"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{1,64}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,78}$"
+                      }
+                    ]
+                  },
+                  "gas": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{1,64}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,78}$"
+                      }
+                    ]
+                  },
+                  "assumeFunded": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "from"
+                ]
+              }
+            }
+          }
+        },
+        "x-rate-limit": {
+          "perMinute": 30
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after. / Terlalu banyak pratonton sedang menunggu; cuba lagi dalam beberapa saat.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Pratonton mengambil masa terlalu lama.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/token/{address}": {
+      "get": {
+        "operationId": "checkToken",
+        "tags": [
+          "tokens"
+        ],
+        "summary": "Semak token",
+        "description": "Membeli, memindah dan menjual jumlah kecil atas fork, lalu melaporkan cukai yang diukur, fakta pemegang dan keputusan, bersama blok ukuran. Paling banyak 1 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "description": "Alamat kontrak token.",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          {
+            "name": "fresh",
+            "in": "query",
+            "required": false,
+            "description": "1 = jalankan semakan baharu, bukan yang dicache (dihadkan).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 1
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Pratonton mengambil masa terlalu lama.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tokens": {
+      "get": {
+        "operationId": "listTokens",
+        "tags": [
+          "tokens"
+        ],
+        "summary": "Senarai token disemak",
+        "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swap/config": {
+      "get": {
+        "operationId": "swapConfig",
+        "tags": [
+          "swap"
+        ],
+        "summary": "Tetapan tukaran terkawal",
+        "description": "Alamat router, had saiz dan token yang ditawarkan. Menjawab 404 selagi tukaran terkawal ditutup.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tukaran terkawal belum dibuka.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/swap/quote": {
+      "post": {
+        "operationId": "quoteGuardedSwap",
+        "tags": [
+          "swap"
+        ],
+        "summary": "Sebut harga tukaran terkawal",
+        "description": "Mempratonton tukaran melalui KawalRouter dan memulangkan pratonton bersama transaksi sedia ditandatangani yang hadnya menguatkuasakan apa yang ditunjukkan pratonton. Paling banyak 10 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "tokenOut": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "amountIn": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,78}$"
+                  }
+                },
+                "required": [
+                  "from",
+                  "tokenOut",
+                  "amountIn"
+                ]
+              }
+            }
+          }
+        },
+        "x-rate-limit": {
+          "perMinute": 10
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tukaran terkawal belum dibuka.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Pratonton mengambil masa terlalu lama.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{owner}": {
+      "get": {
+        "operationId": "listApprovals",
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Senarai kelulusan",
+        "description": "Kelulusan token yang diberi sesebuah dompet, dengan fakta pembelanja dan amaran, serta transaksi batal bagi setiap satu. Paling banyak 20 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Alamat dompet atau nama name.qie.",
+            "schema": {
+              "type": "string",
+              "maxLength": 253,
+              "description": "0x address or name.qie"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/lend/{owner}": {
+      "get": {
+        "operationId": "lendHealth",
+        "tags": [
+          "wallet"
+        ],
+        "summary": "Kesihatan QIELend",
+        "description": "Cagaran, pinjaman dan sejauh mana QIE boleh bergerak sebelum kedudukan QIELend boleh dicairkan. Paling banyak 20 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Alamat dompet atau nama name.qie.",
+            "schema": {
+              "type": "string",
+              "maxLength": 253,
+              "description": "0x address or name.qie"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch": {
+      "post": {
+        "operationId": "createWatch",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Pantau dompet",
+        "description": "Mencipta langganan tanpa akaun. Amaran sampai dalam suapan JSON atau Atom dan, jika diberi, webhook HTTPS yang ditandatangani HMAC. Paling banyak 10 sehari bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "address"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "maxLength": 253,
+                    "description": "0x address or name.qie"
+                  },
+                  "webhook": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2048,
+                    "description": "https only"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-rate-limit": {
+          "perDay": 10
+        },
+        "responses": {
+          "201": {
+            "description": "Dicipta. Token padam dan rahsia webhook hanya ditunjukkan dalam jawapan ini.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch/{id}": {
+      "delete": {
+        "operationId": "deleteWatch",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Henti pantau",
+        "description": "Memadam langganan. Perlu token padamnya sebagai token bearer.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id langganan.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {
+            "deleteToken": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Dipadam."
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch/{id}/feed": {
+      "get": {
+        "operationId": "watchFeed",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Suapan amaran (JSON)",
+        "description": "Amaran terkini bagi langganan; id \"global\" memberi nota seluruh pasaran.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id langganan.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watch/{id}/feed.atom": {
+      "get": {
+        "operationId": "watchFeedAtom",
+        "tags": [
+          "watch"
+        ],
+        "summary": "Suapan amaran (Atom)",
+        "description": "Amaran yang sama sebagai suapan Atom untuk pembaca suapan.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id langganan.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/atom+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "operationId": "networkStatus",
+        "tags": [
+          "network"
+        ],
+        "summary": "Status rangkaian",
+        "description": "Ketinggian dan kependaman setiap titik hujung RPC awam, umur suapan oracle, dan harga QIEDEX bagi QIE berbanding QIE Oracle.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stats": {
+      "get": {
+        "operationId": "usageStats",
+        "tags": [
+          "network"
+        ],
+        "summary": "Kiraan penggunaan",
+        "description": "Kiraan penggunaan sebenar. Trafik ujian dan dompet projek sendiri dikecualikan.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/i18n/{locale}": {
+      "get": {
+        "operationId": "messages",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Teks antara muka",
+        "description": "Semua teks antara muka bagi satu bahasa.",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "path",
+            "required": true,
+            "description": "Kod bahasa.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "openApi",
+        "tags": [
+          "meta"
+        ],
+        "summary": "Dokumen ini",
+        "description": "Huraian OpenAPI 3.1 bagi API ini.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "deleteToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token padam yang dipulangkan sekali semasa langganan dicipta."
+      }
+    }
+  },
+  "x-kawal": {
+    "chainId": 1990,
+    "limits": {
+      "simulateTimeoutSeconds": 20,
+      "simulateMaxDataBytes": 65536,
+      "swapMaxAmountWei": "2000000000000000000000",
+      "swapDefaultSlipBps": 100,
+      "watchFeedItems": 50,
+      "watchRetentionDays": 30,
+      "oracleMaxAgeSeconds": 86400
+    }
+  }
+}

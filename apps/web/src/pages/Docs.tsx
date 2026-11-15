@@ -1,0 +1,164 @@
+// /docs (PRD 4.11): SDK, REST API, contract addresses, limits and limitations. The API list and the limits
+// come from /openapi.json (which the server builds from its own routes and limits.json), the addresses from
+// the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
+import type { ReactNode } from 'react';
+import sdkPackage from '../../../../packages/sdk/package.json';
+import { addresses } from '../../../../packages/sdk/src/registry/generated';
+import example from '../../../../examples/preview-before-sign.ts?raw';
+import { openApi, type ApiOpenApi } from '../lib/api';
+import { explorerAddress } from '../lib/chain';
+import { groupInt } from '../lib/format';
+import { useT } from '../lib/locale';
+import { useFetch } from '../lib/useFetch';
+import { Outbound } from '../components/Link';
+
+const SECTIONS = ['sdk', 'api', 'contracts', 'limits', 'limitations'] as const;
+const LIMITATIONS = ['fork', 'names', 'tokenCheck', 'oracle', 'readOnly', 'beta'] as const;
+const METHODS = ['get', 'post', 'delete'] as const;
+
+function Section({ id, children }: { id: (typeof SECTIONS)[number]; children: ReactNode }) {
+  const { t } = useT();
+  return (
+    <section className="docs-block" id={id} aria-labelledby={`docs-${id}`}>
+      <h2 id={`docs-${id}`}>{t('web.docs.' + id)}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Address({ label, value }: { label: string; value: string | null }) {
+  const { t } = useT();
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd className="mono">
+        {value ? <Outbound href={explorerAddress(value)}>{value}</Outbound> : <span className="muted">{t('web.docs.notDeployed')}</span>}
+      </dd>
+    </div>
+  );
+}
+
+function ApiList({ spec }: { spec: ApiOpenApi }) {
+  const ops = Object.entries(spec.paths).flatMap(([path, item]) =>
+    METHODS.flatMap((m) => (item[m] ? [{ method: m, path, op: item[m] }] : [])),
+  );
+  return (
+    <>
+      {spec.tags.map((tag) => (
+        <div key={tag.name} className="docs-group">
+          <h3>{tag.description}</h3>
+          <ul className="docs-ops" data-testid={`docs-ops-${tag.name}`}>
+            {ops
+              .filter((o) => o.op.tags.includes(tag.name))
+              .map(({ method, path, op }) => (
+                <li key={method + path}>
+                  <p className="docs-route">
+                    <span className="docs-method mono">{method.toUpperCase()}</span>
+                    <code className="docs-path">{path}</code>
+                  </p>
+                  <p className="docs-summary">{op.summary}</p>
+                  <p className="muted small">{op.description}</p>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Limits({ spec }: { spec: ApiOpenApi }) {
+  const { t } = useT();
+  const l = spec['x-kawal'].limits;
+  const qie = groupInt(Number(BigInt(l.swapMaxAmountWei) / 10n ** 18n));
+  return (
+    <ul className="docs-list" data-testid="docs-limits">
+      <li>{t('web.docs.limitTimeout', { seconds: l.simulateTimeoutSeconds })}</li>
+      <li>{t('web.docs.limitData', { kb: Math.floor(l.simulateMaxDataBytes / 1024) })}</li>
+      <li>{t('web.docs.limitSwap', { qie, pct: l.swapDefaultSlipBps / 100 })}</li>
+      <li>{t('web.docs.limitFeed', { n: l.watchFeedItems, days: l.watchRetentionDays })}</li>
+      <li>{t('web.docs.limitOracle', { hours: Math.round(l.oracleMaxAgeSeconds / 3600) })}</li>
+    </ul>
+  );
+}
+
+export function Docs() {
+  const { t, locale } = useT();
+  const spec = useFetch(openApi, locale, 'openapi');
+  const origin = window.location.origin;
+  const tarball = `${origin}/sdk/${sdkPackage.name}-${sdkPackage.version}.tgz`;
+  const fromSpec = (render: (s: ApiOpenApi) => ReactNode) =>
+    spec.kind === 'done' ? render(spec.data) : <p className={spec.kind === 'error' ? 'docs-note' : 'muted'}>{t(spec.kind === 'error' ? 'web.docs.error' : 'web.docs.loading')}</p>;
+
+  return (
+    <div className="page docs">
+      <h1>{t('web.docs.title')}</h1>
+      <p className="lede">{t('web.docs.lede')}</p>
+      <nav className="docs-toc" aria-label={t('web.docs.toc')}>
+        {SECTIONS.map((s) => (
+          <a key={s} href={'#' + s}>
+            {t('web.docs.' + s)}
+          </a>
+        ))}
+      </nav>
+
+      <Section id="sdk">
+        <p>{t('web.docs.sdkLede')}</p>
+        <h3>{t('web.docs.install')}</h3>
+        <pre className="docs-code" data-testid="docs-install" tabIndex={0}>
+          <code>npm install {tarball} viem</code>
+        </pre>
+        <p>{t('web.docs.example')}</p>
+        <pre className="docs-code" tabIndex={0}>
+          <code>{example.trim()}</code>
+        </pre>
+        <p className="muted small">{t('web.docs.exampleNote')}</p>
+      </Section>
+
+      <Section id="api">
+        <p>
+          {t('web.docs.apiLede', { base: origin })}{' '}
+          <a href="/openapi.json" className="mono">
+            /openapi.json
+          </a>
+        </p>
+        {fromSpec((s) => (
+          <ApiList spec={s} />
+        ))}
+      </Section>
+
+      <Section id="contracts">
+        <p>{t('web.docs.contractsLede')}</p>
+        <h3>{t('web.docs.groupKawal')}</h3>
+        <dl className="docs-addr" data-testid="docs-kawal">
+          <Address label={t('web.docs.router')} value={addresses.kawal.router} />
+          <Address label={t('web.docs.attest')} value={addresses.kawal.attest} />
+          <Address label={t('web.docs.lens')} value={addresses.kawal.lens} />
+        </dl>
+        <h3>{t('web.docs.groupQie')}</h3>
+        <dl className="docs-addr">
+          <Address label={t('web.docs.qiedexRouter')} value={addresses.qiedex.router} />
+          <Address label={t('web.docs.qiedexFactory')} value={addresses.qiedex.factory} />
+          <Address label={t('web.docs.comptroller')} value={addresses.lend.comptroller} />
+          <Address label={t('web.docs.names')} value={addresses.names.registry} />
+        </dl>
+        <h3>{t('web.docs.groupTokens')}</h3>
+        <dl className="docs-addr">
+          {Object.values(addresses.tokens).map((tok) => (
+            <Address key={tok.address} label={tok.symbol} value={tok.address} />
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="limits">{fromSpec((s) => <Limits spec={s} />)}</Section>
+
+      <Section id="limitations">
+        <ul className="docs-list">
+          {LIMITATIONS.map((k) => (
+            <li key={k}>{t('web.docs.limitation.' + k)}</li>
+          ))}
+        </ul>
+      </Section>
+    </div>
+  );
+}

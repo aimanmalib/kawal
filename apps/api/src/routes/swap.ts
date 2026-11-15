@@ -14,12 +14,10 @@ export function swapRouter(config: Config): string | null {
   return config.limits.swap.enabled ? (config.mainnet.kawal.router) : null;
 }
 
-export function registerSwap(app: FastifyInstance, quotes: QuoteService | undefined, config: Config): void {
-  const l = config.limits.swap;
-  const router = swapRouter(config);
-  const limiter = new RateLimiter(l.quotePerMinutePerIp, config.limits.rateLimit.windowMs, config.limits.rateLimit.maxTrackedIps);
-  const max = BigInt(l.maxAmountWei);
-  const body = z.object({
+/** Body of POST /v1/swap/quote; also the source of its OpenAPI schema. */
+export function swapQuoteBody(config: Config) {
+  const max = BigInt(config.limits.swap.maxAmountWei);
+  return z.object({
     from: address,
     tokenOut: address,
     amountIn: z
@@ -27,8 +25,15 @@ export function registerSwap(app: FastifyInstance, quotes: QuoteService | undefi
       .regex(/^[0-9]{1,78}$/, 'must be a decimal integer string (wei)')
       .transform((v) => BigInt(v))
       .refine((v) => v > 0n, 'must be more than zero')
-      .refine((v) => v <= max, `must be at most ${l.maxAmountWei} wei`),
+      .refine((v) => v <= max, `must be at most ${config.limits.swap.maxAmountWei} wei`),
   });
+}
+
+export function registerSwap(app: FastifyInstance, quotes: QuoteService | undefined, config: Config): void {
+  const l = config.limits.swap;
+  const router = swapRouter(config);
+  const limiter = new RateLimiter(l.quotePerMinutePerIp, config.limits.rateLimit.windowMs, config.limits.rateLimit.maxTrackedIps);
+  const body = swapQuoteBody(config);
   const tokens = l.tokens.flatMap((k) => {
     const t = config.mainnet.tokens[k];
     return t ? [{ address: t.address, symbol: t.symbol, decimals: t.decimals }] : [];

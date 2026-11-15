@@ -136,7 +136,8 @@
       "watch": "Watch",
       "lend": "Lending",
       "status": "Network status",
-      "stats": "Usage"
+      "stats": "Usage",
+      "docs": "Developers"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -456,6 +457,49 @@
       "daily": "Requests per day (last {days} days, UTC)",
       "excludedTitle": "What is left out",
       "excluded": "Not counted: requests from private and loopback addresses (the server itself, its containers and test runs) and requests marked internal. Failed requests are not counted. Swaps from these project wallets are counted apart:"
+    },
+    "docs": {
+      "title": "Developer docs",
+      "lede": "Everything Kawal does on this site is also an API and a small TypeScript package. Nothing needs an account or a key.",
+      "toc": "On this page",
+      "sdk": "SDK",
+      "sdkLede": "kawal-sdk is served from this site, not from npm. It works in Node 18+ and in the browser, with viem as a peer dependency.",
+      "install": "Install",
+      "example": "Preview every transaction your dApp asks a wallet to sign:",
+      "exampleNote": "If Kawal does not answer within 8 seconds the request goes on to the wallet. Pass failClosed: true to stop it instead.",
+      "api": "REST API",
+      "apiLede": "Base URL {base}. Full description:",
+      "rate": "Limit",
+      "contracts": "Contract addresses",
+      "contractsLede": "The same addresses ship in kawal-sdk/registry, typed, with ABIs for Kawal's contracts.",
+      "notDeployed": "not deployed yet",
+      "groupKawal": "Kawal",
+      "groupQie": "QIE contracts Kawal reads",
+      "groupTokens": "Tokens",
+      "router": "KawalRouter (guarded swaps)",
+      "attest": "KawalAttest (token verdicts)",
+      "lens": "KawalLens (batched reads)",
+      "qiedexRouter": "QIEDEX router",
+      "qiedexFactory": "QIEDEX factory",
+      "comptroller": "QIELend comptroller",
+      "names": ".qie name registry",
+      "limits": "Limits",
+      "limitTimeout": "A preview stops after {seconds} s.",
+      "limitData": "Calldata up to {kb} KB.",
+      "limitSwap": "Guarded swaps up to {qie} QIE each, default slippage {pct}%.",
+      "limitFeed": "A watch feed keeps the latest {n} alerts for {days} days.",
+      "limitOracle": "Guarded swaps refuse oracle prices older than {hours} h.",
+      "limitations": "Limitations",
+      "loading": "Reading the API description…",
+      "error": "The API description could not be read. Try again later.",
+      "limitation": {
+        "fork": "A preview runs on a private copy of the latest block. Anything that changes on chain before your transaction is included can change the result.",
+        "names": "Calls are named from source verified on the QIE explorer, Kawal's built-in ABIs and its own selector table. An unverified contract shows raw function selectors.",
+        "tokenCheck": "A token check is one buy, transfer and sell at one block. A contract can behave differently later.",
+        "oracle": "QIE Oracle feeds can be hours old; the network status page shows each feed's age.",
+        "readOnly": "Kawal only reads. It never holds funds or keys; a guarded swap is signed in your own wallet.",
+        "beta": "Guarded swaps are beta. Nothing here is financial advice."
+      }
     }
   },
   "watch": {
@@ -486,6 +530,106 @@
       "daily": "This network made {limit} subscriptions in the last 24 hours. Try again tomorrow.",
       "full": "Kawal is not taking new subscriptions right now.",
       "token": "Unknown subscription or wrong delete token."
+    }
+  },
+  "api": {
+    "openapi": {
+      "title": "Kawal API",
+      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate and /v1/swap/quote answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+      "limitPerMinute": "At most {n} requests a minute per client IP.",
+      "limitPerDay": "At most {n} a day per client IP.",
+      "deleteToken": "The delete token returned once when the subscription was created.",
+      "tags": {
+        "preview": "Transaction preview",
+        "tokens": "Token checks",
+        "swap": "Guarded swap",
+        "wallet": "Wallet health",
+        "watch": "Watch alerts",
+        "network": "Network and usage",
+        "meta": "About this API"
+      },
+      "params": {
+        "lang": "Language of the text in the answer.",
+        "address": "Token contract address.",
+        "owner": "Wallet address or a name.qie name.",
+        "id": "Subscription id.",
+        "locale": "Locale code.",
+        "fresh": "1 = run a new check instead of the cached one (rate limited)."
+      },
+      "responses": {
+        "ok": "Success.",
+        "created": "Created. The delete token and webhook secret are shown only in this answer.",
+        "deleted": "Deleted.",
+        "bad": "The request is not valid.",
+        "notFound": "Not found.",
+        "closed": "Guarded swaps are not open.",
+        "limited": "Too many requests from this IP; see retry-after.",
+        "busy": "Too many previews are waiting; try again in a few seconds.",
+        "timeout": "The preview took too long.",
+        "unavailable": "QIE RPC or the explorer did not answer."
+      },
+      "ops": {
+        "simulateTransaction": {
+          "summary": "Preview a transaction",
+          "description": "Runs the transaction on a private copy of the latest QIE block and returns balance changes, approvals, events, the call tree and warnings in plain language. Nothing is sent to the chain."
+        },
+        "checkToken": {
+          "summary": "Check a token",
+          "description": "Buys, transfers and sells a small amount on a fork and reports measured taxes, holder facts and a verdict, with the block it was measured at."
+        },
+        "listTokens": {
+          "summary": "List checked tokens",
+          "description": "The token board: every token with a QIEDEX pair and its latest verdict."
+        },
+        "swapConfig": {
+          "summary": "Guarded swap settings",
+          "description": "Router address, size cap and tokens on offer. Answers 404 while guarded swaps are closed."
+        },
+        "quoteGuardedSwap": {
+          "summary": "Quote a guarded swap",
+          "description": "Previews a swap through KawalRouter and returns the preview with a transaction ready to sign whose limits enforce what the preview showed."
+        },
+        "listApprovals": {
+          "summary": "List approvals",
+          "description": "Token approvals a wallet has given, with spender facts and warnings, and a revoke transaction for each."
+        },
+        "lendHealth": {
+          "summary": "QIELend health",
+          "description": "Collateral, borrowing and how far QIE can move before a QIELend position can be liquidated."
+        },
+        "createWatch": {
+          "summary": "Watch a wallet",
+          "description": "Creates a subscription without an account. Alerts arrive in a JSON or Atom feed and, if given, an HTTPS webhook signed with HMAC."
+        },
+        "deleteWatch": {
+          "summary": "Stop watching",
+          "description": "Deletes a subscription. Needs its delete token as a bearer token."
+        },
+        "watchFeed": {
+          "summary": "Alert feed (JSON)",
+          "description": "Latest alerts for a subscription; id \"global\" gives market-wide notes."
+        },
+        "watchFeedAtom": {
+          "summary": "Alert feed (Atom)",
+          "description": "The same alerts as an Atom feed for feed readers."
+        },
+        "networkStatus": {
+          "summary": "Network status",
+          "description": "Each public RPC endpoint's height and latency, oracle feed ages, and the QIEDEX price of QIE against the QIE Oracle."
+        },
+        "usageStats": {
+          "summary": "Usage counts",
+          "description": "Real usage counts. The project's own test traffic and wallets are left out."
+        },
+        "messages": {
+          "summary": "Interface text",
+          "description": "All interface text for one language."
+        },
+        "openApi": {
+          "summary": "This document",
+          "description": "OpenAPI 3.1 description of the API."
+        }
+      }
     }
   }
 }

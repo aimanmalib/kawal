@@ -271,4 +271,33 @@ export interface ApiStats {
   excludes: { internalRanges: string[]; internalHeader: string; internalWallets: string[] };
 }
 
+export interface ApiOperation {
+  operationId: string;
+  tags: string[];
+  summary: string;
+  description: string;
+  'x-rate-limit'?: { perMinute: number } | { perDay: number };
+}
+
+export interface ApiOpenApi {
+  openapi: string;
+  info: { title: string; version: string };
+  tags: { name: string; description: string }[];
+  paths: Record<string, Partial<Record<'get' | 'post' | 'delete', ApiOperation>>>;
+  'x-kawal': {
+    chainId: number;
+    limits: {
+      simulateTimeoutSeconds: number;
+      simulateMaxDataBytes: number;
+      swapMaxAmountWei: string;
+      swapDefaultSlipBps: number;
+      watchFeedItems: number;
+      watchRetentionDays: number;
+      oracleMaxAgeSeconds: number;
+    };
+  };
+}
+
+export const openApi = (lang: string) => request<ApiOpenApi>('/openapi.json', lang);
+
 export const usageStats = (lang: string) => request<ApiStats>('/v1/stats', lang);
