@@ -17,7 +17,9 @@
     "invalidRequest": "The transaction is not valid: {detail}",
     "upstreamUnavailable": "QIE mainnet RPC is not answering. Try again shortly.",
     "freshLimited": "A fresh token check from your network is allowed once a minute. Try again in {seconds} seconds.",
-    "invalidAddress": "That is not a token address (0x followed by 40 hex characters)."
+    "invalidAddress": "That is not a token address (0x followed by 40 hex characters).",
+    "swapUnavailable": "Guarded swaps are not open yet: the Kawal router is not on QIE mainnet.",
+    "swapNoRoute": "QIEDEX has no pool from QIE to this token."
   },
   "rules": {
     "R01": {
@@ -121,7 +123,8 @@
       "language": "Language",
       "preview": "Preview",
       "tokens": "Tokens",
-      "skip": "Skip to content"
+      "skip": "Skip to content",
+      "swap": "Swap"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -245,6 +248,49 @@
       "title": "Kawal · see what a QIE transaction will do",
       "description": "Paste a transaction or a token address. Kawal runs it on a copy of QIE mainnet and shows what would change before you sign.",
       "tokenTitle": "Kawal · token check {address}"
+    },
+    "swap": {
+      "title": "Guarded swap",
+      "beta": "beta",
+      "lede": "Buy a token with QIE through KawalRouter on QIEDEX. Kawal measures the trade on a fork first, then the router enforces those limits on chain: if the token takes more tax, cannot be sold back or arrives short, the whole swap is refused and your QIE stays with you.",
+      "unavailable": "Guarded swaps open once the Kawal router is live on QIE mainnet. Previews and token checks work now.",
+      "token": "Token to buy",
+      "tokenCustom": "Other token address",
+      "tokenHint": "Pick a listed token or paste any token address.",
+      "amount": "Amount of QIE",
+      "amountHint": "Up to {max} QIE per swap while the router is in beta.",
+      "errAmount": "Enter an amount of QIE above zero, at most {max}.",
+      "errToken": "Enter a token address (0x followed by 40 hex characters).",
+      "connectFirst": "Connect a wallet first: the quote is measured for your own address.",
+      "quote": "Get guarded quote",
+      "quoting": "Measuring on a fork…",
+      "quotingLong": "Kawal runs the swap on a fork of QIE mainnet twice: once to measure, once to preview the exact call. This takes a few seconds.",
+      "expect": "You should receive about",
+      "limits": "Limits the router will enforce",
+      "minOut": "Minimum delivered",
+      "maxTax": "Highest transfer tax",
+      "oracle": "Largest shortfall against the oracle price",
+      "oracleOff": "Off: no oracle price for this token",
+      "probe": "Trial sell of {pct}% of the tokens",
+      "probeOff": "No trial sell (the token has an oracle or stable price)",
+      "deadline": "Valid until",
+      "refused": "KawalRouter will refuse this swap: {reason}. If you sign it anyway, the transaction fails on chain and only gas is spent.",
+      "ack": "The QIEDEX price is now {pct}% below the oracle price. Swap anyway?",
+      "sign": "Sign with wallet",
+      "signAnyway": "Sign anyway",
+      "signing": "Waiting for your wallet…",
+      "stale": "Refresh the quote: it is {blocks} blocks old.",
+      "refresh": "Refresh quote",
+      "sent": "Sent. Waiting for the block…",
+      "tx": "Transaction",
+      "outcome": "Preview against actual",
+      "predicted": "Previewed",
+      "actual": "Delivered on chain",
+      "difference": "Difference",
+      "failed": "The router refused the swap on chain. Your QIE stayed in your wallet; only gas was spent.",
+      "rejected": "The wallet did not send the transaction.",
+      "wrongChain": "Switch the wallet to QIE Mainnet first.",
+      "preview": "Full preview of the call you will sign"
     }
   }
 }

@@ -53,6 +53,28 @@
     "boardRefreshHours": 6,
     "boardReadConcurrency": 3
   },
+  "swap": {
+    "enabled": true,
+    "slipBps": 100,
+    "probeBps": 100,
+    "taxMarginBps": 100,
+    "maxTaxBps": 2500,
+    "oracleQuietBps": 200,
+    "oracleQuietMaxBps": 300,
+    "oracleMarginBps": 100,
+    "maxOracleAgeSeconds": 86400,
+    "deadlineSeconds": 1200,
+    "maxAmountWei": "2000000000000000000000",
+    "quotePerMinutePerIp": 10,
+    "gasLimit": 800000,
+    "tokens": [
+      "qusdc",
+      "wusdcEth",
+      "wusdtEth",
+      "weth",
+      "wbnb"
+    ]
+  },
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,

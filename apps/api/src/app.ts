@@ -5,10 +5,12 @@ import { createI18n, type I18n, type Translate } from './i18n.js';
 import type { PreviewService } from './engine/service.js';
 import { registerSimulate } from './routes/simulate.js';
 import { registerToken } from './routes/token.js';
+import { registerSwap } from './routes/swap.js';
+import type { QuoteService } from './swap/quote.js';
 import { clientIpResolver } from './http/client-ip.js';
 import { registerWeb, type WebOptions } from './http/web.js';
 import type { TokenService } from './token/service.js';
-import { JobTimeoutError, PoolBusyError, PoolUnavailableError, type AnvilPool } from './engine/pool.js';
+import { JobTimeoutError, PoolBusyError, PoolUnavailableError, UpstreamUnavailableError, type AnvilPool } from './engine/pool.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -24,6 +26,8 @@ export interface AppDeps {
   pool?: Pick<AnvilPool, 'stats'>;
   service?: PreviewService;
   tokens?: TokenService;
+  /** Guarded swap quotes; /v1/swap/* answers 404 without it or without a router address in config. */
+  quotes?: QuoteService;
   version?: string;
   logger?: boolean;
   /** Fastify trustProxy: address or CIDR list of the reverse proxy, so rate limits see the client IP. */
@@ -32,7 +36,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, quotes, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -54,6 +58,9 @@ export function buildApp({ config, pool, service, tokens, version = 'dev', logge
     if (err instanceof JobTimeoutError) {
       const seconds = Math.round(config.limits.simulate.timeoutMs / 1000);
       return reply.code(504).send({ error: 'timeout', message: req.t('errors.timeout', { seconds }) });
+    }
+    if (err instanceof UpstreamUnavailableError) {
+      return reply.code(503).header('retry-after', '5').send({ error: 'upstream_unavailable', message: req.t('errors.upstreamUnavailable') });
     }
     if (err instanceof PoolUnavailableError) {
       return reply.code(503).send({ error: 'pool_unavailable', message: req.t('errors.poolUnavailable') });
@@ -82,6 +89,7 @@ export function buildApp({ config, pool, service, tokens, version = 'dev', logge
 
   if (service) registerSimulate(app, service, config.limits);
   if (tokens) registerToken(app, tokens, config.limits);
+  registerSwap(app, quotes, config);
   if (web) registerWeb(app, { ...web, ...config.limits.web });
 
   return app;

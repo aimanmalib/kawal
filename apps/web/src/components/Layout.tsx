@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { locales } from '../lib/i18n';
 import { useT } from '../lib/locale';
 import { shortAddress } from '../lib/format';
+import { useSwapConfig } from '../lib/useSwapConfig';
 import { useWallet } from '../lib/useWallet';
 import { Icon } from './Icon';
 import { Link } from './Link';
@@ -50,6 +51,7 @@ function WalletButton() {
 export function Layout({ route, children }: { route: Route; children: ReactNode }) {
   const { t, locale, setLocale } = useT();
   const here = (p: string) => (route.page === p ? 'page' : undefined);
+  const swap = useSwapConfig(locale);
   return (
     <div className="frame">
       <a className="skip" href="#main">
@@ -68,6 +70,11 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             <Link href="/tokens" aria-current={here('tokens') ?? here('token')}>
               {t('web.nav.tokens')}
             </Link>
+            {swap.kind === 'open' && (
+              <Link href="/swap" aria-current={here('swap')}>
+                {t('web.nav.swap')}
+              </Link>
+            )}
           </nav>
           <div className="hdr-tools">
             <div className="lang" role="group" aria-label={t('web.nav.language')}>

@@ -23,7 +23,35 @@ export interface Seen {
   simulate: unknown[];
 }
 
-export async function mockApi(page: Page): Promise<Seen> {
+export const SWAP_ROUTER = '0x00000000000000000000000000000000000a11ce';
+export const TRAP = '0x00000000000000000000000000000000000d0d0e';
+
+/** A guarded quote shaped like POST /v1/swap/quote: QUSDC with the oracle acknowledgement, TRAP refused. */
+function swapQuote(lang: string, body: { from: string; tokenOut: string; amountIn: string }) {
+  const trap = body.tokenOut.toLowerCase() === TRAP;
+  const p = fixture('simulate');
+  p.warnings = [];
+  return {
+    block: 100,
+    router: SWAP_ROUTER,
+    path: [mainnet.tokens.wqie.address, body.tokenOut],
+    amountIn: body.amountIn,
+    priced: !trap,
+    poolQuote: '146900',
+    measured: trap ? null : { delivered: '146536', buyTaxBps: 0, sellTaxBps: 0, oracleDevBps: 493 },
+    refusal: trap ? { error: 'SellProbeFailed', args: [] } : null,
+    guard: trap
+      ? { minOut: '145431', maxTaxBps: 100, maxOracleDevBps: 10000, probeBps: 100, maxOracleAge: 86400 }
+      : { minOut: '145070', maxTaxBps: 100, maxOracleDevBps: 593, probeBps: 0, maxOracleAge: 86400 },
+    ack: trap ? null : 'oracle-deviation',
+    deadline: Math.floor(Date.now() / 1000) + 1200,
+    staleAfterBlocks: 5,
+    tx: { chainId: 1990, from: body.from, to: SWAP_ROUTER, data: '0x12345678', value: '0xde0b6b3a7640000', gas: '0xc3500' },
+    preview: { ...p, warnings: [], lang },
+  };
+}
+
+export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promise<Seen> {
   const seen: Seen = { simulate: [] };
   await page.route('**/v1/**', async (route) => {
     const url = new URL(route.request().url());
@@ -40,6 +68,11 @@ export async function mockApi(page: Page): Promise<Seen> {
       }));
       return json(p);
     }
+    if (url.pathname === '/v1/swap/config' && opts.swap) {
+      const tokens = ['qusdc', 'weth'].map((k) => mainnet.tokens[k]);
+      return json({ router: SWAP_ROUTER, chainId: 1990, maxAmountWei: '2000000000000000000000', staleAfterBlocks: 5, tokens });
+    }
+    if (url.pathname === '/v1/swap/quote' && opts.swap) return json(swapQuote(lang, route.request().postDataJSON()));
     if (url.pathname.startsWith('/v1/token/')) {
       const r = fixture('token');
       return json({
@@ -73,6 +106,15 @@ export const fakeWalletScript = `(() => {
         chainId = params[0].chainId; return null;
       }
       if (method === 'wallet_addEthereumChain') { known = true; chainId = params[0].chainId; return null; }
+      // /swap: block height, sending and the receipt (status and delivered set by the test through window).
+      if (method === 'eth_blockNumber') return window.__block || '0x64';
+      if (method === 'eth_sendTransaction') { window.__sent = params[0]; return '0x' + 'ab'.repeat(32); }
+      if (method === 'eth_getTransactionReceipt') {
+        const ok = window.__receiptStatus !== '0x0';
+        const word = (n) => BigInt(n).toString(16).padStart(64, '0');
+        const logs = ok ? [{ address: '0x00000000000000000000000000000000000a11ce', topics: ['0x1', '0x2', '0x3', '0x4'], data: '0x' + word(1) + word(10n ** 18n) + word(146600) + word(0).repeat(4) }] : [];
+        return { status: ok ? '0x1' : '0x0', logs };
+      }
       throw new Error('unsupported ' + method);
     },
   };

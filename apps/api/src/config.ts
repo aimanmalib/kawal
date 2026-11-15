@@ -7,6 +7,8 @@ import { z } from 'zod';
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/, 'expected a 20-byte hex address');
 const nullableAddress = address.nullable();
 const httpsUrl = z.url({ protocol: /^https$/ });
+// An RPC is HTTPS, or a loopback anvil (scripts/swap-fork-e2e.sh points the API at a local fork that has the router).
+const rpcUrl = z.union([httpsUrl, z.url({ protocol: /^http$/, hostname: /^127\.0\.0\.1$/ })]);
 
 const token = z.object({ address, symbol: z.string().min(1), decimals: z.number().int().min(0).max(36) });
 
@@ -16,7 +18,7 @@ export const mainnetSchema = z.object({
   nativeCurrency: z.object({ name: z.string(), symbol: z.string(), decimals: z.literal(18) }),
   hardfork: z.literal('shanghai'),
   blockTimeSeconds: z.number().positive(),
-  rpc: z.array(httpsUrl).min(1),
+  rpc: z.array(rpcUrl).min(1),
   getLogsMaxBlocks: z.number().int().positive(),
   explorer: z.object({ url: httpsUrl, api: httpsUrl, apiV2: httpsUrl, logsMaxResults: z.number().int().positive() }),
   tokens: z.record(z.string(), token),
@@ -89,6 +91,23 @@ export const limitsSchema = z.object({
     verdict: z.object({ severeTaxBps: positiveInt.max(10000), cautionTaxBps: positiveInt.max(10000), topHolderBps: positiveInt.max(10000) }),
     boardRefreshHours: positiveInt,
     boardReadConcurrency: positiveInt.max(16),
+  }),
+  // PRD 4.10 defaults for POST /v1/swap/quote; `enabled: false` closes /swap without a code change (PRD 7 R1).
+  swap: z.object({
+    enabled: z.boolean(),
+    slipBps: z.number().int().min(0).max(5000),
+    probeBps: z.number().int().min(0).max(500),
+    taxMarginBps: z.number().int().min(0).max(10000),
+    maxTaxBps: z.number().int().min(0).max(10000),
+    oracleQuietBps: z.number().int().min(0).max(10000),
+    oracleQuietMaxBps: z.number().int().min(0).max(10000),
+    oracleMarginBps: z.number().int().min(0).max(10000),
+    maxOracleAgeSeconds: positiveInt,
+    deadlineSeconds: positiveInt,
+    maxAmountWei: z.string().regex(/^[1-9][0-9]*$/),
+    quotePerMinutePerIp: positiveInt,
+    gasLimit: positiveInt,
+    tokens: z.array(z.string().regex(/^[a-zA-Z]\w*$/)),
   }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,

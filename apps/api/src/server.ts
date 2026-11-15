@@ -7,6 +7,9 @@ import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
 import { PreviewService } from './engine/service.js';
 import { TokenService } from './token/service.js';
+import { QuoteService } from './swap/quote.js';
+import { swapRouter } from './routes/swap.js';
+import type { EngineOptions } from './engine/simulate.js';
 
 const config = loadConfig();
 const { pool: p, simulate, explorer: ex } = config.limits;
@@ -38,16 +41,36 @@ const tokens = new TokenService({
   pool,
   upstreamUrl: config.mainnet.rpc[0]!,
   check: {
-    mainnet: config.mainnet,
-    rules: config.rules,
+  mainnet: config.mainnet,
+  rules: config.rules,
     tokenCheck: config.limits.tokenCheck,
-    rpc: httpRpc,
-    rpcTimeoutMs: p.rpcTimeoutMs,
-    receiptWaitMs: simulate.receiptWaitMs,
-    receiptPollMs: simulate.receiptPollMs,
+  rpc: httpRpc,
+  rpcTimeoutMs: p.rpcTimeoutMs,
+  receiptWaitMs: simulate.receiptWaitMs,
+  receiptPollMs: simulate.receiptPollMs,
     source: contracts,
   },
 });
+
+const engine: EngineOptions = {
+  mainnet: config.mainnet,
+  rpc: httpRpc,
+  rpcTimeoutMs: p.rpcTimeoutMs,
+  fallbackGas: BigInt(simulate.fallbackGas),
+  assumeFundedWei: BigInt(simulate.assumeFundedWei),
+  maxExplorerLookups: ex.maxLookupsPerPreview,
+  maxNativeRows: simulate.maxNativeRows,
+  receiptPollMs: simulate.receiptPollMs,
+  receiptWaitMs: simulate.receiptWaitMs,
+  contracts,
+  rules: config.rules,
+  sellChecks: (t: string[]) => tokens.sellChecks(t),
+};
+
+const router = swapRouter(config);
+const quotes = router
+  ? new QuoteService({ pool, engine, mainnet: config.mainnet, router, limits: config.limits.swap, measureFundingWei: BigInt(simulate.assumeFundedWei) })
+  : undefined;
 
 const service = new PreviewService({
   pool,
@@ -56,20 +79,7 @@ const service = new PreviewService({
   rpcTimeoutMs: p.rpcTimeoutMs,
   cacheMs: simulate.cacheWindowBlocks * config.mainnet.blockTimeSeconds * 1000,
   maxCacheEntries: simulate.maxCacheEntries,
-  engine: {
-    mainnet: config.mainnet,
-    rpc: httpRpc,
-    rpcTimeoutMs: p.rpcTimeoutMs,
-    fallbackGas: BigInt(simulate.fallbackGas),
-    assumeFundedWei: BigInt(simulate.assumeFundedWei),
-    maxExplorerLookups: ex.maxLookupsPerPreview,
-    maxNativeRows: simulate.maxNativeRows,
-    receiptPollMs: simulate.receiptPollMs,
-    receiptWaitMs: simulate.receiptWaitMs,
-    contracts,
-    rules: config.rules,
-    sellChecks: (t) => tokens.sellChecks(t),
-  },
+  engine,
 });
 
 const trustProxy = process.env.KAWAL_TRUST_PROXY;
@@ -77,6 +87,7 @@ const app = buildApp({
   config,
   pool,
   service,
+  quotes,
   tokens,
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,

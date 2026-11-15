@@ -13,6 +13,7 @@ import { WalletProvider } from './lib/useWallet';
 import { Home } from './pages/Home';
 import { Token } from './pages/Token';
 import { Tokens } from './pages/Tokens';
+import { Swap } from './pages/Swap';
 import { Tx } from './pages/Tx';
 
 function NotFound() {
@@ -36,6 +37,7 @@ function App() {
       {route.page === 'tx' && <Tx key={search.toString()} search={search} />}
       {route.page === 'token' && <Token key={route.address} address={route.address} />}
       {route.page === 'tokens' && <Tokens />}
+      {route.page === 'swap' && <Swap />}
       {route.page === 'notFound' && <NotFound />}
     </Layout>
   );

@@ -1,0 +1,124 @@
+// Guarded swap (PRD 4.11, beta): buy a token with QIE through KawalRouter. Hidden until the router is on
+// mainnet; the quote is always measured for the connected wallet's own address.
+import { useRef, useState, type FormEvent } from 'react';
+import { Icon } from '../components/Icon';
+import { SwapQuote, type TokenMeta } from '../components/SwapQuote';
+import { ApiError, swapQuote, type ApiQuote, type ApiSwapConfig } from '../lib/api';
+import { isAddress } from '../lib/classify';
+import { formatUnits } from '../lib/format';
+import { useT } from '../lib/locale';
+import { parseQie } from '../lib/swap';
+import { useSwapConfig } from '../lib/useSwapConfig';
+import { useWallet } from '../lib/useWallet';
+
+const OTHER = 'other';
+
+function tokenMeta(cfg: ApiSwapConfig, q: ApiQuote, address: string): TokenMeta | null {
+  const a = address.toLowerCase();
+  const listed = cfg.tokens.find((x) => x.address.toLowerCase() === a);
+  if (listed) return listed;
+  const seen = q.preview.tokens.find((x) => x.token.toLowerCase() === a);
+  return seen && seen.symbol && seen.decimals !== null ? { symbol: seen.symbol, decimals: seen.decimals } : null;
+}
+
+function SwapForm({ cfg }: { cfg: ApiSwapConfig }) {
+  const { t, locale } = useT();
+  const wallet = useWallet();
+  const [choice, setChoice] = useState(cfg.tokens[0]?.address ?? OTHER);
+  const [custom, setCustom] = useState('');
+  const [amount, setAmount] = useState('');
+  const [errors, setErrors] = useState<{ token?: string; amount?: string }>({});
+  const [state, setState] = useState<{ kind: 'idle' } | { kind: 'loading' } | { kind: 'done'; q: ApiQuote; n: number } | { kind: 'error'; msg: string }>({ kind: 'idle' });
+  const resultRef = useRef<HTMLDivElement>(null);
+  const max = formatUnits(cfg.maxAmountWei, 18, 0);
+  const token = choice === OTHER ? custom.trim() : choice;
+
+  const run = async (e?: FormEvent) => {
+    e?.preventDefault();
+    const wei = parseQie(amount);
+    const errs: typeof errors = {};
+    if (!isAddress(token)) errs.token = 'web.swap.errToken';
+    if (wei === null || wei > BigInt(cfg.maxAmountWei)) errs.amount = 'web.swap.errAmount';
+    setErrors(errs);
+    if (errs.token) return document.getElementById(choice === OTHER ? 'swap-custom' : 'swap-token')?.focus();
+    if (errs.amount || wei === null || !wallet.account) return document.getElementById('swap-amount')?.focus();
+    setState({ kind: 'loading' });
+    try {
+      const q = await swapQuote({ from: wallet.account, tokenOut: token, amountIn: wei.toString() }, locale);
+      setState((s) => ({ kind: 'done', q, n: s.kind === 'done' ? s.n + 1 : 0 }));
+      requestAnimationFrame(() => resultRef.current?.focus());
+    } catch (err) {
+      setState({ kind: 'error', msg: err instanceof ApiError && err.message ? err.message : t('web.common.offline') });
+    }
+  };
+
+  return (
+    <>
+      <form className="txform" onSubmit={run} noValidate>
+        <div className="field">
+          <label htmlFor="swap-token">{t('web.swap.token')}</label>
+          <select id="swap-token" className="input" value={choice} onChange={(e) => setChoice(e.target.value)} aria-describedby="swap-token-hint">
+            {cfg.tokens.map((x) => (
+              <option key={x.address} value={x.address}>
+                {x.symbol}
+              </option>
+            ))}
+            <option value={OTHER}>{t('web.swap.tokenCustom')}</option>
+          </select>
+          <p id="swap-token-hint" className="field-hint">{t('web.swap.tokenHint')}</p>
+        </div>
+        {choice === OTHER && (
+          <div className="field">
+            <label htmlFor="swap-custom">{t('web.swap.tokenCustom')}</label>
+            <input id="swap-custom" className="input mono" value={custom} onChange={(e) => setCustom(e.target.value)} spellCheck={false} autoComplete="off" autoCapitalize="off" aria-invalid={errors.token ? true : undefined} aria-describedby={errors.token ? 'swap-token-err' : undefined} />
+            {errors.token && <p id="swap-token-err" className="field-err">{t(errors.token)}</p>}
+          </div>
+        )}
+        <div className="field">
+          <label htmlFor="swap-amount">{t('web.swap.amount')}</label>
+          <input id="swap-amount" className="input mono" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} autoComplete="off" aria-invalid={errors.amount ? true : undefined} aria-describedby={errors.amount ? 'swap-amount-err' : 'swap-amount-hint'} />
+          {errors.amount ? (
+            <p id="swap-amount-err" className="field-err">{t(errors.amount, { max })}</p>
+          ) : (
+            <p id="swap-amount-hint" className="field-hint">{t('web.swap.amountHint', { max })}</p>
+          )}
+        </div>
+        {wallet.account ? (
+          <button type="submit" className="btn btn-accent btn-wide" disabled={state.kind === 'loading'} data-testid="swap-quote-btn">
+            {state.kind === 'loading' ? t('web.swap.quoting') : t('web.swap.quote')}
+          </button>
+        ) : (
+          <>
+            <p className="note">{t('web.swap.connectFirst')}</p>
+            <button type="button" className="btn btn-quiet btn-wide" onClick={() => void wallet.start()}>
+              <Icon name="wallet" size={16} />
+              {t('web.wallet.connect')}
+            </button>
+          </>
+        )}
+      </form>
+      <div ref={resultRef} tabIndex={-1} className="result-slot">
+        {state.kind === 'loading' && <p className="note" role="status">{t('web.swap.quotingLong')}</p>}
+        {state.kind === 'error' && <p className="alert tone-danger" role="alert">{state.msg}</p>}
+        {state.kind === 'done' && <SwapQuote key={state.n} q={state.q} token={tokenMeta(cfg, state.q, token)} onRefresh={() => void run()} />}
+      </div>
+    </>
+  );
+}
+
+export function Swap() {
+  const { t, locale } = useT();
+  const swap = useSwapConfig(locale);
+  return (
+    <div className="page">
+      <h1>
+        {t('web.swap.title')} <span className="tag">{t('web.swap.beta')}</span>
+      </h1>
+      <p className="lede">{t('web.swap.lede')}</p>
+      {swap.kind === 'loading' && <p className="note" role="status">…</p>}
+      {swap.kind === 'closed' && <p className="note" data-testid="swap-closed">{t('web.swap.unavailable')}</p>}
+      {swap.kind === 'error' && <p className="alert tone-danger" role="alert">{t('web.common.offline')}</p>}
+      {swap.kind === 'open' && <SwapForm cfg={swap.config} />}
+    </div>
+  );
+}

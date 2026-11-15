@@ -9,6 +9,7 @@ export const chain = {
   native: mainnet.nativeCurrency,
   tld: mainnet.names.tld,
   tokens: mainnet.tokens,
+  blockTimeSeconds: mainnet.blockTimeSeconds,
 };
 
 export const explorerAddress = (a: string) => chain.explorer + '/address/' + a;

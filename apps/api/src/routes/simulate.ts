@@ -1,6 +1,8 @@
 // POST /v1/simulate — body {from, to, data, value} (hex; value may also be a decimal string). Answers the
 // preview (PRD 4.4) with `block` always present. Limited to `rateLimit.simulatePerMinutePerIp` per IP.
 import type { FastifyInstance } from 'fastify';
+import type { Translate } from '../i18n.js';
+import type { Preview } from '../engine/preview.js';
 import { z } from 'zod';
 import type { Limits } from '../config.js';
 import type { PreviewService } from '../engine/service.js';
@@ -63,14 +65,7 @@ export function registerSimulate(app: FastifyInstance, service: PreviewService, 
         ...(b.gas !== undefined ? { gas: b.gas } : {}),
         assumeFunded: b.assumeFunded ?? false,
       });
-      // Warnings are stored without text; each answer carries them in the caller's language.
-      const warnings = preview.warnings.map((w) => ({
-        ...w,
-        levelLabel: req.t(`levels.${w.level}`),
-        title: req.t(`rules.${w.id}.title`, w.params),
-        detail: req.t(`rules.${w.id}.detail`, w.params),
-      }));
-      return { ...preview, warnings };
+      return withWarningText(preview, req.t);
     } catch (err) {
       if (err instanceof LimitedUnavailableError) {
         return reply.code(503).send({ error: 'upstream_unavailable', message: req.t('errors.upstreamUnavailable') });
@@ -78,4 +73,15 @@ export function registerSimulate(app: FastifyInstance, service: PreviewService, 
       throw err;
     }
   });
+}
+
+/** Warnings are stored without text; each answer carries them in the caller's language. */
+export function withWarningText<P extends Pick<Preview, 'warnings'>>(preview: P, t: Translate) {
+  const warnings = preview.warnings.map((w) => ({
+    ...w,
+    levelLabel: t(`levels.${w.level}`),
+    title: t(`rules.${w.id}.title`, w.params),
+    detail: t(`rules.${w.id}.detail`, w.params),
+  }));
+  return { ...preview, warnings };
 }

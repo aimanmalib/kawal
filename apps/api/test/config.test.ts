@@ -56,6 +56,13 @@ describe('loadConfig', () => {
   it('rejects plain-http upstream RPC URLs', () => {
     const dir = copyConfig((d) => editJson(join(d, 'mainnet.json'), (m) => (m.rpc = ['http://rpc.example'])));
     expect(() => loadConfig(dir)).toThrow(/rpc\.0/);
+    const lan = copyConfig((d) => editJson(join(d, 'mainnet.json'), (m) => (m.rpc = ['http://10.0.0.5:8545'])));
+    expect(() => loadConfig(lan)).toThrow(/rpc\.0/);
+  });
+
+  it('accepts a loopback http RPC (a local fork for end-to-end runs)', () => {
+    const dir = copyConfig((d) => editJson(join(d, 'mainnet.json'), (m) => (m.rpc = ['http://127.0.0.1:18700'])));
+    expect(loadConfig(dir).mainnet.rpc).toEqual(['http://127.0.0.1:18700']);
   });
 
   it('rejects a stable token key that is not in tokens', () => {

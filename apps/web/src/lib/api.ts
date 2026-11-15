@@ -114,3 +114,32 @@ export const simulate = (input: SimulateInput, lang: string) =>
 
 export const tokenReport = (address: string, lang: string) => request<ApiTokenReport>('/v1/token/' + address, lang);
 export const tokenBoard = (lang: string) => request<ApiBoard>('/v1/tokens', lang);
+
+export interface ApiSwapConfig {
+  router: string;
+  chainId: number;
+  maxAmountWei: string;
+  staleAfterBlocks: number;
+  tokens: { address: string; symbol: string; decimals: number }[];
+}
+
+export interface ApiQuote {
+  block: number;
+  router: string;
+  path: string[];
+  amountIn: string;
+  priced: boolean;
+  poolQuote: string;
+  measured: { delivered: string; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | null;
+  refusal: { error: string; args: string[] } | null;
+  guard: { minOut: string; maxTaxBps: number; maxOracleDevBps: number; probeBps: number; maxOracleAge: number };
+  ack: 'oracle-deviation' | null;
+  deadline: number;
+  staleAfterBlocks: number;
+  tx: { chainId: number; from: string; to: string; data: string; value: string; gas: string };
+  preview: ApiPreview;
+}
+
+export const swapConfig = (lang: string) => request<ApiSwapConfig>('/v1/swap/config', lang);
+export const swapQuote = (input: { from: string; tokenOut: string; amountIn: string }, lang: string) =>
+  request<ApiQuote>('/v1/swap/quote', lang, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) });

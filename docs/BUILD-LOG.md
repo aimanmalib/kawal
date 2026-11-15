@@ -2,6 +2,16 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — Guarded swap quote and /swap (beta)
+
+- `POST /v1/swap/quote` and `GET /v1/swap/config` (buys, QIE → token): measure the KawalRouter call on a fork,
+  choose the limits (PRD 4.10), preview the exact call; `/swap` page with oracle acknowledgement, R16 freshness
+  check and preview against actual (decision 0013). Closed until `kawal.router` is set.
+- `scripts/swap-fork-e2e.sh` run once at 00:12 UTC, fork of block 11911137: 1 QIE → QUSDC measured 146536 base
+  units, floor 145070, oracle limit 593 bps (measured deviation 493 bps, acknowledgement asked), sent and
+  delivered 146536 (status 1); the tax and trap fixtures were both refused in the quote (`SellProbeFailed`) and the
+  sent transactions reverted (status 0). Table in `evidence/swap-fork.md`.
+
 ## 2026-11-15 — Deploy and evidence scripts, fork rehearsal, security draft
 
 - `contracts/script/Deploy.s.sol` (Lens, Attest, Router, both fixture tokens, 5 QIE liquidity each, attester and demo

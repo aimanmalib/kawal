@@ -1,12 +1,14 @@
 // Wallet state shared by the header button and the transaction form.
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { connect, discoverWallets, type WalletInfo } from './wallet';
+import { connect, discoverWallets, type Eip1193, type WalletInfo } from './wallet';
 
 type Status = 'idle' | 'choosing' | 'connecting' | 'connected' | 'none' | 'error' | 'wrongChain';
 
 interface WalletValue {
   status: Status;
   account: string | null;
+  /** Provider of the connected wallet; /swap sends through it. */
+  provider: Eip1193 | null;
   wallets: WalletInfo[];
   start: () => Promise<void>;
   choose: (w: WalletInfo) => Promise<void>;
@@ -18,6 +20,7 @@ const WalletContext = createContext<WalletValue | null>(null);
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>('idle');
   const [account, setAccount] = useState<string | null>(null);
+  const [provider, setProvider] = useState<Eip1193 | null>(null);
   const [wallets, setWallets] = useState<WalletInfo[]>([]);
 
   const choose = useCallback(async (w: WalletInfo) => {
@@ -25,6 +28,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     try {
       const r = await connect(w.provider);
       setAccount(r.account);
+      setProvider(w.provider);
       setStatus(r.chainOk ? 'connected' : 'wrongChain');
     } catch {
       setStatus('error');
@@ -42,7 +46,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const cancel = useCallback(() => setStatus(account ? 'connected' : 'idle'), [account]);
 
-  const value = useMemo(() => ({ status, account, wallets, start, choose, cancel }), [status, account, wallets, start, choose, cancel]);
+  const value = useMemo(() => ({ status, account, provider, wallets, start, choose, cancel }), [status, account, provider, wallets, start, choose, cancel]);
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;
 }
 

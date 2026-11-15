@@ -17,7 +17,9 @@
     "invalidRequest": "Transaksi tidak sah: {detail}",
     "upstreamUnavailable": "RPC mainnet QIE tidak menjawab. Cuba lagi sebentar lagi.",
     "freshLimited": "Semakan token baharu dari rangkaian anda dibenarkan sekali seminit. Cuba lagi dalam {seconds} saat.",
-    "invalidAddress": "Itu bukan alamat token (0x diikuti 40 aksara heks)."
+    "invalidAddress": "Itu bukan alamat token (0x diikuti 40 aksara heks).",
+    "swapUnavailable": "Tukaran terkawal belum dibuka: penghala Kawal belum ada di QIE mainnet.",
+    "swapNoRoute": "QIEDEX tiada kolam dari QIE ke token ini."
   },
   "rules": {
     "R01": {
@@ -121,7 +123,8 @@
       "language": "Bahasa",
       "preview": "Pratonton",
       "tokens": "Token",
-      "skip": "Langkau ke kandungan"
+      "skip": "Langkau ke kandungan",
+      "swap": "Tukar"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -245,6 +248,49 @@
       "title": "Kawal · lihat apa transaksi QIE akan buat",
       "description": "Tampal transaksi atau alamat token. Kawal menjalankannya pada salinan mainnet QIE dan menunjukkan apa yang berubah sebelum anda menandatangan.",
       "tokenTitle": "Kawal · semakan token {address}"
+    },
+    "swap": {
+      "title": "Tukaran terkawal",
+      "beta": "beta",
+      "lede": "Beli token dengan QIE melalui KawalRouter di QIEDEX. Kawal mengukur dagangan di atas fork dahulu, kemudian penghala menguatkuasakan had itu di rantaian: jika token mengambil cukai lebih, tidak boleh dijual semula atau tiba kurang, seluruh tukaran ditolak dan QIE kekal pada anda.",
+      "unavailable": "Tukaran terkawal dibuka sebaik penghala Kawal hidup di QIE mainnet. Pratonton dan semakan token sudah boleh digunakan.",
+      "token": "Token untuk dibeli",
+      "tokenCustom": "Alamat token lain",
+      "tokenHint": "Pilih token tersenarai atau tampal mana-mana alamat token.",
+      "amount": "Jumlah QIE",
+      "amountHint": "Sehingga {max} QIE setiap tukaran semasa penghala dalam beta.",
+      "errAmount": "Masukkan jumlah QIE lebih daripada sifar, paling banyak {max}.",
+      "errToken": "Masukkan alamat token (0x diikuti 40 aksara heks).",
+      "connectFirst": "Sambung dompet dahulu: sebut harga diukur untuk alamat anda sendiri.",
+      "quote": "Dapatkan sebut harga terkawal",
+      "quoting": "Mengukur di atas fork…",
+      "quotingLong": "Kawal menjalankan tukaran di atas fork QIE mainnet dua kali: sekali untuk mengukur, sekali untuk pratonton panggilan sebenar. Ini mengambil beberapa saat.",
+      "expect": "Anda dijangka menerima kira-kira",
+      "limits": "Had yang dikuatkuasakan penghala",
+      "minOut": "Minimum diterima",
+      "maxTax": "Cukai pindahan tertinggi",
+      "oracle": "Kekurangan terbesar berbanding harga oracle",
+      "oracleOff": "Mati: token ini tiada harga oracle",
+      "probe": "Jualan percubaan {pct}% daripada token",
+      "probeOff": "Tiada jualan percubaan (token ada harga oracle atau stabil)",
+      "deadline": "Sah sehingga",
+      "refused": "KawalRouter akan menolak tukaran ini: {reason}. Jika anda tetap menandatangani, transaksi gagal di rantaian dan hanya gas dibelanjakan.",
+      "ack": "Harga QIEDEX kini {pct}% lebih rendah daripada harga oracle. Teruskan juga?",
+      "sign": "Tandatangan dengan dompet",
+      "signAnyway": "Tandatangan juga",
+      "signing": "Menunggu dompet anda…",
+      "stale": "Segar semula sebut harga: ia sudah {blocks} blok lama.",
+      "refresh": "Segar semula sebut harga",
+      "sent": "Dihantar. Menunggu blok…",
+      "tx": "Transaksi",
+      "outcome": "Pratonton lawan sebenar",
+      "predicted": "Dipratonton",
+      "actual": "Diterima di rantaian",
+      "difference": "Beza",
+      "failed": "Penghala menolak tukaran di rantaian. QIE anda kekal dalam dompet; hanya gas dibelanjakan.",
+      "rejected": "Dompet tidak menghantar transaksi.",
+      "wrongChain": "Tukar dompet ke QIE Mainnet dahulu.",
+      "preview": "Pratonton penuh panggilan yang akan anda tandatangani"
     }
   }
 }

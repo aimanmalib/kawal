@@ -6,6 +6,7 @@ export type Route =
   | { page: 'tx' }
   | { page: 'token'; address: string }
   | { page: 'tokens' }
+  | { page: 'swap' }
   | { page: 'notFound' };
 
 export function parseRoute(pathname: string): Route {
@@ -13,6 +14,7 @@ export function parseRoute(pathname: string): Route {
   if (path === '/') return { page: 'home' };
   if (path === '/tx') return { page: 'tx' };
   if (path === '/tokens') return { page: 'tokens' };
+  if (path === '/swap') return { page: 'swap' };
   const token = /^\/token\/(0x[0-9a-fA-F]{40})$/.exec(path);
   if (token?.[1]) return { page: 'token', address: token[1] };
   return { page: 'notFound' };

@@ -187,6 +187,7 @@ code {
 
 .lang {
   display: inline-flex;
+  flex: none;
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
   overflow: hidden;
@@ -210,6 +211,12 @@ code {
 .wallet {
   position: relative;
   min-width: 0;
+}
+
+.wallet-btn {
+  /* A connected address must shrink with the header at 320 px instead of pushing it wider (flex: max-width). */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .wallet-btn span {
