@@ -19,6 +19,7 @@
 !packages/sdk/tsconfig*.json
 !packages/sdk/scripts/build.mjs
 !packages/sdk/src/**
+!examples/preview-before-sign.ts
 **/node_modules
 **/dist
 **/*.env
