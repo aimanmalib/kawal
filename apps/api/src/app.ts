@@ -8,6 +8,7 @@ import { registerToken } from './routes/token.js';
 import { registerSwap } from './routes/swap.js';
 import { registerApprovals, type ApprovalsDeps } from './routes/approvals.js';
 import { registerWatch, type WatchDeps } from './routes/watch.js';
+import { registerLend, type LendDeps } from './routes/lend.js';
 import type { QuoteService } from './swap/quote.js';
 import { clientIpResolver } from './http/client-ip.js';
 import { registerWeb, type WebOptions } from './http/web.js';
@@ -34,6 +35,8 @@ export interface AppDeps {
   approvals?: ApprovalsDeps;
   /** /v1/watch*; absent = 404. */
   watch?: WatchDeps;
+  /** GET /v1/lend/:owner; absent = 404. */
+  lend?: LendDeps;
   version?: string;
   logger?: boolean;
   /** Fastify trustProxy: address or CIDR list of the reverse proxy, so rate limits see the client IP. */
@@ -42,7 +45,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, lend, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -98,6 +101,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
   registerSwap(app, quotes, config);
   if (approvals) registerApprovals(app, approvals, config);
   if (watch) registerWatch(app, watch, config);
+  if (lend) registerLend(app, lend, config);
   if (web) registerWeb(app, { ...web, ...config.limits.web });
 
   return app;

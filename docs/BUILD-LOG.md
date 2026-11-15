@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-15 — QIELend health and the A3 alert
+
+- `GET /v1/lend/:owner` (address or `name.qie`) and the `/lend` page: supplies, borrows, health factor, the QIE price
+  that would start liquidation, and an "if QIE moves X%" slider worked out in the browser (decision 0016).
+- Recorded at 02:53 UTC from mainnet block 11913755: a real QIELend borrower (supplies WQIE, borrows QUSDC) read with
+  `test/record-lend.ts`. Kawal's sums give collateral − borrowed = 1,960.48 USD, the same as the comptroller's own
+  `getAccountLiquidity`; health 2.27; liquidation if QIE falls to 0.0679 USD (lending oracle price 0.1539 USD).
+- Watch A3: QIELend health under 1.25 or a shortfall, checked with the market alerts every 5 minutes.
+
 ## 2026-11-15 — Approvals list and revoke
 
 - `GET /v1/approvals/:owner` (address or `name.qie`): explorer getLogs split on full pages, current values at one

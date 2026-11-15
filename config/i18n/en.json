@@ -23,7 +23,9 @@
     "invalidOwner": "That is not a wallet address (0x followed by 40 hex characters) or a name.{tld}.",
     "nameNotFound": "{name} is not registered.",
     "approvalsLimited": "Too many approval lookups from your network. Try again in {seconds} seconds.",
-    "explorerUnavailable": "The QIE explorer did not answer, so the approval history cannot be read right now. Try again shortly."
+    "explorerUnavailable": "The QIE explorer did not answer, so the approval history cannot be read right now. Try again shortly.",
+    "lendLimited": "Too many lending lookups from your network. Try again in {seconds} seconds.",
+    "lendUnavailable": "QIELend could not be read right now. Try again shortly."
   },
   "rules": {
     "R01": {
@@ -130,7 +132,8 @@
       "skip": "Skip to content",
       "swap": "Swap",
       "approvals": "Approvals",
-      "watch": "Watch"
+      "watch": "Watch",
+      "lend": "Lending"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -334,6 +337,37 @@
       "failed": "The revoke transaction failed on chain.",
       "previewFailed": "The preview could not be run. {message}"
     },
+    "lend": {
+      "title": "Lending health",
+      "lede": "Supplies, borrows and the health factor of any address on QIELend, read from the chain now. Move the slider to see what a change in the QIE price would do. Kawal only reads; it builds no lending transaction.",
+      "label": "Wallet address or name",
+      "placeholder": "0x… address or name.{tld}",
+      "go": "Show position",
+      "invalid": "Paste a wallet address (0x + 40 hex characters) or a name.{tld}.",
+      "loading": "Reading QIELend…",
+      "none": "This address has nothing supplied or borrowed on QIELend.",
+      "health": "Health factor",
+      "noBorrow": "No borrow",
+      "totalSupplied": "Supplied",
+      "totalBorrowed": "Borrowed",
+      "limit": "Borrow limit",
+      "shortfall": "Borrowing is {amount} over the limit. This position can be liquidated now.",
+      "liqDown": "Liquidation starts if QIE falls to {price} (now {now}), all else equal.",
+      "liqUp": "Liquidation starts if QIE rises to {price} (now {now}), all else equal.",
+      "liqNone": "A change in the QIE price alone cannot push this position to liquidation (QIE now {price}).",
+      "supplied": "Supplied",
+      "borrowed": "Borrowed",
+      "factor": "Collateral factor",
+      "collateral": "Collateral",
+      "notCollateral": "Not collateral",
+      "whatIf": "If the QIE price moves",
+      "ifQie": "QIE {pct}%",
+      "qieAt": "QIE at {price}",
+      "healthBecomes": "health factor",
+      "wouldLiquidate": "liquidation possible",
+      "partial": "A market with a position had no price, so totals and health are not shown in full.",
+      "source": "Prices come from the QIELend price oracle, the same one the lending contract uses. Health = borrow limit ÷ borrowed; under 1.00 the position can be liquidated. Kawal Watch alerts under {line}."
+    },
     "watch": {
       "title": "Watch",
       "lede": "Get told when an address grants a new approval or sends funds out, and when QIE's market prices drift from the oracle. No account: you get a feed address, and a webhook if you want one.",
@@ -360,6 +394,7 @@
       "kinds": "What is watched",
       "kindA1": "A new approval from this address, with the approval warnings",
       "kindA2": "QIE or tokens leaving this address",
+      "kindA3": "QIELend health under {limit}, or a shortfall (checked every {minutes} minutes)",
       "stop": "Stop a watch",
       "stopHint": "Paste the watch ID and the delete token you saved.",
       "stopButton": "Stop watching",
@@ -375,6 +410,8 @@
       "A1": "New approval on token {token}: {spender} may now spend from {owner}",
       "A2": "Outgoing token transfer from {from} to {to}",
       "A2native": "Outgoing QIE transfer from {from} to {to}",
+      "A3": "QIELend health of {account} is {health}, under {limit}",
+      "A3shortfall": "{account} has a QIELend shortfall of {shortfallUsd} USD and can be liquidated",
       "A5": "QIEDEX prices QIE at {dexPrice} USD, {devPct}% away from the oracle price {oraclePrice} USD",
       "A6": "Oracle feed {feed} was last updated {ageHours} h ago (limit {limitHours} h)"
     },

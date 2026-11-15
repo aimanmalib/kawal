@@ -76,7 +76,7 @@ function watcher(store: WatchStore, latest: number, post: Poster = async () => 2
   const calls: string[] = [];
   const w = new Watcher({
     chain: new Chain('http://rpc', scriptedRpc(latest, calls), 1000),
-    store, mainnet: config.mainnet, rules: config.rules, limits: lim,
+    store, mainnet: config.mainnet, rules: config.rules, limits: lim, lend: config.limits.lend,
     contracts: { get: async () => ({ verified: false, name: null, abi: null }) },
     post, now,
   });
@@ -180,7 +180,7 @@ describe('market alerts', () => {
       const fresh = call.to.toLowerCase() === qie ? now - 60 : now - lim.oracleMaxAgeSeconds - 3600;
       return encodeFunctionResult({ abi: oracleAbi, functionName: 'latestRoundData', result: [1n, 100_000_000n, 0n, BigInt(fresh), 1n] });
     };
-    const w = new Watcher({ chain: new Chain('x', rpc, 1000), store, mainnet: config.mainnet, rules: config.rules, limits: lim, contracts: { get: async () => null }, post: async () => 200, now: () => now * 1000 });
+    const w = new Watcher({ chain: new Chain('x', rpc, 1000), store, mainnet: config.mainnet, rules: config.rules, limits: lim, lend: config.limits.lend, contracts: { get: async () => null }, post: async () => 200, now: () => now * 1000 });
     const added = await w.market();
     const codes = store.feed(null, 50).map((a) => a.code);
     expect(codes.filter((c) => c === 'A5')).toHaveLength(1); // 0.90 vs 1.00 = 1000 bps

@@ -86,6 +86,16 @@
     "revokeWaitBlocks": 20,
     "perMinutePerIp": 20
   },
+  "lend": {
+    "perMinutePerIp": 20,
+    "cacheSeconds": 30,
+    "maxCachedAccounts": 1000,
+    "readConcurrency": 4,
+    "qieToken": "wqie",
+    "sliderMinPct": -90,
+    "sliderMaxPct": 200,
+    "sliderStepPct": 1
+  },
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,
@@ -141,6 +151,8 @@
     },
     "oracleDevBps": 500,
     "oracleMaxAgeSeconds": 43200,
+    "lendHealthMin": 1.25,
+    "lendAccountsPerCheck": 500,
     "dexProbeWei": "1000000000000000000",
     "dexQuoteToken": "qusdc",
     "heartbeatFile": "/tmp/kawal-watch.beat",

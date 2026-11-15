@@ -8,7 +8,9 @@ import type { Chain } from '../engine/chain.js';
 import type { ContractInfo } from '../engine/explorer.js';
 import { mapLimited } from '../engine/map-limited.js';
 import { detect, padTopic, WATCH_TOPICS, type NativeTx, type RpcLog } from './detect.js';
-import { marketAlerts, readMarket } from './market.js';
+import { lendAlerts, marketAlerts, readMarket } from './market.js';
+import { lendReport } from '../lend/health.js';
+import { readLend } from '../lend/reader.js';
 import type { NewAlert, WatchStore } from './store.js';
 import { deliver, type Poster } from './webhook.js';
 
@@ -18,6 +20,7 @@ export interface WatcherDeps {
   mainnet: Mainnet;
   rules: Rules;
   limits: Limits['watch'];
+  lend: Limits['lend'];
   contracts: { get(address: string): Promise<ContractInfo | null> };
   post: Poster;
   now?: () => number;
@@ -95,12 +98,31 @@ export class Watcher {
     });
   }
 
-  /** A5/A6 for the global feed. */
+  /** A5/A6 for the global feed, then A3 for watched addresses. */
   async market(): Promise<number> {
     const latest = Number(BigInt(await this.d.chain.call<string>('eth_blockNumber', [])));
     const reading = await readMarket(this.d.chain, this.d.mainnet, this.d.limits, latest, Math.floor(this.now() / 1000));
     const store = this.d.store;
-    return store.addAlerts(marketAlerts(reading, this.d.limits, { get: (n) => store.getState(`market:${n}`), set: (n, v) => store.setState(`market:${n}`, v) }));
+    const state = { get: (n: string) => store.getState(`market:${n}`), set: (n: string, v: string) => store.setState(`market:${n}`, v) };
+    return store.addAlerts([...marketAlerts(reading, this.d.limits, state), ...(await this.lendCheck(latest, state))]);
+  }
+
+  /**
+   * A3 (PRD 4.8): QIELend health under `lendHealthMin` or a shortfall. Idle addresses cost one call; a rotating
+   * offset spreads at most `lendAccountsPerCheck` addresses per check. An address that cannot be read keeps its state.
+   */
+  private async lendCheck(block: number, state: { get(n: string): string | null; set(n: string, v: string): void }): Promise<NewAlert[]> {
+    const watched = this.d.store.watched();
+    const all = [...watched.keys()].sort();
+    if (all.length === 0) return [];
+    const per = this.d.limits.lendAccountsPerCheck;
+    const start = Number(state.get('A3:offset') ?? '0') % all.length;
+    const batch = all.length <= per ? all : [...all, ...all].slice(start, start + per);
+    state.set('A3:offset', String((start + batch.length) % all.length));
+    const reports = await mapLimited(batch, this.d.lend.readConcurrency, (a) =>
+      readLend(this.d.chain, this.d.mainnet, a, block, 1, true).then((raw) => lendReport(raw, this.d.lend.qieToken), () => null),
+    );
+    return lendAlerts(reports.filter((r) => r !== null), watched, this.d.limits, state);
   }
 
   /** Sends due webhooks; returns how many were delivered. */

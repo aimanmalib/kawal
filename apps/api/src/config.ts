@@ -125,6 +125,18 @@ export const limitsSchema = z.object({
     revokeWaitBlocks: positiveInt,
     perMinutePerIp: positiveInt,
   }),
+  /** QIELend reads (PRD 4.9). `qieToken` = the config token whose markets move with the QIE price. */
+  lend: z.object({
+    perMinutePerIp: positiveInt,
+    cacheSeconds: z.number().int().min(0),
+    maxCachedAccounts: positiveInt,
+    readConcurrency: positiveInt.max(8),
+    qieToken: z.string().min(1),
+    /** Range of the page's "if QIE moves X%" slider. */
+    sliderMinPct: z.number().int().min(-99).max(0),
+    sliderMaxPct: z.number().int().positive(),
+    sliderStepPct: positiveInt,
+  }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,
     fileMaxAgeSeconds: positiveInt,
@@ -158,6 +170,10 @@ export const limitsSchema = z.object({
     }),
     oracleDevBps: positiveInt,
     oracleMaxAgeSeconds: positiveInt,
+    /** A3: QIELend health below this (or any shortfall) for a watched address. */
+    lendHealthMin: z.number().gt(1),
+    /** Most watched addresses read for A3 in one market check (the rest wait for the next one). */
+    lendAccountsPerCheck: positiveInt,
     dexProbeWei: z.string().regex(/^[0-9]+$/),
     dexQuoteToken: z.string(),
     heartbeatFile: z.string().min(1),

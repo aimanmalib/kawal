@@ -19,7 +19,7 @@ export interface FeedItem {
 export function alertTitle(a: AlertRow, t: Translate): string {
   const p = Object.fromEntries(Object.entries(a.params).map(([k, v]) => [k, v === null ? '' : String(v)]));
   if (a.code === 'A5') p.devPct = (Number(a.params.devBps) / 100).toFixed(2);
-  const key = a.code === 'A2' && a.params.token === null ? 'A2native' : a.code;
+  const key = a.code === 'A2' && a.params.token === null ? 'A2native' : a.code === 'A3' && a.params.shortfallUsd ? 'A3shortfall' : a.code;
   const title = t(`watch.alerts.${key}`, p);
   return a.code === 'A1' && a.params.flags ? `${title}. ${t('watch.flags', { flags: String(a.params.flags) })}` : title;
 }

@@ -7,6 +7,7 @@ import { Chain } from './engine/chain.js';
 import { chainReader } from './approvals/reader.js';
 import { resolveName } from './approvals/names.js';
 import { ApprovalService } from './approvals/service.js';
+import { LendService } from './lend/service.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
 import { PreviewService } from './engine/service.js';
@@ -111,6 +112,7 @@ const app = buildApp({
   tokens,
   approvals,
   watch: { store: watchStore, resolve: approvals.resolve },
+  lend: { service: new LendService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.lend }), resolve: approvals.resolve },
   version: process.env.KAWAL_VERSION ?? 'dev',
   logger: true,
   trustProxy: trustProxy || false,

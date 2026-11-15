@@ -22,7 +22,7 @@ const contracts = new ExplorerAbis({
   dbFile: dataDir ? join(dataDir, 'watch-abi.sqlite') : ':memory:',
 });
 const chain = new Chain(config.mainnet.rpc[0]!, httpRpc, config.limits.pool.rpcTimeoutMs);
-const watcher = new Watcher({ chain, store, mainnet: config.mainnet, rules: config.rules, limits: lim, contracts, post: httpsPoster() });
+const watcher = new Watcher({ chain, store, mainnet: config.mainnet, rules: config.rules, limits: lim, lend: config.limits.lend, contracts, post: httpsPoster() });
 
 const log = (msg: string, extra: Record<string, unknown> = {}) => process.stdout.write(JSON.stringify({ time: new Date().toISOString(), msg, ...extra }) + '\n');
 

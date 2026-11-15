@@ -7,6 +7,7 @@ import type { Limits, Mainnet } from '../config.js';
 import { v2RouterAbi } from '../engine/abi.js';
 import type { Chain } from '../engine/chain.js';
 import { readFeed } from '../engine/usd.js';
+import type { LendReport } from '../lend/health.js';
 import type { NewAlert } from './store.js';
 
 export interface MarketState {
@@ -65,6 +66,31 @@ export function marketAlerts(r: MarketReading, limits: Limits['watch'], state: M
       subId: null, code: 'A6', block: r.block, tx: null, key: feed,
       params: { feed, ageHours: Math.floor(age / 3600), limitHours: Math.floor(limits.oracleMaxAgeSeconds / 3600) },
     }));
+  }
+  return out;
+}
+
+/** A3 per watched address: on when health < `lendHealthMin` or the comptroller reports a shortfall; edge-triggered like A5/A6. */
+export function lendAlerts(reports: LendReport[], watched: Map<string, string[]>, limits: Limits['watch'], state: MarketState): NewAlert[] {
+  const out: NewAlert[] = [];
+  for (const r of reports) {
+    const shortfall = r.shortfallUsd !== null && r.shortfallUsd > 0;
+    const low = r.health !== null && r.health < limits.lendHealthMin;
+    const name = `A3:${r.account}`;
+    const was = state.get(name) === '1';
+    const on = shortfall || low;
+    if (on && !was) {
+      for (const subId of watched.get(r.account) ?? []) {
+        out.push({
+          subId, code: 'A3', block: r.block, tx: null, key: r.account,
+          params: {
+            account: r.account, health: r.health === null ? null : r.health.toFixed(2), limit: limits.lendHealthMin.toFixed(2),
+            shortfallUsd: shortfall ? r.shortfallUsd!.toFixed(2) : null, level: shortfall || (r.health ?? 2) < 1 ? 'danger' : 'caution',
+          },
+        });
+      }
+    }
+    if (on !== was) state.set(name, on ? '1' : '0');
   }
   return out;
 }

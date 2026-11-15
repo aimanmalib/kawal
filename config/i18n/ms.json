@@ -23,7 +23,9 @@
     "invalidOwner": "Itu bukan alamat dompet (0x diikuti 40 aksara heks) atau nama.{tld}.",
     "nameNotFound": "{name} tidak berdaftar.",
     "approvalsLimited": "Terlalu banyak semakan kelulusan dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
-    "explorerUnavailable": "Penjelajah QIE tidak menjawab, jadi sejarah kelulusan tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
+    "explorerUnavailable": "Penjelajah QIE tidak menjawab, jadi sejarah kelulusan tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
+    "lendLimited": "Terlalu banyak semakan pinjaman dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
+    "lendUnavailable": "QIELend tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
   },
   "rules": {
     "R01": {
@@ -130,7 +132,8 @@
       "skip": "Langkau ke kandungan",
       "swap": "Tukar",
       "approvals": "Kelulusan",
-      "watch": "Pantau"
+      "watch": "Pantau",
+      "lend": "Pinjaman"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -334,6 +337,37 @@
       "failed": "Transaksi pembatalan gagal di rantaian.",
       "previewFailed": "Pratonton tidak dapat dijalankan. {message}"
     },
+    "lend": {
+      "title": "Kesihatan pinjaman",
+      "lede": "Bekalan, pinjaman dan faktor kesihatan mana-mana alamat di QIELend, dibaca dari rantaian sekarang. Gerakkan gelangsar untuk melihat kesan perubahan harga QIE. Kawal hanya membaca; ia tidak membina transaksi pinjaman.",
+      "label": "Alamat dompet atau nama",
+      "placeholder": "Alamat 0x… atau nama.{tld}",
+      "go": "Papar kedudukan",
+      "invalid": "Tampal alamat dompet (0x + 40 aksara heks) atau nama.{tld}.",
+      "loading": "Membaca QIELend…",
+      "none": "Alamat ini tiada bekalan atau pinjaman di QIELend.",
+      "health": "Faktor kesihatan",
+      "noBorrow": "Tiada pinjaman",
+      "totalSupplied": "Dibekalkan",
+      "totalBorrowed": "Dipinjam",
+      "limit": "Had pinjaman",
+      "shortfall": "Pinjaman melebihi had sebanyak {amount}. Kedudukan ini boleh dicairkan sekarang.",
+      "liqDown": "Pencairan bermula jika QIE jatuh ke {price} (kini {now}), perkara lain kekal.",
+      "liqUp": "Pencairan bermula jika QIE naik ke {price} (kini {now}), perkara lain kekal.",
+      "liqNone": "Perubahan harga QIE sahaja tidak boleh membawa kedudukan ini ke pencairan (QIE kini {price}).",
+      "supplied": "Dibekalkan",
+      "borrowed": "Dipinjam",
+      "factor": "Faktor cagaran",
+      "collateral": "Cagaran",
+      "notCollateral": "Bukan cagaran",
+      "whatIf": "Jika harga QIE berubah",
+      "ifQie": "QIE {pct}%",
+      "qieAt": "QIE pada {price}",
+      "healthBecomes": "faktor kesihatan",
+      "wouldLiquidate": "boleh dicairkan",
+      "partial": "Satu pasaran yang ada kedudukan tiada harga, jadi jumlah dan kesihatan tidak dipapar sepenuhnya.",
+      "source": "Harga dari oracle harga QIELend, sama seperti yang digunakan kontrak pinjaman. Kesihatan = had pinjaman ÷ pinjaman; di bawah 1.00 kedudukan boleh dicairkan. Pantau Kawal memberi amaran di bawah {line}."
+    },
     "watch": {
       "title": "Pantau",
       "lede": "Dapatkan makluman bila sesuatu alamat memberi kelulusan baharu atau menghantar dana keluar, dan bila harga pasaran QIE lari daripada oracle. Tiada akaun: anda mendapat alamat suapan, dan webhook jika mahu.",
@@ -360,6 +394,7 @@
       "kinds": "Apa yang dipantau",
       "kindA1": "Kelulusan baharu dari alamat ini, bersama amaran kelulusan",
       "kindA2": "QIE atau token keluar dari alamat ini",
+      "kindA3": "Kesihatan QIELend di bawah {limit}, atau kekurangan (disemak setiap {minutes} minit)",
       "stop": "Hentikan pantauan",
       "stopHint": "Tampal ID pantauan dan token padam yang anda simpan.",
       "stopButton": "Henti pantau",
@@ -375,6 +410,8 @@
       "A1": "Kelulusan baharu pada token {token}: {spender} kini boleh membelanjakan dari {owner}",
       "A2": "Pindahan token keluar dari {from} ke {to}",
       "A2native": "Pindahan QIE keluar dari {from} ke {to}",
+      "A3": "Kesihatan QIELend {account} ialah {health}, di bawah {limit}",
+      "A3shortfall": "{account} mempunyai kekurangan QIELend {shortfallUsd} USD dan boleh dicairkan",
       "A5": "QIEDEX menilai QIE pada {dexPrice} USD, berbeza {devPct}% daripada harga oracle {oraclePrice} USD",
       "A6": "Suapan oracle {feed} kali terakhir dikemas kini {ageHours} j lalu (had {limitHours} j)"
     },

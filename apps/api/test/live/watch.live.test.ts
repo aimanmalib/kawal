@@ -42,7 +42,7 @@ describe('kawal-watch on a fork', () => {
       const receipt = await chain.call<{ status: string } | null>('eth_getTransactionReceipt', [approveTx]);
       expect(receipt?.status).toBe('0x1');
       const watcher = new Watcher({
-        chain, store, mainnet: config.mainnet, rules: config.rules, limits: config.limits.watch,
+        chain, store, mainnet: config.mainnet, rules: config.rules, limits: config.limits.watch, lend: config.limits.lend,
         contracts: { get: async () => null }, post: async () => 200,
       });
       const last = await watcher.tick();
