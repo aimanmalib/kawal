@@ -1,12 +1,15 @@
-# Galeri — QIE Mainnet Hackathon 3.0
+# Gallery
 
-> Templat seragam (D36). 5–10 imej berkapsyen, ikut susunan borang. Tangkapan aplikasi SEBENAR (tiada imej AI kecuali
-> `POLISI-AI.md` membenarkan). Saiz ikut halaman acara (lazim 3:2 atau 16:9, ≥ 1280 px lebar). Imej dahulu, kapsyen di bawahnya.
+Screenshots of the live app at https://kawal.sasateguh.com, 1280×800, in English. Written by
+`node scripts/render-gallery.ts` (settings in `config/gallery.json`); its requests are marked internal and are not
+counted in `/stats`.
 
-| # | Fail | Kapsyen (EN, satu ayat) |
+| # | File | Caption |
 |---|---|---|
-| 1 | `01-sampul.png` | |
-| 2 | `02-.png` | |
-| 3 | `03-.png` | |
-| 4 | `04-.png` | |
-| 5 | `05-.png` | |
+| 1 | `img/01-home.png` | Kawal: know what a transaction will do before you sign it on QIE. |
+| 2 | `img/02-preview.png` | A preview of an unlimited approval to a wallet address, with two warnings in plain words. |
+| 3 | `img/03-tokens.png` | Every token with a Qiedex pair, checked by a real buy and sell on a copy of QIE mainnet. |
+| 4 | `img/04-token.png` | One token report: the tax of each step, facts read from the contract, and the block it ran at. |
+| 5 | `img/05-judge.png` | `/judge`: nine checks a judge can confirm on QIE mainnet in five minutes. |
+| 6 | `img/architecture.png` | How the parts fit: web app, API with a local fork of QIE mainnet, contracts, watcher. |
+| 7 | `img/logo.png` | The Kawal mark, 512×512. |

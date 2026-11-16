@@ -1,67 +1,61 @@
 # Submission material: QIE Mainnet Hackathon 3.0
 
-> Form fields for the event form at https://hackathon.qie.digital/, copied field by field by the participant.
-> Who writes each field follows `POLISI-AI.md`. Field limits are checked by a machine check before submitting.
-> Every `(TBD-…)` slot below is filled from `docs/MEASURED.md` and the live app before the final review.
+> Fields of the event form at https://hackathon.qie.digital/, in the order of the form, copied field by field by the
+> participant. Who writes each field follows `POLISI-AI.md`. Numbers come from `docs/MEASURED.md`. The Description
+> is checked by a machine before submitting; the participant presses Submit by hand.
 
 ## Manual checklist (a machine cannot check these)
 
-- [ ] Official rules read again on the day (close time, video limits, language, tracks), not an old label.
-- [ ] `POLISI-AI.md` matches the official text; the writer of each field below matches it.
+- [ ] Official rules read again on the day (close time, video limits, tracks).
+- [ ] `POLISI-AI.md` matches the official text.
 - [ ] YouTube video is Public and marked "No, it's not made for kids".
 - [ ] Live app opened from a private window and from a phone.
-- [ ] Repository README names the event, explains how to run it and carries the AI disclosure; no secrets in history.
-- [ ] No placeholders left: `(TBD-`, TODO, lorem.
-- [ ] Every claim is true and can be checked; what was not tested goes under Limitations.
-- [ ] The participant presses Submit by hand. No form automation.
+- [ ] Repository is public; README names the event, explains how to run it and carries the AI disclosure.
+- [ ] Contract addresses in the Description match `config/mainnet.json` and `/judge`.
+- [ ] Every claim is true and can be checked; what was not tested is under Limitations in the README.
 
 ---
 
-## Project name
+## Team Name
 Kawal
 
-## Tagline
-(TBD-tagline)
+## Project Name
+Kawal
 
-## Track / category
+## Category
 Developer Infrastructure & Tooling
 
-## Try it
-- Live app: https://kawal.sasateguh.com
-- Video: (TBD-youtube)
-- Repository: https://github.com/aimanmalib/kawal
+## Website
+https://kawal.sasateguh.com
 
-## About the project
-<!-- huraian mula -->
-## Inspiration
-(TBD-inspiration)
+## GitHub
+https://github.com/aimanmalib/kawal
 
-## What it does
-(TBD-what)
+## Video
+The YouTube link, pasted by the participant after the upload.
 
-## How we built it
-(TBD-how)
+## Description
 
-## Challenges we ran into
-(TBD-challenges)
+Kawal shows you what a transaction will do before you sign it on QIE.
 
-## Accomplishments that we're proud of
-(TBD-accomplishments)
+QIE's public RPC has no simulation or trace methods, so wallets cannot preview a transaction. The usual safety tools
+do not support chain 1990. People on QIE sign blind.
 
-## What we learned
-(TBD-learned)
+Kawal runs your transaction on a fresh copy of QIE mainnet and tells you in plain words what leaves your wallet, what
+comes in, who gets permission to spend, and what looks wrong.
 
-## What's next
-(TBD-next)
-<!-- huraian akhir -->
+For swaps on Qiedex it goes one step further. Our router contract reverts the swap if the real result is worse than
+the preview, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small
+test sale of the token fails.
 
-## Limitations
-- (TBD-limitations)
+It also lists and revokes old approvals, watches a wallet or a QIELend position and sends alerts, and gives developers
+an SDK, an API and an MCP server for AI agents.
 
-## Use of AI tools
-- **In the product:** (TBD-ai-product)
-- **In development:** (TBD-ai-dev)
-- **In the video and this page:** (TBD-ai-video)
+Live today at kawal.sasateguh.com, reading QIE mainnet: 16 Qiedex tokens checked by a real buy and sell on a copy of
+the chain, and 50 recent mainnet transactions previewed with a median answer of 4.4 s. The router and attestation
+contracts pass 81 tests with 100% line coverage; their mainnet addresses are on /judge once deployed. Open source, MIT.
 
-## Built with
-(TBD-built-with)
+Built with AI coding agents, which this hackathon encourages. I run the service and I am responsible for it.
+
+## Links not used
+LinkedIn, Twitter/X, Discord and Telegram are left empty unless the participant adds their own.

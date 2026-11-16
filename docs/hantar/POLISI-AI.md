@@ -24,4 +24,4 @@ submission day; every sentence must be true when the project is submitted.
 ## Understanding the code
 
 The owner reads a plain-language architecture walkthrough of the system and tries the live app on QIE mainnet before
-submitting. `docs/ARCHITECTURE.md` (added with the app) is the reference used to explain the architecture to judges.
+submitting. `docs/ARCHITECTURE.md` is the reference used to explain the architecture to judges.

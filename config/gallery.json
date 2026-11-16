@@ -1,0 +1,8 @@
+{
+  "_note": "Submission images written by scripts/render-gallery.ts. previewFrom is the project's demo wallet; the spender is a placeholder address so the preview shows an unlimited approval to an unknown contract.",
+  "viewport": { "width": 1280, "height": 800 },
+  "logoSize": 512,
+  "previewFrom": "0x4ddb5933824e9B77aD213eAcCa9F717eDa3B0030",
+  "previewSpender": "0x1111111111111111111111111111111111111111",
+  "previewToken": "qusdc"
+}

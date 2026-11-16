@@ -1,31 +1,176 @@
+<p align="center"><img src="docs/hantar/img/logo.png" alt="Kawal logo" width="96" height="96"></p>
+
 # Kawal
 
 Know what a transaction will do before you sign it on QIE.
 
-Built for QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling).
+[![License: MIT](https://img.shields.io/badge/license-MIT-c4ef6a)](LICENSE) [![Chain: QIE mainnet 1990](https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a)](https://mainnet.qie.digital)
 
-## Status
+A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling).
+[Bahasa Melayu](#bahasa-melayu)
 
-Early build. This repository is being built in the open during the hackathon period. The live app, contract
-addresses, mainnet evidence and measured numbers will be added here as each part ships; nothing below claims more
-than what exists in this repository today.
+- **Live app:** https://kawal.sasateguh.com
+- **Verify it in five minutes:** https://kawal.sasateguh.com/judge
+- **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/hantar/kawal-pitch.pdf))
+- **Video:** linked here once it is published.
+- **Contracts on QIE mainnet:** `KawalRouter`, `KawalAttest` and `KawalLens` are written and tested on a copy of
+  QIE mainnet. They are not deployed yet; their addresses and explorer links go in this list, in
+  `config/mainnet.json` and on `/judge` when they are.
 
-Planned parts:
+![Preview of an unlimited approval with two warnings](docs/hantar/img/02-preview.png)
 
-- **Check**: read the facts of a token on QIE mainnet (buy, transfer and sell measured on a fork at a given block).
-- **Preview**: show balance changes, approvals and calls of a transaction before it is signed.
-- **Enforce**: a swap router on QIE mainnet that cancels a swap on the QIE decentralized exchange that turns out worse than its preview.
-- **Watch**: alerts for approvals and changes on addresses you follow, without an account.
+## The problem
 
-How the parts fit: [architecture overview](docs/ARCHITECTURE.md). Design decisions are recorded in [docs/decisions](docs/decisions).
+Wallets show a preview of a transaction by asking the chain to simulate it first. QIE's public RPC cannot do that:
+every endpoint answers `eth_simulateV1` with error -32601, "the method eth_simulateV1 does not exist/is not
+available" (all five endpoints, measured at block 11939314 in [`docs/MEASURED.md`](docs/MEASURED.md)). The usual
+safety tools do not support chain 1990 either. So a person on QIE signs an approval
+or a swap without seeing what it will do. A token that cannot be sold again looks the same as any other token until
+it is too late.
+
+## How it works
+
+![Architecture](docs/architecture.png)
+
+Kawal does four things:
+
+- **Check:** for any token with a Qiedex pair, buy a small amount, send it to a second wallet and sell it, on a fresh
+  copy of the chain. Report the tax of each step, the facts read from the contract and the block it ran at.
+- **Preview:** run any transaction on a fresh copy of QIE mainnet and say in plain words what leaves the wallet, what
+  comes in, who gets permission to spend, and which of 16 rules it trips.
+- **Enforce:** `KawalRouter` wraps a Qiedex swap and reverts it on chain if the result is worse than the preview, if
+  the token takes more tax than allowed, if the price is too far from the QIE Oracle, or if a small trial sale of the
+  token fails in the same transaction.
+- **Watch:** follow a wallet or a QIELend position without an account, and get alerts by web feed or signed webhook.
+
+More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## QIE ecosystem integration
+
+| Component | Role in Kawal | Address |
+|---|---|---|
+| QIE mainnet RPC (chain 1990) | Source of every fork; rotated over five endpoints | `rpc1mainnet.qie.digital` to `rpc5mainnet` |
+| Qiedex router and factory | Token board, trial buy and sell, guarded swaps | `0x08cd2e72e156D8563B4351eb4065C262A9f553Ef` (router) |
+| QIE Oracle feeds | Fair value for the price check in `KawalRouter` and USD values in previews | `config/mainnet.json` `oracle` |
+| QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
+| `.qie` names | Read only, to show a name next to an address | `config/mainnet.json` `names` |
+| QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
+
+Every address lives in [config/mainnet.json](config/mainnet.json); the code reads it, nothing is hard-coded.
+
+## Mainnet evidence
+
+Two swaps are recorded on chain when the contracts are deployed: one guarded swap that went through, and one that
+`KawalRouter` refused (`SellProbeFailed` on the "Trap" fixture). Their hashes go here and on `/judge`. The same
+script has been run end to end on a local fork: [evidence/dry-run.md](evidence/dry-run.md).
+
+## Tests
+
+- 81 contract tests (unit, fuzz and invariant), 100% line coverage of `contracts/src`, and the invariant "the router
+  holds no QIE, token or approval after any call" with 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
+- The API, SDK and web app have offline test suites (recorded fixtures, no network), and browser tests run on
+  WebKit (iPhone 13) and Chromium.
+
+Run them:
+
+```sh
+pnpm install
+pnpm gate                # lint, types, offline tests, contract tests, translation keys
+pnpm e2e                 # browser tests
+bash scripts/fork-tests.sh   # contract tests on a fork of QIE mainnet (needs network)
+```
+
+## For developers: SDK, API and MCP
+
+```ts
+import { wrapProvider } from 'kawal-sdk';
+// Every transaction on QIE opens a Kawal preview before the wallet sees it.
+// If Kawal does not answer in 8 s, the wallet keeps working (fail-open).
+const provider = wrapProvider(window.ethereum, { lang: 'en' });
+```
+
+- **SDK:** `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem` ([examples](examples)).
+- **API:** `POST /v1/simulate`, `GET /v1/token/:address`, `POST /v1/swap/quote` and more, described at
+  [/docs](https://kawal.sasateguh.com/docs) and [/openapi.json](https://kawal.sasateguh.com/openapi.json).
+- **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents five read-only tools, so an agent can preview a
+  transaction or check a token before it asks anyone to sign.
+
+## Fixtures we deployed
+
+Two test tokens are part of the deployment, so the router can be shown working on mainnet: "Kawal Fixture Tax (test,
+do not buy)" takes a fixed transfer tax, and "Kawal Fixture Trap (test, do not buy)" cannot be sold by anyone but the
+deployer. Only Kawal's own wallets and `KawalRouter` can hold them. They are labelled as tests everywhere, left out of
+the token board, and every transaction with them is marked internal.
+
+## Related work
+
+- [revoke.cash](https://revoke.cash) lists and revokes approvals; it does not support chain 1990. Kawal's
+  `/approvals` does the same job on QIE.
+- honeypot.is tests whether a token can be sold, on other chains, as a closed service. Kawal runs its test in the
+  open and enforces it on chain inside the swap.
+- Tenderly and Rabby preview transactions on chains whose RPC supports simulation. Kawal brings a preview to a chain
+  whose RPC does not.
+
+No code from these projects is used; Kawal is written new in this repository.
+
+## Limitations
+
+- The contracts are not on mainnet yet (see above), so `/swap` shows "not open yet".
+- A preview is a simulation at one block. The real transaction can meet a different chain.
+- The trial sale proves a token could be sold by `KawalRouter` in that transaction; a token can change its rules
+  later or treat other sellers differently.
+- The price check trusts the QIE Oracle feeds.
+- Only swaps sent through `KawalRouter` are enforced; other swaps are only previewed.
+- Alerts go by web feed and webhook; there is no Telegram bot.
+
+More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".
+
+## Milestones we commit to for the next 90 days
+
+Each one can be counted on QIE mainnet or in the public `/stats` page. The target numbers are set on submission
+day as five times the real use measured by then, rounded.
+
+1. Unique wallets that used a Kawal check, preview or guarded swap.
+2. Guarded swaps through `KawalRouter`, and how many of them it refused.
+3. dApps or wallets that install `kawal-sdk`.
+
+## Install and run
+
+Needs Node 22, pnpm and Foundry.
+
+```sh
+pnpm install
+pnpm --filter @kawal/api dev     # API on a local port, forks QIE mainnet with anvil
+pnpm --filter @kawal/web dev     # web app
+```
+
+Settings (addresses, rules, limits, translations) are files in [config](config). Deployment: [deploy](deploy).
 
 ## AI disclosure
 
 I build with AI coding agents (Claude Code) that I run on my own server. The hackathon FAQ encourages AI-assisted
-development. The agents write the code, tests and documentation from a written specification, and separate AI review
-sessions challenged the design before the build started. I operate and pay for the service and I am responsible for
-this project. Details: [docs/hantar/POLISI-AI.md](docs/hantar/POLISI-AI.md).
+development. The agents wrote the code, tests and documentation from a written specification, and separate AI review
+sessions challenged the design before and during the build. Every claim in this README can be checked on QIE mainnet
+(see [/judge](https://kawal.sasateguh.com/judge)). I operate and pay for the service and I am responsible for this
+project. Details: [`docs/hantar/POLISI-AI.md`](docs/hantar/POLISI-AI.md).
+
+## Privacy
+
+Kawal has no accounts and keeps no user transactions. It counts use per day and per kind (a token check also keeps
+the token address) for `/stats`; it does not store IP addresses or request bodies. The app has no analytics and loads
+nothing from third-party servers.
 
 ## License
 
 [MIT](LICENSE)
+
+## Bahasa Melayu
+
+Kawal menunjukkan apa sesuatu transaksi akan buat sebelum anda menandatanganinya di rantaian QIE.
+RPC awam QIE tidak boleh mensimulasi transaksi, jadi dompet tidak dapat memberi pratonton.
+Kawal menjalankan transaksi anda pada salinan baharu QIE mainnet dan menerangkannya dalam bahasa biasa.
+Ia menyemak token Qiedex dengan membeli, memindah dan menjual sedikit pada salinan rantaian itu.
+Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripada pratonton.
+Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
+Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
+Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).

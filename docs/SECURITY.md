@@ -1,7 +1,7 @@
 # Security
 
-> **Status: draft.** This is a written self-review made while building Kawal, before the contracts go to mainnet. It is
-> not an audit and Kawal does not claim to be audited. The final version replaces this draft before submission.
+> This is a written self-review made while building Kawal. It is not an external review, and Kawal makes no claim
+> beyond what is listed here and checked by the tests named in each row.
 
 Kawal has two halves: contracts on QIE mainnet (`contracts/src`) and a web service that previews transactions on a
 local fork (`apps/api`). Both are covered below, then the limits.
@@ -28,14 +28,26 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
 
 ## Web service
 
-- **No user URL is fetched.** The only planned exception is the alert webhook, which will accept HTTPS only and refuse
-  private ranges and `localhost` (not built yet; this draft is updated when it is).
-- **Limits.** Request bodies are capped from `config/limits.json`; previews and fresh token checks are rate limited per
-  IP; answers are cached.
+- **No user URL is fetched, except alert webhooks.** A webhook must be `https://` on port 443, without credentials in
+  the URL, and its name must not be `localhost` or end in `.local` or `.internal`. Private, loopback, link-local
+  (including cloud metadata), shared and documentation ranges are refused for IPv4 and IPv6. The check runs again at
+  delivery, and the socket connects to the address that was checked, so a name cannot switch to an inside address
+  later (no DNS rebinding). Redirects are not followed. Each delivery is signed with HMAC-SHA256
+  (`x-kawal-signature`). Tests: `apps/api/test/watch-ssrf.test.ts`.
+- **Limits.** Request bodies are capped from `config/limits.json`; previews, fresh token checks, swap quotes, MCP calls
+  and watch subscriptions are rate limited per IP; answers are cached. The client IP is read from
+  `cf-connecting-ip` only when the connection comes from a Cloudflare address, so the header cannot be forged to
+  dodge the limit.
 - **The fork stays inside.** `anvil` processes listen on the container's loopback only; `anvil_*` methods are never
-  reachable from outside. Each preview resets the fork.
+  reachable from outside. Each preview resets the fork. The container runs read-only with a CPU cap.
+- **Read-only tools for agents.** The MCP endpoint (`/mcp`) has five read-only tools that go through the same
+  validation and limits as the REST routes. Nothing in Kawal signs or sends a transaction for a user.
+- **Third-party text is data.** Token names and symbols read from the chain are shown as escaped text, never as HTML.
 - **No secrets** in the image, the logs or the repository. Keys are files outside the repository, read from the
   environment at run time by the deploy scripts; the image build uses a strict `.dockerignore`.
+- **Little is stored.** The service keeps no user transactions. Usage counts are per day and per kind (token checks
+  also keep the token address); no IPs or request bodies are stored. Watch subscriptions keep only what the alert
+  needs (address, delivery target, cursor).
 
 ## Deployment scripts
 
@@ -46,7 +58,7 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
   rather than dropped by gas estimation.
 - Rehearsed end to end on a local fork with throwaway wallets: `scripts/contracts-dry-run.sh` → `evidence/dry-run.md`.
 
-## Self-review checklist (draft)
+## Self-review checklist
 
 | Item | Result |
 |---|---|
@@ -58,6 +70,10 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
 | Line coverage of `contracts/src` | See `docs/MEASURED.md` |
 | Refused swaps recorded on chain | Pass on the fork rehearsal (`evidence/dry-run.md`) |
 | Fixtures cannot be bought or held by outsiders | Pass (unit and fork) |
+| Webhooks refuse private ranges, `localhost` and redirects; checked again at delivery | Pass (`apps/api/test/watch-ssrf.test.ts`) |
+| `anvil_*` methods not reachable from outside | Pass (fork on loopback only; the API sends only its own fixed calls) |
+| No secrets in the repository or the image | Pass (secret scan in the commit gate; strict `.dockerignore`) |
+| Contracts verified on the explorer | Pending: done with the mainnet deployment |
 
 ### Findings and fixes
 
@@ -81,3 +97,7 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
 - **The preview is a simulation.** A fork preview shows what would happen at the block it ran on; the chain can differ
   when the real transaction is mined.
 - **Wallets, keys and phishing.** Kawal never holds user keys and cannot stop a user from signing elsewhere.
+- **A swap that does not use the router.** Only swaps sent through KawalRouter are enforced on chain. A swap sent
+  straight to Qiedex is only previewed.
+- **Kawal being down.** The SDK fails open after 8 seconds: a wallet that wraps its provider with `kawal-sdk` keeps
+  working without a preview when Kawal does not answer. The contracts do not depend on the web service.

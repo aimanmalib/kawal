@@ -96,4 +96,3 @@ Security details and known limits are in [`SECURITY.md`](SECURITY.md); every pub
 - Kawal contracts on mainnet: `config/mainnet.json` `kawal.*` is empty until they are deployed; `/swap` shows
   "not open yet" until then, and the API reads allowances with one call per pair instead of `KawalLens`.
 - Publishing token verdicts to `KawalAttest` from the attester key.
-- The `/judge` page.

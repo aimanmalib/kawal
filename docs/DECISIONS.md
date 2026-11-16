@@ -25,5 +25,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0019](decisions/0019-openapi-and-docs-page.md) | /openapi.json and the /docs page | accepted | 2026-11-15 |
 | [0020](decisions/0020-mcp-endpoint.md) | MCP endpoint for AI agents | accepted | 2026-11-16 |
 | [0021](decisions/0021-measurement-method.md) | How the public numbers are measured | accepted | 2026-11-16 |
+| [0022](decisions/0022-submission-text-before-mainnet.md) | Submission text before the contracts are on mainnet | accepted | 2026-11-16 |
 
 A new decision adds a file in `decisions/` and a row here.

@@ -1,0 +1,38 @@
+# Kawal: team presentation
+
+## Who
+
+Kawal is entered as the team "Kawal". The project owner runs and pays for the service, answers for every claim made
+about it, and keeps it running after the event. The code, tests and documentation are built with AI coding agents
+from a written specification; how that works is described in [`POLISI-AI.md`](POLISI-AI.md) and in the README section
+"AI disclosure".
+
+## Why
+
+On most chains a wallet shows what a transaction will do before you sign it. On QIE it cannot: the public RPC has no
+`eth_simulateV1` (all five endpoints answer error -32601), and the usual safety tools do not support chain 1990.
+People sign approvals and swaps blind, and a token that cannot be sold again looks like any other token.
+
+Kawal closes that gap for users, and gives the tools to the builders who come next: a wallet or a dApp on QIE can add
+a preview with one SDK call, and an AI agent can check a transaction through MCP before it asks anyone to sign.
+
+## What exists today
+
+- A live app at https://kawal.sasateguh.com, in English and Bahasa Melayu, that previews any transaction, checks any
+  Qiedex token, lists and revokes approvals, shows QIELend health, and sends alerts.
+- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`) with 81 tests and 100% line coverage, rehearsed end to end on
+  a copy of QIE mainnet.
+- An SDK, an OpenAPI description, and an MCP server with five read-only tools.
+- `/judge`, a page that lets anyone verify the claims in five minutes, and `/pitch`, an eight-slide deck.
+
+Numbers are in [`docs/MEASURED.md`](../MEASURED.md); limits are in the README and [`docs/SECURITY.md`](../SECURITY.md).
+
+## What is next
+
+1. Contracts on QIE mainnet, verified on the explorer, with one guarded swap and one refused swap on record.
+2. Token verdicts published on chain through `KawalAttest`, so wallets can read them without calling Kawal.
+3. Offer the preview to QIE Wallet and to dApps on QIE through `kawal-sdk`.
+4. The three 90-day milestones in the README, counted on chain and on `/stats`.
+
+The service stays free during the beta. The plan after that is a paid API for wallets and dApps with higher limits,
+while the web app and the contracts stay free and open.
