@@ -17,7 +17,7 @@ Planned parts:
 - **Enforce**: a swap router on QIE mainnet that cancels a swap on the QIE decentralized exchange that turns out worse than its preview.
 - **Watch**: alerts for approvals and changes on addresses you follow, without an account.
 
-Design decisions are recorded in [docs/decisions](docs/decisions).
+How the parts fit: [architecture overview](docs/ARCHITECTURE.md). Design decisions are recorded in [docs/decisions](docs/decisions).
 
 ## AI disclosure
 

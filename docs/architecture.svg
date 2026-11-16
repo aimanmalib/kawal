@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="DejaVu Sans, Arial, sans-serif">
+  <title>Kawal architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a9b2ae"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c4ef6a"/>
+    </marker>
+    <style>
+      .box { fill: #161a19; stroke: #3b4442; stroke-width: 1.5; }
+      .inner { fill: #1d2221; stroke: #2b3230; stroke-width: 1.2; }
+      .pending { fill: #1d2221; stroke: #87918d; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .h { fill: #e8ecea; font-size: 22px; font-weight: bold; }
+      .t { fill: #e8ecea; font-size: 17px; }
+      .s { fill: #a9b2ae; font-size: 14px; }
+      .k { fill: #c4ef6a; font-size: 14px; font-family: DejaVu Sans Mono, monospace; }
+      .line { stroke: #a9b2ae; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .sign { stroke: #c4ef6a; stroke-width: 2.2; fill: none; marker-end: url(#arrow-accent); }
+      .lbl { fill: #a9b2ae; font-size: 13px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#0f1211"/>
+  <text x="40" y="52" class="h" font-size="28">Kawal — how the parts fit</text>
+  <text x="40" y="80" class="s">Know what a transaction will do before you sign it on QIE. Kawal reads the chain; only the user's wallet signs.</text>
+
+  <!-- Clients -->
+  <rect x="40" y="120" width="300" height="820" rx="10" class="box"/>
+  <text x="60" y="155" class="h">Who uses it</text>
+  <rect x="60" y="180" width="260" height="110" rx="8" class="inner"/>
+  <text x="76" y="210" class="t">Browser</text>
+  <text x="76" y="234" class="s">web app: /tx /token /tokens</text>
+  <text x="76" y="254" class="s">/approvals /lend /swap /watch</text>
+  <text x="76" y="274" class="s">/status /stats /docs</text>
+  <rect x="60" y="310" width="260" height="110" rx="8" class="inner"/>
+  <text x="76" y="340" class="t">User's wallet</text>
+  <text x="76" y="364" class="s">QIE Wallet or MetaMask</text>
+  <text x="76" y="384" class="s">holds the key, signs and sends</text>
+  <text x="76" y="404" class="s">the transaction itself</text>
+  <rect x="60" y="440" width="260" height="110" rx="8" class="inner"/>
+  <text x="76" y="470" class="t">dApp developer</text>
+  <text x="76" y="494" class="k">kawal-sdk</text>
+  <text x="76" y="514" class="s">createKawal, wrapProvider,</text>
+  <text x="76" y="534" class="s">registry (addresses + ABIs)</text>
+  <rect x="60" y="570" width="260" height="110" rx="8" class="inner"/>
+  <text x="76" y="600" class="t">AI agent</text>
+  <text x="76" y="624" class="s">MCP client, five read-only</text>
+  <text x="76" y="644" class="s">tools; next to the official</text>
+  <text x="76" y="664" class="s">QIE Wallet MCP</text>
+  <rect x="60" y="700" width="260" height="110" rx="8" class="inner"/>
+  <text x="76" y="730" class="t">Alert receivers</text>
+  <text x="76" y="754" class="s">web feed (JSON + Atom)</text>
+  <text x="76" y="774" class="s">or a signed HTTPS webhook</text>
+
+  <!-- Server -->
+  <rect x="420" y="120" width="660" height="820" rx="10" class="box"/>
+  <text x="440" y="155" class="h">kawal.sasateguh.com (one image, two containers)</text>
+
+  <rect x="440" y="175" width="620" height="545" rx="8" class="inner"/>
+  <text x="456" y="205" class="t" font-weight="bold">kawal-api  (Node 22, Fastify, viem)</text>
+  <text x="456" y="232" class="k">/  static web app</text>
+  <text x="456" y="254" class="k">/v1/*  REST    /openapi.json</text>
+  <text x="456" y="276" class="k">/mcp   Streamable HTTP, stateless</text>
+
+  <rect x="456" y="296" width="290" height="190" rx="8" class="box"/>
+  <text x="472" y="324" class="t">Preview engine</text>
+  <text x="472" y="348" class="s">reset a fork to the latest block,</text>
+  <text x="472" y="368" class="s">run the transaction as the sender,</text>
+  <text x="472" y="388" class="s">trace calls, diff balances,</text>
+  <text x="472" y="408" class="s">apply warning rules R01–R16</text>
+  <text x="472" y="436" class="s">fallback: "limited" mode</text>
+  <text x="472" y="456" class="s">(eth_call + estimateGas only)</text>
+
+  <rect x="762" y="296" width="282" height="190" rx="8" class="box"/>
+  <text x="778" y="324" class="t">anvil pool (2 forks)</text>
+  <text x="778" y="348" class="s">local socket only;</text>
+  <text x="778" y="368" class="s">anvil_* never reachable</text>
+  <text x="778" y="388" class="s">from outside</text>
+  <text x="778" y="416" class="s">forks QIE mainnet over</text>
+  <text x="778" y="436" class="s">public RPC, hardfork shanghai</text>
+
+  <rect x="456" y="502" width="290" height="140" rx="8" class="box"/>
+  <text x="472" y="530" class="t">Readers</text>
+  <text x="472" y="554" class="s">token check (buy/transfer/sell</text>
+  <text x="472" y="574" class="s">on a fork), approvals, QIELend</text>
+  <text x="472" y="594" class="s">health, swap quote, status,</text>
+  <text x="472" y="614" class="s">stats</text>
+
+  <rect x="762" y="502" width="282" height="140" rx="8" class="box"/>
+  <text x="778" y="530" class="t">SQLite (host volume)</text>
+  <text x="778" y="554" class="s">explorer ABI cache (24 h)</text>
+  <text x="778" y="574" class="s">usage counters for /stats</text>
+  <text x="778" y="594" class="s">watch subscriptions + cursor</text>
+  <text x="778" y="614" class="s">no user transactions stored</text>
+
+  <text x="456" y="676" class="s">All limits, thresholds and texts (EN + BM) come from config/,</text>
+  <text x="456" y="698" class="s">not from code. No keys, no LLM calls, no analytics.</text>
+
+  <rect x="440" y="740" width="620" height="180" rx="8" class="inner"/>
+  <text x="456" y="770" class="t" font-weight="bold">kawal-watch  (same image, own process)</text>
+  <text x="456" y="798" class="s">every 15 s: new blocks → Approval / Transfer logs + native transfers</text>
+  <text x="456" y="820" class="s">for followed addresses (A1, A2, A4)</text>
+  <text x="456" y="846" class="s">every 5 min: QIELend health (A3), QIEDEX vs oracle price (A5),</text>
+  <text x="456" y="868" class="s">oracle feed age (A6)</text>
+  <text x="456" y="896" class="s">webhooks: HTTPS only, HMAC-signed, private ranges refused</text>
+
+  <!-- Chain -->
+  <rect x="1160" y="120" width="400" height="820" rx="10" class="box"/>
+  <text x="1180" y="155" class="h">QIE mainnet (chain 1990)</text>
+  <rect x="1180" y="180" width="360" height="90" rx="8" class="inner"/>
+  <text x="1196" y="210" class="t">Public RPC endpoints</text>
+  <text x="1196" y="234" class="s">no eth_simulateV1, no trace_call,</text>
+  <text x="1196" y="254" class="s">no debug_traceCall — the gap</text>
+  <rect x="1180" y="290" width="360" height="70" rx="8" class="inner"/>
+  <text x="1196" y="320" class="t">Block explorer API</text>
+  <text x="1196" y="344" class="s">verified ABIs, approval logs, holders</text>
+  <rect x="1180" y="380" width="360" height="110" rx="8" class="inner"/>
+  <text x="1196" y="410" class="t">QIE components (read)</text>
+  <text x="1196" y="434" class="s">QIEDEX router, factory and pairs</text>
+  <text x="1196" y="454" class="s">QIE Oracle feeds</text>
+  <text x="1196" y="474" class="s">QIELend comptroller and markets</text>
+
+  <rect x="1180" y="510" width="360" height="410" rx="8" class="pending"/>
+  <text x="1196" y="540" class="t" font-weight="bold">Kawal contracts</text>
+  <text x="1196" y="562" class="s">no owner, no proxy, no admin, no fee</text>
+  <text x="1196" y="596" class="k">KawalRouter</text>
+  <text x="1196" y="618" class="s">swaps on QIEDEX and reverts if tax,</text>
+  <text x="1196" y="638" class="s">sell probe, oracle price or minOut</text>
+  <text x="1196" y="658" class="s">break the limits from the preview</text>
+  <text x="1196" y="692" class="k">KawalAttest</text>
+  <text x="1196" y="714" class="s">token-check results other</text>
+  <text x="1196" y="734" class="s">contracts can read</text>
+  <text x="1196" y="768" class="k">KawalLens</text>
+  <text x="1196" y="790" class="s">batched reads in one call</text>
+  <text x="1196" y="824" class="k">KawalFixtureToken ×2</text>
+  <text x="1196" y="846" class="s">labelled test tokens for the demo</text>
+  <text x="1196" y="890" class="s">Dashed: addresses are listed in</text>
+  <text x="1196" y="910" class="s">config/mainnet.json once deployed</text>
+
+  <!-- Arrows: clients to server -->
+  <path d="M320 235 H436" class="line"/>
+  <path d="M320 495 H380 V258 H436" class="line"/>
+  <text x="334" y="226" class="lbl">HTTPS</text>
+  <path d="M320 625 H396 V280 H436" class="line"/>
+  <path d="M440 860 H360 V755 H324" class="line"/>
+  <text x="368" y="812" class="lbl">alerts</text>
+
+  <!-- Arrows: server to chain -->
+  <path d="M1044 400 H1110 V225 H1176" class="line"/>
+  <text x="1086" y="214" class="lbl">fork</text>
+  <path d="M1060 250 H1095 V325 H1176" class="line"/>
+  <path d="M1060 440 H1176" class="line"/>
+  <text x="1086" y="432" class="lbl">read</text>
+  <path d="M1060 800 H1130 V250 H1176" class="line"/>
+
+  <!-- The only write: the user's wallet -->
+  <path d="M60 365 H50 V960 H1350 V924" class="sign"/>
+  <text x="560" y="984" class="lbl" fill="#c4ef6a">The only writes: the user's wallet signs a KawalRouter swap or a revoke and sends it to the chain directly.</text>
+</svg>
