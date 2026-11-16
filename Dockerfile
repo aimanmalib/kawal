@@ -28,6 +28,7 @@ COPY config config
 COPY apps apps
 COPY packages packages
 COPY examples/preview-before-sign.ts examples/
+COPY docs/MEASURED.md docs/
 RUN pnpm --filter @kawal/web build && pnpm --filter @kawal/api build
 # The SDK tarball the site serves at /sdk/kawal-sdk-<version>.tgz.
 RUN pnpm --filter kawal-sdk run pack:site /src/apps/web/dist/sdk
