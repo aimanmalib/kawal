@@ -2,7 +2,7 @@
 // QIEDEX price of QIE against the oracle. Neutral facts only; one reading is shared for `cacheSeconds`.
 import type { Limits, Mainnet } from '../config.js';
 import { Chain } from '../engine/chain.js';
-import type { RpcCall } from '../engine/rpc.js';
+import { RpcError, type RpcCall } from '../engine/rpc.js';
 import { readMarket } from '../watch/market.js';
 
 export interface StatusReport {
@@ -11,8 +11,18 @@ export interface StatusReport {
   block: number | null;
   feeds: { feed: string; ageSeconds: number | null }[];
   qie: { oracle: number | null; dex: number | null; diffBps: number | null };
+  /** What the highest endpoint answers to `eth_simulateV1`, the standard preview call (the gap /judge shows). */
+  gap: Gap | null;
   /** The watcher's thresholds, so the page can say what "old" and "far" mean without judging. */
   limits: { oracleMaxAgeSeconds: number; oracleDevBps: number; cacheSeconds: number };
+}
+
+export interface Gap {
+  method: 'eth_simulateV1';
+  host: string;
+  available: boolean;
+  code: number | null;
+  message: string | null;
 }
 
 export interface StatusDeps {
@@ -60,15 +70,32 @@ export class StatusService {
     const best = endpoints.filter((e) => e.height !== null).sort((a, b) => b.height! - a.height!)[0];
     const base = { checkedAt: at, endpoints: endpoints.map(({ url: _url, ...e }) => e), limits: { oracleMaxAgeSeconds: limits.watch.oracleMaxAgeSeconds, oracleDevBps: limits.watch.oracleDevBps, cacheSeconds: limits.status.cacheSeconds } };
     if (!best) {
-      return { ...base, block: null, feeds: Object.keys(mainnet.oracle.feeds).map((feed) => ({ feed, ageSeconds: null })), qie: { oracle: null, dex: null, diffBps: null } };
+      return { ...base, block: null, feeds: Object.keys(mainnet.oracle.feeds).map((feed) => ({ feed, ageSeconds: null })), qie: { oracle: null, dex: null, diffBps: null }, gap: null };
     }
-    const m = await readMarket(new Chain(best.url, rpc, timeout), mainnet, limits.watch, best.height!, Math.floor(at / 1000));
+    const [m, gap] = await Promise.all([
+      readMarket(new Chain(best.url, rpc, timeout), mainnet, limits.watch, best.height!, Math.floor(at / 1000)),
+      this.gap(best.url),
+    ]);
     const diffBps = m.oracle !== null && m.dex !== null ? Math.round(((m.dex - m.oracle) / m.oracle) * 10_000) : null;
     return {
       ...base,
       block: m.block,
       feeds: Object.keys(mainnet.oracle.feeds).map((feed) => ({ feed, ageSeconds: m.feeds[feed] ?? null })),
       qie: { oracle: m.oracle, dex: m.dex, diffBps },
+      gap,
     };
+  }
+
+  /** Asks for an empty `eth_simulateV1`; an RPC error is the answer, a timeout or HTTP failure is no answer. */
+  private async gap(url: string): Promise<Gap | null> {
+    const host = new URL(url).host;
+    try {
+      await this.d.rpc(url, 'eth_simulateV1', [{ blockStateCalls: [] }, 'latest'], this.d.limits.status.rpcTimeoutMs);
+      return { method: 'eth_simulateV1', host, available: true, code: null, message: null };
+    } catch (err) {
+      if (!(err instanceof RpcError) || err.code === undefined) return null;
+      const message = err.message.replace(/^eth_simulateV1: /, '').slice(0, 200);
+      return { method: 'eth_simulateV1', host, available: false, code: err.code, message };
+    }
   }
 }

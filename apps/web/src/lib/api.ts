@@ -255,6 +255,8 @@ export interface ApiStatus {
   block: number | null;
   feeds: { feed: string; ageSeconds: number | null }[];
   qie: { oracle: number | null; dex: number | null; diffBps: number | null };
+  /** What the RPC answers to `eth_simulateV1`; null when it gave no answer. Absent from older servers. */
+  gap?: { method: string; host: string; available: boolean; code: number | null; message: string | null } | null;
   limits: { oracleMaxAgeSeconds: number; oracleDevBps: number; cacheSeconds: number };
 }
 

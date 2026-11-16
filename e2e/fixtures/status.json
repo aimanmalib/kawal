@@ -11,5 +11,6 @@
     { "feed": "SOL", "ageSeconds": null }
   ],
   "qie": { "oracle": 0.0948, "dex": 0.09, "diffBps": -506 },
+  "gap": { "method": "eth_simulateV1", "host": "rpc-a.example", "available": false, "code": -32601, "message": "the method eth_simulateV1 does not exist/is not available" },
   "limits": { "oracleMaxAgeSeconds": 43200, "oracleDevBps": 500, "cacheSeconds": 30 }
 }

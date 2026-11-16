@@ -7,7 +7,7 @@ import { buildApp } from '../src/app.js';
 import { loadConfig, type Config } from '../src/config.js';
 import { oracleAbi, v2RouterAbi } from '../src/engine/abi.js';
 import { Chain } from '../src/engine/chain.js';
-import type { RpcCall } from '../src/engine/rpc.js';
+import { RpcError, type RpcCall } from '../src/engine/rpc.js';
 import { counterFor } from '../src/stats/count.js';
 import { SwapCounter } from '../src/stats/swaps.js';
 import { UsageStore } from '../src/stats/usage.js';
@@ -23,6 +23,7 @@ function statusRpc(calls: string[]): RpcCall {
     calls.push(`${new URL(url).host} ${method}`);
     if (url === config.mainnet.rpc[1]) throw new Error('down');
     if (method === 'eth_blockNumber') return '0x64';
+    if (method === 'eth_simulateV1') throw new RpcError('eth_simulateV1: the method eth_simulateV1 does not exist/is not available', -32601);
     const call = params[0] as { to: string };
     if (call.to.toLowerCase() === config.mainnet.qiedex.router.toLowerCase()) {
       return encodeFunctionResult({ abi: v2RouterAbi, functionName: 'getAmountsOut', result: [10n ** 18n, 95_000n] });
@@ -45,6 +46,13 @@ describe('StatusService', () => {
     expect(r.block).toBe(100);
     expect(r.feeds.find((f) => f.feed === 'QIE')?.ageSeconds).toBe(120);
     expect(r.qie).toEqual({ oracle: 0.1, dex: 0.095, diffBps: -500 });
+    expect(r.gap).toEqual({
+      method: 'eth_simulateV1',
+      host: new URL(config.mainnet.rpc[0]!).host,
+      available: false,
+      code: -32601,
+      message: 'the method eth_simulateV1 does not exist/is not available',
+    });
     expect(r.limits).toEqual({ oracleMaxAgeSeconds: config.limits.watch.oracleMaxAgeSeconds, oracleDevBps: config.limits.watch.oracleDevBps, cacheSeconds: config.limits.status.cacheSeconds });
     const n = calls.length;
     await s.get();
@@ -62,6 +70,20 @@ describe('StatusService', () => {
     expect(r.block).toBeNull();
     expect(r.qie.diffBps).toBeNull();
     expect(r.feeds.every((f) => f.ageSeconds === null)).toBe(true);
+    expect(r.gap).toBeNull();
+  });
+
+  it('reports the simulation call as available when it answers, and as unknown when it times out', async () => {
+    const base = statusRpc([]);
+    const answering: RpcCall = async (url, method, params, t) => (method === 'eth_simulateV1' ? [] : base(url, method, params, t));
+    const ok = await new StatusService({ mainnet: config.mainnet, limits: config.limits, rpc: answering, now: () => NOW * 1000 }).get();
+    expect(ok.gap).toMatchObject({ available: true, code: null, message: null });
+    const silent: RpcCall = async (url, method, params, t) => {
+      if (method === 'eth_simulateV1') throw new DOMException('timed out', 'TimeoutError');
+      return base(url, method, params, t);
+    };
+    const none = await new StatusService({ mainnet: config.mainnet, limits: config.limits, rpc: silent, now: () => NOW * 1000 }).get();
+    expect(none.gap).toBeNull();
   });
 });
 
