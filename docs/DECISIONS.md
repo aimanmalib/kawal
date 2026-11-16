@@ -24,5 +24,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0018](decisions/0018-sdk-packaging-and-provider-wrapper.md) | kawal-sdk: packaging, registry and the provider wrapper | accepted | 2026-11-15 |
 | [0019](decisions/0019-openapi-and-docs-page.md) | /openapi.json and the /docs page | accepted | 2026-11-15 |
 | [0020](decisions/0020-mcp-endpoint.md) | MCP endpoint for AI agents | accepted | 2026-11-16 |
+| [0021](decisions/0021-measurement-method.md) | How the public numbers are measured | accepted | 2026-11-16 |
 
 A new decision adds a file in `decisions/` and a row here.

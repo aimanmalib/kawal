@@ -36,6 +36,7 @@ const run = (now: number) =>
       PATH: process.env.PATH,
       UPTIME_URL: url,
       UPTIME_STATE: join(dir, 'state'),
+      UPTIME_LOG: join(dir, 'checks.log'),
       UPTIME_NOTIFY: notify,
       UPTIME_NOW: String(now),
       UPTIME_CONTAINER: 'kawal-test-missing',
@@ -73,5 +74,17 @@ describe('deploy/uptime.sh', () => {
     await run(day + 1500);
     expect(sent()).toHaveLength(2);
     expect(sent()[1]).toMatch(/^info\|/);
+  });
+
+  it('logs every check as "<epoch> <up|down>" for the uptime measurement', () => {
+    const lines = readFileSync(join(dir, 'checks.log'), 'utf8').trim().split('\n');
+    expect(lines).toEqual([
+      `${day} up`,
+      `${day + 300} down`,
+      `${day + 600} down`,
+      `${day + 900} down`,
+      `${day + 1200} up`,
+      `${day + 1500} up`,
+    ]);
   });
 });

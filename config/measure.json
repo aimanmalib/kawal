@@ -1,0 +1,20 @@
+{
+  "_comment": "Settings for scripts/measure-*.ts, which write docs/MEASURED.md. Targets come from the plan's measurement table; pacing keeps the preview run under rateLimit.simulatePerMinutePerIp in limits.json.",
+  "site": "https://kawal.sasateguh.com",
+  "preview": {
+    "samples": 50,
+    "maxBlocksBack": 5000,
+    "paceMs": 2100,
+    "timeoutMs": 30000,
+    "targetP50Ms": 6000,
+    "targetP95Ms": 15000
+  },
+  "tokens": {
+    "timeoutMs": 90000
+  },
+  "uptime": {
+    "log": "deploy/.uptime-log",
+    "intervalMinutes": 5,
+    "targetPct": 99
+  }
+}

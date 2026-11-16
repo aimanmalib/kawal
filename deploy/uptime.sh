@@ -2,13 +2,15 @@
 # Uptime watch for the public site (cron, every 5 minutes): GET / and /healthz through the public URL.
 # Two failures in a row = one warning; recovery = one info line; each distinct text at most once per UTC day.
 # Host values come from deploy/hos.env (KAWAL_DOMAIN, NOTIFY_CMD). State: deploy/.uptime-state (not tracked).
-# Test overrides: UPTIME_URL, UPTIME_STATE, UPTIME_NOTIFY, UPTIME_NOW (epoch seconds), UPTIME_CONTAINER.
+# Every check appends "<epoch> <up|down>" to deploy/.uptime-log (not tracked); scripts/measure-uptime.ts reads it.
+# Test overrides: UPTIME_URL, UPTIME_STATE, UPTIME_LOG, UPTIME_NOTIFY, UPTIME_NOW (epoch seconds), UPTIME_CONTAINER.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 # shellcheck disable=SC1091
 [ -r "$ROOT/deploy/hos.env" ] && . "$ROOT/deploy/hos.env"
 URL=${UPTIME_URL:-https://${KAWAL_DOMAIN:-localhost}}
 STATE=${UPTIME_STATE:-$ROOT/deploy/.uptime-state}
+LOG=${UPTIME_LOG:-$ROOT/deploy/.uptime-log}
 NOTIFY=${UPTIME_NOTIFY:-${NOTIFY_CMD:-}}
 NOW=${UPTIME_NOW:-$(date +%s)}
 CTR=${UPTIME_CONTAINER:-kawal-api}
@@ -34,6 +36,7 @@ for p in / /healthz; do
   c=$(curl -s -o /dev/null -w '%{http_code}' -m 25 "$URL$p" || true)
   [ "${c:-000}" = 200 ] || bad="$bad $p=${c:-000}"
 done
+if [ -z "$bad" ]; then echo "$NOW up" >> "$LOG"; else echo "$NOW down" >> "$LOG"; fi
 ctr=$(docker inspect -f '{{.State.Status}}/{{.State.Health.Status}}' "$CTR" 2>/dev/null) || ctr=missing
 
 if [ -z "$bad" ]; then
