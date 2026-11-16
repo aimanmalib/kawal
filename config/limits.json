@@ -99,6 +99,7 @@
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,
+    "versionedFiles": ["/demo.mp4"],
     "contentSecurityPolicy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
   },
   "proxy": {

@@ -22,6 +22,13 @@ counted as both.
 - `/demo.mp4` is served from the image like the other static files, with single byte ranges (206 and 416), because
   Safari will not play a video from a server without them. One 15 MB file viewed by judges is small next to the
   traffic limits; the YouTube upload stays the main link.
+- The file itself lives at `/demo-<first 12 hex digits of its SHA-256>.mp4`, cached for a year like the hashed
+  web assets, and `/demo.mp4` answers `302` with `cache-control: no-store` to that name (`web.versionedFiles` in
+  `config/limits.json`). Measured on 16 Nov 2026: the CDN kept a copy of `/demo.mp4` taken before byte ranges
+  reached it and answered `Range` requests on that copy with `200` and the whole file for up to a day, so Safari
+  could not play it. Fresh CDN copies do answer `206` (measured with a new query string: MISS then HIT, both `206`).
+  With the hash in the name, a new recording gets a new URL and no CDN copy of an older file is ever served for it;
+  the plain name is never stored by the CDN.
 
 ## Consequences
 

@@ -3,7 +3,10 @@
 // Content-Security-Policy. App routes get index.html with 200; any other path gets it with 404 so the
 // app shows its not-found page and crawlers see the right status. /token/<address> pages carry their
 // own Open Graph title, written as escaped text. Files answer single byte ranges (206), which Safari needs to
-// play the demo video at /demo.mp4.
+// play the demo video. Files listed in `versionedFiles` (the demo video) live at a name carrying a hash of their
+// content and are cached for a year; their plain name is an uncached redirect to it, so a CDN copy of an older
+// version can never be served under the plain name.
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -14,6 +17,8 @@ export interface WebOptions {
   assetMaxAgeSeconds: number;
   fileMaxAgeSeconds: number;
   contentSecurityPolicy: string;
+  /** Paths served under a content-hashed name, with the plain path redirecting there. */
+  versionedFiles: string[];
   /** Full commit hash of the running build, served at /version.json. */
   commit: string;
   tag: string;
@@ -57,6 +62,12 @@ function walk(dir: string): string[] {
   });
 }
 
+/** `/demo.mp4` → `/demo-<first 12 hex of its SHA-256>.mp4`. */
+export function versionedName(path: string, body: Buffer): string {
+  const ext = extname(path);
+  return `${path.slice(0, path.length - ext.length)}-${createHash('sha256').update(body).digest('hex').slice(0, 12)}${ext}`;
+}
+
 /** The one byte range a `Range: bytes=a-b` header asks for, clipped to the file; null = no usable range. */
 export function byteRange(header: string | undefined, size: number): { start: number; end: number } | 'unsatisfiable' | null {
   const m = header ? /^bytes=(\d*)-(\d*)$/.exec(header.trim()) : null;
@@ -75,6 +86,7 @@ export function byteRange(header: string | undefined, size: number): { start: nu
 
 export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
   const files = new Map<string, StaticFile>();
+  const redirects = new Map<string, string>();
   let template = '';
   for (const full of walk(opts.dir)) {
     const path = '/' + relative(opts.dir, full).split(sep).join('/');
@@ -85,7 +97,15 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     const immutable = path.startsWith('/assets/');
     // SDK tarballs are never cached by the CDN, so every download reaches /v1/stats (K16).
     const cache = path.startsWith('/sdk/') ? 'no-store' : immutable ? `public, max-age=${opts.assetMaxAgeSeconds}, immutable` : `public, max-age=${opts.fileMaxAgeSeconds}`;
-    files.set(path, { body: readFileSync(full), type: TYPES[extname(path)] ?? 'application/octet-stream', cache });
+    const body = readFileSync(full);
+    const type = TYPES[extname(path)] ?? 'application/octet-stream';
+    if (opts.versionedFiles.includes(path)) {
+      const target = versionedName(path, body);
+      redirects.set(path, target);
+      files.set(target, { body, type, cache: `public, max-age=${opts.assetMaxAgeSeconds}, immutable` });
+      continue;
+    }
+    files.set(path, { body, type, cache });
   }
   if (!template) throw new Error(`${opts.dir}/index.html is missing: build the web app first`);
 
@@ -114,6 +134,8 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     if (path.startsWith('/v1/')) {
       return reply.code(404).send({ error: 'not_found', message: req.t('errors.notFound') });
     }
+    const target = redirects.get(path);
+    if (target) return reply.code(302).header('cache-control', 'no-store').header('location', target).send();
     const file = files.get(path);
     if (!file) return page(req, reply);
     security(reply).header('cache-control', file.cache).header('accept-ranges', 'bytes').type(file.type);

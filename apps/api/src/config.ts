@@ -149,6 +149,8 @@ export const limitsSchema = z.object({
   web: z.object({
     assetMaxAgeSeconds: positiveInt,
     fileMaxAgeSeconds: positiveInt,
+    /** Files served under a content-hashed name; the plain path is an uncached redirect (ADR 0023). */
+    versionedFiles: z.array(z.string().regex(/^\/[\w./-]+\.\w+$/)),
     contentSecurityPolicy: z.string().min(1),
   }),
   proxy: z.object({

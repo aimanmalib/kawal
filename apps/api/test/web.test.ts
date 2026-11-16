@@ -6,7 +6,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { clientIpResolver } from '../src/http/client-ip.js';
-import { byteRange, escapeHtml } from '../src/http/web.js';
+import { byteRange, escapeHtml, versionedName } from '../src/http/web.js';
 
 const config = loadConfig();
 const dir = mkdtempSync(join(tmpdir(), 'kawal-web-'));
@@ -39,21 +39,27 @@ describe('web app serving', () => {
     expect(res.body).toContain('<div id="root">');
   });
 
-  it('serves the demo video whole and by byte range, as Safari asks for it', async () => {
-    const whole = await app.inject('/demo.mp4');
+  it('serves the demo video under a content-hashed name, whole and by byte range, as Safari asks for it', async () => {
+    const video = versionedName('/demo.mp4', Buffer.from('0123456789'));
+    expect(video).toMatch(/^\/demo-[0-9a-f]{12}\.mp4$/);
+    expect(versionedName('/demo.mp4', Buffer.from('0123456780'))).not.toBe(video);
+    const plain = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=0-1' } });
+    expect([plain.statusCode, plain.headers.location, plain.headers['cache-control']]).toEqual([302, video, 'no-store']);
+    const whole = await app.inject(video);
     expect(whole.statusCode).toBe(200);
     expect(whole.headers['content-type']).toBe('video/mp4');
     expect(whole.headers['accept-ranges']).toBe('bytes');
+    expect(whole.headers['cache-control']).toBe(`public, max-age=${config.limits.web.assetMaxAgeSeconds}, immutable`);
     expect(whole.body).toBe('0123456789');
-    const first = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=0-1' } });
+    const first = await app.inject({ url: video, headers: { range: 'bytes=0-1' } });
     expect(first.statusCode).toBe(206);
     expect(first.headers['content-range']).toBe('bytes 0-1/10');
     expect(first.body).toBe('01');
-    const tail = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=-3' } });
+    const tail = await app.inject({ url: video, headers: { range: 'bytes=-3' } });
     expect([tail.statusCode, tail.body]).toEqual([206, '789']);
-    const open = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=4-' } });
+    const open = await app.inject({ url: video, headers: { range: 'bytes=4-' } });
     expect([open.statusCode, open.body, open.headers['content-range']]).toEqual([206, '456789', 'bytes 4-9/10']);
-    const past = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=20-30' } });
+    const past = await app.inject({ url: video, headers: { range: 'bytes=20-30' } });
     expect([past.statusCode, past.headers['content-range']]).toEqual([416, 'bytes */10']);
   });
 
