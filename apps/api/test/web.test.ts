@@ -6,7 +6,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { clientIpResolver } from '../src/http/client-ip.js';
-import { escapeHtml } from '../src/http/web.js';
+import { byteRange, escapeHtml } from '../src/http/web.js';
 
 const config = loadConfig();
 const dir = mkdtempSync(join(tmpdir(), 'kawal-web-'));
@@ -17,6 +17,7 @@ beforeAll(async () => {
   mkdirSync(join(dir, 'assets'));
   writeFileSync(join(dir, 'index.html'), '<!doctype html><html><head><title>Kawal</title></head><body><div id="root"></div></body></html>');
   writeFileSync(join(dir, 'assets', 'index-abc.js'), 'console.log(1)');
+  writeFileSync(join(dir, 'demo.mp4'), Buffer.from('0123456789'));
   writeFileSync(join(dir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
   mkdirSync(join(dir, 'sdk'));
   writeFileSync(join(dir, 'sdk', 'kawal-sdk-9.9.9.tgz'), Buffer.from([0x1f, 0x8b]));
@@ -36,6 +37,34 @@ describe('web app serving', () => {
     expect(res.headers['cache-control']).toContain('no-transform');
     expect(res.headers['content-security-policy']).toBe(config.limits.web.contentSecurityPolicy);
     expect(res.body).toContain('<div id="root">');
+  });
+
+  it('serves the demo video whole and by byte range, as Safari asks for it', async () => {
+    const whole = await app.inject('/demo.mp4');
+    expect(whole.statusCode).toBe(200);
+    expect(whole.headers['content-type']).toBe('video/mp4');
+    expect(whole.headers['accept-ranges']).toBe('bytes');
+    expect(whole.body).toBe('0123456789');
+    const first = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=0-1' } });
+    expect(first.statusCode).toBe(206);
+    expect(first.headers['content-range']).toBe('bytes 0-1/10');
+    expect(first.body).toBe('01');
+    const tail = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=-3' } });
+    expect([tail.statusCode, tail.body]).toEqual([206, '789']);
+    const open = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=4-' } });
+    expect([open.statusCode, open.body, open.headers['content-range']]).toEqual([206, '456789', 'bytes 4-9/10']);
+    const past = await app.inject({ url: '/demo.mp4', headers: { range: 'bytes=20-30' } });
+    expect([past.statusCode, past.headers['content-range']]).toEqual([416, 'bytes */10']);
+  });
+
+  it('reads one byte range and ignores headers it cannot use', () => {
+    expect(byteRange(undefined, 10)).toBeNull();
+    expect(byteRange('bytes=0-1,4-5', 10)).toBeNull();
+    expect(byteRange('items=0-1', 10)).toBeNull();
+    expect(byteRange('bytes=-', 10)).toBeNull();
+    expect(byteRange('bytes=2-100', 10)).toEqual({ start: 2, end: 9 });
+    expect(byteRange('bytes=-20', 10)).toEqual({ start: 0, end: 9 });
+    expect(byteRange('bytes=5-2', 10)).toBe('unsatisfiable');
   });
 
   it('answers unknown pages with the app shell and status 404', async () => {

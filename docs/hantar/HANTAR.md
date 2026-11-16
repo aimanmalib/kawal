@@ -34,6 +34,13 @@ https://github.com/aimanmalib/kawal
 ## Video
 The YouTube link, pasted by the participant after the upload.
 
+File to upload: `docs/hantar/video/kawal-demo.mp4` (153 s, 1920×1080, subtitles in `kawal-demo.srt`). YouTube
+description:
+
+> Kawal shows what a transaction will do on QIE mainnet before you sign it. Live app: https://kawal.sasateguh.com.
+> Check every claim in five minutes: https://kawal.sasateguh.com/judge. Code: https://github.com/aimanmalib/kawal.
+> The narration is a synthetic voice; every screen is captured from the live app.
+
 ## Description
 
 Kawal shows you what a transaction will do before you sign it on QIE.

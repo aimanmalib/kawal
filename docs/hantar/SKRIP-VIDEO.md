@@ -1,23 +1,36 @@
-# Skrip video demo — QIE Mainnet Hackathon 3.0
+# Demo video script
 
-> Templat seragam (D36). Had panjang = `hantar.json` `video[].had_saat` (semak mesin menolak bila melebihi had − margin).
-> Rakaman SEBENAR aplikasi sahaja kecuali `POLISI-AI.md` membenarkan lain. Sari kata Inggeris (terbakar atau `.srt` bersebelahan MP4).
+The demo video is `docs/hantar/video/kawal-demo.mp4`: 153 s, 1920×1080, 24 frames per second, English narration with
+burned-in subtitles and the same subtitles in `kawal-demo.srt`. A copy is served at https://kawal.sasateguh.com/demo.mp4.
+The narration is a synthetic voice (see `POLISI-AI.md`).
 
-- **Sasaran panjang:** (had acara − 10 s)
-- **Pembuka sejuk (0–10 s):** saat produk paling kuat dahulu, di bawah satu ayat masalah. Produk di skrin dari bingkai pertama.
-- **Narasi:** (a) sari kata sahaja = lalai paling selamat · (b) suara peserta sendiri (`NARATOR.md`) · (c) suara sintetik HANYA bila
-  `POLISI-AI.md` membenarkan dan diisytiharkan.
-- **Audio:** kenyaringan dinormalkan (ambang semakan mesin pra-hantar); tiada senyap/hitam pada 15 s pertama.
+Every screen is real: screenshots of the live app at kawal.sasateguh.com, the raw answer of a public QIE RPC endpoint,
+the source of `examples/preview-before-sign.ts` and one real answer of the Kawal MCP endpoint. Nothing is mocked up.
 
-## Babak
+## Scenes
 
-| # | Di skrin | Kapsyen (EN) |
+| Time | On screen | Title on the left |
 |---|---|---|
-| 0 | Pembuka sejuk | |
-| 1 | | |
-| 2 | | |
-| 3 | Penutup: pautan cuba | |
+| 0:00.0 to 0:17.5 | Terminal: `curl` asks the first public QIE RPC endpoint for `eth_simulateV1`; the real error answer appears in red. | You sign blind. |
+| 0:17.5 to 0:49.0 | `/tx` with an unlimited `QUSDC` approval to an address with no code. The cursor presses Preview; the result scrolls to the two warnings and to the table of changes. | Know what it does before you sign. |
+| 0:49.0 to 1:07.0 | `/swap` as it is today: the guarded swap page and its note that swaps open once the router is on mainnet (outlined). | Refused on chain if it cannot be sold back. |
+| 1:07.0 to 1:27.5 | `/tokens` board, then one token report: round trip (buy, transfer, sell), block number and facts read from the contract. | Measured with a real round trip. |
+| 1:27.5 to 1:50.0 | `/approvals`, then `/watch` scrolled to the live market alerts, then `/lend`. | Revoke, watch and check health. |
+| 1:50.0 to 2:14.0 | `examples/preview-before-sign.ts` with the `wrapProvider` line lit, then a real `tools/call` answer from `https://kawal.sasateguh.com/mcp` (excerpt). | The same check for dApps and agents. |
+| 2:14.0 to 2:33.0 | `/judge` scrolling, then the end card: Kawal, "Know before you sign.", kawal.sasateguh.com. | Every claim, checkable. |
 
-## Cara menghasilkan semula
+Version 1 is recorded before the contracts are on QIE mainnet, so the swap scene shows the page as it is today. Once
+the router is deployed, the swap scene is recorded again with a refused purchase on the explorer and a normal swap whose
+preview matches the result.
 
-(arahan rakam + pasang video projek ini — supaya kapsyen boleh diubah dan video dibina semula tanpa merakam dari awal)
+## How to make it again
+
+1. `node scripts/capture-video.ts <folder>` writes the screenshots (1280 CSS px wide at scale 1.5), the boxes of the
+   elements each scene points at, the RPC answer and the MCP answer. Requests to the app carry `x-kawal-internal: 1`, so
+   they are not counted in `/stats`.
+2. The narration lines in `NARATOR.md` are turned into speech with word timings.
+3. A single HTML stage draws each frame as a pure function of time (no CSS animation), with the screenshots inside a
+   browser frame, the cursor, the titles and the subtitles. Playwright renders it frame by frame; ffmpeg joins the
+   frames and the narration, normalised to -14 LUFS.
+4. Checks before submission: length under 175 s, 1920×1080, loudness -14 ± 3 LUFS, no black or frozen picture in the
+   first 15 s, subtitles next to the file.

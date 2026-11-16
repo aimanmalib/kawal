@@ -2,7 +2,8 @@
 // page never cached and never transformed by the CDN (`no-transform`), every page under a strict
 // Content-Security-Policy. App routes get index.html with 200; any other path gets it with 404 so the
 // app shows its not-found page and crawlers see the right status. /token/<address> pages carry their
-// own Open Graph title, written as escaped text.
+// own Open Graph title, written as escaped text. Files answer single byte ranges (206), which Safari needs to
+// play the demo video at /demo.mp4.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -30,6 +31,9 @@ const TYPES: Record<string, string> = {
   '.webmanifest': 'application/manifest+json',
   '.woff2': 'font/woff2',
   '.tgz': 'application/gzip',
+  '.mp4': 'video/mp4',
+  '.srt': 'text/plain; charset=utf-8',
+  '.pdf': 'application/pdf',
 };
 
 /** Paths the web app renders; everything else is its 404 page. */
@@ -51,6 +55,22 @@ function walk(dir: string): string[] {
     const full = join(dir, name);
     return statSync(full).isDirectory() ? walk(full) : [full];
   });
+}
+
+/** The one byte range a `Range: bytes=a-b` header asks for, clipped to the file; null = no usable range. */
+export function byteRange(header: string | undefined, size: number): { start: number; end: number } | 'unsatisfiable' | null {
+  const m = header ? /^bytes=(\d*)-(\d*)$/.exec(header.trim()) : null;
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+  let start: number, end: number;
+  if (m[1] === '') {
+    start = Math.max(0, size - Number(m[2]));
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) return 'unsatisfiable';
+  return { start, end };
 }
 
 export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
@@ -96,7 +116,14 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     }
     const file = files.get(path);
     if (!file) return page(req, reply);
-    return security(reply).header('cache-control', file.cache).type(file.type).send(file.body);
+    security(reply).header('cache-control', file.cache).header('accept-ranges', 'bytes').type(file.type);
+    const range = byteRange(req.headers.range, file.body.length);
+    if (range === 'unsatisfiable') return reply.code(416).header('content-range', `bytes */${file.body.length}`).send();
+    if (!range) return reply.send(file.body);
+    return reply
+      .code(206)
+      .header('content-range', `bytes ${range.start}-${range.end}/${file.body.length}`)
+      .send(file.body.subarray(range.start, range.end + 1));
   });
 }
 

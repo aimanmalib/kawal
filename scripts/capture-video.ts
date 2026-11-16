@@ -1,0 +1,128 @@
+// Captures the real screens used by the demo video (docs/hantar/SKRIP-VIDEO.md) into an output folder:
+//   *.png        full-page screenshots of the live app, 1280 CSS px wide at device scale 1.5 (1920 px)
+//   boxes.json   page heights and the boxes ({x, y, w, h}, CSS px) of the elements each scene scrolls to or points at
+//   rpc.json     the raw answer of the first QIE RPC endpoint to eth_simulateV1
+//   mcp.json     the raw answer of the live MCP endpoint to one kawal_simulate_transaction call
+// Usage: node scripts/capture-video.ts <out dir> [web origin]   (default https://kawal.sasateguh.com)
+// GET pages only, plus one preview and one MCP call; every request to the app carries `x-kawal-internal: 1`
+// so the capture is not counted in /stats (K16). The wallet used is the project's demo wallet from config/gallery.json.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium, type Page } from '@playwright/test';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const outArg = process.argv[2];
+if (!outArg) throw new Error('usage: node scripts/capture-video.ts <out dir> [web origin]');
+const out = resolve(outArg);
+const web = (process.argv[3] ?? 'https://kawal.sasateguh.com').replace(/\/$/, '');
+const net = JSON.parse(readFileSync(join(root, 'config', 'mainnet.json'), 'utf8')) as {
+  rpc: string[];
+  tokens: Record<string, { address: string }>;
+};
+const gallery = JSON.parse(readFileSync(join(root, 'config', 'gallery.json'), 'utf8')) as {
+  previewFrom: string;
+  previewSpender: string;
+  previewToken: string;
+};
+const internal = { 'x-kawal-internal': '1', 'content-type': 'application/json' };
+
+const pad = (hex: string) => hex.toLowerCase().replace(/^0x/, '').padStart(64, '0');
+const approveAll = (spender: string) => '0x095ea7b3' + pad(spender) + 'f'.repeat(64);
+const token = net.tokens[gallery.previewToken]!.address;
+const approval = { from: gallery.previewFrom, to: token, data: approveAll(gallery.previewSpender), value: '0' };
+
+type Box = { x: number; y: number; w: number; h: number };
+const boxes: Record<string, Record<string, number | Box>> = {};
+const boxOf = (page: Page, selector: string): Promise<Box | null> =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { x: Math.round(r.left), y: Math.round(r.top + window.scrollY), w: Math.round(r.width), h: Math.round(r.height) };
+    }, undefined, { timeout: 5_000 })
+    .catch(() => null);
+
+async function shot(page: Page, name: string, marks: Record<string, string> = {}) {
+  await page.waitForLoadState('networkidle').catch(() => undefined);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const found: Record<string, number | Box> = { height };
+  for (const [key, selector] of Object.entries(marks)) {
+    const box = await boxOf(page, selector);
+    if (box) found[key] = box;
+  }
+  boxes[name] = found;
+  await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
+  process.stdout.write(`${name}.png ${JSON.stringify(found)}\n`);
+}
+
+mkdirSync(out, { recursive: true });
+
+const rpc = await fetch(net.rpc[0]!, {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_simulateV1', params: [{ blockStateCalls: [] }, 'latest'] }),
+});
+writeFileSync(join(out, 'rpc.json'), JSON.stringify({ url: net.rpc[0], answer: await rpc.json() }, null, 1));
+
+const mcp = await fetch(`${web}/mcp`, {
+  method: 'POST',
+  headers: { ...internal, accept: 'application/json, text/event-stream' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: { name: 'kawal_simulate_transaction', arguments: { ...approval, assumeFunded: true } },
+  }),
+});
+writeFileSync(join(out, 'mcp.json'), JSON.stringify({ url: `${web}/mcp`, args: approval, answer: await mcp.json() }, null, 1));
+
+const browser = await chromium.launch();
+try {
+  const ctx = await browser.newContext({
+    viewport: { width: 1280, height: 720 },
+    deviceScaleFactor: 1.5,
+    locale: 'en-US',
+    colorScheme: 'dark',
+  });
+  await ctx.route('**/v1/**', (route) => route.continue({ headers: { ...route.request().headers(), 'x-kawal-internal': '1' } }));
+  const page = await ctx.newPage();
+
+  await page.goto(`${web}/tx?${new URLSearchParams({ ...approval, lang: 'en' })}`);
+  await page.getByRole('checkbox').first().check();
+  await shot(page, 'tx-form', { run: '[data-testid="run"]' });
+  await page.getByTestId('run').click();
+  await page.locator('.result-slot .result').first().waitFor({ timeout: 60_000 });
+  await shot(page, 'tx-result', {
+    result: '.result-slot',
+    warnings: '.result-slot h2:has-text("Warnings"), .result-slot h3:has-text("Warnings")',
+    changes: '.result-slot :text("What changes for the sender")',
+  });
+
+  await page.goto(`${web}/swap?lang=en`);
+  await shot(page, 'swap', { main: 'main' });
+
+  await page.goto(`${web}/tokens?lang=en`);
+  await page.getByTestId('board').waitFor({ timeout: 60_000 });
+  const first = await page.locator('[data-testid="board"] a[href*="/token/"]').first().getAttribute('href');
+  await shot(page, 'tokens', { board: '[data-testid="board"]' });
+  await page.goto(new URL(first ?? '/tokens', web).toString());
+  await page.getByTestId('token-report').waitFor({ timeout: 60_000 });
+  await shot(page, 'token', { report: '[data-testid="token-report"]', trip: ':text("Round trip")' });
+
+  await page.goto(`${web}/approvals?lang=en`);
+  await shot(page, 'approvals', { main: 'main', button: 'main button[type="submit"]' });
+  await page.goto(`${web}/watch?lang=en`);
+  await shot(page, 'watch', { feed: '[data-testid="feed-list"]', market: ':text("Market alerts")' });
+  await page.goto(`${web}/lend?lang=en`);
+  await shot(page, 'lend', { main: 'main', button: 'main button[type="submit"]' });
+  await page.goto(`${web}/judge?lang=en`);
+  await shot(page, 'judge', { main: 'main' });
+  await page.goto(`${web}/stats?lang=en`);
+  await shot(page, 'stats', { main: 'main' });
+} finally {
+  await browser.close();
+}
+writeFileSync(join(out, 'boxes.json'), JSON.stringify(boxes, null, 1) + '\n');

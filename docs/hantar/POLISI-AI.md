@@ -20,6 +20,9 @@ submission day; every sentence must be true when the project is submitted.
   other projects or earlier hackathons.
 - The running app does not call any language model. Answers are deterministic and come from QIE mainnet data and the
   rules in `config/`.
+- The narration in the demo video is a synthetic voice made with a text to speech service. Every screen in the video
+  is captured from the live app or is a real answer from a QIE RPC endpoint or the Kawal MCP endpoint
+  (`scripts/capture-video.ts`).
 
 ## Understanding the code
 

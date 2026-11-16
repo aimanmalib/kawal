@@ -21,6 +21,7 @@
 !packages/sdk/src/**
 !examples/preview-before-sign.ts
 !docs/MEASURED.md
+!docs/hantar/video/kawal-demo.mp4
 **/node_modules
 **/dist
 **/*.env

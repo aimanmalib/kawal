@@ -12,7 +12,8 @@ A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrast
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/hantar/kawal-pitch.pdf))
-- **Video:** linked here once it is published.
+- **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (2 min 33 s, English narration
+  and subtitles), also at https://kawal.sasateguh.com/demo.mp4. The YouTube link is added here once it is published.
 - **Contracts on QIE mainnet:** `KawalRouter`, `KawalAttest` and `KawalLens` are written and tested on a copy of
   QIE mainnet. They are not deployed yet; their addresses and explorer links go in this list, in
   `config/mainnet.json` and on `/judge` when they are.
@@ -152,7 +153,7 @@ I build with AI coding agents (Claude Code) that I run on my own server. The hac
 development. The agents wrote the code, tests and documentation from a written specification, and separate AI review
 sessions challenged the design before and during the build. Every claim in this README can be checked on QIE mainnet
 (see [/judge](https://kawal.sasateguh.com/judge)). I operate and pay for the service and I am responsible for this
-project. Details: [`docs/hantar/POLISI-AI.md`](docs/hantar/POLISI-AI.md).
+project. The narration in the demo video is synthetic. Details: [`docs/hantar/POLISI-AI.md`](docs/hantar/POLISI-AI.md).
 
 ## Privacy
 

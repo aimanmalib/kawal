@@ -1,0 +1,219 @@
+1
+00:00:01,120 --> 00:00:02,440
+On QIE mainnet,
+
+2
+00:00:02,440 --> 00:00:05,100
+a wallet cannot show you what a transaction will do.
+
+3
+00:00:05,100 --> 00:00:09,220
+Ask a public QIE endpoint for eth_simulateV1,
+
+4
+00:00:09,220 --> 00:00:10,070
+and it answers:
+
+5
+00:00:10,070 --> 00:00:11,653
+the method does not exist.
+
+6
+00:00:11,653 --> 00:00:12,840
+So on QIE,
+
+7
+00:00:12,840 --> 00:00:14,360
+you sign blind.
+
+8
+00:00:18,920 --> 00:00:19,920
+Kawal fixes that.
+
+9
+00:00:19,920 --> 00:00:21,912
+Paste a transaction into the preview page.
+
+10
+00:00:21,912 --> 00:00:24,560
+This one is an approval for QUSDC.
+
+11
+00:00:24,560 --> 00:00:26,577
+Kawal runs it on a copy of mainnet at the
+
+12
+00:00:26,577 --> 00:00:27,280
+latest block,
+
+13
+00:00:27,280 --> 00:00:29,440
+and says in plain words what would happen.
+
+14
+00:00:29,440 --> 00:00:30,220
+Two warnings:
+
+15
+00:00:30,220 --> 00:00:31,740
+the approval is unlimited,
+
+16
+00:00:31,740 --> 00:00:33,200
+and the spender is a wallet,
+
+17
+00:00:33,200 --> 00:00:34,480
+not a contract.
+
+18
+00:00:38,420 --> 00:00:39,260
+Below them,
+
+19
+00:00:39,260 --> 00:00:41,607
+a table lists what changes for the sender,
+
+20
+00:00:41,607 --> 00:00:42,633
+asset by asset,
+
+21
+00:00:42,633 --> 00:00:43,980
+at that block.
+
+22
+00:00:50,220 --> 00:00:52,940
+The guarded swap sends a purchase through the Kawal router
+
+23
+00:00:52,940 --> 00:00:54,167
+on QIEDEX.
+
+24
+00:00:54,167 --> 00:00:55,927
+If the token cannot be sold back,
+
+25
+00:00:55,927 --> 00:00:57,920
+or takes more tax than the preview measured,
+
+26
+00:00:57,920 --> 00:00:59,940
+the whole swap is refused on chain,
+
+27
+00:00:59,940 --> 00:01:01,580
+and your QIE stays with you.
+
+28
+00:01:01,580 --> 00:01:04,420
+It opens once the router is live on mainnet.
+
+29
+00:01:08,220 --> 00:01:12,193
+The token board checks QIEDEX tokens with a round trip
+
+30
+00:01:12,193 --> 00:01:12,940
+on a fork:
+
+31
+00:01:12,940 --> 00:01:14,204
+buy, transfer,
+
+32
+00:01:14,204 --> 00:01:16,767
+sell, and the tax lost at each step.
+
+33
+00:01:16,767 --> 00:01:19,540
+Every report shows the block it was measured at,
+
+34
+00:01:19,540 --> 00:01:21,308
+and facts read from the contract,
+
+35
+00:01:21,308 --> 00:01:23,620
+such as who holds the supply.
+
+36
+00:01:28,720 --> 00:01:31,780
+Approvals lists every allowance an address has given,
+
+37
+00:01:31,780 --> 00:01:33,640
+and your own wallet can revoke one,
+
+38
+00:01:33,640 --> 00:01:34,547
+previewed first.
+
+39
+00:01:34,547 --> 00:01:37,733
+Watch sends alerts when an address grants a new approval,
+
+40
+00:01:37,733 --> 00:01:40,580
+or when QIE prices drift from the oracle.
+
+41
+00:01:40,580 --> 00:01:43,547
+Lending health shows how a change in the QIE price
+
+42
+00:01:43,547 --> 00:01:46,280
+would move a QIELend position.
+
+43
+00:01:51,220 --> 00:01:53,828
+Developers get the same preview in a few lines:
+
+44
+00:01:53,828 --> 00:01:56,300
+wrap the wallet provider with the Kawal SDK,
+
+45
+00:01:56,300 --> 00:01:58,847
+and every request opens a preview first.
+
+46
+00:01:58,847 --> 00:02:01,666
+AI agents call the same check through MCP,
+
+47
+00:02:01,666 --> 00:02:03,420
+before they sign anything.
+
+48
+00:02:05,420 --> 00:02:08,260
+This is a real answer from the live MCP endpoint:
+
+49
+00:02:08,260 --> 00:02:09,473
+the same two warnings,
+
+50
+00:02:09,473 --> 00:02:11,860
+as data an agent can act on.
+
+51
+00:02:15,220 --> 00:02:17,500
+Every claim can be checked on the judge page in
+
+52
+00:02:17,500 --> 00:02:18,760
+about five minutes.
+
+53
+00:02:18,760 --> 00:02:21,260
+The numbers come from scripts in the repository,
+
+54
+00:02:21,260 --> 00:02:22,880
+and the limits are written down.
+
+55
+00:02:22,880 --> 00:02:25,180
+Kawal. Know before you sign.

@@ -48,6 +48,8 @@ COPY --from=build /src/apps/api/node_modules apps/api/node_modules
 COPY --from=build /src/apps/api/package.json apps/api/package.json
 COPY --from=build /src/apps/api/dist apps/api/dist
 COPY --from=build /src/apps/web/dist web
+# The demo video, served at /demo.mp4 (byte ranges, so Safari can play it).
+COPY docs/hantar/video/kawal-demo.mp4 web/demo.mp4
 COPY --from=build /src/config config
 RUN mkdir -p /data && chown node:node /data
 USER node
