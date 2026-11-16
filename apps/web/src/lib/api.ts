@@ -295,6 +295,7 @@ export interface ApiOpenApi {
       watchRetentionDays: number;
       oracleMaxAgeSeconds: number;
     };
+    mcp: { path: string; tools: string[]; companion: { name: string; url: string } };
   };
 }
 

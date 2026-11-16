@@ -16,6 +16,7 @@ import type { UsageStore } from './stats/usage.js';
 import { clientIpResolver } from './http/client-ip.js';
 import { registerWeb, type WebOptions } from './http/web.js';
 import { registerOpenApi } from './http/openapi.js';
+import { registerMcp } from './mcp/server.js';
 import type { TokenService } from './token/service.js';
 import { JobTimeoutError, PoolBusyError, PoolUnavailableError, UpstreamUnavailableError, type AnvilPool } from './engine/pool.js';
 
@@ -113,6 +114,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
   if (lend) registerLend(app, lend, config);
   if (status) registerStatus(app, status, config);
   registerOpenApi(app, config, version);
+  registerMcp(app, config, version);
   if (web) registerWeb(app, { ...web, ...config.limits.web });
 
   return app;

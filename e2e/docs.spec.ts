@@ -1,5 +1,6 @@
 // /docs from the OpenAPI fixtures the API test keeps equal to the server's document: the footer link, the
-// SDK tarball named after the package version, every documented route listed under its group, contract
+// SDK tarball named after the package version, every documented route listed under its group, the MCP tools
+// and a client config naming both servers, contract
 // addresses (deployed or marked not yet), limits from the document, Malay text, code blocks that scroll
 // inside themselves, and no side scroll at 320 px.
 import { expect, test, type Page } from '@playwright/test';
@@ -11,7 +12,8 @@ const root = join(import.meta.dirname, '..');
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const sdk = read('packages/sdk/package.json') as { name: string; version: string };
 const text = { en: read('config/i18n/en.json').web, ms: read('config/i18n/ms.json').web };
-const spec = (lang: string) => read(`e2e/fixtures/openapi-${lang}.json`) as { paths: Record<string, Record<string, { tags: string[] }>> };
+const spec = (lang: string) =>
+  read(`e2e/fixtures/openapi-${lang}.json`) as { paths: Record<string, Record<string, { tags: string[] }>>; 'x-kawal': { mcp: { tools: string[]; companion: { url: string } } } };
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
 
 async function noSideScroll(page: Page, where: string) {
@@ -38,6 +40,11 @@ test('docs lists the SDK, every API route, contract addresses, limits and limita
   const documented = Object.entries(spec('en').paths).flatMap(([path, item]) => Object.values(item).map((op) => ({ path, tag: op.tags[0] })));
   for (const { path, tag } of documented) await expect(page.getByTestId(`docs-ops-${tag}`).getByText(path, { exact: true }).first()).toBeVisible();
 
+  const mcp = spec('en')['x-kawal'].mcp;
+  await expect(page.getByTestId('docs-mcp-tools').locator('li')).toHaveText(mcp.tools);
+  const config = JSON.parse((await page.getByTestId('docs-mcp-config').textContent()) ?? '{}') as { mcpServers: Record<string, { url: string }> };
+  expect(Object.values(config.mcpServers).map((s) => s.url)).toEqual([new URL('/mcp', page.url()).href, mcp.companion.url]);
+
   const kawal = page.getByTestId('docs-kawal').locator('dd');
   await expect(kawal).toHaveCount(3);
   for (let i = 0; i < 3; i++) {
@@ -52,14 +59,14 @@ test('docs lists the SDK, every API route, contract addresses, limits and limita
   await page.locator('.docs-toc a[href="#limitations"]').click();
   await expect(page).toHaveURL(/#limitations$/);
   await noSideScroll(page, 'docs at 320 px');
-  if (shots) await page.screenshot({ path: join(shots, `kawal-p3d2-${info.project.name}-docs.png`), fullPage: true });
+  if (shots) await page.screenshot({ path: join(shots, `kawal-p3e-${info.project.name}-docs.png`), fullPage: true });
 
   await page.getByRole('button', { name: 'MS' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.ms.docs.title);
   await expect(page.getByTestId('docs-ops-preview')).toContainText('/v1/simulate');
   expect(asked).toContain('ms');
   await noSideScroll(page, 'docs in Malay');
-  if (shots) await page.screenshot({ path: join(shots, `kawal-p3d2-${info.project.name}-docs-ms.png`), fullPage: false });
+  if (shots) await page.screenshot({ path: join(shots, `kawal-p3e-${info.project.name}-docs-ms.png`), fullPage: false });
 });
 
 test('docs keeps the SDK, addresses and limitations when the API description cannot be read', async ({ page }) => {

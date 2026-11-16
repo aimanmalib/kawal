@@ -33,7 +33,7 @@ function walk(dir: string): string[] {
 function sourceRoutes(): string[] {
   const out = new Set<string>();
   for (const f of walk(src)) {
-    for (const m of readFileSync(f, 'utf8').matchAll(/app\.(get|post|delete)\('(\/(?:v1\/|openapi)[^']*)'/g)) out.add(`${m[1]!.toUpperCase()} ${m[2]}`);
+    for (const m of readFileSync(f, 'utf8').matchAll(/app\.(get|post|delete)\('(\/(?:v1\/|openapi|mcp)[^']*)'/g)) out.add(`${m[1]!.toUpperCase()} ${m[2]}`);
   }
   return [...out];
 }

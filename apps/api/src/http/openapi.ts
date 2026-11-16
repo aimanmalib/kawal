@@ -8,6 +8,7 @@ import type { Config } from '../config.js';
 import type { Translate } from '../i18n.js';
 import { simulateBody } from '../routes/simulate.js';
 import { swapQuoteBody } from '../routes/swap.js';
+import { TOOLS } from '../mcp/server.js';
 
 type Method = 'get' | 'post' | 'delete';
 type Response = 'ok' | 'created' | 'deleted' | 'bad' | 'notFound' | 'closed' | 'limited' | 'busy' | 'timeout' | 'unavailable';
@@ -18,7 +19,7 @@ export interface Operation {
   method: Method;
   path: string;
   id: string;
-  tag: 'preview' | 'tokens' | 'swap' | 'wallet' | 'watch' | 'network' | 'meta';
+  tag: 'preview' | 'tokens' | 'swap' | 'wallet' | 'watch' | 'network' | 'agents' | 'meta';
   params?: Param[];
   body?: Record<string, unknown>;
   limit?: Limit;
@@ -65,6 +66,12 @@ export function operations(config: Config): Operation[] {
       webhook: { type: 'string', format: 'uri', maxLength: 2048, description: 'https only' },
     },
   };
+  // One JSON-RPC 2.0 message as MCP Streamable HTTP carries it; the tools themselves are listed by tools/list.
+  const rpcBody = {
+    type: 'object',
+    required: ['jsonrpc', 'method'],
+    properties: { jsonrpc: { const: '2.0' }, id: { type: ['string', 'integer'] }, method: { type: 'string' }, params: { type: 'object' } },
+  };
   return [
     { method: 'post', path: '/v1/simulate', id: 'simulateTransaction', tag: 'preview', body: bodySchema(simulateBody(l.simulate.maxDataBytes)), limit: { perMinute: l.rateLimit.simulatePerMinutePerIp }, responses: ['ok', 'bad', 'limited', 'busy', 'unavailable', 'timeout'] },
     { method: 'get', path: '/v1/token/{address}', id: 'checkToken', tag: 'tokens', params: ['address', 'fresh'], limit: { perMinute: l.tokenCheck.freshPerMinutePerIp }, responses: ['ok', 'bad', 'limited', 'unavailable', 'timeout'] },
@@ -79,6 +86,7 @@ export function operations(config: Config): Operation[] {
     { method: 'get', path: '/v1/watch/{id}/feed.atom', id: 'watchFeedAtom', tag: 'watch', params: ['id'], responses: ['ok', 'notFound'] },
     { method: 'get', path: '/v1/status', id: 'networkStatus', tag: 'network', responses: ['ok', 'unavailable'] },
     { method: 'get', path: '/v1/stats', id: 'usageStats', tag: 'network', responses: ['ok', 'unavailable'] },
+    { method: 'post', path: '/mcp', id: 'mcp', tag: 'agents', body: rpcBody, responses: ['ok', 'bad'] },
     { method: 'get', path: '/v1/i18n/{locale}', id: 'messages', tag: 'meta', params: ['locale'], responses: ['ok', 'notFound'] },
     { method: 'get', path: '/openapi.json', id: 'openApi', tag: 'meta', responses: ['ok'] },
   ];
@@ -147,6 +155,7 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
         watchRetentionDays: l.watch.retentionDays,
         oracleMaxAgeSeconds: l.swap.maxOracleAgeSeconds,
       },
+      mcp: { path: '/mcp', tools: TOOLS.map((tool) => tool.name), companion: config.mainnet.walletMcp },
     },
   };
 }

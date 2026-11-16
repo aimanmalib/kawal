@@ -3,7 +3,7 @@
   "info": {
     "title": "Kawal API",
     "version": "test",
-    "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate and /v1/swap/quote answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+    "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -38,6 +38,10 @@
     {
       "name": "network",
       "description": "Network and usage"
+    },
+    {
+      "name": "agents",
+      "description": "AI agents (MCP)"
     },
     {
       "name": "meta",
@@ -1033,6 +1037,84 @@
         }
       }
     },
+    "/mcp": {
+      "post": {
+        "operationId": "mcp",
+        "tags": [
+          "agents"
+        ],
+        "summary": "MCP server for AI agents",
+        "description": "Model Context Protocol over Streamable HTTP, stateless: send JSON-RPC 2.0 messages (initialize, tools/list, tools/call) with Accept: application/json, text/event-stream. Five read-only tools call the routes above, with the same limits. No key is needed.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/i18n/{locale}": {
       "get": {
         "operationId": "messages",
@@ -1163,6 +1245,20 @@
       "watchFeedItems": 50,
       "watchRetentionDays": 30,
       "oracleMaxAgeSeconds": 86400
+    },
+    "mcp": {
+      "path": "/mcp",
+      "tools": [
+        "kawal_simulate_transaction",
+        "kawal_check_token",
+        "kawal_list_approvals",
+        "kawal_lend_health",
+        "kawal_network_status"
+      ],
+      "companion": {
+        "name": "QIE Wallet MCP",
+        "url": "https://mcp.qie.digital/mcp"
+      }
     }
   }
 }

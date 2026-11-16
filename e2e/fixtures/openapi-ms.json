@@ -3,7 +3,7 @@
   "info": {
     "title": "API Kawal",
     "version": "test",
-    "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate dan /v1/swap/quote menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+    "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -38,6 +38,10 @@
     {
       "name": "network",
       "description": "Rangkaian dan penggunaan"
+    },
+    {
+      "name": "agents",
+      "description": "Ejen AI (MCP)"
     },
     {
       "name": "meta",
@@ -1033,6 +1037,84 @@
         }
       }
     },
+    "/mcp": {
+      "post": {
+        "operationId": "mcp",
+        "tags": [
+          "agents"
+        ],
+        "summary": "Pelayan MCP untuk ejen AI",
+        "description": "Model Context Protocol melalui Streamable HTTP, tanpa keadaan: hantar mesej JSON-RPC 2.0 (initialize, tools/list, tools/call) dengan Accept: application/json, text/event-stream. Lima alat baca sahaja memanggil laluan di atas, dengan had yang sama. Tiada kunci diperlukan.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/i18n/{locale}": {
       "get": {
         "operationId": "messages",
@@ -1163,6 +1245,20 @@
       "watchFeedItems": 50,
       "watchRetentionDays": 30,
       "oracleMaxAgeSeconds": 86400
+    },
+    "mcp": {
+      "path": "/mcp",
+      "tools": [
+        "kawal_simulate_transaction",
+        "kawal_check_token",
+        "kawal_list_approvals",
+        "kawal_lend_health",
+        "kawal_network_status"
+      ],
+      "companion": {
+        "name": "QIE Wallet MCP",
+        "url": "https://mcp.qie.digital/mcp"
+      }
     }
   }
 }

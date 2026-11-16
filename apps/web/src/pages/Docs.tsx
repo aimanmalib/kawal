@@ -1,4 +1,4 @@
-// /docs (PRD 4.11): SDK, REST API, contract addresses, limits and limitations. The API list and the limits
+// /docs (PRD 4.11): SDK, REST API, MCP, contract addresses, limits and limitations. The API list and the limits
 // come from /openapi.json (which the server builds from its own routes and limits.json), the addresses from
 // the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
 import type { ReactNode } from 'react';
@@ -12,7 +12,7 @@ import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Outbound } from '../components/Link';
 
-const SECTIONS = ['sdk', 'api', 'contracts', 'limits', 'limitations'] as const;
+const SECTIONS = ['sdk', 'api', 'mcp', 'contracts', 'limits', 'limitations'] as const;
 const LIMITATIONS = ['fork', 'names', 'tokenCheck', 'oracle', 'readOnly', 'beta'] as const;
 const METHODS = ['get', 'post', 'delete'] as const;
 
@@ -63,6 +63,30 @@ function ApiList({ spec }: { spec: ApiOpenApi }) {
           </ul>
         </div>
       ))}
+    </>
+  );
+}
+
+/** MCP client config with Kawal next to QIE's own read-only server; both come from /openapi.json. */
+function Mcp({ spec, origin }: { spec: ApiOpenApi; origin: string }) {
+  const { t } = useT();
+  const m = spec['x-kawal'].mcp;
+  const url = origin + m.path;
+  const clientConfig = { mcpServers: { kawal: { type: 'http', url }, 'qie-wallet': { type: 'http', url: m.companion.url } } };
+  return (
+    <>
+      <p>{t('web.docs.mcpLede', { url })}</p>
+      <h3>{t('web.docs.mcpTools')}</h3>
+      <ul className="docs-list mono" data-testid="docs-mcp-tools">
+        {m.tools.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+      <p>{t('web.docs.mcpConfig', { companion: m.companion.name })}</p>
+      <pre className="docs-code" data-testid="docs-mcp-config" tabIndex={0}>
+        <code>{JSON.stringify(clientConfig, null, 2)}</code>
+      </pre>
+      <p className="muted small">{t('web.docs.mcpNote')}</p>
     </>
   );
 }
@@ -126,6 +150,8 @@ export function Docs() {
           <ApiList spec={s} />
         ))}
       </Section>
+
+      <Section id="mcp">{fromSpec((s) => <Mcp spec={s} origin={origin} />)}</Section>
 
       <Section id="contracts">
         <p>{t('web.docs.contractsLede')}</p>

@@ -470,6 +470,11 @@
       "api": "REST API",
       "apiLede": "Base URL {base}. Full description:",
       "rate": "Limit",
+      "mcp": "MCP for AI agents",
+      "mcpLede": "Agents can call Kawal through the Model Context Protocol before they ask anyone to sign. The server at {url} is stateless, read-only and needs no key.",
+      "mcpTools": "Tools",
+      "mcpConfig": "Add it to an MCP client next to {companion}, which reads balances and names but does not preview transactions:",
+      "mcpNote": "Tool calls go through the REST routes above and share their limits.",
       "contracts": "Contract addresses",
       "contractsLede": "The same addresses ship in kawal-sdk/registry, typed, with ABIs for Kawal's contracts.",
       "notDeployed": "not deployed yet",
@@ -535,7 +540,7 @@
   "api": {
     "openapi": {
       "title": "Kawal API",
-      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate and /v1/swap/quote answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
       "limitPerMinute": "At most {n} requests a minute per client IP.",
       "limitPerDay": "At most {n} a day per client IP.",
       "deleteToken": "The delete token returned once when the subscription was created.",
@@ -546,6 +551,7 @@
         "wallet": "Wallet health",
         "watch": "Watch alerts",
         "network": "Network and usage",
+        "agents": "AI agents (MCP)",
         "meta": "About this API"
       },
       "params": {
@@ -621,6 +627,10 @@
           "summary": "Usage counts",
           "description": "Real usage counts. The project's own test traffic and wallets are left out."
         },
+        "mcp": {
+          "summary": "MCP server for AI agents",
+          "description": "Model Context Protocol over Streamable HTTP, stateless: send JSON-RPC 2.0 messages (initialize, tools/list, tools/call) with Accept: application/json, text/event-stream. Five read-only tools call the routes above, with the same limits. No key is needed."
+        },
         "messages": {
           "summary": "Interface text",
           "description": "All interface text for one language."
@@ -628,6 +638,43 @@
         "openApi": {
           "summary": "This document",
           "description": "OpenAPI 3.1 description of the API."
+        }
+      }
+    },
+    "mcp": {
+      "instructions": "Kawal previews QIE Mainnet (chain 1990) transactions on a private copy of the latest block. Call kawal_simulate_transaction before asking a user to sign anything, and show them the balance changes, approvals and warnings it returns. Every tool only reads; nothing is ever sent to the chain.",
+      "methodNotAllowed": "Method not allowed: this MCP server is stateless, send JSON-RPC messages with POST.",
+      "args": {
+        "from": "Wallet that would sign (0x + 40 hex characters).",
+        "to": "Contract or wallet called; null or omitted to deploy a contract.",
+        "data": "Calldata as 0x hex; omit for a plain QIE transfer.",
+        "value": "QIE sent along, in wei, as a decimal string or 0x hex.",
+        "gas": "Gas limit, decimal string or 0x hex; omit to estimate.",
+        "assumeFunded": "Give the sender enough QIE for gas in the preview, for wallets that are empty today.",
+        "token": "Token contract address (0x + 40 hex characters).",
+        "fresh": "Run a new check instead of the cached one (rate limited).",
+        "owner": "Wallet address or a registered name.{tld}."
+      },
+      "tools": {
+        "simulate": {
+          "title": "Preview a transaction",
+          "description": "Runs a transaction on a private copy of the latest QIE Mainnet block and returns whether it would succeed, balance changes, approvals, events and plain-language warnings. Nothing is signed or sent."
+        },
+        "token": {
+          "title": "Check a token",
+          "description": "Buys, transfers and sells a small amount of a token on a fork and reports measured taxes, holder facts and a verdict, with the block it was measured at."
+        },
+        "approvals": {
+          "title": "List approvals",
+          "description": "Token approvals a wallet has given, with spender facts, warnings and a ready revoke transaction for each."
+        },
+        "lend": {
+          "title": "QIELend health",
+          "description": "A wallet's QIELend collateral, borrowing and how far QIE can move before the position can be liquidated."
+        },
+        "status": {
+          "title": "QIE network status",
+          "description": "Latest block, RPC endpoints, QIE Oracle feed ages and QIEDEX against oracle prices."
         }
       }
     }

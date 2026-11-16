@@ -470,6 +470,11 @@
       "api": "API REST",
       "apiLede": "URL asas {base}. Huraian penuh:",
       "rate": "Had",
+      "mcp": "MCP untuk ejen AI",
+      "mcpLede": "Ejen boleh memanggil Kawal melalui Model Context Protocol sebelum meminta sesiapa menandatangani. Pelayan di {url} tanpa keadaan, baca sahaja dan tidak memerlukan kunci.",
+      "mcpTools": "Alat",
+      "mcpConfig": "Tambahkan dalam klien MCP di sebelah {companion}, yang membaca baki dan nama tetapi tidak mempratonton transaksi:",
+      "mcpNote": "Panggilan alat melalui laluan REST di atas dan berkongsi hadnya.",
       "contracts": "Alamat kontrak",
       "contractsLede": "Alamat yang sama disertakan dalam kawal-sdk/registry, bertaip, bersama ABI kontrak Kawal.",
       "notDeployed": "belum dilancarkan",
@@ -535,7 +540,7 @@
   "api": {
     "openapi": {
       "title": "API Kawal",
-      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate dan /v1/swap/quote menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
       "limitPerMinute": "Paling banyak {n} permintaan seminit bagi setiap IP pelanggan.",
       "limitPerDay": "Paling banyak {n} sehari bagi setiap IP pelanggan.",
       "deleteToken": "Token padam yang dipulangkan sekali semasa langganan dicipta.",
@@ -546,6 +551,7 @@
         "wallet": "Kesihatan dompet",
         "watch": "Amaran pantau",
         "network": "Rangkaian dan penggunaan",
+        "agents": "Ejen AI (MCP)",
         "meta": "Tentang API ini"
       },
       "params": {
@@ -621,6 +627,10 @@
           "summary": "Kiraan penggunaan",
           "description": "Kiraan penggunaan sebenar. Trafik ujian dan dompet projek sendiri dikecualikan."
         },
+        "mcp": {
+          "summary": "Pelayan MCP untuk ejen AI",
+          "description": "Model Context Protocol melalui Streamable HTTP, tanpa keadaan: hantar mesej JSON-RPC 2.0 (initialize, tools/list, tools/call) dengan Accept: application/json, text/event-stream. Lima alat baca sahaja memanggil laluan di atas, dengan had yang sama. Tiada kunci diperlukan."
+        },
         "messages": {
           "summary": "Teks antara muka",
           "description": "Semua teks antara muka bagi satu bahasa."
@@ -628,6 +638,43 @@
         "openApi": {
           "summary": "Dokumen ini",
           "description": "Huraian OpenAPI 3.1 bagi API ini."
+        }
+      }
+    },
+    "mcp": {
+      "instructions": "Kawal mempratonton transaksi QIE Mainnet (rantaian 1990) pada salinan peribadi blok terkini. Panggil kawal_simulate_transaction sebelum meminta pengguna menandatangani apa-apa, dan tunjukkan perubahan baki, kelulusan dan amaran yang dipulangkannya. Setiap alat hanya membaca; tiada apa-apa dihantar ke rantaian.",
+      "methodNotAllowed": "Kaedah tidak dibenarkan: pelayan MCP ini tanpa keadaan, hantar mesej JSON-RPC dengan POST.",
+      "args": {
+        "from": "Dompet yang akan menandatangani (0x + 40 aksara heks).",
+        "to": "Kontrak atau dompet yang dipanggil; null atau tinggalkan untuk melancar kontrak.",
+        "data": "Calldata sebagai heks 0x; tinggalkan untuk pindahan QIE biasa.",
+        "value": "QIE yang dihantar bersama, dalam wei, sebagai rentetan perpuluhan atau heks 0x.",
+        "gas": "Had gas, rentetan perpuluhan atau heks 0x; tinggalkan untuk dianggar.",
+        "assumeFunded": "Beri penghantar QIE yang cukup untuk gas dalam pratonton, bagi dompet yang kosong hari ini.",
+        "token": "Alamat kontrak token (0x + 40 aksara heks).",
+        "fresh": "Jalankan semakan baharu, bukan yang dicache (terhad kadar).",
+        "owner": "Alamat dompet atau nama.{tld} yang berdaftar."
+      },
+      "tools": {
+        "simulate": {
+          "title": "Pratonton transaksi",
+          "description": "Menjalankan transaksi pada salinan peribadi blok QIE Mainnet terkini dan memulangkan sama ada ia berjaya, perubahan baki, kelulusan, peristiwa dan amaran dalam bahasa biasa. Tiada apa-apa ditandatangani atau dihantar."
+        },
+        "token": {
+          "title": "Semak token",
+          "description": "Membeli, memindah dan menjual sedikit token pada fork dan melaporkan cukai terukur, fakta pemegang dan keputusan, bersama blok ukuran."
+        },
+        "approvals": {
+          "title": "Senarai kelulusan",
+          "description": "Kelulusan token yang diberi dompet, dengan fakta pembelanja, amaran dan transaksi tarik balik sedia untuk setiap satu."
+        },
+        "lend": {
+          "title": "Kesihatan QIELend",
+          "description": "Cagaran dan pinjaman QIELend sesebuah dompet, dan sejauh mana harga QIE boleh bergerak sebelum kedudukan itu boleh dicairkan."
+        },
+        "status": {
+          "title": "Status rangkaian QIE",
+          "description": "Blok terkini, titik hujung RPC, usia suapan QIE Oracle dan harga QIEDEX berbanding oracle."
         }
       }
     }
