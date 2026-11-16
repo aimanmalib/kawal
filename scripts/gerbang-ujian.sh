@@ -44,7 +44,8 @@ if [ -n "$workspaces" ]; then
   step "type check"
   pnpm -r --if-present run typecheck
   step "unit tests (offline)"
-  pnpm -r --if-present run test
+  # Retried once only when stopped by an outside SIGTERM/SIGKILL; failing tests are never retried.
+  bash scripts/retry-on-signal.sh pnpm -r --if-present run test
   ran=1
 fi
 
