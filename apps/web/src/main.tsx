@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/hanken-grotesk/index.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
@@ -18,14 +18,27 @@ import { WalletProvider } from './lib/useWallet';
 import { Home } from './pages/Home';
 import { Token } from './pages/Token';
 import { Tokens } from './pages/Tokens';
-import { Swap } from './pages/Swap';
-import { Approvals } from './pages/Approvals';
-import { Watch } from './pages/Watch';
-import { Lend } from './pages/Lend';
-import { Stats } from './pages/Stats';
-import { Status } from './pages/Status';
 import { Tx } from './pages/Tx';
-import { Docs } from './pages/Docs';
+
+// The first screen (home, preview, token pages) ships in the main bundle; the other pages load when opened.
+const Swap = lazy(() => import('./pages/Swap').then((m) => ({ default: m.Swap })));
+const Approvals = lazy(() => import('./pages/Approvals').then((m) => ({ default: m.Approvals })));
+const Watch = lazy(() => import('./pages/Watch').then((m) => ({ default: m.Watch })));
+const Lend = lazy(() => import('./pages/Lend').then((m) => ({ default: m.Lend })));
+const Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats })));
+const Status = lazy(() => import('./pages/Status').then((m) => ({ default: m.Status })));
+const Docs = lazy(() => import('./pages/Docs').then((m) => ({ default: m.Docs })));
+
+function Opening() {
+  const { t } = useT();
+  return (
+    <div className="page">
+      <p className="note" role="status">
+        {t('web.common.loadingPage')}
+      </p>
+    </div>
+  );
+}
 
 function NotFound() {
   const { t } = useT();
@@ -44,18 +57,20 @@ function App() {
   const { route, search } = useLocation();
   return (
     <Layout route={route}>
-      {route.page === 'home' && <Home />}
-      {route.page === 'tx' && <Tx key={search.toString()} search={search} />}
-      {route.page === 'token' && <Token key={route.address} address={route.address} />}
-      {route.page === 'tokens' && <Tokens />}
-      {route.page === 'swap' && <Swap />}
-      {route.page === 'approvals' && <Approvals key={route.owner ?? ''} owner={route.owner} />}
-      {route.page === 'lend' && <Lend key={route.owner ?? ''} owner={route.owner} />}
-      {route.page === 'watch' && <Watch />}
-      {route.page === 'status' && <Status />}
-      {route.page === 'stats' && <Stats />}
-      {route.page === 'docs' && <Docs />}
-      {route.page === 'notFound' && <NotFound />}
+      <Suspense fallback={<Opening />}>
+        {route.page === 'home' && <Home />}
+        {route.page === 'tx' && <Tx key={search.toString()} search={search} />}
+        {route.page === 'token' && <Token key={route.address} address={route.address} />}
+        {route.page === 'tokens' && <Tokens />}
+        {route.page === 'swap' && <Swap />}
+        {route.page === 'approvals' && <Approvals key={route.owner ?? ''} owner={route.owner} />}
+        {route.page === 'lend' && <Lend key={route.owner ?? ''} owner={route.owner} />}
+        {route.page === 'watch' && <Watch />}
+        {route.page === 'status' && <Status />}
+        {route.page === 'stats' && <Stats />}
+        {route.page === 'docs' && <Docs />}
+        {route.page === 'notFound' && <NotFound />}
+      </Suspense>
     </Layout>
   );
 }

@@ -122,7 +122,8 @@
       "evidence": "Lihat di penjelajah",
       "yes": "Ya",
       "no": "Tidak",
-      "offline": "Kawal tidak dapat dihubungi. Semak sambungan anda dan cuba lagi."
+      "offline": "Kawal tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
+      "loadingPage": "Membuka halaman…"
     },
     "nav": {
       "home": "Laman utama Kawal",

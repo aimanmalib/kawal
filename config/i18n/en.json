@@ -122,7 +122,8 @@
       "evidence": "See on explorer",
       "yes": "Yes",
       "no": "No",
-      "offline": "Kawal could not be reached. Check your connection and try again."
+      "offline": "Kawal could not be reached. Check your connection and try again.",
+      "loadingPage": "Opening the page…"
     },
     "nav": {
       "home": "Kawal home",

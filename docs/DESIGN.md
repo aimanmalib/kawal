@@ -19,7 +19,8 @@ proof (the block it was read at, the explorer link) right next to the answer.
 | Role | Value | Use |
 |---|---|---|
 | `--bg` / `--surface` / `--surface-2` | `#0f1211` / `#161a19` / `#1d2221` | page, panels, raised popovers |
-| `--line` / `--line-strong` | `#2b3230` / `#3b4442` | hairlines, input borders |
+| `--line` / `--line-strong` | `#2b3230` / `#3b4442` | hairlines, panel and popover borders |
+| `--line-control` | `#66716e` | form field borders (3:1 or more against every surface) |
 | `--text` / `--text-2` / `--text-3` | `#e8ecea` / `#a9b2ae` / `#87918d` | body, secondary, placeholders |
 | `--accent` | `#c4ef6a` (signal lime) | primary action, current nav item, focus ring, mark |
 | `--info` / `--caution` / `--danger` | `#8ec9ff` / `#f5c453` / `#ff7d6e` | warning levels (with `*-soft` fills) |
@@ -45,3 +46,13 @@ Motion: colour transitions and a 3 px arrow nudge, 180 ms ease-out; all off unde
 - All UI text lives in `config/i18n/{en,ms}.json` under `web.*`; English is the default.
 - No third-party scripts, fonts or analytics.
 - Checked on WebKit (iPhone 13) and at 320 px: no sideways scroll on any page, popovers stay on screen.
+
+## Checked by tests (`e2e/a11y.spec.ts`)
+
+- Contrast is measured in the rendered page on every route, in both languages, on WebKit (iPhone 13) and desktop
+  Chromium: text 4.5:1 (3:1 for large text) against the background actually behind it, and form field borders 3:1
+  against the field fill and the surface around it. The per-page minimum is written to the test evidence folder.
+- Keyboard (desktop): the first Tab shows the skip link; every control on every page is reached once, with a
+  2 px focus ring that stays on screen.
+- 320 px: no page scrolls sideways after scrolling half way, with every disclosure open, in English and Malay.
+- Load: home, preview and token pages are in the main bundle; the other pages load when first opened.

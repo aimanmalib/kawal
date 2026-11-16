@@ -8,6 +8,8 @@
   --surface-2: #1d2221;
   --line: #2b3230;
   --line-strong: #3b4442;
+  /* Field borders: at least 3:1 against --bg, --surface and --surface-2 (WCAG 1.4.11), checked in e2e/a11y.spec.ts. */
+  --line-control: #66716e;
   --text: #e8ecea;
   --text-2: #a9b2ae;
   --text-3: #87918d;
