@@ -10,6 +10,7 @@ import './styles/watch.css';
 import './styles/lend.css';
 import './styles/status.css';
 import './styles/docs.css';
+import './styles/judge.css';
 import { Layout } from './components/Layout';
 import { Link } from './components/Link';
 import { LocaleProvider, useT } from './lib/locale';
@@ -28,6 +29,8 @@ const Lend = lazy(() => import('./pages/Lend').then((m) => ({ default: m.Lend })
 const Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats })));
 const Status = lazy(() => import('./pages/Status').then((m) => ({ default: m.Status })));
 const Docs = lazy(() => import('./pages/Docs').then((m) => ({ default: m.Docs })));
+const Judge = lazy(() => import('./pages/Judge').then((m) => ({ default: m.Judge })));
+const Pitch = lazy(() => import('./pages/Pitch').then((m) => ({ default: m.Pitch })));
 
 function Opening() {
   const { t } = useT();
@@ -69,6 +72,8 @@ function App() {
         {route.page === 'status' && <Status />}
         {route.page === 'stats' && <Stats />}
         {route.page === 'docs' && <Docs />}
+        {route.page === 'judge' && <Judge />}
+        {route.page === 'pitch' && <Pitch />}
         {route.page === 'notFound' && <NotFound />}
       </Suspense>
     </Layout>

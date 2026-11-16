@@ -1,0 +1,80 @@
+// /judge and /pitch from fixtures: the footer links, nine numbered steps with the live eth_simulateV1 answer and
+// the command to repeat it, contract and transaction rows that say "not deployed yet" while config has no
+// address, facts quoted from docs/MEASURED.md, both rubrics, Malay text, eight slides that print as eight
+// 16:9 pages, and no side scroll at 320 px after scrolling.
+import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { mockApi } from './mock-api';
+
+const root = join(import.meta.dirname, '..');
+const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const text = { en: read('config/i18n/en.json').web, ms: read('config/i18n/ms.json').web };
+const judge = read('config/judge.json') as { rubrics: { id: string; criteria: unknown[] }[]; slides: unknown[] };
+const mainnet = read('config/mainnet.json') as { rpc: string[]; kawal: { router: string | null; evidence: { rejected: string | null } } };
+const status = read('e2e/fixtures/status.json') as { gap: { code: number; message: string } };
+const measured = readFileSync(join(root, 'docs/MEASURED.md'), 'utf8');
+const shots = process.env.AUTOPILOT_BUKTI_DIR;
+
+async function serve(page: Page) {
+  await mockApi(page);
+  await page.route('**/v1/status*', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(status) }));
+  await page.route('**/v1/stats*', (r) => r.fulfill({ contentType: 'application/json', body: readFileSync(join(root, 'e2e/fixtures/stats.json'), 'utf8') }));
+}
+
+async function noSideScroll(page: Page, where: string) {
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const s = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  expect(s.scroll, where).toBeLessThanOrEqual(s.client);
+}
+
+test('judge page walks nine checks with the live gap, pending contracts, measured facts and both rubrics', async ({ page }, info) => {
+  await serve(page);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.locator('.ftr').getByRole('link', { name: text.en.nav.judge }).click();
+  await expect(page).toHaveURL(/\/judge$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.en.judge.title);
+  await expect(page.locator('.judge-step')).toHaveCount(9);
+
+  await expect(page.getByTestId('judge-gap')).toContainText(String(status.gap.code));
+  await expect(page.getByTestId('judge-gap')).toContainText(status.gap.message);
+  await expect(page.locator('#gap pre')).toContainText(`curl -s -X POST ${mainnet.rpc[0]}`);
+  const gapFact = /- (Endpoints without .*)/.exec(measured)![1]!.replace(/`/g, '');
+  await expect(page.locator('#gap .judge-facts')).toContainText(gapFact);
+
+  if (mainnet.kawal.router === null) await expect(page.getByTestId('judge-contracts')).toContainText(text.en.judge.pending);
+  if (mainnet.kawal.evidence.rejected === null) await expect(page.getByTestId('judge-evidence')).toContainText(text.en.judge.pending);
+  await expect(page.locator('#measured h3')).toHaveCount((measured.match(/:start -->/g) ?? []).length);
+  for (const r of judge.rubrics) {
+    await expect(page.locator('.judge-rubric', { hasText: text.en.judge.rubrics[r.id].name }).locator('dl > div')).toHaveCount(r.criteria.length);
+  }
+  await noSideScroll(page, '/judge at 320 px');
+  if (shots) await page.screenshot({ path: join(shots, `judge-${info.project.name}.png`), fullPage: true });
+
+  await page.getByRole('link', { name: text.en.judge.preview.open }).click();
+  await expect(page).toHaveURL(/\/tx\?/);
+
+  await page.goto('/judge?lang=ms');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.ms.judge.title);
+  await noSideScroll(page, '/judge ms at 320 px');
+});
+
+test('pitch shows eight slides and prints one 16:9 page per slide', async ({ page, browserName }, info) => {
+  await serve(page);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/pitch');
+  await expect(page.getByTestId('slide')).toHaveCount(judge.slides.length);
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(text.en.pitch.problem.title);
+  await expect(page.getByTestId('pitch-usage')).toBeVisible();
+  await noSideScroll(page, '/pitch at 320 px');
+  if (shots) await page.screenshot({ path: join(shots, `pitch-${info.project.name}.png`), fullPage: true });
+
+  if (browserName !== 'chromium') return;
+  await page.emulateMedia({ media: 'print' });
+  const sizes = await page.getByTestId('slide').evaluateAll((els) => els.map((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]));
+  expect(sizes).toHaveLength(judge.slides.length);
+  for (const [w, h] of sizes) expect([w, h]).toEqual([1280, 720]);
+  await expect(page.locator('.hdr')).toBeHidden();
+});

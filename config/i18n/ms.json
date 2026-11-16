@@ -138,7 +138,9 @@
       "lend": "Pinjaman",
       "status": "Status rangkaian",
       "stats": "Penggunaan",
-      "docs": "Pembangun"
+      "docs": "Pembangun",
+      "judge": "Untuk juri",
+      "pitch": "Pembentangan"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -505,6 +507,164 @@
         "oracle": "Suapan QIE Oracle boleh berumur beberapa jam; halaman status rangkaian menunjukkan umur setiap suapan.",
         "readOnly": "Kawal hanya membaca. Ia tidak pernah memegang dana atau kunci; tukaran terkawal ditandatangani dalam dompet anda sendiri.",
         "beta": "Tukaran terkawal masih beta. Tiada apa di sini nasihat kewangan."
+      }
+    },
+    "judge": {
+      "title": "Sahkan Kawal dalam lima minit",
+      "lede": "Sembilan semakan, mengikut urutan. Setiap satu menunjuk kepada sesuatu yang anda boleh sahkan sendiri di QIE mainnet atau dalam kod sumber.",
+      "pending": "belum dilancarkan",
+      "check": "Semak",
+      "gap": {
+        "title": "Jurangnya: tiada pratonton transaksi pada RPC QIE",
+        "lede": "Dompet mempratonton transaksi dengan eth_simulateV1. Tanya RPC awam QIE sendiri:",
+        "checking": "Sedang bertanya RPC…",
+        "noAnswer": "RPC tidak menjawab sebentar tadi; jalankan arahan di bawah.",
+        "error": "Jawapan langsung dari {host}: ralat {code}, “{message}”.",
+        "available": "Jawapan langsung dari {host}: kaedah ini tersedia.",
+        "try": "Arahan untuk dijalankan"
+      },
+      "preview": {
+        "title": "Satu pratonton",
+        "lede": "Kawal menjalankan transaksi pada salinan mainnet dan menerangkannya dalam bahasa biasa. Contoh ini meluluskan elaun tanpa had.",
+        "open": "Buka contoh pratonton"
+      },
+      "tokens": {
+        "title": "Papan token dan token ujian",
+        "lede": "Setiap token QIEDEX diuji dengan membeli, memindah dan menjualnya. Token ujian Kawal sendiri menunjukkan rupa token yang gagal.",
+        "board": "Buka papan token",
+        "fixture": {
+          "tax": "Token ujian dengan cukai pindahan",
+          "trap": "Token ujian yang tidak boleh dijual"
+        }
+      },
+      "rejected": {
+        "title": "Tukaran yang ditolak router",
+        "lede": "KawalRouter menguatkuasakan had pratonton di rantaian. Transaksi ini menunjukkan satu tukaran yang berjaya dan satu yang dibatalkan.",
+        "refused": "Ditolak (dibatalkan)",
+        "guarded": "Berjaya"
+      },
+      "contracts": {
+        "title": "Kontrak dan kod sumber disahkan",
+        "lede": "Setiap alamat membuka penjelajah, tempat kod sumber disahkan."
+      },
+      "measured": {
+        "title": "Angka yang diukur",
+        "lede": "Dipetik dari docs/MEASURED.md, ditulis oleh skrip yang dinamakannya.",
+        "live": "Penggunaan langsung: /stats"
+      },
+      "rubrics": {
+        "title": "Di mana setiap kriteria dijawab",
+        "lede": "Kedua-dua rubrik yang diterbitkan, setiap kriteria dengan tempat untuk menyemaknya.",
+        "faq": {
+          "name": "FAQ hackathon",
+          "innovation": {
+            "name": "Inovasi",
+            "how": "Pratonton yang tidak dapat diberi RPC QIE, ditambah semakan yang dikuatkuasakan dalam tukaran itu sendiri."
+          },
+          "technical": {
+            "name": "Kualiti teknikal",
+            "how": "Kontrak dengan ujian unit, kabur dan invarian, API dengan ujian luar talian, dan angka dalam docs/MEASURED.md."
+          },
+          "ux": {
+            "name": "Pengalaman pengguna",
+            "how": "Satu kotak menerima alamat, token, transaksi atau nama .qie; Inggeris dan Melayu; dibina untuk telefon dahulu."
+          },
+          "mainnet": {
+            "name": "Integrasi mainnet",
+            "how": "Kontrak, atestasi dan transaksi di QIE mainnet, dipaut di halaman ini."
+          },
+          "business": {
+            "name": "Potensi perniagaan",
+            "how": "SDK, REST API dan pelayan MCP untuk dompet dan dApp; percuma semasa beta."
+          }
+        },
+        "platform": {
+          "name": "Skema markah platform",
+          "innovation": {
+            "name": "Inovasi",
+            "how": "Simulasi yang tidak ditawarkan rantaian, diukur pada setiap titik hujung awam."
+          },
+          "technical": {
+            "name": "Teknikal",
+            "how": "Keputusan ujian dan liputan yang diukur."
+          },
+          "impact": {
+            "name": "Impak",
+            "how": "Penggunaan sebenar, dikira tanpa trafik projek sendiri."
+          },
+          "presentation": {
+            "name": "Pembentangan",
+            "how": "Dek lapan slaid, halaman ini dan dokumentasi."
+          }
+        }
+      },
+      "limits": {
+        "title": "Batasan",
+        "lede": "Apa yang Kawal belum buat.",
+        "notOnMainnet": "Kontrak Kawal belum ada di mainnet, jadi tukaran melalui KawalRouter dan atestasi di rantaian belum tersedia."
+      },
+      "team": {
+        "title": "Pasukan dan pengisytiharan AI",
+        "lede": "Siapa membina Kawal dan bagaimana.",
+        "who": "Kawal dibina oleh seorang pembangun yang bekerja dengan ejen pengekodan AI. Setiap perubahan ialah komit dalam sejarah projek, dibuat semasa acara.",
+        "aiTitle": "Pengisytiharan AI",
+        "ai": "Saya membina dengan ejen pengekodan AI (Claude Code) yang saya jalankan di pelayan sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI. Ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum binaan bermula. Saya mengendalikan dan membayar perkhidmatan ini dan saya bertanggungjawab atas projek ini."
+      }
+    },
+    "pitch": {
+      "label": "Dek pembentangan Kawal",
+      "problem": {
+        "title": "Di QIE anda menandatangani tanpa melihat",
+        "p1": "Dompet menunjukkan kesan transaksi dengan memanggil eth_simulateV1. Di QIE mainnet panggilan itu tidak wujud.",
+        "p2": "Jadi orang menandatangani kelulusan dan tukaran tanpa pratonton: elaun tanpa had, token yang tidak boleh dijual, cukai yang tidak pernah dilihat."
+      },
+      "solution": {
+        "title": "Kawal: tahu sebelum menandatangani",
+        "check": "Semak: mana-mana token QIEDEX, diuji dengan membeli, memindah dan menjualnya pada salinan rantaian.",
+        "preview": "Pratonton: apa yang transaksi akan buat kepada baki anda, dalam bahasa biasa, sebelum anda menandatangani.",
+        "enforce": "Kuatkuasa: KawalRouter membatalkan tukaran yang melanggar had yang anda lihat.",
+        "watch": "Pantau: amaran untuk kelulusan baharu, risiko pinjaman dan pergerakan harga, melalui suapan atau webhook."
+      },
+      "how": {
+        "title": "Cara ia berfungsi",
+        "p1": "Salinan tempatan QIE mainnet, dicabang pada blok terkini, menjalankan setiap transaksi sebelum anda menandatangani.",
+        "p2": "Baki sebelum dan selepas serta setiap panggilan dinyahkod dan disemak dengan peraturan yang diterbitkan.",
+        "p3": "KawalRouter mengulang semakan di rantaian: jumlah minimum, cukai maksimum, sisihan oracle dan probe jualan.",
+        "p4": "KawalAttest merekod keputusan token di rantaian; pemantau memberi amaran bila sesuatu berubah."
+      },
+      "enforce": {
+        "title": "Dikuatkuasakan di rantaian, bukan sekadar dipapar",
+        "p1": "Had dalam pratonton dimasukkan ke dalam tukaran itu sendiri.",
+        "p2": "Jika token atau harga melanggarnya, transaksi dibatalkan dan dana kekal dengan anda.",
+        "pending": "Pelancaran mainnet belum dibuat: hash transaksi akan dipapar di sini dan di /judge. Ujian kontrak setakat ini:"
+      },
+      "ecosystem": {
+        "title": "Dibina di atas QIE",
+        "wallet": "QIE Wallet dan MetaMask melalui EIP-6963, rantaian 1990 ditambah dengan satu klik; pelayan MCP Kawal bersebelahan pelayan MCP dompet QIE sendiri.",
+        "dex": "QIEDEX: setiap pasangan dibaca untuk papan token; tukaran ke QIEDEX di belakang kawalan KawalRouter.",
+        "oracle": "Suapan oracle QIE: nilai USD dan semakan harga yang dikuatkuasakan router.",
+        "lend": "QIELend: kedudukan dan gelangsar harga yang menunjukkan jarak setiap satu dari pembubaran.",
+        "names": "Nama .qie: tampal nama di mana-mana tempat alamat diterima (baca sahaja, untuk paparan)."
+      },
+      "numbers": {
+        "title": "Angka, diukur",
+        "since": "Dikira sejak {day}",
+        "milestonesTitle": "90 hari seterusnya",
+        "m1": "Tawarkan API pratonton kepada dompet dan dApp QIE sebagai semakan sebelum menandatangani (kawal-sdk wrapProvider).",
+        "m2": "Atestasi setiap token QIEDEX di rantaian mengikut jadual, supaya mana-mana kontrak boleh membaca keputusannya.",
+        "m3": "Terangkan mana-mana transaksi lepas melalui hash, dan tambah carian terbalik .qie."
+      },
+      "business": {
+        "title": "Model perniagaan",
+        "p1": "Percuma semasa beta: aplikasi web, API, SDK dan pelayan MCP.",
+        "p2": "Kemudian API berbayar untuk dompet dan dApp yang mempratonton dalam jumlah besar; aplikasi web kekal percuma untuk orang ramai.",
+        "p3": "Pratonton berjalan pada salinan tempatan rantaian, jadi kos operasi ialah satu pelayan kecil."
+      },
+      "team": {
+        "title": "Pasukan, AI dan langkah seterusnya",
+        "who": "Seorang pembangun, membina dengan ejen pengekodan AI.",
+        "ai": "Pengisytiharan AI: ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis; saya mengendalikan perkhidmatan ini dan saya bertanggungjawab atasnya.",
+        "next": "Seterusnya: kontrak di mainnet, halaman tukaran, dan API pratonton untuk dompet."
       }
     }
   },

@@ -1,0 +1,142 @@
+{
+  "$comment": "What /judge and /pitch show besides config/mainnet.json. Rubric weights are the organiser's published ones (FAQ and the platform score sheet); each criterion links to where it can be checked. Text lives in config/i18n under web.judge and web.pitch.",
+  "rubrics": [
+    {
+      "id": "faq",
+      "criteria": [
+        {
+          "id": "innovation",
+          "weight": 30,
+          "href": "/tx"
+        },
+        {
+          "id": "technical",
+          "weight": 25,
+          "href": "#contracts"
+        },
+        {
+          "id": "ux",
+          "weight": 15,
+          "href": "/"
+        },
+        {
+          "id": "mainnet",
+          "weight": 15,
+          "href": "#rejected"
+        },
+        {
+          "id": "business",
+          "weight": 15,
+          "href": "/docs"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "criteria": [
+        {
+          "id": "innovation",
+          "weight": 25,
+          "href": "#gap"
+        },
+        {
+          "id": "technical",
+          "weight": 25,
+          "href": "#measured"
+        },
+        {
+          "id": "impact",
+          "weight": 25,
+          "href": "/stats"
+        },
+        {
+          "id": "presentation",
+          "weight": 25,
+          "href": "/pitch"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "fork",
+    "names",
+    "tokenCheck",
+    "oracle",
+    "readOnly",
+    "beta"
+  ],
+  "slides": [
+    {
+      "id": "problem",
+      "points": [
+        "p1",
+        "p2"
+      ],
+      "measured": "measure-gap"
+    },
+    {
+      "id": "solution",
+      "points": [
+        "check",
+        "preview",
+        "enforce",
+        "watch"
+      ]
+    },
+    {
+      "id": "how",
+      "points": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "enforce",
+      "points": [
+        "p1",
+        "p2"
+      ],
+      "evidence": true,
+      "measured": "measure-coverage"
+    },
+    {
+      "id": "ecosystem",
+      "points": [
+        "wallet",
+        "dex",
+        "oracle",
+        "lend",
+        "names"
+      ]
+    },
+    {
+      "id": "numbers",
+      "points": [],
+      "measured": "measure-coverage",
+      "stats": true,
+      "milestones": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "id": "business",
+      "points": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "id": "team",
+      "points": [
+        "who",
+        "ai",
+        "next"
+      ]
+    }
+  ]
+}

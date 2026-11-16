@@ -81,6 +81,7 @@
     "lens": null,
     "fixtures": { "tax": null, "trap": null },
     "routerBlock": null,
+    "evidence": { "guarded": null, "rejected": null },
     "internalWallets": [
       "0xCda8b7C6eEf9D0AdF352d8DCc818c7F4714ddB2c",
       "0x37C08961a8CB8f28b872295C0C6b6466a9676c3c",

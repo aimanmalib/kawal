@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import sdkPackage from '../../../../packages/sdk/package.json';
 import { addresses } from '../../../../packages/sdk/src/registry/generated';
 import example from '../../../../examples/preview-before-sign.ts?raw';
+import judge from '../../../../config/judge.json';
 import { openApi, type ApiOpenApi } from '../lib/api';
 import { explorerAddress } from '../lib/chain';
 import { groupInt } from '../lib/format';
@@ -13,7 +14,6 @@ import { useFetch } from '../lib/useFetch';
 import { Outbound } from '../components/Link';
 
 const SECTIONS = ['sdk', 'api', 'mcp', 'contracts', 'limits', 'limitations'] as const;
-const LIMITATIONS = ['fork', 'names', 'tokenCheck', 'oracle', 'readOnly', 'beta'] as const;
 const METHODS = ['get', 'post', 'delete'] as const;
 
 function Section({ id, children }: { id: (typeof SECTIONS)[number]; children: ReactNode }) {
@@ -180,7 +180,7 @@ export function Docs() {
 
       <Section id="limitations">
         <ul className="docs-list">
-          {LIMITATIONS.map((k) => (
+          {judge.limitations.map((k) => (
             <li key={k}>{t('web.docs.limitation.' + k)}</li>
           ))}
         </ul>

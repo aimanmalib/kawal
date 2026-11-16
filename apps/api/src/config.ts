@@ -6,6 +6,7 @@ import { z } from 'zod';
 
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/, 'expected a 20-byte hex address');
 const nullableAddress = address.nullable();
+const nullableTxHash = z.string().regex(/^0x[0-9a-fA-F]{64}$/).nullable();
 const httpsUrl = z.url({ protocol: /^https$/ });
 // An RPC is HTTPS, or a loopback anvil (scripts/swap-fork-e2e.sh points the API at a local fork that has the router).
 const rpcUrl = z.union([httpsUrl, z.url({ protocol: /^http$/, hostname: /^127\.0\.0\.1$/ })]);
@@ -51,6 +52,8 @@ export const mainnetSchema = z.object({
     fixtures: z.record(z.string(), nullableAddress),
     /** Block the router was deployed in; /stats reads GuardedSwap events from here. */
     routerBlock: z.number().int().nonnegative().nullable().default(null),
+    /** Transactions /judge links to (PRD 4.11): a guarded swap that went through and one the router refused. */
+    evidence: z.object({ guarded: nullableTxHash, rejected: nullableTxHash }).default({ guarded: null, rejected: null }),
     /** The project's own wallets (deployer, attester, demo): their swaps are counted apart as internal (K16). */
     internalWallets: z.array(address).default([]),
   }),

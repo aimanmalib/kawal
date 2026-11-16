@@ -20,6 +20,7 @@
 !packages/sdk/scripts/build.mjs
 !packages/sdk/src/**
 !examples/preview-before-sign.ts
+!docs/MEASURED.md
 **/node_modules
 **/dist
 **/*.env

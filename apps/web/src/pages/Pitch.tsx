@@ -1,0 +1,111 @@
+// /pitch (PRD 8.4): the eight-slide deck. Slide order and points come from config/judge.json, text from the
+// i18n files, numbers from docs/MEASURED.md and /v1/stats, transaction hashes from config/mainnet.json. On
+// screen the slides stack (phones scroll); in print each slide is one 16:9 page, which is how the PDF is made.
+import judge from '../../../../config/judge.json';
+import mainnet from '../../../../config/mainnet.json';
+import { usageStats } from '../lib/api';
+import { explorerTx } from '../lib/chain';
+import { groupInt } from '../lib/format';
+import { measuredSection } from '../lib/measured';
+import { useT } from '../lib/locale';
+import { useFetch } from '../lib/useFetch';
+
+interface Slide {
+  id: string;
+  points: string[];
+  measured?: string;
+  evidence?: boolean;
+  stats?: boolean;
+  milestones?: string[];
+}
+
+const slides = judge.slides as Slide[];
+
+function Measured({ id }: { id: string }) {
+  const s = measuredSection(id);
+  if (!s) return null;
+  return (
+    <ul className="slide-facts mono">
+      {s.facts.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Evidence() {
+  const { t } = useT();
+  const { rejected, guarded } = mainnet.kawal.evidence;
+  if (!rejected && !guarded) return <p className="slide-note">{t('web.pitch.enforce.pending')}</p>;
+  return (
+    <ul className="slide-facts mono">
+      {[
+        ['refused', rejected],
+        ['guarded', guarded],
+      ].map(([k, h]) =>
+        h ? (
+          <li key={k}>
+            {t('web.judge.rejected.' + k)}: <a href={explorerTx(h)}>{h}</a>
+          </li>
+        ) : null,
+      )}
+    </ul>
+  );
+}
+
+function Usage() {
+  const { t, locale } = useT();
+  const s = useFetch(usageStats, locale, 'stats');
+  if (s.kind !== 'done') return null;
+  return (
+    <ul className="slide-facts mono" data-testid="pitch-usage">
+      {Object.entries(s.data.counters).map(([kind, n]) => (
+        <li key={kind}>
+          {t('web.stats.counters.' + kind)}: {groupInt(n)}
+        </li>
+      ))}
+      <li>{s.data.since ? t('web.pitch.numbers.since', { day: s.data.since }) : t('web.stats.nothingYet')}</li>
+    </ul>
+  );
+}
+
+export function Pitch() {
+  const { t } = useT();
+  return (
+    <div className="pitch">
+      <h1 className="pitch-title">{t('web.pitch.label')}</h1>
+      {slides.map((s, i) => (
+        <section key={s.id} className="slide" aria-labelledby={'slide-' + s.id} data-testid="slide">
+          <p className="slide-n mono">
+            {String(i + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')} · Kawal
+          </p>
+          <h2 id={'slide-' + s.id}>{t('web.pitch.' + s.id + '.title')}</h2>
+          {s.points.length > 0 && (
+            <ul className="slide-points">
+              {s.points.map((p) => (
+                <li key={p}>{t('web.pitch.' + s.id + '.' + p)}</li>
+              ))}
+            </ul>
+          )}
+          <div className={s.milestones ? 'slide-cols' : 'slide-body'}>
+            <div>
+              {s.evidence && <Evidence />}
+              {s.measured && <Measured id={s.measured} />}
+              {s.stats && <Usage />}
+            </div>
+            {s.milestones && (
+              <div>
+                <h3>{t('web.pitch.' + s.id + '.milestonesTitle')}</h3>
+                <ol className="slide-points">
+                  {s.milestones.map((m) => (
+                    <li key={m}>{t('web.pitch.' + s.id + '.' + m)}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

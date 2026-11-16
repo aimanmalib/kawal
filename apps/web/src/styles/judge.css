@@ -1,0 +1,236 @@
+/* /judge: nine numbered steps; /pitch: the eight-slide deck (stacked on screen, one 16:9 page each in print). */
+.judge > * {
+  min-width: 0;
+}
+
+.judge-toc {
+  margin: 0;
+  padding: var(--space-3) 0 var(--space-3) var(--space-5);
+  border-block: 1px solid var(--line);
+  columns: 2 14rem;
+  column-gap: var(--space-5);
+}
+
+.judge-toc li {
+  padding: var(--space-1) 0;
+  break-inside: avoid;
+}
+
+.judge-step {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.judge-step > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.judge-step h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.judge-n {
+  flex: none;
+  color: var(--accent);
+  font-size: var(--step-0);
+}
+
+.judge-lede {
+  max-width: var(--measure);
+  color: var(--text-2);
+}
+
+.judge-step h3 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--step-0);
+}
+
+.judge-facts {
+  margin: 0;
+  padding-left: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+.judge-facts li + li {
+  margin-top: var(--space-1);
+}
+
+.judge-measured {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.judge-rubric dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.judge-rubric dl > div {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.judge-rubric dt {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+
+.judge-rubric dd {
+  margin: var(--space-1) 0 0;
+  color: var(--text-2);
+}
+
+.pitch {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-5);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.slide > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.slide-n {
+  color: var(--accent);
+  font-size: var(--step--1);
+}
+
+.slide h2 {
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.slide h3 {
+  font-size: var(--step-0);
+  color: var(--text-2);
+}
+
+.slide-points {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  max-width: 62rem;
+}
+
+.slide-facts {
+  padding-left: var(--space-5);
+  color: var(--text-2);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+.slide-note {
+  color: var(--text-2);
+}
+
+.slide-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.slide-cols > *,
+.slide-body > * {
+  min-width: 0;
+}
+
+.slide-cols h3 {
+  margin: 0 0 var(--space-2);
+}
+
+/* Phones: a slide grows with its text instead of clipping it. */
+@media (max-width: 48rem) {
+  .slide {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: var(--space-4);
+  }
+}
+
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  body:has(.pitch) .hdr,
+  body:has(.pitch) .ftr,
+  body:has(.pitch) .skip,
+  .pitch-title {
+    display: none;
+  }
+
+  body:has(.pitch) .main {
+    padding: 0;
+    max-width: none;
+  }
+
+  .pitch {
+    gap: 0;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    aspect-ratio: auto;
+    padding: 64px 80px;
+    border: 0;
+    border-radius: 0;
+    break-after: page;
+  }
+
+  /* Fixed sizes: a printed slide is always 1280×720, whatever the screen's type scale. */
+  .slide-n {
+    font-size: 16px;
+  }
+
+  .slide h2 {
+    margin-bottom: 16px;
+    font-size: 56px;
+  }
+
+  .slide h3 {
+    font-size: 22px;
+  }
+
+  .slide-points {
+    gap: 16px;
+    font-size: 27px;
+    line-height: 1.35;
+  }
+
+  .slide-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+
+  .slide-facts,
+  .slide-note {
+    font-size: 21px;
+    line-height: 1.5;
+  }
+}

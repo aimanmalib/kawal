@@ -13,6 +13,8 @@ export type Route =
   | { page: 'status' }
   | { page: 'stats' }
   | { page: 'docs' }
+  | { page: 'judge' }
+  | { page: 'pitch' }
   | { page: 'notFound' };
 
 export function parseRoute(pathname: string): Route {
@@ -25,6 +27,8 @@ export function parseRoute(pathname: string): Route {
   if (path === '/status') return { page: 'status' };
   if (path === '/stats') return { page: 'stats' };
   if (path === '/docs') return { page: 'docs' };
+  if (path === '/judge') return { page: 'judge' };
+  if (path === '/pitch') return { page: 'pitch' };
   if (path === '/approvals') return { page: 'approvals', owner: null };
   if (path === '/lend') return { page: 'lend', owner: null };
   const owner = /^\/(approvals|lend)\/([0-9A-Za-z.-]{1,253})$/.exec(path);
