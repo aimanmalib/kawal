@@ -50,6 +50,8 @@
   --radius-s: 6px;
   --radius: 12px;
   --measure: 46rem;
+  /* The header row on wide screens: room for every nav link, the language switch and a connected address. */
+  --measure-header: 64rem;
   --header-h: 3.5rem;
 
   --shadow-pop: 0 10px 30px -12px rgb(0 0 0 / 0.7);

@@ -53,12 +53,12 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
   const here = (p: string) => (route.page === p ? 'page' : undefined);
   const swap = useSwapConfig(locale);
   // On a narrow screen the nav row scrolls; keep the current page's link in view (the row only, not the page),
-  // again after a language switch changes the link widths.
+  // again after a language switch changes the link widths, and once the Swap link appears (it waits for /v1/swap/config).
   useEffect(() => {
     const nav = document.querySelector<HTMLElement>('.nav');
     const link = nav?.querySelector<HTMLElement>('a[aria-current="page"]');
     if (nav && link) nav.scrollLeft = Math.max(0, link.offsetLeft - nav.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2);
-  }, [route.page, locale]);
+  }, [route.page, locale, swap.kind]);
   return (
     <div className="frame">
       <a className="skip" href="#main">

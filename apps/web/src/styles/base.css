@@ -395,6 +395,12 @@ textarea.input {
   }
 }
 
+@media (min-width: 66rem) {
+  .hdr-row {
+    max-width: calc(var(--measure-header) + 2 * var(--space-4));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

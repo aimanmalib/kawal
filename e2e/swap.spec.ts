@@ -63,6 +63,33 @@ test.describe('open', () => {
     await shot(page, 'outcome', info.project.name);
   });
 
+  test('the header shows every nav link at 1280 px, connected, in both languages', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/swap');
+    await page.getByRole('button', { name: 'Connect', exact: true }).last().click();
+    const nav = page.getByRole('navigation').first();
+    await expect(nav.getByRole('link', { name: 'Swap' })).toBeVisible();
+    for (const lang of ['EN', 'MS']) {
+      await page.locator('.lang').getByRole('button', { name: lang, exact: true }).click();
+      const fit = await nav.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+      expect(fit.scroll, `nav row scrolls in ${lang}`).toBeLessThanOrEqual(fit.client);
+    }
+  });
+
+  test('on a narrow screen the nav row scrolls to the Swap link once it appears', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto('/swap');
+    const nav = page.getByRole('navigation').first();
+    const link = nav.getByRole('link', { name: 'Swap' });
+    await expect(link).toBeVisible();
+    await expect
+      .poll(async () => {
+        const [n, l] = await Promise.all([nav.boundingBox(), link.boundingBox()]);
+        return !!n && !!l && l.x >= n.x - 0.5 && l.x + l.width <= n.x + n.width + 0.5;
+      })
+      .toBe(true);
+  });
+
   test('a refused buy says so before signing and after the receipt', async ({ page }, info) => {
     await page.goto('/swap');
     await page.getByRole('button', { name: 'Connect', exact: true }).last().click();
