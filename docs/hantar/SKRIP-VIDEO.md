@@ -13,20 +13,21 @@ the source of `examples/preview-before-sign.ts` and one real answer of the Kawal
 |---|---|---|
 | 0:00.0 to 0:17.5 | Terminal: `curl` asks the first public QIE RPC endpoint for `eth_simulateV1`; the real error answer appears in red. | You sign blind. |
 | 0:17.5 to 0:49.0 | `/tx` with an unlimited `QUSDC` approval to an address with no code. The cursor presses Preview; the result scrolls to the two warnings and to the table of changes. | Know what it does before you sign. |
-| 0:49.0 to 1:07.0 | `/swap` as it is today: the guarded swap page and its note that swaps open once the router is on mainnet (outlined). | Refused on chain if it cannot be sold back. |
+| 0:49.0 to 1:07.0 | `/swap` with the router on mainnet: a real quote for 0.04 QIE of `QUSDC` scrolls to the amount out and the limits the router will enforce (outlined), then a quote for the trap test token is refused because its trial sale fails (outlined). | Refused on chain if it cannot be sold back. |
 | 1:07.0 to 1:27.5 | `/tokens` board, then one token report: round trip (buy, transfer, sell), block number and facts read from the contract. | Measured with a real round trip. |
 | 1:27.5 to 1:50.0 | `/approvals`, then `/watch` scrolled to the live market alerts, then `/lend`. | Revoke, watch and check health. |
 | 1:50.0 to 2:14.0 | `examples/preview-before-sign.ts` with the `wrapProvider` line lit, then a real `tools/call` answer from `https://kawal.sasateguh.com/mcp` (excerpt). | The same check for dApps and agents. |
 | 2:14.0 to 2:33.0 | `/judge` scrolling, then the end card: Kawal, "Know before you sign.", kawal.sasateguh.com. | Every claim, checkable. |
 
-Version 1 is recorded before the contracts are on QIE mainnet, so the swap scene shows the page as it is today. Once
-the router is deployed, the swap scene is recorded again with a refused purchase on the explorer and a normal swap whose
-preview matches the result.
+The swap scene was recorded again after the contracts went live on QIE mainnet. Both quotes are asked as the project's
+demo wallet through a read-only stand-in wallet, so nothing is signed or sent while recording. The line "Twenty of our own
+swaps settled exactly as previewed" is the measured result in `docs/MEASURED.md` (guarded swaps on mainnet); those swaps
+are the project's own and are labelled internal.
 
 ## How to make it again
 
 1. `node scripts/capture-video.ts <folder>` writes the screenshots (1280 CSS px wide at scale 1.5), the boxes of the
-   elements each scene points at, the RPC answer and the MCP answer. Requests to the app carry `x-kawal-internal: 1`, so
+   elements each scene points at, two `/swap` quotes, the RPC answer and the MCP answer. Requests to the app carry `x-kawal-internal: 1`, so
    they are not counted in `/stats`.
 2. The narration lines in `NARATOR.md` are turned into speech with word timings.
 3. A single HTML stage draws each frame as a pure function of time (no CSS animation), with the screenshots inside a

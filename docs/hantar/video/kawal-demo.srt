@@ -83,137 +83,133 @@ asset by asset,
 at that block.
 
 22
-00:00:50,220 --> 00:00:52,940
-The guarded swap sends a purchase through the Kawal router
+00:00:50,220 --> 00:00:52,748
+The guarded swap buys through the Kawal router,
 
 23
-00:00:52,940 --> 00:00:54,167
-on QIEDEX.
+00:00:52,748 --> 00:00:54,320
+live on QIE mainnet.
 
 24
-00:00:54,167 --> 00:00:55,927
-If the token cannot be sold back,
+00:00:54,320 --> 00:00:56,460
+The preview shows the exact amount you get.
 
 25
-00:00:55,927 --> 00:00:57,920
-or takes more tax than the preview measured,
+00:00:56,460 --> 00:00:58,740
+A token that cannot be sold back is refused,
 
 26
-00:00:57,920 --> 00:00:59,940
-the whole swap is refused on chain,
+00:00:58,740 --> 00:01:00,986
+and the router refuses it on chain too.
 
 27
-00:00:59,940 --> 00:01:01,580
-and your QIE stays with you.
+00:01:00,986 --> 00:01:04,740
+Twenty of our own swaps settled exactly as previewed.
 
 28
-00:01:01,580 --> 00:01:04,420
-It opens once the router is live on mainnet.
-
-29
 00:01:08,220 --> 00:01:12,193
 The token board checks QIEDEX tokens with a round trip
 
-30
+29
 00:01:12,193 --> 00:01:12,940
 on a fork:
 
-31
+30
 00:01:12,940 --> 00:01:14,204
 buy, transfer,
 
-32
+31
 00:01:14,204 --> 00:01:16,767
 sell, and the tax lost at each step.
 
-33
+32
 00:01:16,767 --> 00:01:19,540
 Every report shows the block it was measured at,
 
-34
+33
 00:01:19,540 --> 00:01:21,308
 and facts read from the contract,
 
-35
+34
 00:01:21,308 --> 00:01:23,620
 such as who holds the supply.
 
-36
+35
 00:01:28,720 --> 00:01:31,780
 Approvals lists every allowance an address has given,
 
-37
+36
 00:01:31,780 --> 00:01:33,640
 and your own wallet can revoke one,
 
-38
+37
 00:01:33,640 --> 00:01:34,547
 previewed first.
 
-39
+38
 00:01:34,547 --> 00:01:37,733
 Watch sends alerts when an address grants a new approval,
 
-40
+39
 00:01:37,733 --> 00:01:40,580
 or when QIE prices drift from the oracle.
 
-41
+40
 00:01:40,580 --> 00:01:43,547
 Lending health shows how a change in the QIE price
 
-42
+41
 00:01:43,547 --> 00:01:46,280
 would move a QIELend position.
 
-43
+42
 00:01:51,220 --> 00:01:53,828
 Developers get the same preview in a few lines:
 
-44
+43
 00:01:53,828 --> 00:01:56,300
 wrap the wallet provider with the Kawal SDK,
 
-45
+44
 00:01:56,300 --> 00:01:58,847
 and every request opens a preview first.
 
-46
+45
 00:01:58,847 --> 00:02:01,666
 AI agents call the same check through MCP,
 
-47
+46
 00:02:01,666 --> 00:02:03,420
 before they sign anything.
 
-48
+47
 00:02:05,420 --> 00:02:08,260
 This is a real answer from the live MCP endpoint:
 
-49
+48
 00:02:08,260 --> 00:02:09,473
 the same two warnings,
 
-50
+49
 00:02:09,473 --> 00:02:11,860
 as data an agent can act on.
 
-51
+50
 00:02:15,220 --> 00:02:17,500
 Every claim can be checked on the judge page in
 
-52
+51
 00:02:17,500 --> 00:02:18,760
 about five minutes.
 
-53
+52
 00:02:18,760 --> 00:02:21,260
 The numbers come from scripts in the repository,
 
-54
+53
 00:02:21,260 --> 00:02:22,880
 and the limits are written down.
 
-55
+54
 00:02:22,880 --> 00:02:25,180
 Kawal. Know before you sign.
