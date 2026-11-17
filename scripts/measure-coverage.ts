@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
+import { coverageArgs, parseSummary } from './lib/coverage.ts';
 import { root, utcMinute, writeSection } from './lib/measured.ts';
 
 /** PRD target for line coverage of contracts/src. */
@@ -21,37 +23,10 @@ function run(args: string[], cwd: string): string {
   return execFileSync(args[0], args.slice(1), { cwd, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 
-interface Row {
-  file: string;
-  cells: string[];
-}
-
-export function parseSummary(text: string): Row[] {
-  const rows: Row[] = [];
-  for (const line of text.split('\n')) {
-    const m = /^\|\s*(src\/\S+|Total)\s*\|(.*)\|\s*$/.exec(line);
-    if (!m) continue;
-    rows.push({ file: m[1], cells: m[2].split('|').map((c) => c.trim()) });
-  }
-  return rows;
-}
-
 function main(): void {
   const contracts = join(root, 'contracts');
   const forge = forgeBin();
-  const out = run(
-    [
-      forge,
-      'coverage',
-      '--no-match-path',
-      'test/{fork,spike}/**',
-      '--no-match-coverage',
-      '(test|node_modules)/',
-      '--report',
-      'summary',
-    ],
-    contracts,
-  ).replace(/\x1b\[[0-9;]*m/g, '');
+  const out = stripVTControlCharacters(run([forge, ...coverageArgs(join(root, 'node_modules'))], contracts));
 
   const rows = parseSummary(out);
   const total = rows.find((r) => r.file === 'Total');
