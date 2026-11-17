@@ -329,7 +329,8 @@
       "failed": "Penghala menolak tukaran di rantaian. QIE anda kekal dalam dompet; hanya gas dibelanjakan.",
       "rejected": "Dompet tidak menghantar transaksi.",
       "wrongChain": "Tukar dompet ke QIE Mainnet dahulu.",
-      "preview": "Pratonton penuh panggilan yang akan anda tandatangani"
+      "preview": "Pratonton penuh panggilan yang akan anda tandatangani",
+      "baseUnits": "unit asas (perpuluhan token tidak diketahui)"
     },
     "approvals": {
       "title": "Kelulusan",

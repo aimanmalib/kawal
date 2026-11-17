@@ -1,5 +1,6 @@
 // Browser-side helpers for /swap: reading the QIE amount typed, and reading what KawalRouter delivered from
 // the receipt. No library: the router's only event, GuardedSwap, has three indexed topics and a fixed layout.
+import { formatUnits, signed } from './format';
 
 /** Decimal QIE ("1.5") to wei; null when it is not a plain positive number with at most 18 decimals. */
 export function parseQie(text: string): bigint | null {
@@ -28,4 +29,11 @@ export function deliveredFromReceipt(r: ReceiptLike, router: string): bigint | n
 export function quoteIsStale(quoteBlock: number, currentBlock: number, staleAfterBlocks: number): number | null {
   const behind = currentBlock - quoteBlock;
   return behind > staleAfterBlocks ? behind : null;
+}
+
+/** A token amount for display: decimals and symbol when known; otherwise the raw integer, labelled as base units
+ *  so it is never read as whole tokens (a custom address whose buy was refused has no decimals to go by). */
+export function tokenAmount(raw: string | bigint, token: { symbol: string; decimals: number } | null, baseUnits: string, sign = false): string {
+  if (!token) return (sign && BigInt(raw) > 0n ? '+' : '') + String(raw) + ' ' + baseUnits;
+  return (sign ? signed(String(raw), token.decimals) : formatUnits(raw, token.decimals)) + ' ' + token.symbol;
 }

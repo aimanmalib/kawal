@@ -329,7 +329,8 @@
       "failed": "The router refused the swap on chain. Your QIE stayed in your wallet; only gas was spent.",
       "rejected": "The wallet did not send the transaction.",
       "wrongChain": "Switch the wallet to QIE Mainnet first.",
-      "preview": "Full preview of the call you will sign"
+      "preview": "Full preview of the call you will sign",
+      "baseUnits": "base units (token decimals unknown)"
     },
     "approvals": {
       "title": "Approvals",

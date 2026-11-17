@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deliveredFromReceipt, parseQie, quoteIsStale } from '../src/lib/swap';
+import { deliveredFromReceipt, parseQie, quoteIsStale, tokenAmount } from '../src/lib/swap';
 
 const ROUTER = '0x00000000000000000000000000000000000a11ce';
 const word = (n: bigint | number) => BigInt(n).toString(16).padStart(64, '0');
@@ -31,5 +31,18 @@ describe('quoteIsStale', () => {
   it('flags a quote more than the allowed blocks behind', () => {
     expect(quoteIsStale(100, 105, 5)).toBeNull();
     expect(quoteIsStale(100, 106, 5)).toBe(6);
+  });
+});
+
+describe('tokenAmount', () => {
+  const qusdc = { symbol: 'QUSDC', decimals: 6 };
+  it('formats with decimals and symbol when the token is known', () => {
+    expect(tokenAmount('6130', qusdc, 'base units')).toBe('0.00613 QUSDC');
+    expect(tokenAmount(64n, qusdc, 'base units', true)).toBe('+0.000064 QUSDC');
+  });
+  it('labels the raw integer as base units when the decimals are unknown', () => {
+    expect(tokenAmount('753117501639822313200160', null, 'base units')).toBe('753117501639822313200160 base units');
+    expect(tokenAmount(5n, null, 'base units', true)).toBe('+5 base units');
+    expect(tokenAmount(-5n, null, 'base units', true)).toBe('-5 base units');
   });
 });

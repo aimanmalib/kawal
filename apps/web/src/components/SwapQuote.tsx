@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import type { ApiQuote } from '../lib/api';
 import { chain, explorerTx } from '../lib/chain';
-import { bpsToPercent, formatUnits, signed } from '../lib/format';
+import { bpsToPercent } from '../lib/format';
 import { useT } from '../lib/locale';
-import { deliveredFromReceipt, quoteIsStale, type ReceiptLike } from '../lib/swap';
+import { deliveredFromReceipt, quoteIsStale, tokenAmount, type ReceiptLike } from '../lib/swap';
 import { useWallet } from '../lib/useWallet';
 import { ensureChain } from '../lib/wallet';
 import { Outbound } from './Link';
@@ -31,7 +31,7 @@ export function SwapQuote({ q, token, onRefresh }: { q: ApiQuote; token: TokenMe
   const wallet = useWallet();
   const [acked, setAcked] = useState(false);
   const [send, setSend] = useState<Send>({ kind: 'idle' });
-  const amount = (raw: string | bigint) => (token ? formatUnits(raw, token.decimals) + ' ' + token.symbol : String(raw));
+  const amount = (raw: string | bigint, sign = false) => tokenAmount(raw, token, t('web.swap.baseUnits'), sign);
   const expected = q.measured?.delivered ?? q.poolQuote;
   const g = q.guard;
 
@@ -135,7 +135,7 @@ export function SwapQuote({ q, token, onRefresh }: { q: ApiQuote; token: TokenMe
             <dt>{t('web.swap.actual')}</dt>
             <dd className="mono">{amount(send.delivered)}</dd>
             <dt>{t('web.swap.difference')}</dt>
-            <dd className="mono">{token ? signed((send.delivered - BigInt(expected)).toString(), token.decimals) + ' ' + token.symbol : (send.delivered - BigInt(expected)).toString()}</dd>
+            <dd className="mono">{amount(send.delivered - BigInt(expected), true)}</dd>
           </dl>
         </section>
       )}
