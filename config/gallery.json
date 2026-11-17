@@ -1,8 +1,11 @@
 {
-  "_note": "Submission images written by scripts/render-gallery.ts. previewFrom is the project's demo wallet; the spender is a placeholder address so the preview shows an unlimited approval to an unknown contract.",
+  "_note": "Submission images written by scripts/render-gallery.ts. previewFrom is the project's demo wallet; the spender is a placeholder address so the preview shows an unlimited approval to an unknown contract. The /swap shots ask for quotes as the demo wallet through a read-only stand-in wallet that can not sign: swapToken is a listed token, swapRefused is a key of mainnet.json kawal.fixtures, swapAmount is in QIE.",
   "viewport": { "width": 1280, "height": 800 },
   "logoSize": 512,
   "previewFrom": "0x4ddb5933824e9B77aD213eAcCa9F717eDa3B0030",
   "previewSpender": "0x1111111111111111111111111111111111111111",
-  "previewToken": "qusdc"
+  "previewToken": "qusdc",
+  "swapToken": "qusdc",
+  "swapRefused": "trap",
+  "swapAmount": "0.04"
 }

@@ -1,9 +1,11 @@
 // Writes the submission images to docs/hantar/img/ with Playwright's Chromium:
-//   01-home.png … 05-judge.png  five 1280×800 screenshots of the live app (English)
+//   01-home.png … 07-swap-refused.png  seven 1280×800 screenshots of the live app (English)
 //   logo.png                     the app mark at 512×512, from apps/web/public/favicon.svg
 //   architecture.png             a copy of docs/architecture.png
 // Usage: node scripts/render-gallery.ts [web origin]   (default https://kawal.sasateguh.com)
 // Every /v1 request carries `x-kawal-internal: 1`, so these visits are not counted in /stats (K16).
+// The two /swap shots connect a stand-in wallet that only reports the demo wallet's address and QIE's chain id;
+// it refuses every other request, so the script asks for quotes and never signs or sends anything.
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +15,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const web = (process.argv[2] ?? 'https://kawal.sasateguh.com').replace(/\/$/, '');
 const out = join(root, 'docs', 'hantar', 'img');
 const net = JSON.parse(readFileSync(join(root, 'config', 'mainnet.json'), 'utf8')) as {
+  chainId: number;
   tokens: Record<string, { address: string }>;
+  kawal: { fixtures: Record<string, string> };
 };
 const gallery = JSON.parse(readFileSync(join(root, 'config', 'gallery.json'), 'utf8')) as {
   viewport: { width: number; height: number };
@@ -21,6 +25,9 @@ const gallery = JSON.parse(readFileSync(join(root, 'config', 'gallery.json'), 'u
   previewFrom: string;
   previewSpender: string;
   previewToken: string;
+  swapToken: string;
+  swapRefused: string;
+  swapAmount: string;
 };
 
 const pad = (hex: string) => hex.toLowerCase().replace(/^0x/, '').padStart(64, '0');
@@ -29,6 +36,45 @@ const approveAll = (spender: string) => '0x095ea7b3' + pad(spender) + 'f'.repeat
 async function shot(page: Page, name: string) {
   await page.waitForLoadState('networkidle').catch(() => undefined);
   await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: join(out, name) });
+  process.stdout.write(`docs/hantar/img/${name}\n`);
+}
+
+const readOnlyWallet = (account: string, chainId: string) => `(() => {
+  const provider = {
+    async request({ method }) {
+      if (method === 'eth_requestAccounts' || method === 'eth_accounts') return [${JSON.stringify(account)}];
+      if (method === 'eth_chainId') return ${JSON.stringify(chainId)};
+      throw Object.assign(new Error('read-only gallery wallet: ' + method), { code: 4200 });
+    },
+  };
+  const info = { uuid: 'kawal-gallery', name: 'Gallery wallet', icon: '', rdns: 'kawal.gallery' };
+  window.addEventListener('eip6963:requestProvider', () => {
+    window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail: Object.freeze({ info, provider }) }));
+  });
+})();`;
+
+// A listed token is picked from the menu; any other address goes in the custom field.
+async function quote(page: Page, token: string, listed: boolean, wait: string, name: string) {
+  await page.goto(`${web}/swap?lang=en`);
+  await page.locator('#swap-token').waitFor({ timeout: 60_000 });
+  const connect = page.getByRole('button', { name: 'Connect', exact: true }).last();
+  if (await connect.isVisible()) await connect.click();
+  if (listed) {
+    const value = await page.locator('#swap-token option').evaluateAll((os, a) => (os as HTMLOptionElement[]).find((o) => o.value.toLowerCase() === a)?.value, token.toLowerCase());
+    if (!value) throw new Error(`${token} is not listed on /swap`);
+    await page.locator('#swap-token').selectOption(value);
+  } else {
+    await page.locator('#swap-token').selectOption('other');
+    await page.locator('#swap-custom').fill(token);
+  }
+  await page.locator('#swap-amount').fill(gallery.swapAmount);
+  await page.getByTestId('swap-quote-btn').click();
+  await page.getByTestId(wait).waitFor({ timeout: 90_000 });
+  const ack = page.getByTestId('swap-ack'); // only shown when the quote needs an oracle acknowledgement
+  if (await ack.count()) await ack.check();
+  await page.locator('.result-slot').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80));
+  await page.waitForLoadState('networkidle').catch(() => undefined);
   await page.screenshot({ path: join(out, name) });
   process.stdout.write(`docs/hantar/img/${name}\n`);
 }
@@ -65,6 +111,13 @@ try {
 
   await page.goto(`${web}/judge?lang=en`);
   await shot(page, '05-judge.png');
+
+  const swapCtx = await browser.newContext({ viewport: gallery.viewport, locale: 'en-US', colorScheme: 'dark' });
+  await swapCtx.route('**/v1/**', (route) => route.continue({ headers: { ...route.request().headers(), 'x-kawal-internal': '1' } }));
+  await swapCtx.addInitScript(readOnlyWallet(gallery.previewFrom, '0x' + net.chainId.toString(16)));
+  const swap = await swapCtx.newPage();
+  await quote(swap, net.tokens[gallery.swapToken]!.address, true, 'swap-expect', '06-swap.png');
+  await quote(swap, net.kawal.fixtures[gallery.swapRefused]!, false, 'swap-refusal', '07-swap-refused.png');
 
   const svg = readFileSync(join(root, 'apps', 'web', 'public', 'favicon.svg'), 'utf8');
   const size = gallery.logoSize;
