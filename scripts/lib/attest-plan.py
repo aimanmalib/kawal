@@ -28,7 +28,7 @@ def keccak(text):
 
 def main(folder):
     groups = {}
-    for name in sorted(os.listdir(folder)):
+    for name in sorted(n for n in os.listdir(folder) if n.endswith(".json")):
         report = json.load(open(os.path.join(folder, name)))
         got = keccak(canonical(report))
         if got != report["reportHash"]:

@@ -74,6 +74,7 @@ Every transaction below was sent by the project's own wallets and is marked inte
 - The same "Trap" token bought without the trial sale, then a plain sale that fails: what the router prevents.
 - 17 Qiedex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report.
 
+The counts above are measured in [`docs/MEASURED.md`](docs/MEASURED.md#project-transactions-on-mainnet).
 Full lists with gas and balances: [evidence/mainnet.md](evidence/mainnet.md) (deployment and swaps) and
 [evidence/attestations.md](evidence/attestations.md) (verdicts). The same scripts were first run end to end on a
 local fork: [evidence/dry-run.md](evidence/dry-run.md).
