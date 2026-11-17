@@ -20,7 +20,7 @@ a preview with one SDK call, and an AI agent can check a transaction through MCP
 
 - A live app at https://kawal.sasateguh.com, in English and Bahasa Melayu, that previews any transaction, checks any
   Qiedex token, lists and revokes approvals, shows QIELend health, and sends alerts.
-- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`) with 81 tests and 100% line coverage, rehearsed end to end on
+- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`) with 85 tests and 100% line coverage, rehearsed end to end on
   a copy of QIE mainnet.
 - An SDK, an OpenAPI description, and an MCP server with five read-only tools.
 - `/judge`, a page that lets anyone verify the claims in five minutes, and `/pitch`, an eight-slide deck.

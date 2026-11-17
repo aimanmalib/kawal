@@ -60,7 +60,7 @@ an SDK, an API and an MCP server for AI agents.
 
 Live today at kawal.sasateguh.com, reading QIE mainnet: 16 Qiedex tokens checked by a real buy and sell on a copy of
 the chain, and 50 recent mainnet transactions previewed with a median answer of 4.4 s. The router and attestation
-contracts pass 81 tests with 100% line coverage; their mainnet addresses are on /judge once deployed. Open source, MIT.
+contracts pass 85 tests with 100% line coverage; their mainnet addresses are on /judge once deployed. Open source, MIT.
 
 Built with AI coding agents, which this hackathon encourages. I run the service and I am responsible for it.
 

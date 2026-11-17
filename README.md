@@ -67,7 +67,7 @@ script has been run end to end on a local fork: [evidence/dry-run.md](evidence/d
 
 ## Tests
 
-- 81 contract tests (unit, fuzz and invariant), 100% line coverage of `contracts/src`, and the invariant "the router
+- 85 contract tests (unit, fuzz and invariant), 100% line coverage of `contracts/src`, and the invariant "the router
   holds no QIE, token or approval after any call" with 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
 - The API, SDK and web app have offline test suites (recorded fixtures, no network), and browser tests run on
   WebKit (iPhone 13) and Chromium.
