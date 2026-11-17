@@ -23,7 +23,8 @@
     "count": 20,
     "trialSaleCount": 6,
     "trialSaleBps": 100,
-    "paceSeconds": 7
+    "paceSeconds": 7,
+    "previewGasCount": 5
   },
   "milestones": {
     "_comment": "90-day targets in the README: five times the real use /v1/stats counts on measuring day, rounded up to `roundTo`; a counter still at zero takes `minimum` instead (decision 0031).",

@@ -141,9 +141,10 @@ No code from these projects is used; Kawal is written new in this repository.
   later or treat other sellers differently.
 - The price check trusts the QIE Oracle feeds.
 - Only swaps sent through `KawalRouter` are enforced; other swaps are only previewed.
-- QIE bills about half of the gas limit when a call uses less. The 20 measured swaps were quoted with a fixed limit and
-  paid for about twice the gas they ran ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)); quotes now
-  ask for the preview's gas plus 50%, which is not yet measured on mainnet.
+- QIE bills about half of the gas limit when a call uses less. The first 20 measured swaps were quoted with a fixed
+  limit and billed 401150 gas each, about twice what they ran. Quotes now ask for the preview's gas plus 50%: the 5
+  swaps sent that way were billed 182177 each ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)). A
+  swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
 - Alerts go by web feed and webhook; there is no Telegram bot.
 
 More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".

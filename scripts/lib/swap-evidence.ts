@@ -6,6 +6,8 @@ export interface SwapRow {
   n: number;
   /** Sent exactly as quoted, or the same buy with the trial sale switched on. */
   trialSale: boolean;
+  /** Sent as quoted after quotes began to ask for the preview's gas plus a margin instead of a fixed limit. */
+  gasFromPreview: boolean;
   quoteBlock: number;
   /** What the quote's own run of the call delivered on a fork at the quote block. */
   preview: bigint;
@@ -19,6 +21,18 @@ export interface SwapRow {
   gasUsed: number;
   /** Gas the call ran, from the call trace; null when the trace was not available. */
   execGas: number | null;
+  /** The gas limit the quote asked the wallet to sign with; null when not recorded. */
+  gasLimit: number | null;
+}
+
+/** Swaps sent with the gas limit from the preview: what the wallet was billed against what the call ran. */
+export interface PreviewGasSummary {
+  sent: number;
+  through: number;
+  exact: number;
+  medianGasLimit: number;
+  medianBilledGas: number;
+  medianExecGas: number;
 }
 
 export interface SwapSummary {
@@ -42,32 +56,38 @@ export interface SwapSummary {
   trialSales: number;
   trialSalesThrough: number;
   medianExecGasTrialSale: number | null;
+  /** Null when no swap was sent with the gas limit from the preview. */
+  previewGas: PreviewGasSummary | null;
 }
 
+const KINDS = ['as quoted', 'trial sale', 'gas from preview'];
+const num = (cell: string): number | null => (/^\d+$/.test(cell) ? Number(cell) : null);
 const cells = (line: string): string[] => line.split('|').slice(1, -1).map((c) => c.trim());
 
 export function swapRows(swapsMd: string): SwapRow[] {
   const rows = swapsMd
     .split('\n')
     .map(cells)
-    .filter((c) => c.length === 12 && /^\d+$/.test(c[0]!));
+    .filter((c) => c.length === 13 && /^\d+$/.test(c[0]!));
   if (rows.length === 0) throw new Error('no swap rows in evidence/swaps.md');
   return rows.map((c) => {
-    const [n, kind, quoteBlock, preview, previewGas, , tx, block, status, delivered, gasUsed, execGas] = c as [string, ...string[]];
-    if (kind !== 'as quoted' && kind !== 'trial sale') throw new Error(`swap ${n}: unknown kind "${kind}"`);
+    const [n, kind, quoteBlock, preview, previewGas, , tx, block, status, delivered, gasUsed, execGas, gasLimit] = c as [string, ...string[]];
+    if (!KINDS.includes(kind!)) throw new Error(`swap ${n}: unknown kind "${kind}"`);
     const ok = status === 'success';
     return {
       n: Number(n),
       trialSale: kind === 'trial sale',
+      gasFromPreview: kind === 'gas from preview',
       quoteBlock: Number(quoteBlock),
       preview: BigInt(preview!),
-      previewGas: /^\d+$/.test(previewGas!) ? Number(previewGas) : null,
+      previewGas: num(previewGas!),
       tx: tx!.replace(/`/g, ''),
       block: Number(block),
       ok,
       delivered: ok && /^\d+$/.test(delivered!) ? BigInt(delivered!) : null,
       gasUsed: Number(gasUsed),
-      execGas: /^\d+$/.test(execGas!) ? Number(execGas) : null,
+      execGas: num(execGas!),
+      gasLimit: num(gasLimit!),
     };
   });
 }
@@ -82,7 +102,7 @@ export function swapSummary(swapsMd: string, slipBps: number): SwapSummary {
   const date = /^- Date \(UTC\): (.+)$/m.exec(swapsMd)?.[1];
   if (!date) throw new Error('date not found in evidence/swaps.md');
   const rows = swapRows(swapsMd);
-  const quoted = rows.filter((r) => !r.trialSale);
+  const quoted = rows.filter((r) => !r.trialSale && !r.gasFromPreview);
   const through = quoted.filter((r) => r.ok && r.delivered !== null);
   const trials = rows.filter((r) => r.trialSale);
   const trialsThrough = trials.filter((r) => r.ok);
@@ -103,5 +123,20 @@ export function swapSummary(swapsMd: string, slipBps: number): SwapSummary {
     trialSales: trials.length,
     trialSalesThrough: trialsThrough.length,
     medianExecGasTrialSale: execOf(trialsThrough).length ? percentile(execOf(trialsThrough), 50) : null,
+    previewGas: previewGasSummary(rows.filter((r) => r.gasFromPreview)),
+  };
+}
+
+function previewGasSummary(sent: SwapRow[]): PreviewGasSummary | null {
+  if (sent.length === 0) return null;
+  const through = sent.filter((r) => r.ok && r.delivered !== null);
+  const limits = through.flatMap((r) => (r.gasLimit === null ? [] : [r.gasLimit]));
+  return {
+    sent: sent.length,
+    through: through.length,
+    exact: through.filter((r) => r.delivered === r.preview).length,
+    medianGasLimit: percentile(limits, 50),
+    medianBilledGas: percentile(through.map((r) => r.gasUsed), 50),
+    medianExecGas: percentile(execOf(through), 50),
   };
 }

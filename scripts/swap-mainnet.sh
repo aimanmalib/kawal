@@ -8,7 +8,8 @@
 #
 # Settings (count, amount, token, trial sale share, pacing) come from `swaps` in config/measure.json. The first
 # `count` swaps are sent exactly as quoted; the next `trialSaleCount` are the same buy with the trial sale on
-# (contracts/script/Swap.s.sol), to measure its gas. Every swap is its own forge run kept in KAWAL_WORK_DIR, so a
+# (contracts/script/Swap.s.sol), to measure its gas; the last `previewGasCount` are sent as quoted again after quotes
+# began to ask for the preview's gas plus a margin instead of a fixed limit, to measure what the wallet is billed then. Every swap is its own forge run kept in KAWAL_WORK_DIR, so a
 # run that stops half way resumes without sending a swap twice. Optional: QIE_RPC_URL.
 set -euo pipefail
 set +x
@@ -37,6 +38,7 @@ count=$(cfg .swaps.count)
 trials=$(cfg .swaps.trialSaleCount)
 trial_bps=$(cfg .swaps.trialSaleBps)
 pace=$(cfg .swaps.paceSeconds)
+preview_gas=$(cfg '.swaps.previewGasCount // 0')
 [ "$router" != null ] || { echo "kawal.router is not set in config/mainnet.json" >&2; exit 1; }
 [ "$token" != null ] || { echo "token $token_id is not in config/mainnet.json" >&2; exit 1; }
 [ "$(cast chain-id --rpc-url "$rpc")" = "$chain" ] || { echo "RPC is not chain $chain" >&2; exit 1; }
@@ -54,17 +56,19 @@ forge_swap() {
 forge_swap --sig 'demo()' || fail "demo address"
 demo=$(awk '$1 == "demo" {print $2}' "$work/out.txt")
 [ -n "$demo" ] || fail "demo address"
-need=$(( (count + trials) * amount ))
-[ "$(cast balance --rpc-url "$rpc" "$demo")" -gt "$need" ] || [ -s "$work/swap-1.json" ] || fail "demo wallet holds less than $need wei"
+total=$((count + trials + preview_gas))
+todo=0
+for i in $(seq 1 "$total"); do [ -s "$work/swap-$i.json" ] || todo=$((todo + 1)); done
+need=$((todo * amount))
+[ "$(cast balance --rpc-url "$rpc" "$demo")" -gt "$need" ] || fail "demo wallet holds less than $need wei"
 
-total=$((count + trials))
 for i in $(seq 1 "$total"); do
   done_file="$work/swap-$i.json"
   [ -s "$done_file" ] && continue
   # A marker without a finished run means a send may have gone out: check the wallet by hand before resuming.
   [ -e "$work/sending-$i" ] && fail "swap $i was started but not recorded; check the demo wallet on the explorer, then remove $work/sending-$i"
   probe=0
-  [ "$i" -gt "$count" ] && probe=$trial_bps
+  [ "$i" -gt "$count" ] && [ "$i" -le $((count + trials)) ] && probe=$trial_bps
   body=$(jq -nc --arg from "$demo" --arg t "$token" --arg a "$amount" '{from: $from, tokenOut: $t, amountIn: $a}')
   curl -fsS --max-time 90 -H "$header" -H 'content-type: application/json' -X POST "$site/v1/swap/quote" \
     -d "$body" >"$work/quote-$i.json" || fail "quote $i"
@@ -108,21 +112,22 @@ exec_gas() {
   echo "- Date (UTC): $(date -u '+%Y-%m-%d %H:%M')"
   echo "- Chain: QIE Mainnet (chainId ${chain}); KawalRouter \`${router}\`; demo wallet \`${demo}\`"
   echo "- Each swap: \`POST /v1/swap/quote\` on \`${site#https://}\` for ${amount} wei of QIE to ${symbol} (\`${token}\`), then the returned call, signed and sent"
-  echo "- Swaps sent exactly as quoted: ${count}; the same buy with a trial sale of ${trial_bps} bps: ${trials}"
+  echo "- Swaps sent exactly as quoted: ${count}; the same buy with a trial sale of ${trial_bps} bps: ${trials}; sent as quoted after quotes began to ask for the preview's gas plus a margin (gas from preview): ${preview_gas}"
   echo "- Preview: what the quote's own run of the call delivered on a fork at the quote block. Delivered: the \`GuardedSwap\` event."
   echo "  The trial sale sells part of the amount bought back to the pool, so those rows deliver less than their preview by design."
   echo "- Gas used: from the receipt, what the wallet paid for. On QIE a call that uses less than about half of its gas limit is billed about half of the limit."
-  echo "  Execution gas: what the call ran, from \`debug_traceTransaction\` (call tracer)."
+  echo "  Execution gas: what the call ran, from \`debug_traceTransaction\` (call tracer). Gas limit: what the quote asked the wallet to sign with."
   echo
-  echo "| # | Kind | Quote block | Preview delivered | Preview gas | Min out | Transaction | Block | Status | Delivered | Gas used | Execution gas |"
-  echo "|---|---|---|---|---|---|---|---|---|---|---|---|"
+  echo "| # | Kind | Quote block | Preview delivered | Preview gas | Min out | Transaction | Block | Status | Delivered | Gas used | Execution gas | Gas limit |"
+  echo "|---|---|---|---|---|---|---|---|---|---|---|---|---|"
   for i in $(seq 1 "$total"); do
     f="$work/swap-$i.json"
     kind="as quoted"
     [ "$(jq -r .probeBps "$f")" = 0 ] || kind="trial sale"
+    [ "$i" -le $((count + trials)) ] || kind="gas from preview"
     status=$(dec "$(jq -r .status "$f")")
     case "$status" in 1) status=success ;; 0) status="reverted (recorded on chain)" ;; esac
-    echo "| $i | $kind | $(jq -r .quoteBlock "$f") | $(jq -r .previewDelivered "$f") | $(dec "$(jq -r .previewGas "$f")") | $(jq -r .minOut "$f") | \`$(jq -r .hash "$f")\` | $(dec "$(jq -r .block "$f")") | $status | $(jq -r .delivered "$f") | $(dec "$(jq -r .gasUsed "$f")") | $(exec_gas "$(jq -r .hash "$f")") |"
+    echo "| $i | $kind | $(jq -r .quoteBlock "$f") | $(jq -r .previewDelivered "$f") | $(dec "$(jq -r .previewGas "$f")") | $(jq -r .minOut "$f") | \`$(jq -r .hash "$f")\` | $(dec "$(jq -r .block "$f")") | $status | $(jq -r .delivered "$f") | $(dec "$(jq -r .gasUsed "$f")") | $(exec_gas "$(jq -r .hash "$f")") | $(dec "$(jq -r '.tx.gas // "-"' "$work/quote-$i.json")") |"
   done
 } >evidence/swaps.md
 

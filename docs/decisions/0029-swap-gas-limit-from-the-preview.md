@@ -32,3 +32,7 @@ and is refused by the chain; nothing is lost but the gas, and a new quote measur
 `docs/MEASURED.md` stay those of the 20 swaps sent with the fixed limit; a later measuring run would show the new
 billing. Rollback: set `swap.gasMarginBps` high enough that the signed limit reaches `swap.gasLimit` (the schema allows
 9999), or revert this change.
+
+Measured on mainnet (2026-11-17): 5 swaps sent with the new quotes signed a median limit of 273266 and were billed
+182177 gas each, against 401150 for the 20 swaps sent with the fixed limit. Figures and transactions:
+[`docs/MEASURED.md`](../MEASURED.md#guarded-swaps-on-mainnet) and `evidence/swaps.md`.
