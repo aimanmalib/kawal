@@ -42,7 +42,7 @@ const TYPES: Record<string, string> = {
 };
 
 /** Paths the web app renders; everything else is its 404 page. */
-const APP_ROUTES = [/^\/$/, /^\/tx\/?$/, /^\/tokens\/?$/, /^\/swap\/?$/, /^\/(approvals|lend)(\/[0-9A-Za-z.-]{1,253})?\/?$/, /^\/(watch|status|stats|docs|judge|pitch)\/?$/, /^\/token\/[^/]+\/?$/];
+const APP_ROUTES = [/^\/$/, /^\/tx(\/0x[0-9a-fA-F]{64})?\/?$/, /^\/tokens\/?$/, /^\/swap\/?$/, /^\/(approvals|lend)(\/[0-9A-Za-z.-]{1,253})?\/?$/, /^\/(watch|status|stats|docs|judge|pitch)\/?$/, /^\/token\/[^/]+\/?$/];
 const TOKEN_ROUTE = /^\/token\/(0x[0-9a-fA-F]{40})\/?$/;
 
 interface StaticFile {

@@ -30,7 +30,7 @@ afterAll(async () => {
 });
 
 describe('web app serving', () => {
-  it.each(['/', '/tx', '/tokens', '/swap', '/approvals', '/approvals/alice.qie', '/watch', '/judge', '/pitch', `/token/${TOKEN}`, '/tx?x=1'])('serves the page at %s with 200, no-transform and CSP', async (url) => {
+  it.each(['/', '/tx', '/tokens', '/swap', '/approvals', '/approvals/alice.qie', '/watch', '/judge', '/pitch', `/token/${TOKEN}`, '/tx?x=1', `/tx/0x${'ab'.repeat(32)}`])('serves the page at %s with 200, no-transform and CSP', async (url) => {
     const res = await app.inject(url);
     expect(res.statusCode).toBe(200);
     expect(res.headers['content-type']).toMatch(/^text\/html/);
@@ -76,6 +76,7 @@ describe('web app serving', () => {
   it('answers unknown pages with the app shell and status 404', async () => {
     const res = await app.inject('/no-such-page');
     expect(res.statusCode).toBe(404);
+    expect((await app.inject('/tx/0x1234')).statusCode).toBe(404);
     expect(res.body).toContain('<div id="root">');
   });
 
