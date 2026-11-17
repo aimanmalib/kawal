@@ -4,12 +4,13 @@
 //   rpc.json     the raw answer of the first QIE RPC endpoint to eth_simulateV1
 //   mcp.json     the raw answer of the live MCP endpoint to one kawal_simulate_transaction call
 // Usage: node scripts/capture-video.ts <out dir> [web origin]   (default https://kawal.sasateguh.com)
-// GET pages only, plus one preview and one MCP call; every request to the app carries `x-kawal-internal: 1`
+// GET pages only, plus one preview, two /swap quotes (read-only stand-in wallet, never signs) and one MCP call; every request to the app carries `x-kawal-internal: 1`
 // so the capture is not counted in /stats (K16). The wallet used is the project's demo wallet from config/gallery.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Page } from '@playwright/test';
+import { prepareSwapContext, quote } from './lib/swap-capture.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv[2];
@@ -17,13 +18,18 @@ if (!outArg) throw new Error('usage: node scripts/capture-video.ts <out dir> [we
 const out = resolve(outArg);
 const web = (process.argv[3] ?? 'https://kawal.sasateguh.com').replace(/\/$/, '');
 const net = JSON.parse(readFileSync(join(root, 'config', 'mainnet.json'), 'utf8')) as {
+  chainId: number;
   rpc: string[];
   tokens: Record<string, { address: string }>;
+  kawal: { fixtures: Record<string, string> };
 };
 const gallery = JSON.parse(readFileSync(join(root, 'config', 'gallery.json'), 'utf8')) as {
   previewFrom: string;
   previewSpender: string;
   previewToken: string;
+  swapToken: string;
+  swapRefused: string;
+  swapAmount: string;
 };
 const internal = { 'x-kawal-internal': '1', 'content-type': 'application/json' };
 
@@ -54,7 +60,7 @@ async function shot(page: Page, name: string, marks: Record<string, string> = {}
     if (box) found[key] = box;
   }
   boxes[name] = found;
-  await page.screenshot({ path: join(out, `${name}.png`), fullPage: true });
+  await page.screenshot({ path: join(out, `${name}.png`), fullPage: true, timeout: 120_000 });
   process.stdout.write(`${name}.png ${JSON.stringify(found)}\n`);
 }
 
@@ -101,8 +107,14 @@ try {
     changes: '.result-slot :text("What changes for the sender")',
   });
 
-  await page.goto(`${web}/swap?lang=en`);
-  await shot(page, 'swap', { main: 'main' });
+  const swapCtx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: 'en-US', colorScheme: 'dark' });
+  await prepareSwapContext(swapCtx, gallery.previewFrom, net.chainId);
+  const swap = await swapCtx.newPage();
+  const swapMarks = { result: '.result-slot', button: '[data-testid="swap-quote-btn"]' };
+  await quote(swap, { web, token: net.tokens[gallery.swapToken]!.address, listed: true, amount: gallery.swapAmount, wait: 'swap-expect' });
+  await shot(swap, 'swap-quote', { ...swapMarks, answer: '[data-testid="swap-expect"]' });
+  await quote(swap, { web, token: net.kawal.fixtures[gallery.swapRefused]!, listed: false, amount: gallery.swapAmount, wait: 'swap-refusal' });
+  await shot(swap, 'swap-refused', { ...swapMarks, answer: '[data-testid="swap-refusal"]' });
 
   await page.goto(`${web}/tokens?lang=en`);
   await page.getByTestId('board').waitFor({ timeout: 60_000 });
