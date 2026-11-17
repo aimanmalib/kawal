@@ -690,7 +690,7 @@
         "title": "Team, AI and what is next",
         "who": "One developer, building with AI coding agents.",
         "ai": "AI disclosure: the agents write the code, tests and documentation from a written specification; I operate the service and I am responsible for it.",
-        "next": "Next: contracts on mainnet, the swap page, and the preview API for wallets."
+        "next": "Next: the preview API for wallets and dApps, scheduled attestation of every QIEDEX token, and replays of failed transactions."
       }
     }
   },

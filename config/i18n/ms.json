@@ -690,7 +690,7 @@
         "title": "Pasukan, AI dan langkah seterusnya",
         "who": "Seorang pembangun, membina dengan ejen pengekodan AI.",
         "ai": "Pengisytiharan AI: ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis; saya mengendalikan perkhidmatan ini dan saya bertanggungjawab atasnya.",
-        "next": "Seterusnya: kontrak di mainnet, halaman tukaran, dan API pratonton untuk dompet."
+        "next": "Seterusnya: API pratonton untuk dompet dan dApp, atestasi berjadual setiap token QIEDEX, dan main semula transaksi yang gagal."
       }
     }
   },
