@@ -677,7 +677,7 @@
         "milestonesTitle": "90 hari seterusnya",
         "m1": "Tawarkan API pratonton kepada dompet dan dApp QIE sebagai semakan sebelum menandatangani (kawal-sdk wrapProvider).",
         "m2": "Atestasi setiap token QIEDEX di rantaian mengikut jadual, supaya mana-mana kontrak boleh membaca keputusannya.",
-        "m3": "Terangkan mana-mana transaksi lepas melalui hash, dan tambah carian terbalik .qie."
+        "m3": "Ulang transaksi yang gagal atas salinan rantaian untuk menunjukkan sebab ia dibatalkan."
       },
       "business": {
         "title": "Model perniagaan",

@@ -677,7 +677,7 @@
         "milestonesTitle": "Next 90 days",
         "m1": "Offer the preview API to QIE wallets and dApps as a check before signing (kawal-sdk wrapProvider).",
         "m2": "Attest every QIEDEX token on chain on a schedule, so any contract can read the verdict.",
-        "m3": "Explain any past transaction by hash, and add reverse .qie lookups."
+        "m3": "Replay a failed transaction on a copy of the chain to show why it reverted."
       },
       "business": {
         "title": "Business model",
