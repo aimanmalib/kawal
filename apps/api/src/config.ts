@@ -115,7 +115,10 @@ export const limitsSchema = z.object({
     deadlineSeconds: positiveInt,
     maxAmountWei: z.string().regex(/^[1-9][0-9]*$/),
     quotePerMinutePerIp: positiveInt,
+    /** Gas limit of the previewed call, and the most a quote ever asks the wallet to sign with. */
     gasLimit: positiveInt,
+    /** Margin over the preview's gas for the signed call; under 100% so QIE bills what runs (ADR 0029). */
+    gasMarginBps: z.number().int().min(0).max(9999),
     tokens: z.array(z.string().regex(/^[a-zA-Z]\w*$/)),
   }),
   approvals: z.object({

@@ -25,6 +25,6 @@ writeSection('measure-swaps', [
   extra === null
     ? '- Median execution gas with the trial sale: not measured'
     : `- Median execution gas of the same swap with the trial sale (${s.trialSalesThrough} of ${s.trialSales} went through): ${s.medianExecGasTrialSale}, ${extra} more (${((extra / s.medianExecGas) * 100).toFixed(0)}%)`,
-  `- Median gas billed per swap (receipt): ${s.medianBilledGas}. QIE bills about half of the gas limit when a call uses less, and the quote sets the limit, so this is set by the limit rather than by the swap`,
+  `- Median gas billed per swap (receipt): ${s.medianBilledGas}. QIE bills about half of the gas limit when a call uses less, and these swaps were quoted with a fixed limit, so this is set by that limit rather than by the swap. Quotes now ask for the preview's gas plus a margin ([decision 0029](decisions/0029-swap-gas-limit-from-the-preview.md))`,
 ]);
 process.stdout.write(`swaps: ${s.exact}/${s.quotedThrough} exact, ${s.previewOkChainFailed} refused -> docs/MEASURED.md\n`);

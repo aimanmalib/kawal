@@ -67,6 +67,7 @@
     "maxAmountWei": "2000000000000000000000",
     "quotePerMinutePerIp": 10,
     "gasLimit": 800000,
+    "gasMarginBps": 5000,
     "tokens": [
       "qusdc",
       "wusdcEth",

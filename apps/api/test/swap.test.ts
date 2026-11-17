@@ -8,7 +8,7 @@ import type { Preview } from '../src/engine/preview.js';
 import { RpcError, type RpcCall } from '../src/engine/rpc.js';
 import { dexQuoteAbi, routerAbi } from '../src/swap/abi.js';
 import { chooseGuard, measuringGuard, ORACLE_OFF, type SwapLimits } from '../src/swap/guard.js';
-import { decodeRefusal, QuoteService } from '../src/swap/quote.js';
+import { decodeRefusal, QuoteService, signedGas } from '../src/swap/quote.js';
 import { config as baseConfig } from './simulate-replay.js';
 import { engineOptions } from './simulate-setup.js';
 
@@ -66,8 +66,8 @@ describe('router ABI', () => {
   });
 });
 
-function fakePreview(block: number, success: boolean): Preview {
-  return { mode: 'fork', block, from: FROM, to: ROUTER, assumeFunded: false, success, revertReason: null, gasUsed: '1', native: [], tokens: [], nfts: [], approvals: [], calls: [], warnings: [{ id: 'R16', level: 'info', subject: null, params: { blocks: 9 } }], names: {}, usd: { qie: null, tokens: {} }, contracts: {} } as unknown as Preview;
+function fakePreview(block: number, success: boolean, gasUsed: string | null = '1'): Preview {
+  return { mode: 'fork', block, from: FROM, to: ROUTER, assumeFunded: false, success, revertReason: null, gasUsed, native: [], tokens: [], nfts: [], approvals: [], calls: [], warnings: [{ id: 'R16', level: 'info', subject: null, params: { blocks: 9 } }], names: {}, usd: { qie: null, tokens: {} }, contracts: {} } as unknown as Preview;
 }
 
 /** A fork answering the reads the quote makes; `buy` answers a measured Result or a router error. */
@@ -100,7 +100,7 @@ function service(rpc: RpcCall, seen: { data?: Hex; gas?: bigint }[] = []) {
     nowSeconds: () => 1_000,
     preview: async (_lease, req) => {
       seen.push({ data: req.data as Hex, gas: req.gas });
-      return fakePreview(100, true);
+      return fakePreview(100, true, '204241');
     },
   });
 }
@@ -123,6 +123,25 @@ describe('QuoteService', () => {
     expect(signed.args?.[1]).toMatchObject({ minOut: BigInt(q.guard.minOut), maxOracleDevBps: q.guard.maxOracleDevBps, probeBps: 0 });
     expect(seen[0]).toEqual({ data: q.tx.data, gas: BigInt(limits.gasLimit) });
     expect(q.tx).toMatchObject({ to: ROUTER, from: FROM, value: '0xde0b6b3a7640000', chainId: 1990 });
+    expect(BigInt(q.tx.gas)).toBe(signedGas({ success: true, gasUsed: '204241' }, BigInt(limits.gasLimit), limits.gasMarginBps));
+    expect(BigInt(q.tx.gas)).toBeLessThan(BigInt(limits.gasLimit));
+  });
+
+  it('signs with the previewed gas plus the margin, within the previewed limit', () => {
+    const cap = 800_000n;
+    expect(signedGas({ success: true, gasUsed: '204241' }, cap, 5000)).toBe(306_362n);
+    expect(signedGas({ success: true, gasUsed: '3' }, cap, 5000)).toBe(5n);
+    expect(signedGas({ success: true, gasUsed: '700000' }, cap, 5000)).toBe(cap);
+    expect(signedGas({ success: false, gasUsed: '204241' }, cap, 5000)).toBe(cap);
+    expect(signedGas({ success: true, gasUsed: null }, cap, 5000)).toBe(cap);
+    expect(signedGas({ success: true, gasUsed: '0' }, cap, 5000)).toBe(cap);
+  });
+
+  it('keeps the signed limit above half of itself so QIE bills the gas that runs', () => {
+    const margin = limits.gasMarginBps;
+    expect(margin).toBeLessThan(10_000);
+    const used = 204_241n;
+    expect(signedGas({ success: true, gasUsed: used.toString() }, BigInt(limits.gasLimit), margin) / 2n).toBeLessThan(used);
   });
 
   it('answers a router refusal with its name and still previews the call the user could sign', async () => {

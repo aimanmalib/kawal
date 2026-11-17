@@ -62,7 +62,7 @@ curl -fsS "$api/v1/swap/config" >"$work/config.json" || fail "GET /v1/swap/confi
 rows=""
 # quote <label> <token> <amount QIE> <expected receipt status> <expected refusal or ->
 run_case() {
-  local label=$1 token=$2 qie=$3 want_status=$4 want_refusal=$5 wei q refusal hash status delivered measured floor
+  local label=$1 token=$2 qie=$3 want_status=$4 want_refusal=$5 wei q refusal hash status delivered measured floor gas used
   wei=$(cast to-wei "$qie")
   q="$work/quote-$label.json"
   # A fork reset can time out on a slow public RPC (503); one retry, then fail.
@@ -74,12 +74,16 @@ run_case() {
   done
   refusal=$(jq -r '.refusal.error // "-"' "$q")
   [ "$refusal" = "$want_refusal" ] || fail "$label refusal '$refusal', expected '$want_refusal'"
-  hash=$(cast send --rpc-url "$rpc" --private-key "$(key demo)" --gas-limit "$(cast to-dec "$(jq -r .tx.gas "$q")")" \
+  gas=$(cast to-dec "$(jq -r .tx.gas "$q")")
+  hash=$(cast send --rpc-url "$rpc" --private-key "$(key demo)" --gas-limit "$gas" \
     --value "$(jq -r .tx.value "$q")" "$(jq -r .tx.to "$q")" "$(jq -r .tx.data "$q")" --json 2>/dev/null | jq -r .transactionHash) || true
   [ -n "$hash" ] && [ "$hash" != null ] || fail "$label send"
   cast receipt --rpc-url "$rpc" "$hash" --json >"$work/receipt.json" || fail "$label receipt"
   status=$(cast to-dec "$(jq -r .status "$work/receipt.json")")
   [ "$status" = "$want_status" ] || fail "$label receipt status $status, expected $want_status"
+  used=$(cast to-dec "$(jq -r .gasUsed "$work/receipt.json")")
+  # A swap the quote expects to go through must not run out of the gas the quote asked for.
+  if [ "$status" = 1 ]; then [ "$gas" -lt "$(jq -r .preview.gasUsed "$q")" ] && fail "$label gas limit $gas under the preview's gas"; fi
   delivered="-"
   if [ "$status" = 1 ]; then
     local topic data
@@ -90,7 +94,7 @@ run_case() {
     [ "$delivered" -ge "$floor" ] || fail "$label delivered $delivered under the quoted floor $floor"
   fi
   measured=$(jq -r '.measured.delivered // "-"' "$q")
-  rows+="| $label | $qie | $(jq -r .block "$q") | $measured | $(jq -r .guard.minOut "$q") | $(jq -r '"\(.guard.maxTaxBps) / \(.guard.maxOracleDevBps) / \(.guard.probeBps)"' "$q") | $refusal | \`$hash\` | $status | $delivered |"$'\n'
+  rows+="| $label | $qie | $(jq -r .block "$q") | $measured | $(jq -r .guard.minOut "$q") | $(jq -r '"\(.guard.maxTaxBps) / \(.guard.maxOracleDevBps) / \(.guard.probeBps)"' "$q") | $refusal | \`$hash\` | $status | $delivered | $gas | $used |"$'\n'
 }
 
 run_case "QIE to QUSDC" "$(jq -r .tokens.qusdc.address config/mainnet.json)" 1 1 -
@@ -108,9 +112,11 @@ run_case "QIE to KTRAP fixture" "$KAWAL_TRAP" 0.1 0 SellProbeFailed
   echo "- Flow: \`POST /v1/swap/quote\` from the API, then the returned transaction sent unchanged by a throwaway wallet"
   echo
   echo "Amounts are base units of the token bought. Limits = max tax bps / max oracle shortfall bps (10000 = off) / probe bps."
+  echo "Gas limit = the limit the quote asked the wallet to sign with: the preview's gas plus \`swap.gasMarginBps\` of"
+  echo "\`config/limits.json\`, or \`swap.gasLimit\` when the preview did not go through."
   echo
-  echo "| Swap | QIE in | Quote block | Measured delivery | Floor (minOut) | Limits | Refusal in quote | Transaction (fork) | Status | Delivered |"
-  echo "|---|---|---|---|---|---|---|---|---|---|"
+  echo "| Swap | QIE in | Quote block | Measured delivery | Floor (minOut) | Limits | Refusal in quote | Transaction (fork) | Status | Delivered | Gas limit | Gas used |"
+  echo "|---|---|---|---|---|---|---|---|---|---|---|---|"
   echo -n "$rows"
 } >evidence/swap-fork.md
 

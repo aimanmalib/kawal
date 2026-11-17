@@ -32,5 +32,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0026](decisions/0026-mainnet-deployment.md) | Mainnet deployment run and source verification | accepted | 2026-11-17 |
 | [0027](decisions/0027-token-attestations-on-mainnet.md) | Publishing token verdicts to KawalAttest on mainnet | accepted | 2026-11-17 |
 | [0028](decisions/0028-measured-swaps-on-mainnet.md) | Measuring the preview against real swaps on mainnet | accepted | 2026-11-17 |
+| [0029](decisions/0029-swap-gas-limit-from-the-preview.md) | Swap gas limit from the preview | accepted | 2026-11-17 |
 
 A new decision adds a file in `decisions/` and a row here.

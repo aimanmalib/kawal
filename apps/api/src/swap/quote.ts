@@ -86,9 +86,10 @@ export class QuoteService {
     const { measured, refusal } = await this.measure(chain, tag, from, encode(measuringGuard(priced, o.limits)), req.amountIn);
     const { guard, ack } = chooseGuard(measured, priced, poolQuote, o.limits);
     const data = encode(guard);
-    const gas = BigInt(o.limits.gasLimit);
+    const cap = BigInt(o.limits.gasLimit);
     const run = o.preview ?? simulateOnFork;
-    const preview = await run(lease, { from, to: o.router, data, value: req.amountIn, gas, assumeFunded: false }, o.engine);
+    const preview = await run(lease, { from, to: o.router, data, value: req.amountIn, gas: cap, assumeFunded: false }, o.engine);
+    const gas = signedGas(preview, cap, o.limits.gasMarginBps);
 
     return {
       block: preview.block,
@@ -119,6 +120,20 @@ export class QuoteService {
       return { measured: null, refusal: decodeRefusal(err.data) };
     }
   }
+}
+
+/**
+ * Gas limit for the call the user signs: the preview's gas plus a margin, never above the previewed limit. QIE bills
+ * about half the limit when a call uses less, so a fixed limit made every swap pay for gas it did not run (ADR 0028).
+ * The margin covers refunds counted in `gasUsed` and gas kept back by calls inside the swap. A preview that failed or
+ * has no gas figure keeps the previewed limit.
+ */
+export function signedGas(preview: Pick<Preview, 'success' | 'gasUsed'>, cap: bigint, marginBps: number): bigint {
+  if (!preview.success || preview.gasUsed === null || !/^[0-9]+$/.test(preview.gasUsed)) return cap;
+  const used = BigInt(preview.gasUsed);
+  if (used === 0n) return cap;
+  const withMargin = (used * BigInt(10_000 + marginBps) + 9_999n) / 10_000n;
+  return withMargin < cap ? withMargin : cap;
 }
 
 /** Names a KawalRouter custom error; anything else (a token's own revert) is reported as raw bytes. */
