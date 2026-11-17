@@ -30,5 +30,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0024](decisions/0024-sent-transaction-lookup.md) | Reading back a sent transaction by its hash | accepted | 2026-11-17 |
 | [0025](decisions/0025-no-reverse-name-lookup.md) | No reverse `.qie` name lookup | accepted | 2026-11-17 |
 | [0026](decisions/0026-mainnet-deployment.md) | Mainnet deployment run and source verification | accepted | 2026-11-17 |
+| [0027](decisions/0027-token-attestations-on-mainnet.md) | Publishing token verdicts to KawalAttest on mainnet | accepted | 2026-11-17 |
 
 A new decision adds a file in `decisions/` and a row here.

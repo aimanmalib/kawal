@@ -4,6 +4,8 @@ pragma solidity 0.8.28;
 import {Test} from "forge-std/Test.sol";
 import {Deploy} from "../../script/Deploy.s.sol";
 import {Evidence} from "../../script/Evidence.s.sol";
+import {Attest} from "../../script/Attest.s.sol";
+import {KawalAttest} from "../../src/KawalAttest.sol";
 
 /// @notice Offline checks of the mainnet scripts' own guards. The full runs are rehearsed on a fork by
 ///         scripts/contracts-dry-run.sh (needs network).
@@ -13,8 +15,10 @@ contract ScriptsTest is Test {
     function setUp() public {
         (, uint256 deployerKey) = makeAddrAndKey("deployer");
         (, uint256 demoKey) = makeAddrAndKey("demo");
+        (, uint256 attesterKey) = makeAddrAndKey("attester");
         vm.setEnv("KAWAL_DEPLOYER_KEY", vm.toString(bytes32(deployerKey)));
         vm.setEnv("KAWAL_DEMO_KEY", vm.toString(bytes32(demoKey)));
+        vm.setEnv("KAWAL_ATTESTER_KEY", vm.toString(bytes32(attesterKey)));
         vm.setEnv("KAWAL_ATTESTER_ADDRESS", vm.toString(makeAddr("attester")));
         vm.setEnv("KAWAL_DEMO_ADDRESS", vm.toString(makeAddr("demo")));
         vm.setEnv("KAWAL_ROUTER", vm.toString(makeAddr("router")));
@@ -41,5 +45,34 @@ contract ScriptsTest is Test {
         Evidence e = new Evidence();
         vm.expectRevert(abi.encodeWithSelector(Evidence.UnknownScenario.selector, uint8(5)));
         e.run(5);
+    }
+
+    function _batch() internal returns (address[] memory s, uint8[] memory v, bytes32[] memory h) {
+        s = new address[](2);
+        v = new uint8[](2);
+        h = new bytes32[](2);
+        (s[0], s[1]) = (makeAddr("tokenA"), makeAddr("tokenB"));
+        (v[0], v[1]) = (1, 3);
+        (h[0], h[1]) = (keccak256("report A"), keccak256("report B"));
+    }
+
+    function test_attestRefusesAnotherChain() public {
+        Attest a = new Attest();
+        (address[] memory s, uint8[] memory v, bytes32[] memory h) = _batch();
+        vm.expectRevert(abi.encodeWithSelector(Attest.WrongChain.selector, block.chainid));
+        a.run(new KawalAttest(), s, v, h, 1);
+    }
+
+    function test_attestRecordsTheBatchAsTheAttester() public {
+        vm.chainId(MAINNET);
+        vm.roll(100);
+        KawalAttest attest = new KawalAttest();
+        (address[] memory s, uint8[] memory v, bytes32[] memory h) = _batch();
+        new Attest().run(attest, s, v, h, 99);
+        KawalAttest.Attestation memory got = attest.latest(makeAddr("attester"), s[1]);
+        assertEq(got.verdict, 3);
+        assertEq(got.reportHash, h[1]);
+        assertEq(got.atBlock, 99);
+        assertEq(attest.latest(makeAddr("attester"), s[0]).verdict, 1);
     }
 }
