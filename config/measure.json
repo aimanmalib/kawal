@@ -24,5 +24,40 @@
     "trialSaleCount": 6,
     "trialSaleBps": 100,
     "paceSeconds": 7
+  },
+  "milestones": {
+    "_comment": "90-day targets in the README: five times the real use /v1/stats counts on measuring day, rounded up to `roundTo`; a counter still at zero takes `minimum` instead (decision 0031).",
+    "multiplier": 5,
+    "roundTo": 10,
+    "timeoutMs": 60000,
+    "items": [
+      {
+        "id": "wallets",
+        "label": "Wallets outside the project that made a guarded swap through KawalRouter",
+        "source": "swaps.wallets",
+        "minimum": 10
+      },
+      {
+        "id": "swaps",
+        "label": "Guarded swaps through KawalRouter by wallets outside the project",
+        "source": "swaps.swaps",
+        "minimum": 10
+      },
+      {
+        "id": "checks",
+        "label": "Previews and token checks served to requests from outside the project",
+        "source": [
+          "counters.previews",
+          "counters.tokenChecks"
+        ],
+        "minimum": 100
+      },
+      {
+        "id": "sdk",
+        "label": "Downloads of the kawal-sdk package from the site",
+        "source": "counters.sdkDownloads",
+        "minimum": 10
+      }
+    ]
   }
 }

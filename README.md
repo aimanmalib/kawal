@@ -150,12 +150,21 @@ More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not prote
 
 ## Milestones we commit to for the next 90 days
 
-Each one can be counted on QIE mainnet or in the public `/stats` page. The target numbers are set on submission
-day as five times the real use measured by then, rounded.
+Each one is counted on QIE mainnet (`GuardedSwap` events of `KawalRouter`) or on the public `/stats` page, and
+the project's own wallets and requests are left out. A target is five times the real use measured so far,
+rounded up to a multiple of ten; where real use is still zero, the target is a stated minimum. Measured values
+and targets: [`docs/MEASURED.md`](docs/MEASURED.md), section "Targets for the next 90 days", written by
+`scripts/measure-milestones.ts` and measured again on submission day.
 
-1. Unique wallets that used a Kawal check, preview or guarded swap.
-2. Guarded swaps through `KawalRouter`, and how many of them it refused.
-3. dApps or wallets that install `kawal-sdk`.
+| Milestone | Measured now | Target in 90 days |
+|---|---|---|
+| Wallets outside the project that made a guarded swap | 0 | 10 (minimum) |
+| Guarded swaps by wallets outside the project | 0 | 10 (minimum) |
+| Previews and token checks served outside the project | 60 | 300 |
+| Downloads of `kawal-sdk` from the site | 2 | 10 |
+
+A refused swap reverts and leaves no event, so refusals are not counted here; they show in the explorer as
+failed calls to the router.
 
 ## Install and run
 
