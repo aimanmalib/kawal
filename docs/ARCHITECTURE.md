@@ -93,6 +93,5 @@ Security details and known limits are in [`SECURITY.md`](SECURITY.md); every pub
 
 ## Not built yet
 
-- Kawal contracts on mainnet: `config/mainnet.json` `kawal.*` is empty until they are deployed; `/swap` shows
-  "not open yet" until then, and the API reads allowances with one call per pair instead of `KawalLens`.
-- Publishing token verdicts to `KawalAttest` from the attester key.
+- Reverse `.qie` lookup (from an address to its name): the name contracts offer no function for it, so Kawal only
+  shows a name it was given ([0025](decisions/0025-no-reverse-name-lookup.md)).

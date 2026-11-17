@@ -14,9 +14,11 @@ A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrast
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/hantar/kawal-pitch.pdf))
 - **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (2 min 33 s, English narration
   and subtitles), also at https://kawal.sasateguh.com/demo.mp4. The YouTube link is added here once it is published.
-- **Contracts on QIE mainnet:** `KawalRouter`, `KawalAttest` and `KawalLens` are written and tested on a copy of
-  QIE mainnet. They are not deployed yet; their addresses and explorer links go in this list, in
-  `config/mainnet.json` and on `/judge` when they are.
+- **Contracts on QIE mainnet** (source verified on the explorer):
+  [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
+  [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,
+  [`KawalLens`](https://mainnet.qie.digital/address/0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9) `0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9`.
+  The same addresses are in [`config/mainnet.json`](config/mainnet.json) and on `/judge`.
 
 ![Preview of an unlimited approval with two warnings](docs/hantar/img/02-preview.png)
 
@@ -61,13 +63,24 @@ Every address lives in [config/mainnet.json](config/mainnet.json); the code read
 
 ## Mainnet evidence
 
-Two swaps are recorded on chain when the contracts are deployed: one guarded swap that went through, and one that
-`KawalRouter` refused (`SellProbeFailed` on the "Trap" fixture). Their hashes go here and on `/judge`. The same
-script has been run end to end on a local fork: [evidence/dry-run.md](evidence/dry-run.md).
+Every transaction below was sent by the project's own wallets and is marked internal.
+
+- A guarded buy that went through:
+  [`0xc392bd3c…fa502c`](https://mainnet.qie.digital/tx/0xc392bd3c1aeefb362067a7f736c7741f47ee41f4666f14471d59302622fa502c).
+- Two buys `KawalRouter` refused, mined as reverts: `TaxTooHigh` on the "Tax" fixture
+  ([`0xf718d738…6c9ba4`](https://mainnet.qie.digital/tx/0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4)) and
+  `SellProbeFailed` on the "Trap" fixture
+  ([`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)).
+- The same "Trap" token bought without the trial sale, then a plain sale that fails: what the router prevents.
+- 17 Qiedex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report.
+
+Full lists with gas and balances: [evidence/mainnet.md](evidence/mainnet.md) (deployment and swaps) and
+[evidence/attestations.md](evidence/attestations.md) (verdicts). The same scripts were first run end to end on a
+local fork: [evidence/dry-run.md](evidence/dry-run.md).
 
 ## Tests
 
-- 85 contract tests (unit, fuzz and invariant), 100% line coverage of `contracts/src`, and the invariant "the router
+- 87 contract tests (unit, fuzz and invariant), 100% line coverage of `contracts/src`, and the invariant "the router
   holds no QIE, token or approval after any call" with 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
 - The API, SDK and web app have offline test suites (recorded fixtures, no network), and browser tests run on
   WebKit (iPhone 13) and Chromium.
@@ -116,7 +129,9 @@ No code from these projects is used; Kawal is written new in this repository.
 
 ## Limitations
 
-- The contracts are not on mainnet yet (see above), so `/swap` shows "not open yet".
+- Guarded swaps are a beta with a size limit set in the config; a bug found now means a new contract and a config
+  switch, because the deployed contracts cannot be changed.
+- An attestation is the verdict at the block of its report; the token can change after that block.
 - A preview is a simulation at one block. The real transaction can meet a different chain.
 - The trial sale proves a token could be sold by `KawalRouter` in that transaction; a token can change its rules
   later or treat other sellers differently.

@@ -58,9 +58,12 @@ test sale of the token fails.
 It also lists and revokes old approvals, watches a wallet or a QIELend position and sends alerts, and gives developers
 an SDK, an API and an MCP server for AI agents.
 
-Live today at kawal.sasateguh.com, reading QIE mainnet: 16 Qiedex tokens checked by a real buy and sell on a copy of
-the chain, and 50 recent mainnet transactions previewed with a median answer of 4.4 s. The router and attestation
-contracts pass 85 tests with 100% line coverage; their mainnet addresses are on /judge once deployed. Open source, MIT.
+Live today at kawal.sasateguh.com on QIE mainnet. KawalRouter (0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) and
+KawalAttest (0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) are deployed and verified on the explorer; the router has
+refused two test buys on chain, and the verdicts of 17 Qiedex tokens are attested. In the published measurement,
+16 tokens were checked by a real buy and sell on a copy of the chain and 50 recent mainnet transactions were
+previewed with a median answer of 4.4 s. The
+contracts pass 87 tests with 100% line coverage. Open source, MIT.
 
 Built with AI coding agents, which this hackathon encourages. I run the service and I am responsible for it.
 

@@ -57,6 +57,8 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
 - `script/Evidence.s.sol` sends the refused swaps with a fixed gas limit so they are mined and recorded as reverts
   rather than dropped by gas estimation.
 - Rehearsed end to end on a local fork with throwaway wallets: `scripts/contracts-dry-run.sh` → `evidence/dry-run.md`.
+- Run on QIE mainnet with the project wallets: `scripts/deploy-contracts.sh --mainnet` → `evidence/mainnet.md`;
+  token verdicts published from the attester wallet: `scripts/attest-tokens.sh --mainnet` → `evidence/attestations.md`.
 
 ## Self-review checklist
 
@@ -68,12 +70,12 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
 | Every external entry point `nonReentrant` | Pass |
 | Approvals reset to 0 | Pass (unit, invariant, fork) |
 | Line coverage of `contracts/src` | See `docs/MEASURED.md` |
-| Refused swaps recorded on chain | Pass on the fork rehearsal (`evidence/dry-run.md`) |
+| Refused swaps recorded on chain | Pass on mainnet (`evidence/mainnet.md`, scenarios 2 and 3) and on the fork rehearsal (`evidence/dry-run.md`) |
 | Fixtures cannot be bought or held by outsiders | Pass (unit and fork) |
 | Webhooks refuse private ranges, `localhost` and redirects; checked again at delivery | Pass (`apps/api/test/watch-ssrf.test.ts`) |
 | `anvil_*` methods not reachable from outside | Pass (fork on loopback only; the API sends only its own fixed calls) |
 | No secrets in the repository or the image | Pass (secret scan in the commit gate; strict `.dockerignore`) |
-| Contracts verified on the explorer | Pending: done with the mainnet deployment |
+| Contracts verified on the explorer | Pass: all five contracts in `config/mainnet.json` `kawal` (`scripts/verify-contracts.sh`, decision 0026) |
 
 ### Findings and fixes
 

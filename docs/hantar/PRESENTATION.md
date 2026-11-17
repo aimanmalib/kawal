@@ -20,8 +20,9 @@ a preview with one SDK call, and an AI agent can check a transaction through MCP
 
 - A live app at https://kawal.sasateguh.com, in English and Bahasa Melayu, that previews any transaction, checks any
   Qiedex token, lists and revokes approvals, shows QIELend health, and sends alerts.
-- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`) with 85 tests and 100% line coverage, rehearsed end to end on
-  a copy of QIE mainnet.
+- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`) on QIE mainnet and verified on the explorer, with 87
+  tests and 100% line coverage. One guarded buy and two refused buys are on record, and the verdicts of 17 Qiedex
+  tokens are attested on chain (`evidence/mainnet.md`, `evidence/attestations.md`).
 - An SDK, an OpenAPI description, and an MCP server with five read-only tools.
 - `/judge`, a page that lets anyone verify the claims in five minutes, and `/pitch`, an eight-slide deck.
 
@@ -29,10 +30,9 @@ Numbers are in [`docs/MEASURED.md`](../MEASURED.md); limits are in the README an
 
 ## What is next
 
-1. Contracts on QIE mainnet, verified on the explorer, with one guarded swap and one refused swap on record.
-2. Token verdicts published on chain through `KawalAttest`, so wallets can read them without calling Kawal.
-3. Offer the preview to QIE Wallet and to dApps on QIE through `kawal-sdk`.
-4. The three 90-day milestones in the README, counted on chain and on `/stats`.
+1. Keep the token verdicts on `KawalAttest` current, so wallets can read them without calling Kawal.
+2. Offer the preview to QIE Wallet and to dApps on QIE through `kawal-sdk`.
+3. The three 90-day milestones in the README, counted on chain and on `/stats`.
 
 The service stays free during the beta. The plan after that is a paid API for wallets and dApps with higher limits,
 while the web app and the contracts stay free and open.
