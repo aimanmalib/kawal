@@ -22,7 +22,7 @@ export function Home() {
       case 'calldata':
         return navigate('/tx?data=' + input.value);
       case 'hash':
-        return setNote(t('web.home.hashLater'));
+        return navigate('/tx/' + input.value);
       case 'name':
         return navigate('/approvals/' + input.value);
       case 'empty':

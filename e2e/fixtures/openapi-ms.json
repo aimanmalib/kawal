@@ -191,6 +191,96 @@
         }
       }
     },
+    "/v1/tx/{hash}": {
+      "get": {
+        "operationId": "readTransaction",
+        "tags": [
+          "preview"
+        ],
+        "summary": "Baca transaksi yang sudah dihantar",
+        "description": "Membaca transaksi yang sudah berada di QIE mainnet dan menyahkod panggilannya, peristiwanya serta pindahan dan kelulusan token yang direkodkannya. Tiada apa yang dijalankan semula. Paling banyak 20 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "required": true,
+            "description": "Hash transaksi.",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/token/{address}": {
       "get": {
         "operationId": "checkToken",

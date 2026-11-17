@@ -12,7 +12,7 @@ import { TOOLS } from '../mcp/server.js';
 
 type Method = 'get' | 'post' | 'delete';
 type Response = 'ok' | 'created' | 'deleted' | 'bad' | 'notFound' | 'closed' | 'limited' | 'busy' | 'timeout' | 'unavailable';
-type Param = 'address' | 'owner' | 'id' | 'locale' | 'fresh';
+type Param = 'address' | 'owner' | 'hash' | 'id' | 'locale' | 'fresh';
 type Limit = { perMinute: number } | { perDay: number };
 
 export interface Operation {
@@ -39,11 +39,12 @@ const CODES: Record<Response, string> = {
   unavailable: '503',
 };
 
-const PARAM_IN: Record<Param, 'path' | 'query'> = { address: 'path', owner: 'path', id: 'path', locale: 'path', fresh: 'query' };
+const PARAM_IN: Record<Param, 'path' | 'query'> = { address: 'path', owner: 'path', hash: 'path', id: 'path', locale: 'path', fresh: 'query' };
 
 const PARAM_SCHEMA: Record<Param, Record<string, unknown>> = {
   address: { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$' },
   owner: { type: 'string', maxLength: 253, description: '0x address or name.qie' },
+  hash: { type: 'string', pattern: '^0x[0-9a-fA-F]{64}$' },
   id: { type: 'string', pattern: '^[A-Za-z0-9_-]{16}$' },
   locale: { type: 'string' },
   fresh: { type: 'string', enum: ['1'] },
@@ -74,6 +75,7 @@ export function operations(config: Config): Operation[] {
   };
   return [
     { method: 'post', path: '/v1/simulate', id: 'simulateTransaction', tag: 'preview', body: bodySchema(simulateBody(l.simulate.maxDataBytes)), limit: { perMinute: l.rateLimit.simulatePerMinutePerIp }, responses: ['ok', 'bad', 'limited', 'busy', 'unavailable', 'timeout'] },
+    { method: 'get', path: '/v1/tx/{hash}', id: 'readTransaction', tag: 'preview', params: ['hash'], limit: { perMinute: l.txLookup.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
     { method: 'get', path: '/v1/token/{address}', id: 'checkToken', tag: 'tokens', params: ['address', 'fresh'], limit: { perMinute: l.tokenCheck.freshPerMinutePerIp }, responses: ['ok', 'bad', 'limited', 'unavailable', 'timeout'] },
     { method: 'get', path: '/v1/tokens', id: 'listTokens', tag: 'tokens', responses: ['ok', 'unavailable'] },
     { method: 'get', path: '/v1/swap/config', id: 'swapConfig', tag: 'swap', responses: ['ok', 'closed'] },

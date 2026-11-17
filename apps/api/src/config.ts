@@ -134,6 +134,15 @@ export const limitsSchema = z.object({
     revokeWaitBlocks: positiveInt,
     perMinutePerIp: positiveInt,
   }),
+  /** GET /v1/tx/:hash, a mined transaction read back and decoded (PRD 3.1 module 12). */
+  txLookup: z.object({
+    perMinutePerIp: positiveInt,
+    cacheSeconds: z.number().int().min(0),
+    maxCached: positiveInt,
+    maxLogs: positiveInt,
+    maxTokenReads: positiveInt,
+    maxExplorerLookups: positiveInt,
+  }),
   /** QIELend reads (PRD 4.9). `qieToken` = the config token whose markets move with the QIE price. */
   lend: z.object({
     perMinutePerIp: positiveInt,

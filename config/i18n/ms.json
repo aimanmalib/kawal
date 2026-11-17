@@ -26,6 +26,9 @@
     "explorerUnavailable": "Penjelajah QIE tidak menjawab, jadi sejarah kelulusan tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
     "lendLimited": "Terlalu banyak semakan pinjaman dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "lendUnavailable": "QIELend tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
+    "invalidHash": "Itu bukan hash transaksi (0x diikuti 64 aksara heks).",
+    "txLimited": "Terlalu banyak carian transaksi dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
+    "txNotFound": "QIE mainnet tidak mengenali hash transaksi ini. Pastikan ia disalin penuh dan dihantar di rantaian 1990.",
     "statusUnavailable": "Status rangkaian tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
   },
   "rules": {
@@ -161,8 +164,7 @@
       "go": "Semak",
       "examples": "Cuba satu",
       "empty": "Tampal alamat atau data transaksi dahulu.",
-      "unknown": "Itu bukan alamat (0x + 40 aksara heks) atau data transaksi (0x + heks).",
-      "hashLater": "Mencari transaksi yang sudah dihantar melalui hash belum tersedia. Tampal from, to dan data di halaman Pratonton."
+      "unknown": "Itu bukan alamat (0x + 40 aksara heks) atau data transaksi (0x + heks)."
     },
     "examples": {
       "approve": {
@@ -197,6 +199,28 @@
       "errAddress": "Masukkan alamat: 0x diikuti 40 aksara heks.",
       "errData": "Data mesti 0x diikuti bait heks yang lengkap.",
       "errValue": "Nilai mesti nombor bulat wei, perpuluhan atau heks 0x."
+    },
+    "txRecord": {
+      "title": "Transaksi yang dihantar",
+      "lede": "Dibaca semula dari QIE mainnet melalui hashnya: apa yang dipanggil, kosnya, serta pindahan dan kelulusan token yang direkodkan peristiwanya. Tiada apa yang dijalankan semula.",
+      "loading": "Membaca transaksi dari QIE mainnet…",
+      "success": "Transaksi ini berjaya",
+      "reverted": "Transaksi ini gagal (dibatalkan)",
+      "pending": "Transaksi ini menunggu dimasukkan ke dalam blok",
+      "created": "Kontrak dicipta",
+      "function": "Panggilan",
+      "plainTransfer": "Pindahan QIE biasa (tiada data panggilan)",
+      "value": "QIE dihantar",
+      "fee": "Yuran dibayar",
+      "transfers": "Pindahan token",
+      "noTransfers": "Tiada pindahan token direkodkan.",
+      "fromTo": "dari",
+      "approved": "membenarkan {amount} kepada",
+      "approvedUnlimited": "membenarkan jumlah tanpa had kepada",
+      "reviewApprovals": "Semak kelulusan dompet ini",
+      "events": "Peristiwa ({count})",
+      "unknownEvent": "peristiwa tidak dikenali",
+      "omitted": "{count} lagi peristiwa tidak disenaraikan."
     },
     "preview": {
       "success": "Transaksi ini akan berjaya",
@@ -448,7 +472,8 @@
         "approvalReads": "Senarai kelulusan",
         "lendReads": "Bacaan kesihatan pinjaman",
         "subscriptions": "Langganan pantau dibuat",
-        "sdkDownloads": "Muat turun SDK"
+        "sdkDownloads": "Muat turun SDK",
+        "txLookups": "Transaksi terhantar dibaca"
       },
       "uniqueTokens": "Token berbeza disemak",
       "swapsTitle": "Tukaran terkawal di rantaian",
@@ -719,6 +744,7 @@
         "lang": "Bahasa teks dalam jawapan.",
         "address": "Alamat kontrak token.",
         "owner": "Alamat dompet atau nama name.qie.",
+        "hash": "Hash transaksi.",
         "id": "Id langganan.",
         "locale": "Kod bahasa.",
         "fresh": "1 = jalankan semakan baharu, bukan yang dicache (dihadkan)."
@@ -739,6 +765,10 @@
         "simulateTransaction": {
           "summary": "Pratonton transaksi",
           "description": "Menjalankan transaksi atas salinan peribadi blok QIE terkini dan memulangkan perubahan baki, kelulusan, peristiwa, pokok panggilan dan amaran dalam bahasa biasa. Tiada apa dihantar ke rantaian."
+        },
+        "readTransaction": {
+          "summary": "Baca transaksi yang sudah dihantar",
+          "description": "Membaca transaksi yang sudah berada di QIE mainnet dan menyahkod panggilannya, peristiwanya serta pindahan dan kelulusan token yang direkodkannya. Tiada apa yang dijalankan semula."
         },
         "checkToken": {
           "summary": "Semak token",

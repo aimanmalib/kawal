@@ -50,6 +50,8 @@ describe('routes', () => {
     expect(parseRoute('/judge')).toEqual({ page: 'judge' });
     expect(parseRoute('/pitch/')).toEqual({ page: 'pitch' });
     expect(parseRoute('/token/' + A)).toEqual({ page: 'token', address: A });
+    expect(parseRoute('/tx/0x' + 'AB'.repeat(32))).toEqual({ page: 'txRecord', hash: '0x' + 'ab'.repeat(32) });
+    expect(parseRoute('/tx/0x12')).toEqual({ page: 'notFound' });
     expect(parseRoute('/token/0x12')).toEqual({ page: 'notFound' });
     expect(parseRoute('/admin')).toEqual({ page: 'notFound' });
   });

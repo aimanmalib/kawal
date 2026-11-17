@@ -26,6 +26,9 @@
     "explorerUnavailable": "The QIE explorer did not answer, so the approval history cannot be read right now. Try again shortly.",
     "lendLimited": "Too many lending lookups from your network. Try again in {seconds} seconds.",
     "lendUnavailable": "QIELend could not be read right now. Try again shortly.",
+    "invalidHash": "That is not a transaction hash (0x followed by 64 hex characters).",
+    "txLimited": "Too many transaction lookups from your network. Try again in {seconds} seconds.",
+    "txNotFound": "QIE mainnet does not know this transaction hash. Check that it was copied whole and sent on chain 1990.",
     "statusUnavailable": "Network status could not be read right now. Try again shortly."
   },
   "rules": {
@@ -161,8 +164,7 @@
       "go": "Check",
       "examples": "Try one",
       "empty": "Paste an address or transaction data first.",
-      "unknown": "That does not look like an address (0x + 40 hex characters) or transaction data (0x + hex).",
-      "hashLater": "Looking up a sent transaction by its hash is not available yet. Paste its from, to and data on the Preview page instead."
+      "unknown": "That does not look like an address (0x + 40 hex characters) or transaction data (0x + hex)."
     },
     "examples": {
       "approve": {
@@ -197,6 +199,28 @@
       "errAddress": "Enter an address: 0x followed by 40 hex characters.",
       "errData": "Data must be 0x followed by whole bytes of hex.",
       "errValue": "Value must be a whole number of wei, decimal or 0x hex."
+    },
+    "txRecord": {
+      "title": "Sent transaction",
+      "lede": "Read back from QIE mainnet by its hash: what it called, what it cost, and the token transfers and approvals its events record. Nothing is run again.",
+      "loading": "Reading the transaction from QIE mainnet…",
+      "success": "This transaction succeeded",
+      "reverted": "This transaction failed (reverted)",
+      "pending": "This transaction is waiting to be included in a block",
+      "created": "Contract created",
+      "function": "Call",
+      "plainTransfer": "Plain QIE transfer (no call data)",
+      "value": "QIE sent",
+      "fee": "Fee paid",
+      "transfers": "Token transfers",
+      "noTransfers": "No token transfers were recorded.",
+      "fromTo": "from",
+      "approved": "allowed {amount} to",
+      "approvedUnlimited": "allowed an unlimited amount to",
+      "reviewApprovals": "Review this wallet's approvals",
+      "events": "Events ({count})",
+      "unknownEvent": "unknown event",
+      "omitted": "{count} more events are not listed."
     },
     "preview": {
       "success": "This transaction would succeed",
@@ -448,7 +472,8 @@
         "approvalReads": "Approval lists",
         "lendReads": "Lending health reads",
         "subscriptions": "Watch subscriptions made",
-        "sdkDownloads": "SDK downloads"
+        "sdkDownloads": "SDK downloads",
+        "txLookups": "Sent transactions read"
       },
       "uniqueTokens": "Different tokens checked",
       "swapsTitle": "Guarded swaps on chain",
@@ -719,6 +744,7 @@
         "lang": "Language of the text in the answer.",
         "address": "Token contract address.",
         "owner": "Wallet address or a name.qie name.",
+        "hash": "Transaction hash.",
         "id": "Subscription id.",
         "locale": "Locale code.",
         "fresh": "1 = run a new check instead of the cached one (rate limited)."
@@ -739,6 +765,10 @@
         "simulateTransaction": {
           "summary": "Preview a transaction",
           "description": "Runs the transaction on a private copy of the latest QIE block and returns balance changes, approvals, events, the call tree and warnings in plain language. Nothing is sent to the chain."
+        },
+        "readTransaction": {
+          "summary": "Read a sent transaction",
+          "description": "Reads a transaction that is already on QIE mainnet and decodes its call, its events and the token transfers and approvals they record. Nothing is executed again."
         },
         "checkToken": {
           "summary": "Check a token",

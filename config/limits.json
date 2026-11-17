@@ -86,6 +86,14 @@
     "revokeWaitBlocks": 20,
     "perMinutePerIp": 20
   },
+  "txLookup": {
+    "perMinutePerIp": 20,
+    "cacheSeconds": 600,
+    "maxCached": 500,
+    "maxLogs": 200,
+    "maxTokenReads": 20,
+    "maxExplorerLookups": 8
+  },
   "lend": {
     "perMinutePerIp": 20,
     "cacheSeconds": 30,
@@ -173,6 +181,7 @@
       "POST /v1/swap/quote": "swapQuotes",
       "GET /v1/approvals/:owner": "approvalReads",
       "GET /v1/lend/:owner": "lendReads",
+      "GET /v1/tx/:hash": "txLookups",
       "POST /v1/watch": "subscriptions",
       "GET /sdk/*": "sdkDownloads"
     },

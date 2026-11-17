@@ -20,7 +20,7 @@ mainnet (an `anvil` process that copies chain state on demand) and reporting wha
 
 | Part | Where | What it does | Decision |
 |---|---|---|---|
-| Web app | `apps/web` (Vite + React, static) | Pages `/`, `/tx`, `/token`, `/tokens`, `/approvals`, `/lend`, `/swap`, `/watch`, `/status`, `/stats`, `/docs`. Every read page works without a wallet. | [0007](decisions/0007-web-app.md) |
+| Web app | `apps/web` (Vite + React, static) | Pages `/`, `/tx`, `/tx/<hash>`, `/token`, `/tokens`, `/approvals`, `/lend`, `/swap`, `/watch`, `/status`, `/stats`, `/docs`. Every read page works without a wallet. | [0007](decisions/0007-web-app.md) |
 | API | `apps/api` (Node 22, Fastify, viem) | Serves the web app, `/v1/*`, `/openapi.json` and `/mcp` from one process. | [0003](decisions/0003-api-skeleton-and-anvil-pool.md) |
 | Preview engine | `apps/api/src/engine` | Resets a fork to the latest block, sends the transaction as the sender, traces the calls, diffs balances and applies the warning rules. | [0004](decisions/0004-preview-engine.md), [0005](decisions/0005-warning-rules.md) |
 | anvil pool | inside the API container | Two fork processes on a local socket; `anvil_*` methods are never reachable from outside. | [0003](decisions/0003-api-skeleton-and-anvil-pool.md) |

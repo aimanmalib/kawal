@@ -30,6 +30,7 @@ const Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats
 const Status = lazy(() => import('./pages/Status').then((m) => ({ default: m.Status })));
 const Docs = lazy(() => import('./pages/Docs').then((m) => ({ default: m.Docs })));
 const Judge = lazy(() => import('./pages/Judge').then((m) => ({ default: m.Judge })));
+const TxRecord = lazy(() => import('./pages/TxRecord').then((m) => ({ default: m.TxRecord })));
 const Pitch = lazy(() => import('./pages/Pitch').then((m) => ({ default: m.Pitch })));
 
 function Opening() {
@@ -63,6 +64,7 @@ function App() {
       <Suspense fallback={<Opening />}>
         {route.page === 'home' && <Home />}
         {route.page === 'tx' && <Tx key={search.toString()} search={search} />}
+        {route.page === 'txRecord' && <TxRecord key={route.hash} hash={route.hash} />}
         {route.page === 'token' && <Token key={route.address} address={route.address} />}
         {route.page === 'tokens' && <Tokens />}
         {route.page === 'swap' && <Swap />}

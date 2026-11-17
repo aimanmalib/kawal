@@ -9,6 +9,8 @@ import { registerSwap } from './routes/swap.js';
 import { registerApprovals, type ApprovalsDeps } from './routes/approvals.js';
 import { registerWatch, type WatchDeps } from './routes/watch.js';
 import { registerLend, type LendDeps } from './routes/lend.js';
+import { registerTxLookup } from './routes/receipt.js';
+import type { TxLookupService } from './receipt/service.js';
 import type { QuoteService } from './swap/quote.js';
 import { registerStatus, type StatusDeps } from './routes/status.js';
 import { registerUsageCounter } from './stats/count.js';
@@ -42,6 +44,8 @@ export interface AppDeps {
   watch?: WatchDeps;
   /** GET /v1/lend/:owner; absent = 404. */
   lend?: LendDeps;
+  /** GET /v1/tx/:hash; absent = 404. */
+  txLookup?: Pick<TxLookupService, 'get'>;
   /** GET /v1/status and /v1/stats; absent = 404. */
   status?: StatusDeps;
   /** Usage counters for /v1/stats; absent = nothing is counted. */
@@ -54,7 +58,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, lend, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, lend, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -112,6 +116,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
   if (approvals) registerApprovals(app, approvals, config);
   if (watch) registerWatch(app, watch, config);
   if (lend) registerLend(app, lend, config);
+  if (txLookup) registerTxLookup(app, txLookup, config);
   if (status) registerStatus(app, status, config);
   registerOpenApi(app, config, version);
   registerMcp(app, config, version);

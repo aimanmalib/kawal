@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 export type Route =
   | { page: 'home' }
   | { page: 'tx' }
+  | { page: 'txRecord'; hash: string }
   | { page: 'token'; address: string }
   | { page: 'tokens' }
   | { page: 'swap' }
@@ -33,6 +34,8 @@ export function parseRoute(pathname: string): Route {
   if (path === '/lend') return { page: 'lend', owner: null };
   const owner = /^\/(approvals|lend)\/([0-9A-Za-z.-]{1,253})$/.exec(path);
   if (owner?.[2]) return { page: owner[1] as 'approvals' | 'lend', owner: owner[2] };
+  const sent = /^\/tx\/(0x[0-9a-fA-F]{64})$/.exec(path);
+  if (sent?.[1]) return { page: 'txRecord', hash: sent[1].toLowerCase() };
   const token = /^\/token\/(0x[0-9a-fA-F]{40})$/.exec(path);
   if (token?.[1]) return { page: 'token', address: token[1] };
   return { page: 'notFound' };

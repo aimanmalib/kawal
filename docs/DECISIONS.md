@@ -27,5 +27,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0021](decisions/0021-measurement-method.md) | How the public numbers are measured | accepted | 2026-11-16 |
 | [0022](decisions/0022-submission-text-before-mainnet.md) | Submission text before the contracts are on mainnet | accepted | 2026-11-16 |
 | [0023](decisions/0023-demo-video-v1.md) | Demo video version 1 | accepted | 2026-11-16 |
+| [0024](decisions/0024-sent-transaction-lookup.md) | Reading back a sent transaction by its hash | accepted | 2026-11-17 |
 
 A new decision adds a file in `decisions/` and a row here.

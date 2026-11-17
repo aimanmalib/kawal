@@ -304,3 +304,33 @@ export interface ApiOpenApi {
 export const openApi = (lang: string) => request<ApiOpenApi>('/openapi.json', lang);
 
 export const usageStats = (lang: string) => request<ApiStats>('/v1/stats', lang);
+
+export interface ApiTokenMove {
+  token: string;
+  symbol: string | null;
+  decimals: number | null;
+  from: string;
+  to: string;
+  amount: string;
+}
+
+export interface ApiTxRecord {
+  hash: string;
+  status: 'success' | 'reverted' | 'pending';
+  block: number | null;
+  from: string;
+  to: string | null;
+  contractCreated: string | null;
+  nonce: number;
+  value: string;
+  fee: string | null;
+  call: { name: string; args: unknown[] } | null;
+  selector: string | null;
+  transfers: ApiTokenMove[];
+  approvals: (Omit<ApiTokenMove, 'from' | 'to'> & { owner: string; spender: string; unlimited: boolean })[];
+  events: { address: string; name: string | null; args: Record<string, unknown> | null }[];
+  eventsOmitted: number;
+  names: Record<string, string>;
+}
+
+export const txRecord = (hash: string, lang: string) => request<ApiTxRecord>('/v1/tx/' + encodeURIComponent(hash), lang);
