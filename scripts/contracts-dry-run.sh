@@ -7,7 +7,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
-. scripts/lib/broadcast-table.sh
+. scripts/lib/contracts-flow.sh
 for tool in forge cast anvil jq; do command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }; done
 
 rpc_upstream=${QIE_RPC_URL:-$(jq -r '.rpc[0]' config/mainnet.json)}
@@ -35,43 +35,9 @@ addr() { jq -r '.data[0].address' "$work/$1.json"; }
 cast rpc --rpc-url "$rpc" anvil_setBalance "$(addr deployer)" "$(cast to-hex "$(cast to-wei 30)")" >/dev/null
 
 export FOUNDRY_BROADCAST="$work/broadcast"
-run_script() {
-  (cd contracts && forge script "$@" --rpc-url "$rpc" --broadcast -vv) >"$work/out.txt" 2>&1
-}
-fail() {
-  tail -40 "$work/out.txt" >&2
-  echo "contracts-dry-run: FAIL ($1)" >&2
-  exit 1
-}
-
-KAWAL_DEPLOYER_KEY=$(key deployer) KAWAL_ATTESTER_ADDRESS=$(addr attester) KAWAL_DEMO_ADDRESS=$(addr demo) \
-  run_script script/Deploy.s.sol:Deploy --slow || fail "Deploy.s.sol"
-deploy_log=$(grep -E '^\s*KAWAL_[A-Z]+=0x' "$work/out.txt" | sed 's/^ *//')
-eval "export $(echo "$deploy_log" | paste -sd ' ' -)"
-
-# One run per scenario: forge stops at a reverted transaction, so the refused one is always last in its run.
-# Forge exits non-zero for those runs; the outcome is checked against the expected receipt statuses instead.
-evidence_log=""
-evidence_files=()
-expected=("1" "0" "0" "1 1 0")
-for step in 1 2 3 4; do
-  KAWAL_DEMO_KEY=$(key demo) run_script script/Evidence.s.sol:Evidence --sig 'run(uint8)' "$step" --skip-simulation || true
-  grep -q '== Logs ==' "$work/out.txt" || fail "Evidence.s.sol scenario $step did not run"
-  cp "$FOUNDRY_BROADCAST/Evidence.s.sol/1990/run-latest.json" "$work/evidence-$step.json"
-  evidence_files+=("$work/evidence-$step.json")
-  got=$(receipt_statuses "$work/evidence-$step.json" "$rpc")
-  [ "$got" = "${expected[$((step - 1))]}" ] || fail "scenario $step statuses '$got', expected '${expected[$((step - 1))]}'"
-  evidence_log+=$(sed -n '/== Logs ==/,/^$/p' "$work/out.txt" | sed '1d;/^$/d;s/^ *//')$'\n'
-done
-
-CALL_NAMES=$(
-  { echo "$deploy_log" | sed -E -e 's/^KAWAL_([A-Z]+)=(0x[0-9a-fA-F]+)$/\2 \1/' \
-      -e 's/ (LENS|ATTEST|ROUTER)$/ Kawal\L\u\1/' -e 's/ (TAX|TRAP)$/ K\1 fixture/'
-    echo "$(jq -r .qiedex.router config/mainnet.json) QIEDEX router"
-    echo "$(addr attester) attester wallet"
-    echo "$(addr demo) demo wallet"; } |
-    jq -Rn '[inputs | capture("^(?<a>0x[0-9a-fA-F]+) (?<n>.+)$") | {key: (.a | ascii_downcase), value: .n}] | from_entries'
-)
+flow_deploy "$(key deployer)" "$(addr attester)" "$(addr demo)"
+flow_evidence "$(key demo)"
+CALL_NAMES=$(flow_call_names "$(addr attester)" "$(addr demo)")
 export CALL_NAMES
 forge_version=$(forge --version | head -1)
 {

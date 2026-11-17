@@ -96,12 +96,12 @@ export const addresses = {
     "tld": "qie"
   },
   "kawal": {
-    "router": null,
-    "attest": null,
-    "lens": null,
+    "router": "0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A",
+    "attest": "0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7",
+    "lens": "0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9",
     "fixtures": {
-      "tax": null,
-      "trap": null
+      "tax": "0x6945b4dcFBa77E97c112Eb88A6a3f991b14D59c0",
+      "trap": "0x112211D4F62A11A62674Cb7DC4173c5dcC7Ad12f"
     },
     "attester": "0x37C08961a8CB8f28b872295C0C6b6466a9676c3c"
   }

@@ -111,7 +111,8 @@ function swapLog(user: string) {
 
 describe('SwapCounter', () => {
   it('is null until the router is on mainnet', async () => {
-    const c = new SwapCounter(new Chain('x', async () => '0x1', 1000), config.mainnet.kawal, 10);
+    const before = { ...config.mainnet.kawal, router: null, routerBlock: null };
+    const c = new SwapCounter(new Chain('x', async () => '0x1', 1000), before, 10);
     expect(await c.read()).toBeNull();
   });
 

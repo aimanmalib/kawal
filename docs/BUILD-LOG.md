@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-17 — Contracts on QIE mainnet
+
+- Rehearsal on a fork of block 11968897 passed (`scripts/contracts-dry-run.sh`), then `scripts/deploy-contracts.sh`
+  was rehearsed on a second fork with throwaway wallets before the real run (decision 0026).
+- Mainnet run 10:31 to 10:35 UTC: Lens, Attest, Router (block 11969166), the two fixture tokens with their pools,
+  the four evidence scenarios (statuses `1`, `0`, `0`, `1 1 0` as expected) and the team wallet transfer; all
+  internal. Addresses in `config/mainnet.json`, every transaction in `evidence/mainnet.md`.
+- `scripts/verify-contracts.sh`: all five contracts verified on the QIE explorer.
+
 ## 2026-11-15 — kawal-sdk 0.1.0
 
 - `packages/sdk`: API client, `wrapProvider` with a bilingual preview dialog (fail-open after 8 s, `failClosed`
