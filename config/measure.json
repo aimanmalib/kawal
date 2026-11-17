@@ -16,5 +16,13 @@
     "log": "deploy/.uptime-log",
     "intervalMinutes": 5,
     "targetPct": 99
+  },
+  "swaps": {
+    "token": "qusdc",
+    "amountWei": "40000000000000000",
+    "count": 20,
+    "trialSaleCount": 6,
+    "trialSaleBps": 100,
+    "paceSeconds": 7
   }
 }

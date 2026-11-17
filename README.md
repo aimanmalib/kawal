@@ -73,6 +73,9 @@ Every transaction below was sent by the project's own wallets and is marked inte
   ([`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)).
 - The same "Trap" token bought without the trial sale, then a plain sale that fails: what the router prevents.
 - 17 Qiedex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report.
+- 20 guarded swaps from the demo wallet, each sent exactly as the live site quoted it: all 20 delivered the amount
+  the preview showed, to the unit ([measured](docs/MEASURED.md#guarded-swaps-on-mainnet),
+  list in [evidence/swaps.md](evidence/swaps.md)).
 
 The counts above are measured in [`docs/MEASURED.md`](docs/MEASURED.md#project-transactions-on-mainnet).
 Full lists with gas and balances: [evidence/mainnet.md](evidence/mainnet.md) (deployment and swaps) and
@@ -138,6 +141,8 @@ No code from these projects is used; Kawal is written new in this repository.
   later or treat other sellers differently.
 - The price check trusts the QIE Oracle feeds.
 - Only swaps sent through `KawalRouter` are enforced; other swaps are only previewed.
+- A guarded swap is quoted with a fixed gas limit. QIE bills about half of the limit when a call uses less, so a
+  wallet pays for more gas than the swap runs (measured in [`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)).
 - Alerts go by web feed and webhook; there is no Telegram bot.
 
 More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".

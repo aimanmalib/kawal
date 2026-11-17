@@ -5,6 +5,8 @@ import {Test} from "forge-std/Test.sol";
 import {Deploy} from "../../script/Deploy.s.sol";
 import {Evidence} from "../../script/Evidence.s.sol";
 import {Attest} from "../../script/Attest.s.sol";
+import {Swap} from "../../script/Swap.s.sol";
+import {KawalRouter} from "../../src/KawalRouter.sol";
 import {KawalAttest} from "../../src/KawalAttest.sol";
 
 /// @notice Offline checks of the mainnet scripts' own guards. The full runs are rehearsed on a fork by
@@ -74,5 +76,51 @@ contract ScriptsTest is Test {
         assertEq(got.reportHash, h[1]);
         assertEq(got.atBlock, 99);
         assertEq(attest.latest(makeAddr("attester"), s[0]).verdict, 1);
+    }
+
+    function _quotedBuy() internal returns (bytes memory) {
+        address[] memory path = new address[](2);
+        path[0] = makeAddr("wqie");
+        path[1] = makeAddr("qusdc");
+        return abi.encodeCall(
+            KawalRouter.buy, (path, KawalRouter.Guard(6069, 100, 300, 0, 86_400), makeAddr("demo"), 1_794_921_359)
+        );
+    }
+
+    function test_swapRefusesAnotherChain() public {
+        Swap sw = new Swap();
+        bytes memory data = _quotedBuy();
+        vm.expectRevert(abi.encodeWithSelector(Swap.WrongChain.selector, block.chainid));
+        sw.run(makeAddr("router"), data, 0.04 ether, 800_000, 0);
+    }
+
+    function test_swapRefusesACallThatIsNotABuy() public {
+        vm.chainId(MAINNET);
+        Swap sw = new Swap();
+        vm.expectRevert(Swap.NotABuy.selector);
+        sw.run(makeAddr("router"), abi.encodeWithSignature("transfer(address,uint256)", makeAddr("x"), 1), 0, 800_000, 0);
+    }
+
+    function test_swapRefusesAQuoteForAnotherWallet() public {
+        vm.chainId(MAINNET);
+        Swap sw = new Swap();
+        vm.setEnv("KAWAL_DEMO_KEY", vm.toString(bytes32(uint256(7))));
+        bytes memory data = _quotedBuy();
+        vm.expectRevert(abi.encodeWithSelector(Swap.WrongRecipient.selector, makeAddr("demo"), vm.addr(7)));
+        sw.run(makeAddr("router"), data, 0.04 ether, 800_000, 0);
+    }
+
+    function test_swapTrialSaleChangesOnlyTheProbeAndTheFloor() public {
+        Swap sw = new Swap();
+        bytes memory data = _quotedBuy();
+        address[] memory path = new address[](2);
+        path[0] = makeAddr("wqie");
+        path[1] = makeAddr("qusdc");
+        // 6069 × 99% = 6008.31, rounded down.
+        bytes memory want = abi.encodeCall(
+            KawalRouter.buy,
+            (path, KawalRouter.Guard(6008, 100, 300, 100, 86_400), makeAddr("demo"), 1_794_921_359)
+        );
+        assertEq(sw.withTrialSale(data, 100), want);
     }
 }

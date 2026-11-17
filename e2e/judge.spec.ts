@@ -1,6 +1,6 @@
 // /judge and /pitch from fixtures: the footer links, nine numbered steps with the live eth_simulateV1 answer and
 // the command to repeat it, contract and transaction rows that say "not deployed yet" while config has no
-// address, facts quoted from docs/MEASURED.md, both rubrics, Malay text, eight slides that print as eight
+// address and link the explorer once it has one, facts quoted from docs/MEASURED.md, both rubrics, Malay text, eight slides that print as eight
 // 16:9 pages, and no side scroll at 320 px after scrolling.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -11,7 +11,11 @@ const root = join(import.meta.dirname, '..');
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const text = { en: read('config/i18n/en.json').web, ms: read('config/i18n/ms.json').web };
 const judge = read('config/judge.json') as { rubrics: { id: string; criteria: unknown[] }[]; slides: unknown[] };
-const mainnet = read('config/mainnet.json') as { rpc: string[]; kawal: { router: string | null; evidence: { rejected: string | null } } };
+const mainnet = read('config/mainnet.json') as {
+  rpc: string[];
+  explorer: { url: string };
+  kawal: { router: string | null; attest: string | null; lens: string | null; evidence: { rejected: string | null; guarded: string | null } };
+};
 const status = read('e2e/fixtures/status.json') as { gap: { code: number; message: string } };
 const measured = readFileSync(join(root, 'docs/MEASURED.md'), 'utf8');
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
@@ -28,7 +32,7 @@ async function noSideScroll(page: Page, where: string) {
   expect(s.scroll, where).toBeLessThanOrEqual(s.client);
 }
 
-test('judge page walks nine checks with the live gap, pending contracts, measured facts and both rubrics', async ({ page }, info) => {
+test('judge page walks nine checks with the live gap, the contracts, measured facts and both rubrics', async ({ page }, info) => {
   await serve(page);
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/');
@@ -44,8 +48,16 @@ test('judge page walks nine checks with the live gap, pending contracts, measure
   const gapFact = /- (Endpoints without .*)/.exec(measured)![1]!.replace(/`/g, '');
   await expect(page.locator('#gap .judge-facts')).toContainText(gapFact);
 
-  if (mainnet.kawal.router === null) await expect(page.getByTestId('judge-contracts')).toContainText(text.en.judge.pending);
-  if (mainnet.kawal.evidence.rejected === null) await expect(page.getByTestId('judge-evidence')).toContainText(text.en.judge.pending);
+  const { router, attest, lens, evidence } = mainnet.kawal;
+  for (const [testId, values, kind] of [
+    ['judge-contracts', [router, attest, lens], 'address'],
+    ['judge-evidence', [evidence.rejected, evidence.guarded], 'tx'],
+  ] as const) {
+    for (const v of values) {
+      if (v === null) await expect(page.getByTestId(testId)).toContainText(text.en.judge.pending);
+      else await expect(page.getByTestId(testId).getByRole('link', { name: v })).toHaveAttribute('href', `${mainnet.explorer.url}/${kind}/${v}`);
+    }
+  }
   await expect(page.locator('#measured h3')).toHaveCount((measured.match(/:start -->/g) ?? []).length);
   for (const r of judge.rubrics) {
     await expect(page.locator('.judge-rubric', { hasText: text.en.judge.rubrics[r.id].name }).locator('dl > div')).toHaveCount(r.criteria.length);
