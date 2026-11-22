@@ -1,0 +1,12 @@
+{
+  "_note": "Link preview card (og:image, twitter:card). origin is the public site address used for absolute URLs; it is never taken from the Host header. image.paths maps each language to its card in apps/web/public; regenerate the cards with `node scripts/render-og.ts` after changing the card text in config/i18n (app.name, app.tagline, web.og.description, web.og.imageAlt). ogLocale maps each language to its og:locale value.",
+  "origin": "https://kawal.sasateguh.com",
+  "twitterCard": "summary_large_image",
+  "ogLocale": { "en": "en_US", "ms": "ms_MY" },
+  "image": {
+    "width": 1200,
+    "height": 630,
+    "maxKb": 300,
+    "paths": { "en": "/og-en.png", "ms": "/og-ms.png" }
+  }
+}

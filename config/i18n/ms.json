@@ -286,7 +286,8 @@
     "og": {
       "title": "Kawal · lihat apa transaksi QIE akan buat",
       "description": "Tampal transaksi atau alamat token. Kawal menjalankannya pada salinan mainnet QIE dan menunjukkan apa yang berubah sebelum anda menandatangan.",
-      "tokenTitle": "Kawal · semakan token {address}"
+      "tokenTitle": "Kawal · semakan token {address}",
+      "imageAlt": "Tanda perisai Kawal di sebelah ayat: tahu apa sesuatu transaksi akan buat sebelum anda menandatanganinya di QIE."
     },
     "swap": {
       "title": "Tukaran terkawal",

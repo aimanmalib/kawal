@@ -286,7 +286,8 @@
     "og": {
       "title": "Kawal · see what a QIE transaction will do",
       "description": "Paste a transaction or a token address. Kawal runs it on a copy of QIE mainnet and shows what would change before you sign.",
-      "tokenTitle": "Kawal · token check {address}"
+      "tokenTitle": "Kawal · token check {address}",
+      "imageAlt": "Kawal shield mark beside the line: know what a transaction will do before you sign it on QIE."
     },
     "swap": {
       "title": "Guarded swap",
