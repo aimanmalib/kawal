@@ -26,7 +26,7 @@ A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrast
 
 Wallets show a preview of a transaction by asking the chain to simulate it first. QIE's public RPC cannot do that:
 every endpoint answers `eth_simulateV1` with error -32601, "the method eth_simulateV1 does not exist/is not
-available" (all five endpoints, measured at block 11939314 in [`docs/MEASURED.md`](docs/MEASURED.md)). The usual
+available" (all five endpoints, measured in [`docs/MEASURED.md`](docs/MEASURED.md)). The usual
 safety tools do not support chain 1990 either. So a person on QIE signs an approval
 or a swap without seeing what it will do. A token that cannot be sold again looks the same as any other token until
 it is too late.
