@@ -1,0 +1,11 @@
+{
+  "status": "TERSEKAT",
+  "potongan": "P3: deploy + live evidence (host slice)",
+  "komit": [],
+  "deploy": [],
+  "ringkasan": "The link preview card is built and tested (both earlier steps are in place); the only step left is putting it live on the website and photographing the before/after, which has to be done on the project's own server.",
+  "sebab": "The last step (putting the new version live and collecting proof that chat apps see the card) can only run on the project's server. This cloud session has no access to that server, so it cannot be done from here. Nothing is needed from the owner: the server-side runner should run this last step itself.",
+  "gambar": [],
+  "tunggu_siapa": "mesin",
+  "catatan": "Cloud session 22 Nov 18:41 UTC. State checked: P1 (scripts/render-og.ts, og-en.png 86.5 KB, og-ms.png 90.6 KB) and P2 (web.ts og:/twitter tags, ADR 0032 + DECISIONS row) already on main (e76ff0f, d6bef0a). Remaining PELAN slice P3 is [hos]: deploy/deploy.sh, curl checks, WebKit before/after screenshots into dalaman/meta-awam/, Labb meta_awam_skrin check. ~/ops, ~/gilap, deploy access are absent in cloud, and the prompt forbids deploying from cloud. No repo code changed this session; PELAN progress rows for P2/P3 must be updated on the host."
+}
