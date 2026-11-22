@@ -70,6 +70,18 @@ describe('loadConfig', () => {
     expect(() => loadConfig(dir)).toThrow(/unknown token key "nope"/);
   });
 
+  it('share.json needs an https origin without a path and one card per language', () => {
+    type Share = { origin: string; ogLocale: Record<string, string>; image: { paths: Record<string, string> } };
+    const share = (edit: (s: Share) => void) => copyConfig((d) => editJson(join(d, 'share.json'), (s) => edit(s as unknown as Share)));
+    expect(() => loadConfig(share((s) => (s.origin = 'http://example.com')))).toThrow(/share\.json: origin/);
+    expect(() => loadConfig(share((s) => (s.origin = 'https://example.com/')))).toThrow(/share\.json: origin/);
+    expect(() => loadConfig(share((s) => delete s.image.paths.ms))).toThrow(/image\.paths: needs exactly one entry per language/);
+    expect(() => loadConfig(share((s) => (s.ogLocale.xx = 'xx_XX')))).toThrow(/ogLocale: needs exactly one entry per language/);
+    expect(() => loadConfig(share((s) => (s.image.paths.en = 'https://example.com/og.png')))).toThrow(/image\.paths\.en/);
+    const c = loadConfig(repoConfig);
+    expect(Object.keys(c.share.image.paths).sort()).toEqual(Object.keys(c.i18n).sort());
+  });
+
   it('rejects invalid JSON and empty messages', () => {
     const broken = copyConfig((d) => writeFileSync(join(d, 'limits.json'), '{'));
     expect(() => loadConfig(broken)).toThrow(/limits\.json/);

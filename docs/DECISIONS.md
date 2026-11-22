@@ -35,5 +35,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0029](decisions/0029-swap-gas-limit-from-the-preview.md) | Swap gas limit from the preview | accepted | 2026-11-17 |
 | [0030](decisions/0030-demo-video-swap-scene-on-mainnet.md) | Demo video swap scene recorded on mainnet | accepted | 2026-11-17 |
 | [0031](decisions/0031-90-day-milestone-targets.md) | 90-day milestone targets measured from /stats | accepted | 2026-11-17 |
+| [0032](decisions/0032-link-preview-card.md) | Link preview card written by the server | accepted | 2026-11-22 |
 
 A new decision adds a file in `decisions/` and a row here.

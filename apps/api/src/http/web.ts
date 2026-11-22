@@ -1,8 +1,9 @@
 // Serves the built web app (apps/web/dist) from memory: hashed assets cached for a year, the HTML
 // page never cached and never transformed by the CDN (`no-transform`), every page under a strict
 // Content-Security-Policy. App routes get index.html with 200; any other path gets it with 404 so the
-// app shows its not-found page and crawlers see the right status. /token/<address> pages carry their
-// own Open Graph title, written as escaped text. Files answer single byte ranges (206), which Safari needs to
+// app shows its not-found page and crawlers see the right status. Every page carries the link preview card
+// for its language (og:image, og:url, og:locale, twitter:card) from config/share.json, and /token/<address>
+// pages carry their own Open Graph title, written as escaped text. Files answer single byte ranges (206), which Safari needs to
 // play the demo video. Files listed in `versionedFiles` (the demo video) live at a name carrying a hash of their
 // content and are cached for a year; their plain name is an uncached redirect to it, so a CDN copy of an older
 // version can never be served under the plain name.
@@ -10,7 +11,19 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { Share } from '../config.js';
 import type { Translate } from '../i18n.js';
+
+/** What a page needs to describe its link preview card. */
+export interface PageCard {
+  share: Share;
+  /** Language of this response; picks the card image and og:locale. */
+  locale: string;
+  /** Language served without `?lang=`, so its og:url carries none. */
+  defaultLocale: string;
+  /** Served path of each card image (content-hashed when the image is a versioned file). */
+  images: Record<string, string>;
+}
 
 export interface WebOptions {
   dir: string;
@@ -22,6 +35,8 @@ export interface WebOptions {
   /** Full commit hash of the running build, served at /version.json. */
   commit: string;
   tag: string;
+  share: Share;
+  defaultLocale: string;
 }
 
 const TYPES: Record<string, string> = {
@@ -108,6 +123,12 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     files.set(path, { body, type, cache });
   }
   if (!template) throw new Error(`${opts.dir}/index.html is missing: build the web app first`);
+  const images: Record<string, string> = {};
+  for (const [locale, path] of Object.entries(opts.share.image.paths)) {
+    const served = redirects.get(path) ?? path;
+    if (!files.has(served)) throw new Error(`${opts.dir}${path} is missing: the link preview card for "${locale}" (config/share.json)`);
+    images[locale] = served;
+  }
 
   const security = (reply: FastifyReply) =>
     reply
@@ -122,7 +143,7 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       .code(known ? 200 : 404)
       .header('cache-control', 'no-cache, no-transform')
       .type('text/html; charset=utf-8');
-    return reply.send(renderPage(template, path, req.t));
+    return reply.send(renderPage(template, path, req.t, { share: opts.share, locale: req.locale, defaultLocale: opts.defaultLocale, images }));
   };
 
   app.get('/version.json', async (_req, reply) =>
@@ -149,15 +170,31 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
   });
 }
 
-/** index.html with the Open Graph tags for this path inserted before </head>. */
-export function renderPage(template: string, path: string, t: Translate): string {
+/** index.html with the Open Graph and Twitter card tags for this path inserted before </head>. URLs are absolute. */
+export function renderPage(template: string, path: string, t: Translate, card: PageCard): string {
   const token = TOKEN_ROUTE.exec(path)?.[1];
   const title = token ? t('web.og.tokenTitle', { address: token }) : t('web.og.title');
+  const { share, locale } = card;
+  const lang = card.images[locale] ? locale : card.defaultLocale;
+  const url = `${share.origin}${path}${lang === card.defaultLocale ? '' : `?lang=${encodeURIComponent(lang)}`}`;
+  const meta = (property: string, content: string | number) => `<meta property="${property}" content="${escapeHtml(String(content))}" />`;
   const tags = [
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="Kawal" />`,
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(t('web.og.description'))}" />`,
+    meta('og:type', 'website'),
+    meta('og:site_name', 'Kawal'),
+    meta('og:title', title),
+    meta('og:description', t('web.og.description')),
+    meta('og:url', url),
+    meta('og:locale', share.ogLocale[lang]!),
+    ...Object.keys(share.ogLocale)
+      .filter((l) => l !== lang)
+      .sort()
+      .map((l) => meta('og:locale:alternate', share.ogLocale[l]!)),
+    meta('og:image', `${share.origin}${card.images[lang]!}`),
+    meta('og:image:type', 'image/png'),
+    meta('og:image:width', share.image.width),
+    meta('og:image:height', share.image.height),
+    meta('og:image:alt', t('web.og.imageAlt')),
+    `<meta name="twitter:card" content="${escapeHtml(share.twitterCard)}" />`,
   ].join('\n    ');
   return template.replace('</head>', `    ${tags}\n  </head>`);
 }

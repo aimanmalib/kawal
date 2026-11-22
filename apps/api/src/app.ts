@@ -120,7 +120,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
   if (status) registerStatus(app, status, config);
   registerOpenApi(app, config, version);
   registerMcp(app, config, version);
-  if (web) registerWeb(app, { ...web, ...config.limits.web });
+  if (web) registerWeb(app, { ...web, ...config.limits.web, share: config.share, defaultLocale: i18n.defaultLocale });
 
   return app;
 }

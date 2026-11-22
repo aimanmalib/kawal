@@ -226,6 +226,20 @@ export const limitsSchema = z.object({
 });
 
 const level = z.enum(['info', 'caution', 'danger']);
+/** config/share.json: the link preview card (ADR 0032). */
+export const shareSchema = z.object({
+  /** Public site address for absolute URLs; never taken from the Host header. */
+  origin: httpsUrl.regex(/^https:\/\/[a-z0-9.-]+$/, 'expected an https origin with no path or trailing slash'),
+  twitterCard: z.enum(['summary', 'summary_large_image']),
+  ogLocale: z.record(z.string(), z.string().regex(/^[a-z]{2}_[A-Z]{2}$/, 'expected a locale like en_US')),
+  image: z.object({
+    width: positiveInt,
+    height: positiveInt,
+    maxKb: positiveInt,
+    paths: z.record(z.string(), z.string().regex(/^\/[\w.-]+\.png$/, 'expected a PNG path at the site root')),
+  }),
+});
+
 const steps = z.array(z.object({ minBps: positiveInt, level })).default([]);
 const plain = z.object({ level });
 const decimalString = z.string().regex(/^[0-9]+$/, 'expected a decimal integer string');
@@ -259,6 +273,7 @@ export type Rules = z.infer<typeof rulesSchema>['rules'];
 export type RuleId = keyof Rules;
 export type Level = z.infer<typeof level>;
 export type Limits = z.infer<typeof limitsSchema>;
+export type Share = z.infer<typeof shareSchema>;
 export interface Messages {
   [key: string]: string | Messages;
 }
@@ -269,6 +284,7 @@ const messagesSchema: z.ZodType<Messages> = z.lazy(() =>
 export interface Config {
   mainnet: Mainnet;
   limits: Limits;
+  share: Share;
   rules: Rules;
   i18n: Record<string, Messages>;
 }
@@ -314,6 +330,13 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
     i18n[f.slice(0, -'.json'.length)] = readJson(join(i18nDir, f), messagesSchema);
   }
   if (!i18n.en) throw new ConfigError(`${i18nDir}: en.json is required (default language)`);
+  const share = readJson(join(dir, 'share.json'), shareSchema);
+  for (const [field, map] of [['ogLocale', share.ogLocale], ['image.paths', share.image.paths]] as const) {
+    const keys = Object.keys(map).sort().join(',');
+    if (keys !== Object.keys(i18n).sort().join(',')) {
+      throw new ConfigError(`share.json ${field}: needs exactly one entry per language in i18n/ (${Object.keys(i18n).sort().join(', ')}), got ${keys || 'none'}`);
+    }
+  }
     for (const id of Object.keys(rules)) {
     for (const part of ['title', 'detail']) {
       if (typeof (i18n.en.rules as Messages | undefined)?.[id] !== 'object' || !((i18n.en.rules as Messages)[id] as Messages)[part]) {
@@ -321,5 +344,5 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
       }
     }
   }
-  return { mainnet, limits, rules, i18n };
+  return { mainnet, limits, share, rules, i18n };
 }

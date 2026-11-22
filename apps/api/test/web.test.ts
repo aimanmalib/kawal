@@ -1,6 +1,7 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
@@ -19,6 +20,7 @@ beforeAll(async () => {
   writeFileSync(join(dir, 'assets', 'index-abc.js'), 'console.log(1)');
   writeFileSync(join(dir, 'demo.mp4'), Buffer.from('0123456789'));
   writeFileSync(join(dir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  for (const [locale, path] of Object.entries(config.share.image.paths)) writeFileSync(join(dir, path), Buffer.from(`card-${locale}`));
   mkdirSync(join(dir, 'sdk'));
   writeFileSync(join(dir, 'sdk', 'kawal-sdk-9.9.9.tgz'), Buffer.from([0x1f, 0x8b]));
   app = buildApp({ config, web: { dir, commit: 'f'.repeat(40), tag: 'fffffff-202611150000' } });
@@ -108,6 +110,63 @@ describe('web app serving', () => {
     expect(res.body).toContain(`content="${escapeHtml((config.i18n.en as unknown as { web: { og: { tokenTitle: string } } }).web.og.tokenTitle.replace('{address}', TOKEN))}"`);
     const other = await app.inject('/token/<script>');
     expect(other.body).not.toContain('<script>');
+  });
+
+  const tag = (body: string, attr: 'property' | 'name', key: string) =>
+    [...body.matchAll(new RegExp(`<meta ${attr}="${key}" content="([^"]*)" />`, 'g'))].map((m) => m[1]);
+  const msg = (locale: string, key: string) => (config.i18n[locale] as unknown as { web: { og: Record<string, string> } }).web.og[key]!;
+  const cardUrl = (locale: string) => `${config.share.origin}${versionedName(config.share.image.paths[locale]!, Buffer.from(`card-${locale}`))}`;
+
+  it.each([
+    { name: 'default', url: '/', headers: {}, locale: 'en', ogUrl: `${config.share.origin}/` },
+    { name: '?lang=ms', url: '/swap?lang=ms', headers: {}, locale: 'ms', ogUrl: `${config.share.origin}/swap?lang=ms` },
+    { name: 'Accept-Language ms', url: '/tx', headers: { 'accept-language': 'ms-MY,ms;q=0.9' }, locale: 'ms', ogUrl: `${config.share.origin}/tx?lang=ms` },
+  ])('writes the link preview card for the page language ($name) with absolute https URLs', async ({ url, headers, locale, ogUrl }) => {
+    const res = await app.inject({ url, headers });
+    const body = res.body;
+    expect(tag(body, 'property', 'og:url')).toEqual([ogUrl]);
+    expect(tag(body, 'property', 'og:locale')).toEqual([config.share.ogLocale[locale]]);
+    expect(tag(body, 'property', 'og:locale:alternate')).toEqual(Object.keys(config.share.ogLocale).filter((l) => l !== locale).map((l) => config.share.ogLocale[l]));
+    expect(tag(body, 'property', 'og:image')).toEqual([cardUrl(locale)]);
+    expect(tag(body, 'property', 'og:image')[0]).toMatch(/^https:\/\//);
+    expect(tag(body, 'property', 'og:image:type')).toEqual(['image/png']);
+    expect(tag(body, 'property', 'og:image:width')).toEqual([String(config.share.image.width)]);
+    expect(tag(body, 'property', 'og:image:height')).toEqual([String(config.share.image.height)]);
+    expect(tag(body, 'property', 'og:image:alt')).toEqual([escapeHtml(msg(locale, 'imageAlt'))]);
+    expect(tag(body, 'property', 'og:description')).toEqual([escapeHtml(msg(locale, 'description'))]);
+    expect(tag(body, 'name', 'twitter:card')).toEqual([config.share.twitterCard]);
+    expect(body.indexOf('og:image')).toBeLessThan(body.indexOf('</head>'));
+  });
+
+  it('serves each card image under a content-hashed name, cached for a year, with the plain name redirecting', async () => {
+    for (const [locale, path] of Object.entries(config.share.image.paths)) {
+      const hashed = cardUrl(locale).slice(config.share.origin.length);
+      const plain = await app.inject(path);
+      expect([plain.statusCode, plain.headers.location, plain.headers['cache-control']]).toEqual([302, hashed, 'no-store']);
+      const res = await app.inject(hashed);
+      expect([res.statusCode, res.headers['content-type'], res.body]).toEqual([200, 'image/png', `card-${locale}`]);
+      expect(res.headers['cache-control']).toBe(`public, max-age=${config.limits.web.assetMaxAgeSeconds}, immutable`);
+    }
+  });
+
+  it('refuses to start when a language has no card image', () => {
+    const partial = mkdtempSync(join(tmpdir(), 'kawal-web-nocard-'));
+    try {
+      writeFileSync(join(partial, 'index.html'), '<html><head></head></html>');
+      expect(() => buildApp({ config, web: { dir: partial, commit: 'x', tag: 'x' } })).toThrow(/link preview card/);
+    } finally {
+      rmSync(partial, { recursive: true, force: true });
+    }
+  });
+
+  it('ships card images with the size and byte budget config/share.json sets', () => {
+    const publicDir = join(dirname(fileURLToPath(import.meta.url)), '../../web/public');
+    for (const path of Object.values(config.share.image.paths)) {
+      const png = readFileSync(join(publicDir, path));
+      expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([config.share.image.width, config.share.image.height]);
+      expect(png.length).toBeLessThanOrEqual(config.share.image.maxKb * 1024);
+    }
   });
 
   it('reports the running commit at /version.json without caching', async () => {
