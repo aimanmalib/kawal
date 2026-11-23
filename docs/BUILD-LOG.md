@@ -2,6 +2,11 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-23 — AI usage file
+
+- `AI_USAGE.md` at the root: tools and what each was used for, what AI does not do, limits; every statement points
+  to a file or command in this repository (decision 0033). Linked from the README `## AI disclosure` section.
+
 ## 2026-11-17 — Contracts on QIE mainnet
 
 - Rehearsal on a fork of block 11968897 passed (`scripts/contracts-dry-run.sh`), then `scripts/deploy-contracts.sh`
