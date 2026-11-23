@@ -1,0 +1,11 @@
+{
+  "status": "TERSEKAT",
+  "potongan": "P2-P3 video rebuild via central engine (host slice)",
+  "komit": [],
+  "deploy": [],
+  "ringkasan": "The AI usage file for judges is already done. The next step, rebuilding the demo video with the owner's cloned voice, can only run on the project's own server, where the video kit and the saved voice recordings live; this cloud session cannot reach them.",
+  "sebab": "Rebuilding the demo video needs the video-making tools and the saved voice recordings that exist only on the project's server. This cloud session has neither, so it cannot do this step without risking new paid voice generation or a changed script. Nothing is needed from the owner: the server-side runner should run this step itself.",
+  "gambar": [],
+  "tunggu_siapa": "mesin",
+  "catatan": "Cloud session 23 Nov 01:03 UTC. Repo clean at 03eb637 (= origin/main). P1 AI_USAGE.md done (b43fdce). P2-P3 need host-only inputs absent in cloud: the central video engine (pakej video), the untracked dalaman/video kit (skrip.json must be byte-identical for the vp voice cache), vp voice cache, Node/Hyperframes render, df >= 20 GB. Also absent: ~/ops (PELAN, gerbang.sh, skop.txt, pagar), ~/gilap. Creating video/skrip.json or video/JANA.json here would be guesswork against the cache key and engine schema, so no repo files were changed. PELAN must be updated on the host; run P2-P3 as a host slice rather than relaunching a cloud session."
+}
