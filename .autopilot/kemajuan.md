@@ -1,0 +1,3 @@
+- P1 siap: AI_USAGE.md (komit b43fdce), keputusan 0033, BUILD-LOG, pautan README.
+- Tidak dijalankan di sesi cloud: gilap fasa, gerbang.sh, pagar semak, gitleaks, kemas kini PELAN dalam ~/ops (tiada di VM ini) — pelari hos perlu menjalankannya dan menanda P1 ✅ dalam PELAN.
+- Seterusnya: P2–P3 video melalui enjin pakej (perlu hos: ~/hackathon, cache suara vp).
