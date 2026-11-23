@@ -39,3 +39,8 @@ playwright-report/
 /deploy/PREVIOUS_TAG
 /deploy/.uptime-state*
 /deploy/.uptime-log
+
+# Demo video build output (the engine writes these; the tracked copy is docs/hantar/video/kawal-demo.mp4)
+/video/out/
+/video/demo.mp4
+/video/.hyperframes/

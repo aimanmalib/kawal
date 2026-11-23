@@ -1,0 +1,274 @@
+<!doctype html>
+<!-- SOURCE (index.tmpl, engine method v2). index.html is GENERATED from this file and filem.json by the engine video build.
+     Every frame is a pure function of time: one paused GSAP tween drives seek(t), so a render is the same frame by frame.
+     Scenes and screens follow docs/hantar/SKRIP-VIDEO.md; every screen is a real capture of the live app (assets/shots/). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      /* Product look: the app's own design tokens (apps/web/src/styles/tokens.css) and its two fonts. */
+      @font-face { font-family: 'Hanken Grotesk Variable'; src: url(assets/fonts/sans.woff2) format('woff2'); font-weight: 100 900; }
+      @font-face { font-family: 'JetBrains Mono Variable'; src: url(assets/fonts/mono.woff2) format('woff2'); font-weight: 100 800; }
+      :root {
+        --latar: #0f1211; --dakwat: #e8ecea; --aksen: #c4ef6a; --aksen-t: #d3f78a; --lembut: #9aa5a1; --garis: #2b3230;
+        --permukaan: #1d2220; --krom: #080a0e; --bingkai: #0b0e13; --butang: #2a2d33; --url: #11141a; --no-baris: #4d5755;
+        --bahaya: #ff7d6e; --ok: #7fdca4; --info: #8ec9ff; --rentetan: #a9d98a; --komen: #7d8985;
+        --fon-teks: 'Hanken Grotesk Variable', sans-serif; --fon-paparan: 'Hanken Grotesk Variable', sans-serif;
+        --fon-mono: 'JetBrains Mono Variable', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .w { display: inline-block; }
+      .kicker { font: 600 24px/1.2 var(--fon-mono); letter-spacing: .08em; color: var(--aksen); margin-bottom: 28px; }
+      .papar { font-family: var(--fon-paparan); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; font-size: 62px; }
+      .kiri { position: absolute; left: 96px; top: 330px; width: 400px; }
+      .pelayar { position: absolute; border-radius: 22px; background: var(--bingkai); border: 1px solid var(--garis); box-shadow: 0 40px 120px rgba(0,0,0,.7); overflow: hidden; }
+      .pelayar .krom { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--garis); background: var(--krom); }
+      .pelayar .krom i { width: 13px; height: 13px; border-radius: 50%; background: var(--butang); display: block; }
+      .pelayar .url { margin-left: 18px; flex: 1; height: 32px; border-radius: 9px; background: var(--url); color: var(--lembut); font-size: 17px; font-weight: 500; display: flex; align-items: center; padding: 0 16px; gap: 10px; }
+      .pelayar .url b { color: var(--dakwat); font-weight: 600; }
+      .skrin { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+      .skrin img { position: absolute; left: 0; top: 0; display: block; }
+      .kursor { position: absolute; left: 0; top: 0; z-index: 9; }
+      .riak { position: absolute; border-radius: 50%; border: 3px solid var(--aksen-t); z-index: 9; }
+      .cincin { position: absolute; border: 3px solid var(--aksen); border-radius: 14px; z-index: 8; }
+      .term { position: absolute; inset: 0; font-family: var(--fon-mono); font-size: 27px; line-height: 1.55; padding: 40px 44px; color: var(--dakwat); white-space: pre-wrap; word-break: break-all; }
+      .term .pr { color: var(--aksen); } .term .kb { color: var(--lembut); } .term .er { color: var(--bahaya); } .term .ok { color: var(--ok); }
+      .kod { position: absolute; inset: 0; background: var(--permukaan); font-family: var(--fon-mono); font-size: 18px; line-height: 1.62; padding: 34px 0; color: var(--dakwat); white-space: pre; }
+      .kod .ln { display: block; padding: 0 40px 0 92px; text-indent: -92px; white-space: pre-wrap; }
+      .kod .no { display: inline-block; width: 64px; text-align: right; margin-right: 28px; color: var(--no-baris); }
+      .kod .c { color: var(--komen); } .kod .s { color: var(--rentetan); } .kod .k { color: var(--info); }
+      .akhir { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      .cap { position: absolute; left: 0; right: 0; top: 950px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 700 38px/1.3 var(--fon-teks); color: var(--dakwat); background: rgba(4,6,10,.82); border: 1px solid var(--garis); padding: 12px 30px; border-radius: 18px; max-width: 1600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      <div id="X" hidden data-hos="{{hos}}" data-label_ai="{{label_ai}}" data-rpc_url="{{rpc_url}}" data-rpc_jawab="{{rpc_jawab}}"
+           data-mcp_url="{{mcp_url}}" data-mcp_jawab="{{mcp_jawab}}" data-kod="{{kod}}"
+           data-hook_k="{{hook_k}}" data-hook_h="{{hook_h}}" data-tx_k="{{tx_k}}" data-tx_h="{{tx_h}}" data-swap_k="{{swap_k}}" data-swap_h="{{swap_h}}"
+           data-tokens_k="{{tokens_k}}" data-tokens_h="{{tokens_h}}" data-tools_k="{{tools_k}}" data-tools_h="{{tools_h}}"
+           data-dev_k="{{dev_k}}" data-dev_h="{{dev_h}}" data-tutup_k="{{tutup_k}}" data-tutup_h="{{tutup_h}}"
+           data-akhir_h="{{akhir_h}}" data-akhir_url="{{akhir_url}}" data-akhir_sub="{{akhir_sub}}"></div>
+      <div id="s-hook" class="clip scene" data-start="{{b_hook_a}}" data-duration="17.5" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tx" class="clip scene" data-start="{{b_tx_a}}" data-duration="31.5" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-swap" class="clip scene" data-start="{{b_swap_a}}" data-duration="18" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tokens" class="clip scene" data-start="{{b_tokens_a}}" data-duration="20.5" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tools" class="clip scene" data-start="{{b_tools_a}}" data-duration="22.5" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-dev" class="clip scene" data-start="{{b_dev_a}}" data-duration="24" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tutup" class="clip scene" data-start="{{b_tutup_a}}" data-duration="19" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-akhir" class="clip scene" data-start="{{t_akhir}}" data-duration="10.29" data-track-index="2" data-track-kind="graphics" style="background: var(--latar)">
+        <div class="akhir">
+          <img id="ak-logo" src="assets/logo.svg" alt="" style="width:132px;height:132px;display:block;margin:0 auto 30px" />
+          <div class="papar" style="font-size:104px">Kawal</div>
+          <div id="ak-h" class="papar" style="font-size:56px;color:var(--aksen);margin-top:18px">{{akhir_h}}</div>
+          <div id="ak-u" style="font:500 36px/1.2 var(--fon-mono);margin-top:44px">{{akhir_url}}</div>
+          <div id="ak-s" style="font-size:26px;color:var(--lembut);margin-top:18px;font-weight:600">{{akhir_sub}}</div>
+          <div style="font:500 22px/1.3 var(--fon-mono);color:var(--lembut);margin-top:56px">{{label_ai}}</div>
+        </div>
+      </div>
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      // Scene windows and narration-aligned moments: filem.json (b_*, t_*).
+      const TEMPOH = {{tempoh}};
+      const B = {hook: [{{b_hook_a}}, {{b_hook_b}}], tx: [{{b_tx_a}}, {{b_tx_b}}], swap: [{{b_swap_a}}, {{b_swap_b}}], tokens: [{{b_tokens_a}}, {{b_tokens_b}}],
+                 tools: [{{b_tools_a}}, {{b_tools_b}}], dev: [{{b_dev_a}}, {{b_dev_b}}], tutup: [{{b_tutup_a}}, {{b_tutup_b}}]};
+      const T = {jawab: {{t_jawab}}, tampal: {{t_tampal}}, lari: {{t_lari}}, dua: {{t_dua}}, bawah: {{t_bawah}}, petik: {{t_petik}}, tolak: {{t_tolak}},
+                 lapor: {{t_lapor}}, fakta: {{t_fakta}}, tonton: {{t_tonton}}, harga: {{t_harga}}, pinjam: {{t_pinjam}}, balut: {{t_balut}}, mcp: {{t_mcp}}, akhir: {{t_akhir}}};
+      const Xd = document.getElementById('X').dataset, X = {...Xd, kod: Xd.kod.split('\n'), mcp_jawab: Xd.mcp_jawab.split('\n')};
+      // Element boxes in CSS px of each capture (written by scripts/capture-video.ts; screenshots are 1280 CSS px at scale 1.5).
+      const KOTAK = {
+        'tx-form': {height: 1054, run: {x: 272, y: 805, w: 736, h: 44}},
+        'tx-result': {height: 1983, result: {x: 272, y: 873, w: 736, h: 929}, warnings: {x: 272, y: 1048, w: 736, h: 18}, changes: {x: 272, y: 1462, w: 736, h: 18}},
+        'swap-quote': {height: 1261, result: {x: 272, y: 590, w: 736, h: 489}},
+        'swap-refused': {height: 1389, result: {x: 272, y: 682, w: 736, h: 526}, answer: {x: 272, y: 682, w: 736, h: 76}},
+        'tokens': {height: 1294, board: {x: 272, y: 301, w: 736, h: 812}},
+        'token': {height: 1196},
+        'watch': {height: 1380, market: {x: 272, y: 755, w: 736, h: 28}},
+        'judge': {height: 5114}
+      };
+
+      // ---------- time maths (no Date.now, no randomness, no CSS animation) ----------
+      const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), pr = (t, a, b) => cl((t - a) / (b - a));
+      const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const eb = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const lerp = (a, b, k) => a + (b - a) * k, px = n => n + 'px';
+      const esc = t => String(t).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+      function babakK(t, [a, b], masuk = .4, keluar = .28) { return {o: Math.min(eo(pr(t, a, a + masuk)), 1 - pr(t, b - keluar, b)), k: eo(pr(t, a, a + masuk + .2))}; }
+      function laluan(t, p) { let v = p[0][1]; for (let i = 1; i < p.length; i++) { const [ta, va] = p[i - 1], [tb, vb] = p[i];
+        if (t >= tb) v = vb; else if (t > ta) { v = lerp(va, vb, eio(pr(t, ta, tb))); break; } else break; } return v; }
+
+      // ---------- DOM helpers ----------
+      function el(tag, cls, css, inner, ibu) { const e = document.createElement(tag); if (cls) e.className = cls;
+        if (css) Object.assign(e.style, css); if (inner != null) e.innerHTML = inner; ibu.appendChild(e); return e; }
+      function kinetik(ibu, teks) { const k = teks.split(' ');
+        return k.map((w, i) => { const s = el('span', 'w', null, esc(w), ibu); if (i < k.length - 1) ibu.appendChild(document.createTextNode(' ')); return s; }); }
+      function kinetikMain(span, t, a, jeda = .07, dur = .45) { span.forEach((s, i) => { const k = eo(pr(t, a + i * jeda, a + i * jeda + dur));
+        s.style.opacity = k; s.style.transform = `translateY(${(1 - k) * 0.45}em)`; }); }
+      const PENUNJUK = '<svg viewBox="0 0 15 19" width="100%" height="100%"><path d="M1 1v15l4-4 3 6 3-1.5-3-6h5z" fill="#F4ECD8" stroke="#04060A" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+      const KUNCI = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--aksen)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+      function pelayar(ibu, L) { const w = el('div', 'pelayar', {left: px(L.x), top: px(L.y), width: px(L.w), height: px(L.h)}, null, ibu);
+        const k = el('div', 'krom', null, '<i></i><i></i><i></i>', w); const url = el('div', 'url', null, KUNCI + '<span></span>', k);
+        const view = el('div', '', {position: 'absolute', left: 0, top: '52px', width: px(L.w), height: px(L.h - 52), overflow: 'hidden', background: 'var(--latar)'}, null, w);
+        return {w, view, url: url.querySelector('span')}; }
+      function kursorDi(kur, t, p0) { let p = p0[0]; for (let i = 1; i < p0.length; i++) { const [ta, xa, ya] = p0[i - 1], [tb, xb, yb] = p0[i];
+          if (t >= tb) p = p0[i]; else if (t > ta) { const k = eio(pr(t, ta, tb)); p = [t, lerp(xa, xb, k), lerp(ya, yb, k)]; break; } else break; }
+        kur.style.transform = `translate(${p[1]}px,${p[2]}px)`; }
+      function riak(e, t, tk, x, y, skala = 1) { const k = pr(t, tk, tk + .55); e.style.opacity = k > 0 && k < 1 ? (1 - k) : 0;
+        const d = (10 + 50 * eo(k)) * skala; Object.assign(e.style, {left: px(x - d / 2), top: px(y - d / 2), width: px(d), height: px(d)}); }
+
+      // ---------- stage ----------
+      const S = id => document.getElementById('s-' + id);
+      const L = {x: 560, y: 92, w: 1264, h: 820}, CSS = 1280, s = L.w / CSS, VH = (L.h - 52) / s;
+      const box = (img, k) => (KOTAK[img] || {})[k] || {x: 0, y: 0, w: 0, h: 0};
+      const maxR = h => Math.max(0, box(h, 'height') - VH);
+      function kiri(ibu, k, h) { const w = el('div', 'kiri', null, null, ibu); const kk = el('div', 'kicker', null, esc(k), w);
+        const hh = el('div', 'papar', null, null, w); return {kk, sp: kinetik(hh, h)}; }
+      function urlDi(span, laluanUrl) { span.innerHTML = `https://<b>${esc(X.hos)}</b>${esc(laluanUrl)}`; }
+      /** Browser window with several captures (cross-fade) that scroll along a path [[t, y], …] in CSS px. */
+      function skrinPelayar(ibu, imej) {
+        const dev = pelayar(ibu, L);
+        const sk = el('div', 'skrin', {width: px(CSS), height: px(VH), transform: `scale(${s})`}, null, dev.view);
+        const lap = imej.map(m => { const d = el('div', '', {position: 'absolute', inset: 0}, null, sk);
+          const i = el('img', '', {width: px(CSS)}, null, d); i.src = 'assets/shots/' + m.f + '.png'; i.alt = ''; return {m, d, i}; });
+        const kur = el('div', 'kursor', {width: px(34 / s), height: px(43 / s), opacity: 0}, PENUNJUK, sk);
+        const rk = el('div', 'riak', {opacity: 0}, null, sk);
+        const cin = el('div', 'cincin', {opacity: 0}, null, sk);
+        let urlKini = null;
+        return {dev, kur, rk, cin, seek(t) {
+          let aktif = 0; lap.forEach(({m}, i) => { if (t >= m.dari) aktif = i; });
+          lap.forEach(({m, d, i}, j) => { const masuk = j === 0 ? 1 : eo(pr(t, m.dari, m.dari + .45));
+            d.style.opacity = j <= aktif ? masuk : 0; i.style.transform = `translateY(${-laluan(t, m.tatal)}px)`; });
+          if (lap[aktif].m.url !== urlKini) { urlKini = lap[aktif].m.url; urlDi(dev.url, urlKini); } }};
+      }
+      function cincinDi(e, t, a, b, k, y0) { e.style.opacity = Math.min(eo(pr(t, a, a + .35)), 1 - pr(t, b - .3, b));
+        Object.assign(e.style, {left: px(k.x - 10), top: px(k.y - y0 - 10), width: px(k.w + 20), height: px(k.h + 20)}); }
+
+      // 1 HOOK: terminal, the real answer of a public QIE RPC endpoint
+      const hK = kiri(S('hook'), X.hook_k, X.hook_h);
+      const tw = pelayar(S('hook'), L); tw.url.parentNode.innerHTML = '<span style="font-family:var(--fon-mono)">~ bash</span>';
+      tw.view.style.background = 'var(--permukaan)'; const term = el('div', 'term', null, null, tw.view);
+      const cmd = `curl -s ${X.rpc_url} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"eth_simulateV1",\n      "params":[{"blockStateCalls":[]},"latest"]}'`;
+      const tCmd = el('span', '', null, null, term), tOut = el('span', 'er', null, null, term);
+
+      // 2 TX: preview of an unlimited approval
+      const xK = kiri(S('tx'), X.tx_k, X.tx_h);
+      const R = box('tx-form', 'run'), Wn = box('tx-result', 'warnings'), Ch = box('tx-result', 'changes'), RS = box('tx-result', 'result');
+      const yTx = y => Math.min(maxR('tx-result'), y), yForm = Math.min(maxR('tx-form'), R.y - 420);
+      const pTx = skrinPelayar(S('tx'), [
+        {f: 'tx-form', url: '/tx', dari: 0, tatal: [[T.tampal + .3, 0], [T.lari - 1.4, yForm]]},
+        {f: 'tx-result', url: '/tx', dari: T.lari + .7, tatal: [[0, yTx(RS.y - 90)], [T.dua - .6, yTx(RS.y - 90)], [T.dua + .4, yTx(Wn.y - 40)], [T.bawah - .2, yTx(Wn.y - 40)], [T.bawah + .8, yTx(Ch.y - 60)]]}]);
+
+      // 3 SWAP: a real quote, then the trap token refused
+      const sK = kiri(S('swap'), X.swap_k, X.swap_h);
+      const SQ = {...box('swap-quote', 'result'), h: 330}, SR = box('swap-refused', 'answer');
+      const yS = h => Math.min(maxR(h), Math.max(0, box(h, 'result').y - 160));
+      const pSw = skrinPelayar(S('swap'), [
+        {f: 'swap-quote', url: '/swap', dari: 0, tatal: [[T.petik - 1.2, 0], [T.petik + .2, yS('swap-quote')]]},
+        {f: 'swap-refused', url: '/swap', dari: T.tolak, tatal: [[0, yS('swap-refused')]]}]);
+
+      // 4 TOKENS: board, then one report
+      const oK = kiri(S('tokens'), X.tokens_k, X.tokens_h);
+      const Bd = box('tokens', 'board');
+      const pTo = skrinPelayar(S('tokens'), [
+        {f: 'tokens', url: '/tokens', dari: 0, tatal: [[B.tokens[0] + 2, 0], [T.lapor - .8, Math.min(maxR('tokens'), Bd.y - 40)]]},
+        {f: 'token', url: '/token', dari: T.lapor, tatal: [[T.fakta - .4, 0], [T.fakta + 1.2, maxR('token')]]}]);
+
+      // 5 TOOLS: approvals, watch, lending
+      const lK = kiri(S('tools'), X.tools_k, X.tools_h);
+      const Mk = box('watch', 'market');
+      const pTl = skrinPelayar(S('tools'), [
+        {f: 'approvals', url: '/approvals', dari: 0, tatal: [[0, 0]]},
+        {f: 'watch', url: '/watch', dari: T.tonton, tatal: [[T.harga - 1, 0], [T.harga + .3, Math.min(maxR('watch'), Mk.y - 40)]]},
+        {f: 'lend', url: '/lend', dari: T.pinjam, tatal: [[0, 0]]}]);
+
+      // 6 DEV: the real SDK example, then a real MCP answer
+      const vK = kiri(S('dev'), X.dev_k, X.dev_h);
+      const kw = pelayar(S('dev'), L); const kwUrl = kw.url.parentNode;
+      const kod = el('div', 'kod', null, null, kw.view);
+      const warna = l => { if (/^\s*\/\//.test(l)) return `<span class="c">${esc(l)}</span>`;
+        let h = esc(l).replace(/('[^']*')/g, '<span class="s">$1</span>');
+        const k = h.indexOf('//'); if (k >= 0 && !/https?:/.test(h.slice(k - 6, k))) h = h.slice(0, k) + `<span class="c">${h.slice(k)}</span>`;
+        return h.replace(/\b(import|from|const|await|declare|if|throw|new)\b/g, '<span class="k">$1</span>'); };
+      const garisKod = X.kod.map((l, i) => el('span', 'ln', null, `<span class="no">${i + 1}</span>${warna(l)}`, kod));
+      const iBalut = X.kod.findIndex(l => l.includes('wrapProvider('));
+      const mw = el('div', 'term', {opacity: 0, fontSize: '20px', lineHeight: 1.45, padding: '30px 40px', background: 'var(--permukaan)'}, null, kw.view);
+      const mcmd = `curl -s ${X.mcp_url} -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",\n  "params":{"name":"kawal_simulate_transaction","arguments":{…}}}'\n\n`;
+      el('span', '', null, `<span class="pr">$ </span>${esc(mcmd)}<span class="kb">// excerpt of result.content[0].text</span>\n`, mw);
+      const mOut = el('span', '', null, null, mw);
+
+      // 7 TUTUP: /judge, then the end card (#s-akhir)
+      const uK = kiri(S('tutup'), X.tutup_k, X.tutup_h);
+      const pTu = skrinPelayar(S('tutup'), [{f: 'judge', url: '/judge', dari: 0, tatal: [[B.tutup[0] + 1.5, 0], [T.akhir - .5, Math.min(maxR('judge'), 1500)]]}]);
+      const akLogo = document.getElementById('ak-logo'), akH = document.getElementById('ak-h'), akU = document.getElementById('ak-u'), akS = document.getElementById('ak-s');
+
+      function adegan(t, b, kk, dev) { const k = babakK(t, b, .5, .4); kk.kk.parentNode.parentNode.style.opacity = k.o;
+        kk.kk.style.opacity = eo(pr(t, b[0] + .1, b[0] + .6)); kinetikMain(kk.sp, t, b[0] + .25);
+        if (dev) dev.style.transform = `translateY(${(1 - k.k) * 50}px)`; return k; }
+
+      function seek(t) {
+        // hook: frame 0 already shows the terminal and title (social players use it as the thumbnail)
+        adegan(t, B.hook, hK, tw.w); kinetikMain(hK.sp, t, -1);
+        tw.w.style.transformOrigin = '30% 30%'; tw.w.style.transform = `scale(${1 + .14 * pr(t, 0, B.hook[1])})`;
+        term.style.transform = `translateY(${230 - .55 * 24 * t}px)`; hK.kk.parentNode.style.transform = `translateY(${-14 * t}px)`;
+        S('hook').style.opacity = t < B.hook[1] - .4 ? 1 : 1 - pr(t, B.hook[1] - .4, B.hook[1]); hK.kk.style.opacity = 1;
+        const n = Math.round(cmd.length * pr(t, .5, 3.6));
+        tCmd.innerHTML = `<span class="pr">$ </span>${esc(cmd.slice(0, n))}${t < 3.8 && Math.floor(t * 2.5) % 2 === 0 ? '▍' : ''}\n\n`;
+        tOut.textContent = t >= T.jawab ? X.rpc_jawab : '';
+        // tx
+        adegan(t, B.tx, xK, pTx.dev.w); pTx.seek(t);
+        const sk0 = laluan(t, [[T.tampal + .3, 0], [T.lari - 1.4, yForm]]);
+        kursorDi(pTx.kur, t, [[B.tx[0], 900, 300 + sk0], [T.lari - 1.2, 900, 300 + sk0], [T.lari - .1, R.x + R.w / 2, R.y + R.h / 2]]);
+        pTx.kur.style.opacity = t < T.lari + .7 ? 1 : 0; riak(pTx.rk, t, T.lari, R.x + R.w / 2, R.y + R.h / 2, 1.4);
+        // swap
+        adegan(t, B.swap, sK, pSw.dev.w); pSw.seek(t);
+        if (t < T.tolak) cincinDi(pSw.cin, t, T.petik + .4, T.tolak, SQ, yS('swap-quote'));
+        else cincinDi(pSw.cin, t, T.tolak + .6, B.swap[1], SR, yS('swap-refused'));
+        // tokens, tools
+        adegan(t, B.tokens, oK, pTo.dev.w); pTo.seek(t);
+        adegan(t, B.tools, lK, pTl.dev.w); pTl.seek(t);
+        // dev
+        adegan(t, B.dev, vK, kw.w);
+        garisKod.forEach((g, i) => { g.style.background = i === iBalut && t >= T.balut && t < T.mcp ? 'rgba(196,239,106,.14)' : 'transparent';
+          g.style.opacity = i === iBalut || t < T.balut || t >= T.mcp ? 1 : .55; });
+        const mo = eo(pr(t, T.mcp, T.mcp + .45)); mw.style.opacity = mo;
+        kod.style.opacity = 1 - mo; kod.style.visibility = mo >= 1 ? 'hidden' : 'visible';
+        const nm = Math.round(X.mcp_jawab.length * pr(t, T.mcp + .9, T.mcp + 2.4));
+        mOut.innerHTML = X.mcp_jawab.slice(0, nm).map(l => /"(R0\d|danger)"|"title"/.test(l) ? `<span class="er">${esc(l)}</span>`
+          : /"success": true/.test(l) ? `<span class="ok">${esc(l)}</span>` : esc(l)).join('\n');
+        kwUrl.innerHTML = `<span style="font-family:var(--fon-mono)">${t >= T.mcp ? 'bash' : 'examples/preview-before-sign.ts'}</span>`;
+        // tutup + end card
+        adegan(t, B.tutup, uK, pTu.dev.w); pTu.seek(t);
+        const ka = Math.min(eo(pr(t, T.akhir, T.akhir + .6)), 1); S('akhir').style.opacity = ka;
+        S('tutup').style.visibility = ka >= 1 ? 'hidden' : 'visible';
+        akLogo.style.transform = `scale(${.85 + .15 * eb(pr(t, T.akhir, T.akhir + .7))})`;
+        akH.style.opacity = eo(pr(t, T.akhir + .9, T.akhir + 1.5)); akU.style.opacity = eo(pr(t, T.akhir + 1.6, T.akhir + 2.2));
+        akS.style.opacity = eo(pr(t, T.akhir + 2.2, T.akhir + 2.8));
+      }
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // A property setter, not onUpdate: timeline.seek() suppresses callbacks by default, but it always sets properties.
+      const jam = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; seek(v); } };
+      tl.to(jam, { t: TEMPOH, duration: TEMPOH, ease: "none" }, 0);
+      document.querySelectorAll(".cap span").forEach((sp) => {
+        const c = sp.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(sp, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      seek(0);
+      tl.seek(0);
+    </script>
+  </body>
+</html>

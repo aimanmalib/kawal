@@ -1,0 +1,13 @@
+{
+ "_nota": "Written by the engine video init step. Voice = the author's own cloned voice (vp). Do not change the voice id.",
+ "video": {
+  "nama": "kawal",
+  "awalan_filedrop": "kawal-",
+  "suara": {
+   "id": "Ote1SdIQw1HEueVQdGnX",
+   "model": "eleven_v3",
+   "bahasa": "en"
+  }
+ },
+ "suara": {}
+}

@@ -2,6 +2,12 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-23 — Demo video source
+
+- `video/` is the source of the demo video for the shared video engine: the nine narration lines with their existing
+  speech (no new speech made), film timings, the scenes ported from the first video, and real screenshots of the
+  live app (decision 0034). The engine's composition check passes; the rebuilt video file comes in a later step.
+
 ## 2026-11-23 — AI usage file
 
 - `AI_USAGE.md` at the root: tools and what each was used for, what AI does not do, limits; every statement points

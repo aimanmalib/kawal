@@ -1,0 +1,50 @@
+{
+ "baris": [
+  {
+   "id": "hook",
+   "sari": "On QIE mainnet, a wallet cannot show you what a transaction will do. Ask a public QIE endpoint for eth_simulateV1, and it answers: the method does not exist. So on QIE, you sign blind."
+  },
+  {
+   "id": "tx",
+   "sari": "Kawal fixes that. Paste a transaction into the preview page. This one is an approval for QUSDC. Kawal runs it on a copy of mainnet at the latest block, and says in plain words what would happen. Two warnings: the approval is unlimited, and the spender is a wallet, not a contract."
+  },
+  {
+   "id": "tx2",
+   "sari": "Below them, a table lists what changes for the sender, asset by asset, at that block."
+  },
+  {
+   "id": "swap",
+   "sari": "The guarded swap buys through the Kawal router, live on QIE mainnet. The preview shows the exact amount you get. A token that cannot be sold back is refused, and the router refuses it on chain too. Twenty of our own swaps settled exactly as previewed."
+  },
+  {
+   "id": "tokens",
+   "sari": "The token board checks QIEDEX tokens with a round trip on a fork: buy, transfer, sell, and the tax lost at each step. Every report shows the block it was measured at, and facts read from the contract, such as who holds the supply."
+  },
+  {
+   "id": "tools",
+   "sari": "Approvals lists every allowance an address has given, and your own wallet can revoke one, previewed first. Watch sends alerts when an address grants a new approval, or when QIE prices drift from the oracle. Lending health shows how a change in the QIE price would move a QIELend position."
+  },
+  {
+   "id": "dev",
+   "sari": "Developers get the same preview in a few lines: wrap the wallet provider with the Kawal SDK, and every request opens a preview first. AI agents call the same check through MCP, before they sign anything."
+  },
+  {
+   "id": "dev2",
+   "sari": "This is a real answer from the live MCP endpoint: the same two warnings, as data an agent can act on."
+  },
+  {
+   "id": "tutup",
+   "sari": "Every claim can be checked on the judge page in about five minutes. The numbers come from scripts in the repository, and the limits are written down. Kawal. Know before you sign."
+  }
+ ],
+ "peta": {},
+ "sebut": {
+  "eth_simulateV1": "eth simulate V one",
+  "QUSDC": "Q U S D C",
+  "QIEDEX": "Q I E Dex",
+  "QIELend": "Q I E Lend",
+  "QIE": "Q I E",
+  "SDK": "S D K",
+  "MCP": "M C P"
+ }
+}

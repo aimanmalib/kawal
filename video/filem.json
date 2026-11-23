@@ -1,0 +1,104 @@
+{
+ "_nota": "Film values (engine method v2) that can change without touching code: length, start second of each narration line, subtitle limits, and the {{key}} values in index.tmpl. Scene windows are b_<scene>_a/b; t_<event> are moments the picture follows (a word in the narration, measured from the voice timings). Screen boxes come from the capture script and live in index.tmpl. After a change: run the engine video build.",
+ "tempoh": 153.0,
+ "sari": {
+  "maks_perkataan": 10,
+  "tanpa": []
+ },
+ "suara": [
+  {
+   "id": "hook",
+   "mula": 1.2
+  },
+  {
+   "id": "tx",
+   "mula": 19.0
+  },
+  {
+   "id": "tx2",
+   "mula": 38.5
+  },
+  {
+   "id": "swap",
+   "mula": 50.3
+  },
+  {
+   "id": "tokens",
+   "mula": 68.3
+  },
+  {
+   "id": "tools",
+   "mula": 88.8
+  },
+  {
+   "id": "dev",
+   "mula": 111.3
+  },
+  {
+   "id": "dev2",
+   "mula": 125.5
+  },
+  {
+   "id": "tutup",
+   "mula": 135.3
+  }
+ ],
+ "teks": {
+  "label_ai": "Voice: AI clone of the author's own voice.",
+  "hook_k": "QIE mainnet, today",
+  "hook_h": "You sign blind.",
+  "tx_k": "/tx · Preview",
+  "tx_h": "Know what it does before you sign.",
+  "swap_k": "/swap · Guarded swap",
+  "swap_h": "Refused on chain if it cannot be sold back.",
+  "tokens_k": "/tokens · Token board",
+  "tokens_h": "Measured with a real round trip.",
+  "tools_k": "Approvals · Watch · Lending",
+  "tools_h": "Revoke, watch and check health.",
+  "dev_k": "SDK · MCP",
+  "dev_h": "The same check for dApps and agents.",
+  "tutup_k": "/judge",
+  "tutup_h": "Every claim, checkable.",
+  "akhir_h": "Know before you sign.",
+  "akhir_url": "kawal.sasateguh.com",
+  "akhir_sub": "Open source · QIE mainnet · English and Bahasa Melayu",
+  "hos": "kawal.sasateguh.com",
+  "rpc_url": "https://rpc1mainnet.qie.digital",
+  "rpc_jawab": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32601, \"message\": \"the method eth_simulateV1 does not exist/is not available\"}}",
+  "mcp_url": "https://kawal.sasateguh.com/mcp",
+  "kod": "// A dApp that shows a Kawal preview before every transaction the wallet is asked to sign.\nimport { createWalletClient, custom, parseEther, type EIP1193Provider } from 'viem';\nimport { wrapProvider } from 'kawal-sdk';\nimport { addresses, qieMainnet } from 'kawal-sdk/registry';\n\ndeclare const injected: EIP1193Provider; // e.g. window.ethereum or a provider found through EIP-6963\n\nconst provider = wrapProvider(injected, { lang: navigator.language }); // fail-open after 8 s; failClosed: true stops instead\nconst wallet = createWalletClient({ chain: qieMainnet, transport: custom(provider) });\n\nconst [account] = await wallet.requestAddresses();\nif (!account) throw new Error('no account');\n// Kawal's dialog opens first; the wallet only sees the request if the user presses \"Continue to wallet\".\nawait wallet.sendTransaction({ account, to: addresses.tokens.wqie.address, value: parseEther('1') });",
+  "mcp_jawab": "{\n  \"mode\": \"fork\",\n  \"chainId\": 1990,\n  \"block\": 11940324,\n  \"success\": true,\n  \"warnings\": [\n    {\n      \"id\": \"R01\",\n      \"level\": \"danger\",\n      \"title\": \"Unlimited approval\"\n    },\n    {\n      \"id\": \"R02\",\n      \"level\": \"danger\",\n      \"title\": \"Approval to a wallet, not a contract\"\n    }\n  ]\n}",
+  "b_hook_a": 0,
+  "b_hook_b": 17.5,
+  "b_tx_a": 17.5,
+  "b_tx_b": 49,
+  "b_swap_a": 49,
+  "b_swap_b": 67,
+  "b_tokens_a": 67,
+  "b_tokens_b": 87.5,
+  "b_tools_a": 87.5,
+  "b_tools_b": 110,
+  "b_dev_a": 110,
+  "b_dev_b": 134,
+  "b_tutup_a": 134,
+  "b_tutup_b": 153,
+  "t_jawab": 9.68,
+  "t_buta": 13.327,
+  "t_tampal": 20.0,
+  "t_lari": 24.854,
+  "t_dua": 29.32,
+  "t_bawah": 38.3,
+  "t_petik": 54.21,
+  "t_tolak": 56.646,
+  "t_tepat": 60.866,
+  "t_lapor": 76.547,
+  "t_fakta": 79.62,
+  "t_tonton": 94.327,
+  "t_harga": 98.489,
+  "t_pinjam": 100.36,
+  "t_balut": 113.758,
+  "t_ejen": 119.059,
+  "t_mcp": 125.2,
+  "t_akhir": 142.71
+ }
+}
