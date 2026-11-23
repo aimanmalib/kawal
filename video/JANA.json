@@ -1,0 +1,90 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "e30d642d4b43",
+ "masa": "2026-11-23T03:32:36Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "2ead85041a8a8ede98e687620b924ce2f21a4480dda4521a0ef1e8607f82e48d",
+ "bait_mp4": 20812422,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 153.0,
+  "tempoh_audio": 152.981,
+  "lufs": -16.5,
+  "puncak_dbtp": -3.2,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -14.6,
+  "puncak_dbtp": -1.7
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "hook",
+    "sha256": "8a1205ae5352115cbdeb16872f636b86f60976b55484fdd22f1e14aff2e3174d"
+   },
+   {
+    "id": "tx",
+    "sha256": "6f121e78a262999ee69d6efccfac2137b0e968d171af01a6eafe70a72f07e1c8"
+   },
+   {
+    "id": "tx2",
+    "sha256": "2757e909b0eacab57f9508108b653a931d6971b4fac2e148708d856bc49ae3b6"
+   },
+   {
+    "id": "swap",
+    "sha256": "62efd0211003f09a5c8936c2bb9906f5c1a64f39bf358be1c401c379515b84fe"
+   },
+   {
+    "id": "tokens",
+    "sha256": "9421a3fcd4d294cf16b2042fd5869848e9db8e995bf0f7b9e08aab678a37f5ad"
+   },
+   {
+    "id": "tools",
+    "sha256": "727ba5861cb0ac504be577ed1ea6dcd4298881cb7bafb9bbd448540d0dd602f4"
+   },
+   {
+    "id": "dev",
+    "sha256": "d4e5ded4212fbb327d8144a2a4f2885ab36d5986fe6e696d25989c9a1fc6bc37"
+   },
+   {
+    "id": "dev2",
+    "sha256": "acf6530d7581b106715fe03bcf409004c36c89d55fdac93dd16afc6397d6cafa"
+   },
+   {
+    "id": "tutup",
+    "sha256": "ca4dd9714a0734b010f2124e178011c32857b785ef786a09cdc1613ce19e610d"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": {
+  "fail": "video/filem.json",
+  "sha256": "7b9f1c15906251724fdf2ff1f948a752919d14dbfff16d23bc50f341362f29c7"
+ },
+ "tema": {
+  "fail": [],
+  "token": {
+   "latar": "sandaran",
+   "dakwat": "sandaran",
+   "aksen": "sandaran",
+   "lembut": "sandaran",
+   "garis": "sandaran",
+   "fon_teks": "sandaran",
+   "fon_paparan": "sandaran",
+   "fon_mono": "sandaran"
+  },
+  "fon_dibuang": []
+ }
+}

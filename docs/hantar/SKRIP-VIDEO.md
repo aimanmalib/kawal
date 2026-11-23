@@ -1,8 +1,9 @@
 # Demo video script
 
-The demo video is `docs/hantar/video/kawal-demo.mp4`: 153 s, 1920×1080, 24 frames per second, English narration with
+The demo video is `docs/hantar/video/kawal-demo.mp4`: 153 s, 1920×1080, 30 frames per second, English narration with
 burned-in subtitles and the same subtitles in `kawal-demo.srt`. A copy is served at https://kawal.sasateguh.com/demo.mp4.
-The narration is a synthetic voice (see `POLISI-AI.md`).
+The narration is a synthetic voice: an AI clone of the author's own voice, made with a text to speech service (see
+`POLISI-AI.md`). The end card says so too.
 
 Every screen is real: screenshots of the live app at kawal.sasateguh.com, the raw answer of a public QIE RPC endpoint,
 the source of `examples/preview-before-sign.ts` and one real answer of the Kawal MCP endpoint. Nothing is mocked up.
@@ -26,12 +27,20 @@ are the project's own and are labelled internal.
 
 ## How to make it again
 
+The source of the video is the `video/` folder; `video/JANA.json` records the build (engine version, voice, line hashes,
+loudness, and the SHA-256 of the MP4, which is the SHA-256 of `docs/hantar/video/kawal-demo.mp4`).
+
 1. `node scripts/capture-video.ts <folder>` writes the screenshots (1280 CSS px wide at scale 1.5), the boxes of the
-   elements each scene points at, two `/swap` quotes, the RPC answer and the MCP answer. Requests to the app carry `x-kawal-internal: 1`, so
-   they are not counted in `/stats`.
-2. The narration lines in `NARATOR.md` are turned into speech with word timings.
-3. A single HTML stage draws each frame as a pure function of time (no CSS animation), with the screenshots inside a
-   browser frame, the cursor, the titles and the subtitles. Playwright renders it frame by frame; ffmpeg joins the
-   frames and the narration, normalised to -14 LUFS.
-4. Checks before submission: length under 175 s, 1920×1080, loudness -14 ± 3 LUFS, no black or frozen picture in the
-   first 15 s, subtitles next to the file.
+   elements each scene points at, two `/swap` quotes, the RPC answer and the MCP answer (copied into `video/assets/`).
+   Requests to the app carry `x-kawal-internal: 1`, so they are not counted in `/stats`.
+2. `video/skrip.json` holds the narration lines of `NARATOR.md`. They are turned into speech with word timings; the
+   audio and timings are kept in `video/work/suara/`, keyed by a hash of the text and the voice, so the same text is never
+   spoken again.
+3. `video/index.tmpl` (scenes) and `video/filem.json` (line start times, titles, subtitle rules) make `video/index.html`: one HTML stage that
+   draws each frame as a pure function of time, with the screenshots inside a browser frame, the cursor, the titles and
+   the subtitles. Hyperframes checks the stage and renders it frame by frame in headless Chrome.
+4. The final pass normalises the narration to -16.5 LUFS with true peak at or below -1.5 dBTP, writes `video/demo.mp4`
+   and `video/JANA.json`, and the MP4 is copied unchanged to `docs/hantar/video/kawal-demo.mp4`. `kawal-demo.srt` is
+   made from the subtitle clips in `video/index.html`.
+5. Checks before submission: length under 175 s, 1920×1080, audio as long as the picture, loudness and peak as above,
+   no black or frozen picture in the first 15 s, subtitles next to the file.

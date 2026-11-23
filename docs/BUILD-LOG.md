@@ -2,6 +2,14 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-23 — Demo video rebuilt with the shared video engine
+
+- `docs/hantar/video/kawal-demo.mp4` is now the engine's `video/demo.mp4`, copied byte for byte; `video/JANA.json`
+  records its SHA-256, the engine version, the voice and the hash of each narration line. Same nine lines, same cached
+  speech (no new speech made), same scenes: 153.0 s, 1920×1080, 30 fps, -16.5 LUFS, peak -3.2 dBTP.
+- `kawal-demo.srt` is made from the subtitle clips of `video/index.html` (50 cues, last ends at 2:25.07).
+  `SKRIP-VIDEO.md` describes the new build steps.
+
 ## 2026-11-23 — Demo video source
 
 - `video/` is the source of the demo video for the shared video engine: the nine narration lines with their existing

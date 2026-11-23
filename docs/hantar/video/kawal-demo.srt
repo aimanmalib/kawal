@@ -1,215 +1,199 @@
 1
-00:00:01,120 --> 00:00:02,440
+00:00:01,150 --> 00:00:01,780
 On QIE mainnet,
 
 2
-00:00:02,440 --> 00:00:05,100
+00:00:01,790 --> 00:00:05,340
 a wallet cannot show you what a transaction will do.
 
 3
-00:00:05,100 --> 00:00:09,220
+00:00:05,350 --> 00:00:08,880
 Ask a public QIE endpoint for eth_simulateV1,
 
 4
-00:00:09,220 --> 00:00:10,070
-and it answers:
+00:00:08,890 --> 00:00:11,830
+and it answers: the method does not exist.
 
 5
-00:00:10,070 --> 00:00:11,653
-the method does not exist.
-
-6
-00:00:11,653 --> 00:00:12,840
+00:00:11,840 --> 00:00:12,500
 So on QIE,
 
-7
-00:00:12,840 --> 00:00:14,360
+6
+00:00:12,510 --> 00:00:14,090
 you sign blind.
 
-8
-00:00:18,920 --> 00:00:19,920
+7
+00:00:18,950 --> 00:00:19,940
 Kawal fixes that.
 
-9
-00:00:19,920 --> 00:00:21,912
+8
+00:00:19,950 --> 00:00:22,410
 Paste a transaction into the preview page.
 
-10
-00:00:21,912 --> 00:00:24,560
+9
+00:00:22,420 --> 00:00:23,980
 This one is an approval for QUSDC.
 
-11
-00:00:24,560 --> 00:00:26,577
+10
+00:00:23,990 --> 00:00:25,790
 Kawal runs it on a copy of mainnet at the
 
+11
+00:00:25,800 --> 00:00:28,590
+latest block, and says in plain words what would happen.
+
 12
-00:00:26,577 --> 00:00:27,280
-latest block,
+00:00:28,600 --> 00:00:31,760
+Two warnings: the approval is unlimited,
 
 13
-00:00:27,280 --> 00:00:29,440
-and says in plain words what would happen.
-
-14
-00:00:29,440 --> 00:00:30,220
-Two warnings:
-
-15
-00:00:30,220 --> 00:00:31,740
-the approval is unlimited,
-
-16
-00:00:31,740 --> 00:00:33,200
+00:00:31,770 --> 00:00:32,750
 and the spender is a wallet,
 
-17
-00:00:33,200 --> 00:00:34,480
+14
+00:00:32,760 --> 00:00:34,370
 not a contract.
 
-18
-00:00:38,420 --> 00:00:39,260
-Below them,
+15
+00:00:38,450 --> 00:00:41,630
+Below them, a table lists what changes for the sender,
 
-19
-00:00:39,260 --> 00:00:41,607
-a table lists what changes for the sender,
-
-20
-00:00:41,607 --> 00:00:42,633
+16
+00:00:41,640 --> 00:00:42,650
 asset by asset,
 
-21
-00:00:42,633 --> 00:00:43,980
+17
+00:00:42,660 --> 00:00:43,790
 at that block.
 
-22
-00:00:50,220 --> 00:00:52,748
+18
+00:00:50,250 --> 00:00:53,010
 The guarded swap buys through the Kawal router,
 
-23
-00:00:52,748 --> 00:00:54,320
+19
+00:00:53,020 --> 00:00:53,810
 live on QIE mainnet.
 
-24
-00:00:54,320 --> 00:00:56,460
+20
+00:00:53,820 --> 00:00:56,220
 The preview shows the exact amount you get.
 
-25
-00:00:56,460 --> 00:00:58,740
+21
+00:00:56,230 --> 00:00:58,150
 A token that cannot be sold back is refused,
 
-26
-00:00:58,740 --> 00:01:00,986
+22
+00:00:58,160 --> 00:01:00,290
 and the router refuses it on chain too.
 
-27
-00:01:00,986 --> 00:01:04,740
+23
+00:01:00,300 --> 00:01:04,470
 Twenty of our own swaps settled exactly as previewed.
 
-28
-00:01:08,220 --> 00:01:12,193
+24
+00:01:08,250 --> 00:01:11,570
 The token board checks QIEDEX tokens with a round trip
 
-29
-00:01:12,193 --> 00:01:12,940
-on a fork:
+25
+00:01:11,580 --> 00:01:12,360
+on a fork: buy,
 
-30
-00:01:12,940 --> 00:01:14,204
-buy, transfer,
+26
+00:01:12,370 --> 00:01:15,920
+transfer, sell, and the tax lost at each step.
 
-31
-00:01:14,204 --> 00:01:16,767
-sell, and the tax lost at each step.
-
-32
-00:01:16,767 --> 00:01:19,540
+27
+00:01:15,930 --> 00:01:19,280
 Every report shows the block it was measured at,
 
-33
-00:01:19,540 --> 00:01:21,308
+28
+00:01:19,290 --> 00:01:20,770
 and facts read from the contract,
 
-34
-00:01:21,308 --> 00:01:23,620
+29
+00:01:20,780 --> 00:01:23,430
 such as who holds the supply.
 
-35
-00:01:28,720 --> 00:01:31,780
+30
+00:01:28,750 --> 00:01:32,140
 Approvals lists every allowance an address has given,
 
-36
-00:01:31,780 --> 00:01:33,640
+31
+00:01:32,150 --> 00:01:34,570
 and your own wallet can revoke one,
 
-37
-00:01:33,640 --> 00:01:34,547
+32
+00:01:34,580 --> 00:01:35,890
 previewed first.
 
-38
-00:01:34,547 --> 00:01:37,733
+33
+00:01:35,900 --> 00:01:38,730
 Watch sends alerts when an address grants a new approval,
 
-39
-00:01:37,733 --> 00:01:40,580
+34
+00:01:38,740 --> 00:01:41,740
 or when QIE prices drift from the oracle.
 
-40
-00:01:40,580 --> 00:01:43,547
+35
+00:01:41,750 --> 00:01:43,760
 Lending health shows how a change in the QIE price
 
-41
-00:01:43,547 --> 00:01:46,280
+36
+00:01:43,770 --> 00:01:46,010
 would move a QIELend position.
 
-42
-00:01:51,220 --> 00:01:53,828
-Developers get the same preview in a few lines:
+37
+00:01:51,250 --> 00:01:54,080
+Developers get the same preview in a few lines: wrap
 
-43
-00:01:53,828 --> 00:01:56,300
-wrap the wallet provider with the Kawal SDK,
+38
+00:01:54,090 --> 00:01:56,080
+the wallet provider with the Kawal SDK,
 
-44
-00:01:56,300 --> 00:01:58,847
+39
+00:01:56,090 --> 00:01:58,870
 and every request opens a preview first.
 
-45
-00:01:58,847 --> 00:02:01,666
+40
+00:01:58,880 --> 00:02:01,200
 AI agents call the same check through MCP,
 
-46
-00:02:01,666 --> 00:02:03,420
+41
+00:02:01,210 --> 00:02:03,310
 before they sign anything.
 
-47
-00:02:05,420 --> 00:02:08,260
+42
+00:02:05,450 --> 00:02:07,650
 This is a real answer from the live MCP endpoint:
 
-48
-00:02:08,260 --> 00:02:09,473
+43
+00:02:07,660 --> 00:02:09,490
 the same two warnings,
 
-49
-00:02:09,473 --> 00:02:11,860
+44
+00:02:09,500 --> 00:02:11,670
 as data an agent can act on.
 
-50
-00:02:15,220 --> 00:02:17,500
+45
+00:02:15,250 --> 00:02:17,060
 Every claim can be checked on the judge page in
 
-51
-00:02:17,500 --> 00:02:18,760
+46
+00:02:17,070 --> 00:02:18,170
 about five minutes.
 
-52
-00:02:18,760 --> 00:02:21,260
+47
+00:02:18,180 --> 00:02:21,280
 The numbers come from scripts in the repository,
 
-53
-00:02:21,260 --> 00:02:22,880
+48
+00:02:21,290 --> 00:02:22,900
 and the limits are written down.
 
-54
-00:02:22,880 --> 00:02:25,180
-Kawal. Know before you sign.
+49
+00:02:22,910 --> 00:02:23,530
+Kawal.
+
+50
+00:02:23,540 --> 00:02:25,070
+Know before you sign.

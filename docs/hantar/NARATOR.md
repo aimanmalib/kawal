@@ -1,7 +1,9 @@
 # Narration
 
-The demo video uses a synthetic voice reading the lines below. Each line starts at the time shown. A participant who
-prefers their own voice can read the same lines over the same video; the subtitles stay the same.
+The demo video uses a synthetic voice, an AI clone of the author's own voice, reading the lines below. Each line starts
+at the time shown. The same lines and start times are in `video/skrip.json` and `video/filem.json`, which the video build
+reads. A participant who prefers their own voice can read the same lines over the same video; the subtitles stay the
+same.
 
 | Start | Line |
 |---|---|
