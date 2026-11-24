@@ -140,6 +140,8 @@ async function noSideScroll(page: Page, where: string) {
 }
 
 test.beforeEach(async ({ page }) => {
+  // Each test below walks every page in PAGES (and some in both languages): give it three times the default time.
+  test.slow();
   await serve(page);
 });
 

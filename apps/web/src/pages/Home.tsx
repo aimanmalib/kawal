@@ -1,5 +1,7 @@
 // One box: paste an address, a transaction hash, calldata or a `.qie` name and go to the right place.
 import { useState, type FormEvent } from 'react';
+import { HomeGallery } from '../components/HomeGallery';
+import { HomeWho } from '../components/HomeWho';
 import { Icon } from '../components/Icon';
 import { Link } from '../components/Link';
 import { chain } from '../lib/chain';
@@ -79,6 +81,8 @@ export function Home() {
           ))}
         </ul>
       </section>
+      <HomeGallery />
+      <HomeWho />
     </div>
   );
 }

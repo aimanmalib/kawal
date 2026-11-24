@@ -1,11 +1,36 @@
 {
   "_note": "Submission images written by scripts/render-gallery.ts. previewFrom is the project's demo wallet; the spender is a placeholder address so the preview shows an unlimited approval to an unknown contract. The /swap shots ask for quotes as the demo wallet through a read-only stand-in wallet that can not sign: swapToken is a listed token, swapRefused is a key of mainnet.json kawal.fixtures, swapAmount is in QIE.",
-  "viewport": { "width": 1280, "height": 800 },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
   "logoSize": 512,
   "previewFrom": "0x4ddb5933824e9B77aD213eAcCa9F717eDa3B0030",
   "previewSpender": "0x1111111111111111111111111111111111111111",
   "previewToken": "qusdc",
   "swapToken": "qusdc",
   "swapRefused": "trap",
-  "swapAmount": "0.04"
+  "swapAmount": "0.04",
+  "_homeGallery": "homeGallery: real QIE mainnet transactions from other people's wallets, shown on the home page. label is the key under web.home.gallery.items in config/i18n; kind is swap, lend or approval. scripts/render-home-gallery.ts previews each one again on the live site and writes apps/web/public/gallery/home.json, so visitors read a saved preview and no fork runs per visit. homeStory is the published source (and its date) of the real-world case told under web.home.who.story.",
+  "homeGallery": [
+    {
+      "hash": "0xbc2dd7f26560d4a8483b50dc777fc2d34b4162d43809d4e7fb4dedd9e6ec1154",
+      "label": "qiedexSwap",
+      "kind": "swap"
+    },
+    {
+      "hash": "0x046bc32b2b0ea55686000282b942bd27abb2f2a80395ed6a726d3f6f066e6dde",
+      "label": "qielendBorrow",
+      "kind": "lend"
+    },
+    {
+      "hash": "0x59a97c493a501d5ca4414b0df28b80fc9ed56cc97e21ed656981bdbf7c5ae7dd",
+      "label": "wusdcApproval",
+      "kind": "approval"
+    }
+  ],
+  "homeStory": {
+    "source": "https://www.sushi.com/blog/routeprocessor2-post-mortem",
+    "published": "2023-04-18"
+  }
 }

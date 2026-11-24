@@ -1,7 +1,7 @@
 // /docs (PRD 4.11): SDK, REST API, MCP, contract addresses, limits and limitations. The API list and the limits
 // come from /openapi.json (which the server builds from its own routes and limits.json), the addresses from
 // the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import sdkPackage from '../../../../packages/sdk/package.json';
 import { addresses } from '../../../../packages/sdk/src/registry/generated';
 import example from '../../../../examples/preview-before-sign.ts?raw';
@@ -109,6 +109,11 @@ function Limits({ spec }: { spec: ApiOpenApi }) {
 export function Docs() {
   const { t, locale } = useT();
   const spec = useFetch(openApi, locale, 'openapi');
+  // In-app links such as /docs#mcp arrive by history navigation, which does not scroll to the fragment by itself.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
   const origin = window.location.origin;
   const tarball = `${origin}/sdk/${sdkPackage.name}-${sdkPackage.version}.tgz`;
   const fromSpec = (render: (s: ApiOpenApi) => ReactNode) =>

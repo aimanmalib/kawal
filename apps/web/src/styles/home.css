@@ -1,0 +1,216 @@
+/* Home page sections below the search box: the gallery of real transactions and "Who it is for". */
+.gallery,
+.who {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.sec-lg {
+  font-size: var(--step-2);
+  font-weight: 650;
+}
+
+.who-lede {
+  color: var(--text-2);
+  max-width: 60ch;
+  margin-bottom: var(--space-2);
+}
+
+/* Gallery: one saved preview per row, tinted by its outcome; level is also told by icon shape and words. */
+.gallery-list,
+.who-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+}
+
+.gallery-list {
+  gap: var(--space-3);
+}
+
+.shot {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.shot:hover {
+  border-color: var(--line-control);
+}
+
+.shot-meta,
+.shot-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
+.shot-title {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.shot-outcome {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-s);
+}
+
+.shot-outcome .icon {
+  margin-top: 0.15rem;
+}
+
+.shot-ok .shot-outcome {
+  background: var(--ok-soft);
+}
+
+.shot-ok .shot-outcome .icon {
+  color: var(--ok);
+}
+
+.shot-caution .shot-outcome {
+  background: var(--caution-soft);
+}
+
+.shot-caution .shot-outcome .icon {
+  color: var(--caution);
+}
+
+.shot-danger .shot-outcome {
+  background: var(--danger-soft);
+}
+
+.shot-danger .shot-outcome .icon {
+  color: var(--danger);
+}
+
+.shot-open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.shot-open .icon,
+.who-link .icon {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.shot:hover .shot-open .icon,
+.who-link:hover .icon {
+  transform: translateX(3px);
+}
+
+/* Who it is for: rows with a drawn icon, then the one sourced case. */
+.who-list {
+  border-top: 1px solid var(--line);
+}
+
+.who-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.who-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.who-text {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.who-text h3,
+.case h3 {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.who-text p {
+  color: var(--text-2);
+  max-width: 60ch;
+}
+
+.who-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  margin-top: var(--space-1);
+}
+
+.who-link:hover {
+  color: var(--accent);
+}
+
+.case {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.case p {
+  color: var(--text-2);
+  max-width: 62ch;
+}
+
+.case .case-close {
+  color: var(--text);
+}
+
+.case-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.case-foot .stamp {
+  /* The source is a title and a date, not data: prose type, not monospace. */
+  font-family: var(--font-sans);
+  gap: var(--space-2);
+  white-space: normal;
+}
+
+@media (min-width: 40rem) {
+  .shot {
+    padding: var(--space-5);
+  }
+
+  .case {
+    padding: var(--space-5) var(--space-6);
+  }
+}

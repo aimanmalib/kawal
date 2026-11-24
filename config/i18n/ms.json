@@ -164,7 +164,58 @@
       "go": "Semak",
       "examples": "Cuba satu",
       "empty": "Tampal alamat atau data transaksi dahulu.",
-      "unknown": "Itu bukan alamat (0x + 40 aksara heks) atau data transaksi (0x + heks)."
+      "unknown": "Itu bukan alamat (0x + 40 aksara heks) atau data transaksi (0x + heks).",
+      "who": {
+        "title": "Untuk siapa",
+        "lede": "Sesiapa yang hendak menandatangani sesuatu di QIE, dan perisian yang memintanya.",
+        "swapper": {
+          "title": "Orang yang menukar token di QIEDEX",
+          "body": "Lihat apa yang anda hantar, apa yang anda dapat dan apa yang anda benarkan sebelum dompet bertanya. Tukaran melalui kontrak Kawal berhenti di rantaian jika hasilnya lebih buruk daripada pratonton.",
+          "link": "Buka tukaran"
+        },
+        "builder": {
+          "title": "Dompet dan dApp QIE",
+          "body": "Paparkan pratonton yang sama dalam aplikasi anda sendiri dengan SDK atau API HTTP, sebelum pengguna anda menandatangani.",
+          "link": "Baca panduan SDK"
+        },
+        "agent": {
+          "title": "Ejen AI",
+          "body": "Beri ejen pelayan MCP supaya ia menyemak transaksi atau token sebelum bertindak bagi pihak seseorang.",
+          "link": "Sediakan pelayan MCP"
+        },
+        "story": {
+          "title": "Apa harga satu kelulusan lama",
+          "body": "Pada April 2023, satu kecacatan dalam router SushiSwap yang baru dipasang membolehkan sesiapa sahaja memindahkan token keluar dari dompet yang telah meluluskannya. Post-mortem Sushi menyatakan kira-kira 1,800 WETH keluar dari satu dompet dalam beberapa saat, dan Sushi tidak dapat menjeda kontrak itu atau membatalkan kelulusan bagi pihak penggunanya: hanya pemilik setiap dompet boleh.",
+          "close": "Kawal menamakan setiap kelulusan sebelum anda menandatangani, dan menyenaraikan kelulusan yang sudah diberi oleh sesebuah dompet.",
+          "source": "Post-mortem Sushi, 18 Apr 2023",
+          "approvals": "Semak kelulusan dompet"
+        }
+      },
+      "gallery": {
+        "title": "Transaksi sebenar, dipratonton semula",
+        "lede": "Tiga transaksi yang dihantar orang lain di QIE mainnet. Kawal menjalankan setiap satu semula pada salinan rantaian, seolah-olah ia hendak ditandatangani sekarang.",
+        "sent": "Dihantar ke rantaian {date}",
+        "open": "Buka pratonton penuh",
+        "loading": "Memuatkan pratonton yang disimpan…",
+        "error": "Pratonton yang disimpan tidak dapat dimuatkan. Contoh di atas masih berfungsi.",
+        "kinds": {
+          "swap": "Tukaran QIEDEX",
+          "lend": "QIELend",
+          "approval": "Kelulusan token"
+        },
+        "items": {
+          "qiedexSwap": "Tukar token dengan token di QIEDEX",
+          "qielendBorrow": "Pinjam QUSDC dari QIELend",
+          "wusdcApproval": "Benarkan router QIEDEX membelanjakan wUSDC.eth"
+        },
+        "outcome": {
+          "fails": "Akan gagal sekarang: {reason}",
+          "warning": "Berjaya, tetapi: {title}",
+          "receives": "Berjaya: {amount} {symbol} kepada penghantar",
+          "clean": "Berjaya tanpa amaran"
+        },
+        "saved": "Pratonton tersimpan bagi transaksi sebenar yang dihantar ke rantaian {date}, dibaca pada blok yang ditunjukkan. Tekan Pratonton untuk menjalankannya semula pada rantaian hari ini."
+      }
     },
     "examples": {
       "approve": {

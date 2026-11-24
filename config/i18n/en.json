@@ -164,7 +164,58 @@
       "go": "Check",
       "examples": "Try one",
       "empty": "Paste an address or transaction data first.",
-      "unknown": "That does not look like an address (0x + 40 hex characters) or transaction data (0x + hex)."
+      "unknown": "That does not look like an address (0x + 40 hex characters) or transaction data (0x + hex).",
+      "who": {
+        "title": "Who it is for",
+        "lede": "Anyone about to sign something on QIE, and the software that asks them to.",
+        "swapper": {
+          "title": "People who swap on QIEDEX",
+          "body": "See what you send, what you get and what you allow before your wallet asks. Swaps through Kawal's contract stop on-chain if the result is worse than the preview.",
+          "link": "Open the swap"
+        },
+        "builder": {
+          "title": "QIE wallets and dApps",
+          "body": "Show the same preview inside your own app with the SDK or the HTTP API, before your user signs.",
+          "link": "Read the SDK guide"
+        },
+        "agent": {
+          "title": "AI agents",
+          "body": "Give an agent the MCP server so it checks a transaction or a token before it acts for someone.",
+          "link": "Set up the MCP server"
+        },
+        "story": {
+          "title": "What one old approval cost",
+          "body": "In April 2023 a flaw in a newly deployed SushiSwap router let anyone move tokens out of wallets that had approved it. Sushi's post-mortem says about 1,800 WETH left a single wallet within seconds, and that Sushi could not pause the contract or revoke the approvals for its users: only each wallet owner could.",
+          "close": "Kawal names every approval before you sign it, and lists the ones a wallet has already given.",
+          "source": "Sushi post-mortem, 18 Apr 2023",
+          "approvals": "Check a wallet's approvals"
+        }
+      },
+      "gallery": {
+        "title": "Real transactions, previewed again",
+        "lede": "Three transactions other people sent on QIE mainnet. Kawal ran each one again on a copy of the chain, as if it were about to be signed now.",
+        "sent": "Sent on chain {date}",
+        "open": "Open the full preview",
+        "loading": "Loading the saved previews…",
+        "error": "The saved previews could not be loaded. The examples above still work.",
+        "kinds": {
+          "swap": "QIEDEX swap",
+          "lend": "QIELend",
+          "approval": "Token approval"
+        },
+        "items": {
+          "qiedexSwap": "Swap tokens for tokens on QIEDEX",
+          "qielendBorrow": "Borrow QUSDC from QIELend",
+          "wusdcApproval": "Let the QIEDEX router spend wUSDC.eth"
+        },
+        "outcome": {
+          "fails": "Would fail now: {reason}",
+          "warning": "Goes through, but: {title}",
+          "receives": "Goes through: {amount} {symbol} to the sender",
+          "clean": "Goes through with no warnings"
+        },
+        "saved": "Saved preview of a real transaction sent on chain {date}, read at the block shown. Press Preview to run it again on today's chain."
+      }
     },
     "examples": {
       "approve": {
