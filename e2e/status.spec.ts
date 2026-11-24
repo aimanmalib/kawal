@@ -64,6 +64,11 @@ test('stats shows counters, the router state and what is left out', async ({ pag
   await expect(page.getByTestId('stats-daily').locator('li')).toHaveCount(2);
   await expect(page.getByTestId('stats-daily').locator('li').nth(1)).toContainText('15');
   await expect(page.locator('.stats-wallets li')).toHaveCount(2);
+  const left = page.getByTestId('stats-not-counted').locator('li');
+  await expect(left).toHaveCount(2);
+  await expect(left.first()).toContainText('Transaction previews');
+  await expect(left.first()).toContainText('Our own test runs');
+  await expect(left.nth(1)).toContainText('An outside review session');
   await noSideScroll(page, 'stats at 320 px');
   await shot(page, 'stats', info.project.name);
 });

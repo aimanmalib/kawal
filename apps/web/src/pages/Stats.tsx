@@ -1,5 +1,6 @@
 // /stats (PRD 4.11, K16): real use only. Counters come from public requests; guarded swaps come from the
-// router's events on chain, with the project's own wallets shown apart as internal. Nothing is estimated.
+// router's events on chain, with the project's own wallets shown apart as internal. Rows known to be the
+// project's own runs or a review session are taken out by the API and listed as "Not counted". Nothing is estimated.
 import { usageStats, type ApiStats } from '../lib/api';
 import { groupInt, shortAddress } from '../lib/format';
 import { useT } from '../lib/locale';
@@ -64,6 +65,24 @@ function Report({ s }: { s: ApiStats }) {
               <li key={day}>
                 <span>{fmtDay(day)}</span>
                 <span className="mono">{groupInt(n)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {s.excluded.length > 0 && (
+        <section className="status-block" aria-labelledby="stats-not-counted">
+          <h2 id="stats-not-counted">{t('web.stats.notCountedTitle')}</h2>
+          <p className="small">{t('web.stats.notCounted')}</p>
+          <ul className="status-list" data-testid="stats-not-counted">
+            {s.excluded.map((e) => (
+              <li key={e.day + e.kind}>
+                <span className="status-name">
+                  {fmtDay(e.day)}, {t('web.stats.counters.' + e.kind)}
+                  <br />
+                  <span className="muted small">{t('web.stats.reasons.' + e.reason)}</span>
+                </span>
+                <span className="mono">{groupInt(e.n)}</span>
               </li>
             ))}
           </ul>

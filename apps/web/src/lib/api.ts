@@ -271,6 +271,8 @@ export interface ApiStats {
   days: number;
   swaps: { deployed: false } | { deployed: true; swaps: number; wallets: number; internalSwaps: number; toBlock: number } | null;
   excludes: { internalRanges: string[]; internalHeader: string; internalWallets: string[] };
+  /** Rows taken out because they were the project's own runs or a review session (ADR 0036). */
+  excluded: { day: string; kind: string; n: number; reason: 'ownTests' | 'review' }[];
 }
 
 export interface ApiOperation {

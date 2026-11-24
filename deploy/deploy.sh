@@ -24,8 +24,8 @@ CTR=kawal-api
 
 # Certificates use the HTTP-01 challenge: a name that does not resolve fails it and burns the CA's retry budget.
 dns_ok() { getent ahosts "$KAWAL_DOMAIN" >/dev/null; }
-health_code() { curl -s -m 20 -o /dev/null -w '%{http_code}' "$URL/healthz" || true; }
-live_commit() { curl -s -m 20 "$URL/version.json" | sed -n 's/.*"commit":"\([0-9a-f]*\)".*/\1/p' || true; }
+health_code() { curl -s -m 20 -H 'x-kawal-internal: 1' -o /dev/null -w '%{http_code}' "$URL/healthz" || true; }
+live_commit() { curl -s -m 20 -H 'x-kawal-internal: 1' "$URL/version.json" | sed -n 's/.*"commit":"\([0-9a-f]*\)".*/\1/p' || true; }
 commit_of() { docker image inspect -f '{{index .Config.Labels "kawal.commit"}}' "kawal:$1"; }
 
 hold_previous() {  # $1 = image ID the replaced container ran: keep it by ID in a stopped container

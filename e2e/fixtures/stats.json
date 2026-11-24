@@ -10,6 +10,10 @@
   ],
   "days": 14,
   "swaps": { "deployed": false },
+  "excluded": [
+    { "day": "2026-11-13", "kind": "previews", "n": 6, "reason": "ownTests" },
+    { "day": "2026-11-13", "kind": "tokenChecks", "n": 2, "reason": "review" }
+  ],
   "excludes": {
     "internalRanges": ["127.0.0.0/8"],
     "internalHeader": "x-kawal-internal",

@@ -39,5 +39,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0033](decisions/0033-ai-usage-file.md) | AI usage file at the repository root | accepted | 2026-11-23 |
 | [0034](decisions/0034-video-source-in-repo.md) | Demo video source in the repository | accepted | 2026-11-23 |
 | [0035](decisions/0035-home-page-story-and-gallery.md) | Home page story and gallery of real transactions | accepted | 2026-11-24 |
+| [0036](decisions/0036-honest-usage-counts.md) | Usage counts that leave out known own and review traffic | accepted | 2026-11-24 |
 
 A new decision adds a file in `decisions/` and a row here.

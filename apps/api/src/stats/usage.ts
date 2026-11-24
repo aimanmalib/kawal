@@ -1,6 +1,7 @@
 // Usage counters for /v1/stats (PRD 4.11, K16): one number per counter per UTC day, and the set of token
 // addresses checked. No IPs, no request bodies, no transactions: only that a public request happened.
 import { DatabaseSync } from 'node:sqlite';
+import type { UsageRow, UsageSummary } from './exclude.js';
 
 export class UsageStore {
   private readonly db: DatabaseSync;
@@ -28,14 +29,13 @@ export class UsageStore {
     this.db.prepare('INSERT OR IGNORE INTO tokens (token, first) VALUES (?, ?)').run(token.toLowerCase(), this.now());
   }
 
-  /** Totals per counter, the last `days` days per counter, distinct tokens, and the first counted day. */
-  summary(days: number): { since: string | null; totals: Record<string, number>; daily: { day: string; kind: string; n: number }[]; uniqueTokens: number } {
-    const totals: Record<string, number> = {};
-    for (const r of this.db.prepare('SELECT kind, SUM(n) AS n FROM counts GROUP BY kind').all() as { kind: string; n: number }[]) totals[r.kind] = r.n;
-    const from = new Date(this.now() - (days - 1) * 86_400_000).toISOString().slice(0, 10);
-    const daily = this.db.prepare('SELECT day, kind, n FROM counts WHERE day >= ? ORDER BY day, kind').all(from) as { day: string; kind: string; n: number }[];
-    const since = (this.db.prepare('SELECT MIN(day) AS d FROM counts').get() as { d: string | null }).d;
-    const uniqueTokens = (this.db.prepare('SELECT COUNT(*) AS n FROM tokens').get() as { n: number }).n;
-    return { since, totals, daily, uniqueTokens };
+  /** Every counted (day, counter) row, and how many distinct tokens were first checked on each UTC day. */
+  summary(): UsageSummary {
+    const rows = this.db.prepare('SELECT day, kind, n FROM counts ORDER BY day, kind').all() as unknown as UsageRow[];
+    const tokensByDay: Record<string, number> = {};
+    for (const r of this.db.prepare("SELECT strftime('%Y-%m-%d', first / 1000, 'unixepoch') AS day, COUNT(*) AS n FROM tokens GROUP BY day").all() as { day: string; n: number }[]) {
+      tokensByDay[r.day] = r.n;
+    }
+    return { rows, tokensByDay };
   }
 }

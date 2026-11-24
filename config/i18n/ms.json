@@ -536,6 +536,12 @@
       "notDeployed": "Penghala tukaran belum ada di rangkaian utama QIE, jadi belum ada tukaran terkawal untuk dikira.",
       "swapsUnread": "Peristiwa penghala tidak dapat dibaca sekarang.",
       "daily": "Permintaan sehari ({days} hari lepas, UTC)",
+      "notCountedTitle": "Tidak dikira",
+      "notCounted": "Permintaan ini dikira semasa tiba, kemudian didapati ialah larian ujian Kawal sendiri atau sesi semakan. Ia kekal dalam rekod dan ditolak daripada setiap angka di atas.",
+      "reasons": {
+        "ownTests": "Larian ujian kami sendiri",
+        "review": "Sesi semakan dari luar"
+      },
       "excludedTitle": "Apa yang tidak dikira",
       "excluded": "Tidak dikira: permintaan dari alamat peribadi dan gelung balik (pelayan sendiri, kontenanya dan larian ujian) serta permintaan bertanda dalaman. Permintaan yang gagal tidak dikira. Tukaran dari dompet projek ini dikira berasingan:"
     },

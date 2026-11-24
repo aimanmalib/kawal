@@ -222,6 +222,20 @@ export const limitsSchema = z.object({
     internalHeader: z.string().regex(/^[a-z0-9-]+$/),
     /** Block span of one eth_getLogs call when counting GuardedSwap events. */
     logChunkBlocks: positiveInt,
+    /**
+     * Counted rows known not to be outside use (ADR 0036): `n` requests of counter `kind` on UTC `day`, left
+     * out of the answer and listed as "Not counted". `reason` names a text under web.stats.reasons.
+     */
+    excluded: z
+      .array(
+        z.object({
+          day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+          kind: z.string().regex(/^[a-zA-Z]+$/),
+          n: positiveInt,
+          reason: z.enum(['ownTests', 'review']),
+        }),
+      )
+      .default([]),
   }),
 });
 

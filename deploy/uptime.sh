@@ -33,7 +33,7 @@ send() {  # $1 text, $2 level; once per text per UTC day
 
 bad=""
 for p in / /healthz; do
-  c=$(curl -s -o /dev/null -w '%{http_code}' -m 25 "$URL$p" || true)
+  c=$(curl -s -H 'x-kawal-internal: 1' -o /dev/null -w '%{http_code}' -m 25 "$URL$p" || true)
   [ "${c:-000}" = 200 ] || bad="$bad $p=${c:-000}"
 done
 if [ -z "$bad" ]; then echo "$NOW up" >> "$LOG"; else echo "$NOW down" >> "$LOG"; fi

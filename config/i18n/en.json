@@ -536,6 +536,12 @@
       "notDeployed": "The swap router is not on QIE mainnet yet, so there are no guarded swaps to count.",
       "swapsUnread": "The router's events could not be read right now.",
       "daily": "Requests per day (last {days} days, UTC)",
+      "notCountedTitle": "Not counted",
+      "notCounted": "These requests were counted when they arrived, then found to be Kawal's own test runs or a review session. They stay in the record and are taken out of every number above.",
+      "reasons": {
+        "ownTests": "Our own test runs",
+        "review": "An outside review session"
+      },
       "excludedTitle": "What is left out",
       "excluded": "Not counted: requests from private and loopback addresses (the server itself, its containers and test runs) and requests marked internal. Failed requests are not counted. Swaps from these project wallets are counted apart:"
     },

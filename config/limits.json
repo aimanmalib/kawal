@@ -188,6 +188,18 @@
     },
     "internalRanges": ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "::1/128", "fc00::/7"],
     "internalHeader": "x-kawal-internal",
-    "logChunkBlocks": 5000
+    "logChunkBlocks": 5000,
+    "excluded": [
+      { "day": "2026-11-15", "kind": "previews", "n": 10, "reason": "ownTests" },
+      { "day": "2026-11-15", "kind": "sdkDownloads", "n": 2, "reason": "ownTests" },
+      { "day": "2026-11-16", "kind": "previews", "n": 27, "reason": "ownTests" },
+      { "day": "2026-11-17", "kind": "previews", "n": 27, "reason": "ownTests" },
+      { "day": "2026-11-17", "kind": "txLookups", "n": 1, "reason": "ownTests" },
+      { "day": "2026-11-22", "kind": "approvalReads", "n": 1, "reason": "review" },
+      { "day": "2026-11-22", "kind": "previews", "n": 1, "reason": "review" },
+      { "day": "2026-11-22", "kind": "sdkDownloads", "n": 1, "reason": "review" },
+      { "day": "2026-11-22", "kind": "tokenChecks", "n": 4, "reason": "review" },
+      { "day": "2026-11-22", "kind": "txLookups", "n": 1, "reason": "review" }
+    ]
   }
 }

@@ -33,7 +33,7 @@ function setup(extra: Partial<AppDeps> = {}) {
       return { success: true, warnings: [], block: 9, cached: false };
     },
   } as unknown as PreviewService;
-  const usage = { bump: (k: string) => void bumps.push(k), sawToken: () => undefined, summary: () => ({ since: null, totals: {}, daily: [], uniqueTokens: 0 }) };
+  const usage = { bump: (k: string) => void bumps.push(k), sawToken: () => undefined, summary: () => ({ rows: [], tokensByDay: {} }) };
   const status = { status: { get: async () => ({ block: 42 }) as never }, usage, swaps: { read: async () => null } };
   const app = buildApp({ config, tokens, service, usage, status, version: 'test', ...extra });
   let id = 0;
