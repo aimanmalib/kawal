@@ -51,7 +51,7 @@ Live app: https://kawal.sasateguh.com · Pitch deck and team: https://kawal.sasa
 I'm Aiman, a solo founder in Malaysia. On QIE a wallet cannot preview a transaction. All five public RPC endpoints answer eth_simulateV1 with error -32601, and debug_traceCall and trace_call get the same answer. GoPlus and honeypot.is do not support chain 1990. So people approve and swap without seeing the result.
 
 What Kawal does on mainnet today:
-- Preview. Paste a transaction. Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 5.3 s over 50 real mainnet transactions.
+- Preview. Paste a transaction. Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 4.3 s over 50 real mainnet transactions.
 - Token check. Kawal buys, transfers and sells a small amount of any Qiedex token on the fork and reports the tax at each step.
 - Guarded swap. KawalRouter wraps a Qiedex swap and reverts it on chain if you would get less than the preview showed, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small trial sale fails in the same transaction.
 - Approvals, QIELend health and wallet alerts, all without an account.
@@ -63,7 +63,7 @@ KawalAttest 0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7
 KawalLens 0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9
 The router has taken 35 calls: 33 went through and 2 were refused, one for tax (0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4) and one because the trial sale failed (0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65). 20 swaps sent exactly as the site quoted them delivered the previewed amount to the unit. 17 token verdicts are attested on KawalAttest.
 
-Tests: 472 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 381 cover the API, the web app and the SDK.
+Tests: 526 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 435 cover the API, the web app and the SDK.
 
 Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic, and my 90-day targets are in the repo.
 

@@ -153,7 +153,7 @@ No code from these projects is used; Kawal is written new in this repository.
   swaps sent that way were billed 182177 each ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)). A
   swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
 - Alerts go by web feed and webhook; there is no Telegram bot.
-- The SDK waits 15 s for an answer (`timeoutMs`), above the 13.1 s p95 preview time measured on mainnet. A slower
+- The SDK waits 15 s for an answer (`timeoutMs`), above the 14.2 s p95 preview time measured on mainnet. A slower
   answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
 More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".

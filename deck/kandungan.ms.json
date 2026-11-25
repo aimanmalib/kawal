@@ -80,8 +80,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "472",
-          "label": "ujian lulus pada salinan bersih (91 forge, 381 vitest)"
+          "nilai": "526",
+          "label": "ujian lulus pada salinan bersih (91 forge, 435 vitest)"
         },
         {
           "nilai": "100.00%",
@@ -127,7 +127,7 @@
       "poin": [
         "Satu kotak: tampal transaksi, token atau nama .qie",
         "Bahasa mudah, dalam Bahasa Melayu dan Inggeris",
-        "Median jawapan 5.3 s bagi 50 transaksi mainnet (p95 13.1 s)",
+        "Median jawapan 4.3 s bagi 50 transaksi mainnet (p95 14.2 s)",
         "Tiada dompet atau akaun diperlukan untuk menyemak"
       ],
       "gambar": "../docs/guide/ms-2-preview.webp",
