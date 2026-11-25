@@ -1,6 +1,81 @@
 {
-  "$comment": "What /judge and /pitch show besides config/mainnet.json. Rubric weights are the organiser's published ones (FAQ and the platform score sheet); each criterion links to where it can be checked. Text lives in config/i18n under web.judge and web.pitch.",
+  "$comment": "What /judge and /pitch show besides config/mainnet.json. Rubric weights are the organiser's published ones (FAQ and the platform score sheet); each criterion links to where it can be checked. Text lives in config/i18n under web.judge and web.pitch. `paths` = the four ways in at the top of /judge (href: app path, `#step`, a file, `example:<key>` or `repo:<path>`); `oracle.function` = the KawalRouter function the oracle panel quotes. `guide` = the new-user guide per language, under docsBase, linked from the footer.",
   "docsBase": "https://github.com/aimanmalib/kawal/blob/main/docs/",
+  "repo": "https://github.com/aimanmalib/kawal",
+  "guide": {
+    "en": "GUIDE.md",
+    "ms": "GUIDE.ms.md"
+  },
+  "paths": [
+    {
+      "id": "watch",
+      "letter": "A",
+      "links": [
+        {
+          "id": "video",
+          "href": "/demo.mp4"
+        },
+        {
+          "id": "pitch",
+          "href": "/pitch"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "letter": "B",
+      "links": [
+        {
+          "id": "preview",
+          "href": "example:approve"
+        },
+        {
+          "id": "tokens",
+          "href": "/tokens"
+        },
+        {
+          "id": "refused",
+          "href": "#rejected"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "letter": "C",
+      "links": [
+        {
+          "id": "swap",
+          "href": "/swap"
+        },
+        {
+          "id": "tx",
+          "href": "/tx"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "letter": "D",
+      "links": [
+        {
+          "id": "repo",
+          "href": "repo:"
+        },
+        {
+          "id": "contracts",
+          "href": "#contracts"
+        },
+        {
+          "id": "oracle",
+          "href": "#oracle"
+        }
+      ]
+    }
+  ],
+  "oracle": {
+    "function": "_checkOracle",
+    "explorerTab": "?tab=contract"
+  },
   "rubrics": [
     {
       "id": "faq",

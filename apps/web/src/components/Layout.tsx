@@ -6,7 +6,8 @@ import { shortAddress } from '../lib/format';
 import { useSwapConfig } from '../lib/useSwapConfig';
 import { useWallet } from '../lib/useWallet';
 import { Icon } from './Icon';
-import { Link } from './Link';
+import judge from '../../../../config/judge.json';
+import { Link, Outbound } from './Link';
 import type { Route } from '../lib/router';
 
 function WalletButton() {
@@ -125,6 +126,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <Link href="/pitch" aria-current={here('pitch')}>
             {t('web.nav.pitch')}
           </Link>
+          <Outbound href={judge.docsBase + (judge.guide[locale as keyof typeof judge.guide] ?? judge.guide.en)}>{t('web.nav.guide')}</Outbound>
         </p>
         <p className="ftr-small">{t('web.footer.disclaimer')}</p>
       </footer>

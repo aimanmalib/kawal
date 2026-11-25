@@ -154,7 +154,8 @@
       "stats": "Usage",
       "docs": "Developers",
       "judge": "For judges",
-      "pitch": "Pitch"
+      "pitch": "Pitch",
+      "guide": "Guide"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -258,7 +259,8 @@
         "lede": "For swaps, KawalRouter checks the preview's limits again on chain and reverts when they fail. Two buys of Kawal's own test tokens were refused and mined as reverts:",
         "oracle": "Each guarded buy also compares the price with the QIE Oracle feed for the token, and reverts when it is too far below fair value.",
         "shotAlt": "Kawal's swap page saying KawalRouter will refuse this swap with SellProbeFailed, above the limits the router enforces",
-        "shotCaption": "The swap page with the test token that cannot be sold: the refusal shows before anything is signed."
+        "shotCaption": "The swap page with the test token that cannot be sold: the refusal shows before anything is signed.",
+        "oracleLink": "See the check in the router's source"
       },
       "how": {
         "title": "How it works",
@@ -733,9 +735,38 @@
     },
     "judge": {
       "title": "Verify Kawal in five minutes",
-      "lede": "Nine checks, in order. Each one points at something you can confirm yourself on QIE mainnet or in the source.",
+      "lede": "Ten checks, in order. Each one points at something you can confirm yourself on QIE mainnet or in the source.",
       "pending": "not deployed yet",
       "check": "Check",
+      "paths": {
+        "title": "Four ways in",
+        "watch": {
+          "name": "Watch",
+          "body": "The demo video shows a preview, a token check and a buy the router refuses. Nothing to set up.",
+          "video": "Play the demo video",
+          "pitch": "Read the slides"
+        },
+        "check": {
+          "name": "Check, no wallet",
+          "body": "Open a preview that runs as the page loads, the token board and the two buys the router refused on mainnet. Nothing to connect or sign.",
+          "preview": "See a ready-made preview",
+          "tokens": "See the token board",
+          "refused": "See the refused buys"
+        },
+        "try": {
+          "name": "Try it",
+          "body": "Get a guarded swap quote as the demo wallet, or paste any transaction. Connect a wallet only if you want to sign.",
+          "swap": "Get a swap quote",
+          "tx": "Preview a transaction"
+        },
+        "code": {
+          "name": "Read the code",
+          "body": "The contracts are verified on the QIE explorer and the repository holds every line. The router's oracle check is a good place to start.",
+          "repo": "Open the repository",
+          "contracts": "See the verified contracts",
+          "oracle": "See the oracle check"
+        }
+      },
       "gap": {
         "title": "The gap: no transaction preview on QIE RPC",
         "lede": "Wallets preview a transaction with eth_simulateV1. Ask QIE's public RPC yourself:",
@@ -764,6 +795,16 @@
         "lede": "KawalRouter enforces the preview's limits on chain. These transactions show one swap that went through and one that reverted.",
         "refused": "Refused (reverted)",
         "guarded": "Went through"
+      },
+      "oracle": {
+        "title": "How the QIE Oracle guards a swap",
+        "lede": "When a guarded swap involves a token the QIE Oracle prices, KawalRouter compares what arrived with the oracle's fair value and reverts if it falls short by more than the limit the wallet signed, or if the feed is too old. These are the lines that do it.",
+        "sourceLabel": "KawalRouter source: the oracle check",
+        "lines": "{file}, lines {start} to {end}, the same file the explorer verified.",
+        "verified": "Verified source on the explorer",
+        "repo": "The same lines in the repository",
+        "feed": "QIE Oracle {feed}/USD feed the router reads for {token}",
+        "ran": "A mainnet buy in which the check ran"
       },
       "contracts": {
         "title": "Contracts and verified source",

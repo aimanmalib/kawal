@@ -1,4 +1,4 @@
-// /judge and /pitch from fixtures: the footer links, nine numbered steps with the live eth_simulateV1 answer and
+// /judge and /pitch from fixtures: the footer links, ten numbered steps with the live eth_simulateV1 answer and
 // the command to repeat it, contract and transaction rows that say "not deployed yet" while config has no
 // address and link the explorer once it has one, facts quoted from docs/MEASURED.md, both rubrics, Malay text, eight slides that print as eight
 // 16:9 pages, and no side scroll at 320 px after scrolling.
@@ -32,7 +32,7 @@ async function noSideScroll(page: Page, where: string) {
   expect(s.scroll, where).toBeLessThanOrEqual(s.client);
 }
 
-test('judge page walks nine checks with the live gap, the contracts, measured facts and both rubrics', async ({ page }, info) => {
+test('judge page walks ten checks with the live gap, the contracts, measured facts and both rubrics', async ({ page }, info) => {
   await serve(page);
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/');
@@ -40,7 +40,7 @@ test('judge page walks nine checks with the live gap, the contracts, measured fa
   await page.locator('.ftr').getByRole('link', { name: text.en.nav.judge }).click();
   await expect(page).toHaveURL(/\/judge$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.en.judge.title);
-  await expect(page.locator('.judge-step')).toHaveCount(9);
+  await expect(page.locator('.judge-step')).toHaveCount(10);
 
   await expect(page.getByTestId('judge-gap')).toContainText(String(status.gap.code));
   await expect(page.getByTestId('judge-gap')).toContainText(status.gap.message);
@@ -63,7 +63,11 @@ test('judge page walks nine checks with the live gap, the contracts, measured fa
     await expect(page.locator('.judge-rubric', { hasText: text.en.judge.rubrics[r.id].name }).locator('dl > div')).toHaveCount(r.criteria.length);
   }
   await noSideScroll(page, '/judge at 320 px');
-  if (shots) await page.screenshot({ path: join(shots, `judge-${info.project.name}.png`), fullPage: true });
+  // Viewport only: at 320 px the whole page is taller than the 32767 px a WebKit screenshot can be.
+  if (shots) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join(shots, `judge-${info.project.name}.png`) });
+  }
 
   await page.getByRole('link', { name: text.en.judge.preview.open }).click();
   await expect(page).toHaveURL(/\/tx\?/);

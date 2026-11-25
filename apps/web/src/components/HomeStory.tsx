@@ -113,7 +113,9 @@ export function HomeProof() {
           <MeasuredFact fact={calls} />
         </p>
       )}
-      <p className="who-lede">{t('web.home.proof.oracle')}</p>
+      <p className="who-lede">
+        {t('web.home.proof.oracle')} <Link href="/judge#oracle">{t('web.home.proof.oracleLink')}</Link>
+      </p>
       <figure className="media">
         <img src={shot.src} width={shot.width} height={shot.height} alt={t('web.home.proof.shotAlt')} data-testid="home-shot" />
         <figcaption>{t('web.home.proof.shotCaption')}</figcaption>

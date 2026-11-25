@@ -1,7 +1,7 @@
-// /judge (PRD 4.11): "Verify in 5 minutes". Nine steps, each pointing at something a judge can check on QIE
+// /judge (PRD 4.11): "Verify in 5 minutes". Four ways in (watch, check, try, read), then ten steps, each pointing at something a judge can check on QIE
 // mainnet. Addresses and transaction hashes come from config/mainnet.json, numbers from docs/MEASURED.md, the
 // rubric weights from config/judge.json. Anything not on mainnet yet says so instead of showing a placeholder.
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import judge from '../../../../config/judge.json';
 import mainnet from '../../../../config/mainnet.json';
 import { networkStatus } from '../lib/api';
@@ -12,9 +12,11 @@ import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Link, Outbound } from '../components/Link';
 import { MeasuredFact } from '../components/MeasuredFact';
+import { JudgeOracle } from '../components/JudgeOracle';
+import { JudgePaths } from '../components/JudgePaths';
 import { WhoBuilt } from '../components/WhoBuilt';
 
-const STEPS = ['gap', 'preview', 'tokens', 'rejected', 'contracts', 'measured', 'rubrics', 'limits', 'team'] as const;
+const STEPS = ['gap', 'preview', 'tokens', 'rejected', 'oracle', 'contracts', 'measured', 'rubrics', 'limits', 'team'] as const;
 type Step = (typeof STEPS)[number];
 
 const kawal = mainnet.kawal;
@@ -93,9 +95,15 @@ export function Judge() {
   const { t } = useT();
   const curl = `curl -s -X POST ${mainnet.rpc[0]} -H 'content-type: application/json' -d '${GAP_BODY}'`;
   const approve = examples().find((e) => e.key === 'approve')!;
+  // In-app links such as /judge#oracle arrive after the page renders, so the browser cannot jump there itself.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
   return (
     <div className="page judge">
       <h1>{t('web.judge.title')}</h1>
+      <JudgePaths />
       <p className="lede">{t('web.judge.lede')}</p>
       <ol className="judge-toc">
         {STEPS.map((id) => (
@@ -138,6 +146,11 @@ export function Judge() {
           <TxLink label={t('web.judge.rejected.refused')} hash={kawal.evidence.rejected} />
           <TxLink label={t('web.judge.rejected.guarded')} hash={kawal.evidence.guarded} />
         </dl>
+      </Step>
+
+      <Step id="oracle">
+        <JudgeOracle />
+        <Facts id="measure-oracle" />
       </Step>
 
       <Step id="contracts">

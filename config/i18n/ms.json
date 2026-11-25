@@ -154,7 +154,8 @@
       "stats": "Penggunaan",
       "docs": "Pembangun",
       "judge": "Untuk juri",
-      "pitch": "Pembentangan"
+      "pitch": "Pembentangan",
+      "guide": "Panduan"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -258,7 +259,8 @@
         "lede": "Untuk tukaran, KawalRouter menyemak semula had pratonton di rantaian dan berbalik (revert) bila had itu gagal. Dua pembelian token ujian Kawal sendiri telah ditolak dan dilombong sebagai revert:",
         "oracle": "Setiap pembelian berkawal juga membandingkan harga dengan suapan QIE Oracle bagi token itu, dan berbalik bila harganya terlalu jauh di bawah nilai saksama.",
         "shotAlt": "Halaman tukaran Kawal menyatakan KawalRouter akan menolak tukaran ini dengan SellProbeFailed, di atas had yang dikuatkuasakan router",
-        "shotCaption": "Halaman tukaran dengan token ujian yang tidak boleh dijual: penolakan dipaparkan sebelum apa-apa ditandatangani."
+        "shotCaption": "Halaman tukaran dengan token ujian yang tidak boleh dijual: penolakan dipaparkan sebelum apa-apa ditandatangani.",
+        "oracleLink": "Lihat semakan itu dalam kod sumber penghala"
       },
       "how": {
         "title": "Cara ia berfungsi",
@@ -733,9 +735,38 @@
     },
     "judge": {
       "title": "Sahkan Kawal dalam lima minit",
-      "lede": "Sembilan semakan, mengikut urutan. Setiap satu menunjuk kepada sesuatu yang anda boleh sahkan sendiri di QIE mainnet atau dalam kod sumber.",
+      "lede": "Sepuluh semakan, mengikut urutan. Setiap satu menunjuk kepada sesuatu yang anda boleh sahkan sendiri di QIE mainnet atau dalam kod sumber.",
       "pending": "belum dilancarkan",
       "check": "Semak",
+      "paths": {
+        "title": "Empat cara bermula",
+        "watch": {
+          "name": "Tonton",
+          "body": "Video demo menunjukkan satu pratonton, satu semakan token dan satu belian yang ditolak penghala. Tiada apa perlu disediakan.",
+          "video": "Main video demo",
+          "pitch": "Baca slaid"
+        },
+        "check": {
+          "name": "Semak, tanpa dompet",
+          "body": "Buka pratonton yang berjalan sebaik halaman dimuat, papan token dan dua belian yang ditolak penghala di mainnet. Tiada apa perlu disambung atau ditandatangani.",
+          "preview": "Lihat pratonton sedia",
+          "tokens": "Lihat papan token",
+          "refused": "Lihat belian yang ditolak"
+        },
+        "try": {
+          "name": "Cuba sendiri",
+          "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, atau tampal sebarang transaksi. Sambung dompet hanya jika anda mahu menandatangani.",
+          "swap": "Dapatkan sebut harga tukaran",
+          "tx": "Pratonton transaksi"
+        },
+        "code": {
+          "name": "Baca kod",
+          "body": "Kontrak disahkan di penjelajah QIE dan repositori menyimpan setiap baris. Semakan oracle dalam penghala ialah tempat yang baik untuk bermula.",
+          "repo": "Buka repositori",
+          "contracts": "Lihat kontrak yang disahkan",
+          "oracle": "Lihat semakan oracle"
+        }
+      },
       "gap": {
         "title": "Jurangnya: tiada pratonton transaksi pada RPC QIE",
         "lede": "Dompet mempratonton transaksi dengan eth_simulateV1. Tanya RPC awam QIE sendiri:",
@@ -764,6 +795,16 @@
         "lede": "KawalRouter menguatkuasakan had pratonton di rantaian. Transaksi ini menunjukkan satu tukaran yang berjaya dan satu yang dibatalkan.",
         "refused": "Ditolak (dibatalkan)",
         "guarded": "Berjaya"
+      },
+      "oracle": {
+        "title": "Cara QIE Oracle mengawal tukaran",
+        "lede": "Apabila tukaran terkawal melibatkan token yang diberi harga oleh QIE Oracle, KawalRouter membandingkan apa yang tiba dengan nilai saksama oracle dan membatalkan tukaran jika kekurangannya melebihi had yang ditandatangani dompet, atau jika suapan harga terlalu lama. Inilah baris yang melakukannya.",
+        "sourceLabel": "Kod sumber KawalRouter: semakan oracle",
+        "lines": "{file}, baris {start} hingga {end}, fail yang sama yang disahkan penjelajah.",
+        "verified": "Kod sumber disahkan di penjelajah",
+        "repo": "Baris yang sama dalam repositori",
+        "feed": "Suapan QIE Oracle {feed}/USD yang dibaca penghala untuk {token}",
+        "ran": "Satu belian mainnet tempat semakan itu berjalan"
       },
       "contracts": {
         "title": "Kontrak dan kod sumber disahkan",
