@@ -4,7 +4,8 @@ The owner posts this invitation; nothing here is posted by a machine. Real use i
 [/stats](https://kawal.sasateguh.com/stats) and in the "Use so far" table on the home page, where use from outside the
 project is shown apart from the project's own wallets, tests and review sessions.
 
-Ready to post: no — waits for the hand check below to be repeated on the live board after decision 0040 is deployed.
+Ready to post: yes (25 Nov 2026, after the second hand check below). Check the board again on the day of posting: a
+new red verdict on a token listed by someone else is checked by hand before the post goes out.
 
 ## The invitation (79 words)
 
@@ -36,6 +37,12 @@ reason, the router's quote for the buy and `getReserves()` on the pair at the la
 | `0xeca43bbd649bc6346894466c348d539240a57f99` | f11 / qie | buy: `Qiedex: INSUFFICIENT_OUTPUT_AMOUNT`, quote 0 | pair `0x08d8a42c…145e` reserves 1 WQIE : 1 base unit | Red was wrong: empty pool. Fixed by decision 0040. |
 | `0x112211d4f62a11a62674cb7dc4173c5dcc7ad12f` | KTRAP / Kawal Fixture Trap (test, do not buy) | buy: `Qiedex: TRANSFER_FAILED` | `KawalFixtureToken` refuses transfers to wallets outside its list (`ReceiveBlocked`) and sales from outside `canSell` | Red is right. Kawal's own test token, labelled "test, do not buy". |
 | `0x6945b4dcfba77e97c112eb88a6a3f991b14d59c0` | KTAX / Kawal Fixture Tax (test, do not buy) | buy: `Qiedex: TRANSFER_FAILED` | same contract, 15% transfer tax and the same receive list | Red is right. Kawal's own test token, labelled "test, do not buy". |
+
+### 25 Nov 2026, after decision 0040 went live (commit 5158122), reports at blocks 12155519 to 12155660
+
+`node scripts/measure-tokens.ts` checked all 20 tokens listed by others again (see `docs/MEASURED.md`): 20 "Check
+before buying", 0 red. The six empty pools now give the `emptyPool` reason. Red verdicts left on the board: 2, both
+Kawal's own test tokens above, labelled "test, do not buy" and shown last. Both are right.
 
 A red verdict found wrong is fixed in the engine or its label first, then the board is checked again; the invitation
 waits until every red verdict left on the board is right.
