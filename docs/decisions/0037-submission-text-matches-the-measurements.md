@@ -6,9 +6,9 @@
 ## Context
 
 An outside review on 25 Nov 2026 compared the submission text, the README and the judge pages with what the chain
-and the site show, and found claims that no longer matched: the Description said the RPC "has no simulation or
-trace methods" (`debug_traceTransaction` answers), `docs/MEASURED.md` said "16 of 16" tokens were checked while the
-live board lists a different number each day, the 90-day targets were still based on 60 previews that turned out
+and the site show, and found claims that no longer matched: the Description said the RPC offers no way to simulate or
+trace at all, yet `debug_traceTransaction` answers; `docs/MEASURED.md` counted the tokens checked as a share of the
+whole board while the live board lists a different number each day; the 90-day targets were still based on 60 previews that turned out
 to be the project's own and review traffic ([0036](0036-honest-usage-counts.md)), `/pitch` showed a second set of
 "next 90 days" items that differed from the README, `/judge` printed raw markdown links, a token whose buy failed
 was reported as "Selling failed", and the SDK gave up after 8 s although the measured p95 preview time is 13.1 s.
