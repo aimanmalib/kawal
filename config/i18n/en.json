@@ -111,6 +111,7 @@
     "reasons": {
       "noPool": "No QIEDEX pool with WQIE or QUSDC was found, so buying and selling could not be tried.",
       "buyFailed": "Buying failed in the check, so selling could not be tried: {reason}",
+      "emptyPool": "The QIEDEX pool holds almost none of this token, so a small buy is quoted at 0 tokens. Buying and selling could not be tried.",
       "sellFailed": "Selling failed in the check: {reason}",
       "severeTax": "Up to {percent}% was taken on a buy, transfer or sell.",
       "tax": "Up to {percent}% was taken on a buy, transfer or sell.",
@@ -269,9 +270,24 @@
           "body": "A swap sent through KawalRouter carries the preview's limits. If the chain gives a worse result, the swap reverts and only gas is spent."
         }
       },
-      "use": {
+      "useSoFar": {
         "title": "Use so far",
-        "body": "Kawal counts only requests from outside the project. Its own wallets, its tests and visits by judges or agents are left out. The current counts are on the usage page.",
+        "body": "Kawal counts only what comes from outside the project. Its own wallets, its tests and visits by judges or agents are kept apart, and this table shows both sides.",
+        "caption": "Use of Kawal from outside the project, next to the project's own",
+        "what": "What",
+        "outside": "From outside",
+        "own": "Kawal's own",
+        "rows": {
+          "wallets": "Wallets that swapped through KawalRouter",
+          "swaps": "Guarded swaps on QIE mainnet",
+          "checks": "Previews and token checks"
+        },
+        "ownChecks": "not counted",
+        "ownNote": "Kawal's own requests are never counted, so previews and token checks have no internal number. The project's wallets and swaps are read from QIE mainnet.",
+        "zero": "Nobody outside the project has used Kawal yet. Check a token and you are the first in this table.",
+        "try": "Check a token",
+        "loading": "Reading the counters…",
+        "unread": "The counters could not be read just now. The usage page has them.",
         "link": "Open the usage page"
       },
       "faq": {
@@ -412,7 +428,13 @@
       "noOwner": "None",
       "topHolder": "Largest holder (not the pool)",
       "lpBurned": "Pool shares burned",
-      "reportHash": "Report hash"
+      "reportHash": "Report hash",
+      "share": {
+        "button": "Share this report",
+        "text": "Kawal token check for {symbol} on QIE mainnet",
+        "copied": "Link copied.",
+        "manual": "Copy this link: {url}"
+      }
     },
     "tokens": {
       "title": "Token board",

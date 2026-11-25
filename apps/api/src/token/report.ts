@@ -1,6 +1,8 @@
 // The token report (PRD 4.6 step 4): facts, the round trip and a verdict, with a deterministic hash.
 // Verdict 3 = buying or selling failed (a failed buy is named as such: nothing could be sold) or a tax at or above `severeTaxBps`; 2 = a tax at or above `cautionTaxBps`,
-// owner powers (R13), the largest non-pool holder above `topHolderBps`, or source not verified; 1 otherwise.
+// owner powers (R13), the largest non-pool holder above `topHolderBps`, source not verified, or an empty pool; 1 otherwise.
+// Empty pool (decision 0040): the router quoted 0 tokens for the buy, so the pool's reserves, not the token's code, stopped
+// the trip. That says nothing about selling, so it is not verdict 3.
 // Every reason is a code with numbers; the HTTP layer words it. No moral labels.
 import { keccak256, stringToHex } from 'viem';
 import type { Limits } from '../config.js';
@@ -8,7 +10,7 @@ import type { RoundTrip } from './roundtrip.js';
 import type { StaticFacts } from './static.js';
 
 export type Verdict = 1 | 2 | 3;
-export type ReasonCode = 'buyFailed' | 'sellFailed' | 'severeTax' | 'tax' | 'ownerPowers' | 'topHolder' | 'unverified' | 'noPool';
+export type ReasonCode = 'buyFailed' | 'sellFailed' | 'severeTax' | 'tax' | 'ownerPowers' | 'topHolder' | 'unverified' | 'noPool' | 'emptyPool';
 
 export interface Reason {
   code: ReasonCode;
@@ -37,7 +39,8 @@ export function judge(trip: RoundTrip | null, facts: StaticFacts, t: Thresholds)
   const maxTaxBps = taxes.length ? Math.max(...taxes) : null;
 
   if (!trip) reasons.push({ code: 'noPool', params: {} });
-  if (trip && !trip.buy.ok) reasons.push({ code: 'buyFailed', params: { reason: trip.buy.reason ?? 'reverted' } });
+  if (trip && !trip.buy.ok && trip.buy.expected === '0') reasons.push({ code: 'emptyPool', params: {} });
+  else if (trip && !trip.buy.ok) reasons.push({ code: 'buyFailed', params: { reason: trip.buy.reason ?? 'reverted' } });
   else if (trip && !trip.sellable) reasons.push({ code: 'sellFailed', params: { reason: (trip.sell ?? trip.buy).reason ?? 'reverted' } });
   if (maxTaxBps !== null && maxTaxBps >= t.severeTaxBps) reasons.push({ code: 'severeTax', params: { percent: percent(maxTaxBps) } });
   else if (maxTaxBps !== null && maxTaxBps >= t.cautionTaxBps) reasons.push({ code: 'tax', params: { percent: percent(maxTaxBps) } });

@@ -1,29 +1,15 @@
-// The end of the home page: where use is counted, common questions, and who builds Kawal with its limits.
+// The end of the home page: use so far (HomeUse.tsx), common questions, and who builds Kawal with its limits.
 // Text lives in config/i18n under web.home; links to repository files resolve against config/judge.json docsBase.
 import judge from '../../../../config/judge.json';
 import { useT } from '../lib/locale';
 import { Icon } from './Icon';
 import { Link, Outbound } from './Link';
 
+export { HomeUse } from './HomeUse';
+
 const FAQ = ['funds', 'wallet', 'wrong', 'ai', 'cost'] as const;
 const LIMITS = ['block', 'enforced', 'oracle', 'beta'] as const;
 const repoFile = (path: string) => new URL(path, judge.docsBase).href;
-
-export function HomeUse() {
-  const { t } = useT();
-  return (
-    <section aria-labelledby="use-h" className="story" data-testid="home-use">
-      <h2 id="use-h" className="sec-lg">
-        {t('web.home.use.title')}
-      </h2>
-      <p className="who-lede">{t('web.home.use.body')}</p>
-      <Link href="/stats" className="who-link">
-        {t('web.home.use.link')}
-        <Icon name="arrow" size={16} />
-      </Link>
-    </section>
-  );
-}
 
 export function HomeFaq() {
   const { t } = useT();

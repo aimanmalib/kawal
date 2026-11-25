@@ -111,6 +111,7 @@
     "reasons": {
       "noPool": "Tiada kolam QIEDEX dengan WQIE atau QUSDC ditemui, jadi beli dan jual tidak dapat dicuba.",
       "buyFailed": "Belian gagal dalam semakan, jadi jualan tidak dapat dicuba: {reason}",
+      "emptyPool": "Kolam QIEDEX hampir tidak memegang token ini, jadi belian kecil disebut harga 0 token. Beli dan jual tidak dapat dicuba.",
       "sellFailed": "Jualan gagal dalam semakan: {reason}",
       "severeTax": "Sehingga {percent}% diambil semasa beli, pindah atau jual.",
       "tax": "Sehingga {percent}% diambil semasa beli, pindah atau jual.",
@@ -269,9 +270,24 @@
           "body": "Tukaran yang dihantar melalui KawalRouter membawa had pratonton. Jika rantaian memberi hasil yang lebih buruk, tukaran berbalik dan hanya gas dibelanjakan."
         }
       },
-      "use": {
+      "useSoFar": {
         "title": "Penggunaan setakat ini",
-        "body": "Kawal hanya mengira permintaan dari luar projek. Dompet projek sendiri, ujiannya dan lawatan juri atau ejen tidak dikira. Kiraan semasa ada di halaman penggunaan.",
+        "body": "Kawal hanya mengira apa yang datang dari luar projek. Dompet projek sendiri, ujiannya dan lawatan juri atau ejen diasingkan, dan jadual ini menunjukkan kedua-duanya.",
+        "caption": "Penggunaan Kawal dari luar projek, bersebelahan penggunaan projek sendiri",
+        "what": "Perkara",
+        "outside": "Dari luar",
+        "own": "Milik Kawal",
+        "rows": {
+          "wallets": "Dompet yang menukar melalui KawalRouter",
+          "swaps": "Tukaran terkawal di QIE mainnet",
+          "checks": "Pratonton dan semakan token"
+        },
+        "ownChecks": "tidak dikira",
+        "ownNote": "Permintaan Kawal sendiri tidak pernah dikira, jadi pratonton dan semakan token tiada nombor dalaman. Dompet dan tukaran projek dibaca dari QIE mainnet.",
+        "zero": "Belum ada sesiapa dari luar projek menggunakan Kawal. Semak satu token dan anda yang pertama dalam jadual ini.",
+        "try": "Semak token",
+        "loading": "Membaca kiraan…",
+        "unread": "Kiraan tidak dapat dibaca sekarang. Halaman penggunaan memaparnya.",
         "link": "Buka halaman penggunaan"
       },
       "faq": {
@@ -412,7 +428,13 @@
       "noOwner": "Tiada",
       "topHolder": "Pemegang terbesar (bukan kolam)",
       "lpBurned": "Saham kolam dibakar",
-      "reportHash": "Hash laporan"
+      "reportHash": "Hash laporan",
+      "share": {
+        "button": "Kongsi laporan ini",
+        "text": "Semakan token Kawal untuk {symbol} di QIE mainnet",
+        "copied": "Pautan disalin.",
+        "manual": "Salin pautan ini: {url}"
+      }
     },
     "tokens": {
       "title": "Papan token",

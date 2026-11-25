@@ -208,3 +208,36 @@
     padding: var(--space-5) var(--space-6);
   }
 }
+
+/* Use so far: outside against the project's own, live from /v1/stats */
+.use-table {
+  max-width: 44rem;
+  overflow-x: auto;
+}
+
+.use-table th[scope='row'] {
+  font-weight: 500;
+}
+
+.use-table .use-outside {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.use-table .use-own,
+.use-nc {
+  color: var(--text-2);
+}
+
+.use-nc {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+}
+
+.use-zero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 44rem;
+}

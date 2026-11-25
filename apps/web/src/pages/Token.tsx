@@ -1,6 +1,7 @@
 // Token check (PRD 4.6): verdict, the measured buy / transfer / sell round trip, and static facts, all at block N.
 import { Icon, type IconName } from '../components/Icon';
 import { Outbound } from '../components/Link';
+import { ShareReport } from '../components/ShareReport';
 import { tokenReport, type ApiLeg, type ApiTokenReport } from '../lib/api';
 import { explorerAddress, explorerBlock } from '../lib/chain';
 import { bpsToPercent, formatUnits, groupInt, shortAddress } from '../lib/format';
@@ -36,6 +37,7 @@ function Report({ r }: { r: ApiTokenReport }) {
         <Outbound href={explorerAddress(r.token)} className="addr mono wrap">
           {r.token}
         </Outbound>
+        <ShareReport token={r.token} symbol={title} />
       </header>
       <section className={'verdict tone-' + tone} aria-labelledby="verdict-h">
         <Icon name={toneIcon[tone] ?? 'info'} size={26} />

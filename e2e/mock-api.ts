@@ -77,7 +77,7 @@ function lendReport(who: string) {
   return r;
 }
 
-export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promise<Seen> {
+export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object } = {}): Promise<Seen> {
   const seen: Seen = { simulate: [] };
   await page.route('**/v1/**', async (route) => {
     const url = new URL(route.request().url());
@@ -114,6 +114,7 @@ export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promis
     if (owner) return json(approvalsReport(lang, owner));
     const lendOwner = /^\/v1\/lend\/([^/]+)$/.exec(url.pathname)?.[1];
     if (lendOwner) return json(lendReport(lendOwner));
+    if (url.pathname === '/v1/stats') return json(opts.stats ?? fixture('stats'));
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
       const checkedAt = Date.now() - 2 * 3_600_000 - 60_000;

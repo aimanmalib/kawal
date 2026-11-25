@@ -667,3 +667,16 @@ select.input {
   display: grid;
   gap: var(--space-3);
 }
+
+.share-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.share-note {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-2);
+}
