@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/aimanmalib/kawal/security/advisories/new
+    about: Report privately. Please do not open a public issue.
+  - name: Live app and verification guide
+    url: https://kawal.sasateguh.com/judge
+    about: See Kawal working before you report.

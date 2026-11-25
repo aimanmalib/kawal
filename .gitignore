@@ -44,3 +44,4 @@ playwright-report/
 /video/out/
 /video/demo.mp4
 /video/.hyperframes/
+/sdk-pack/

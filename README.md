@@ -4,7 +4,7 @@
 
 Know what a transaction will do before you sign it on QIE.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-c4ef6a)](LICENSE) [![Chain: QIE mainnet 1990](https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a)](https://mainnet.qie.digital)
+[![CI](https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg)](https://github.com/aimanmalib/kawal/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-c4ef6a)](LICENSE) [![Chain: QIE mainnet 1990](https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a)](https://mainnet.qie.digital)
 
 A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling).
 [Bahasa Melayu](#bahasa-melayu)
@@ -101,6 +101,9 @@ pnpm gate                # lint, types, offline tests, contract tests, translati
 pnpm e2e                 # browser tests
 bash scripts/fork-tests.sh   # contract tests on a fork of QIE mainnet (needs network)
 ```
+
+CI runs `pnpm gate` on every push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) and packs
+the SDK tarball. How to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## For developers: SDK, API and MCP
 
