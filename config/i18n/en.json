@@ -216,6 +216,96 @@
           "clean": "Goes through with no warnings"
         },
         "saved": "Saved preview of a real transaction sent on chain {date}, read at the block shown. Press Preview to run it again on today's chain."
+      },
+      "hero": {
+        "loading": "Loading a saved preview…",
+        "error": "The saved preview could not be loaded. Paste a transaction above to run one now.",
+        "ask": "Your wallet asks you to approve {symbol}",
+        "unlimited": "unlimited",
+        "verdict": "It would go through, and Kawal raises {count} danger warnings before you sign.",
+        "caption": "A real answer from QIE mainnet, saved on {date}: the project's demo wallet approving a placeholder address that has no code.",
+        "rerun": "Run it again on today's chain"
+      },
+      "problem": {
+        "title": "On QIE, a wallet cannot ask what a transaction will do",
+        "body": "On other EVM chains a wallet previews a transaction by asking the node to simulate it with eth_simulateV1. Asked the same question, QIE's public RPC answers with an error:",
+        "ask": "eth_simulateV1, asked of {host} at block {block}",
+        "close": "So people sign approvals and swaps without seeing the result. Kawal runs the transaction on its own copy of QIE mainnet instead, and reads the result back in plain words.",
+        "check": "Ask the RPC yourself on the judge page"
+      },
+      "product": {
+        "title": "See what Kawal shows",
+        "lede": "Paste a transaction, a token address or a wallet. Kawal answers with what you send, what you get, what you allow and the block it read.",
+        "video": "Demo recorded from the live site on QIE mainnet. The narration is a synthetic voice, with subtitles in the video."
+      },
+      "proof": {
+        "title": "Refused on mainnet, not only warned",
+        "lede": "For swaps, KawalRouter checks the preview's limits again on chain and reverts when they fail. Two buys of Kawal's own test tokens were refused and mined as reverts:",
+        "oracle": "Each guarded buy also compares the price with the QIE Oracle feed for the token, and reverts when it is too far below fair value.",
+        "shotAlt": "Kawal's swap page saying KawalRouter will refuse this swap with SellProbeFailed, above the limits the router enforces",
+        "shotCaption": "The swap page with the test token that cannot be sold: the refusal shows before anything is signed."
+      },
+      "how": {
+        "title": "How it works",
+        "paste": {
+          "title": "You paste, or your app asks",
+          "body": "A transaction, a token address or a wallet: from this page, the HTTP API, the SDK or the MCP server."
+        },
+        "copy": {
+          "title": "Kawal copies mainnet",
+          "body": "A fresh copy of QIE mainnet at the latest block runs the transaction exactly as it would be signed. Nothing is sent to the real chain."
+        },
+        "explain": {
+          "title": "It reads the result back",
+          "body": "Balances, approvals, calls and events become warnings in plain words, each with its level, its rule and the block it was read at."
+        },
+        "enforce": {
+          "title": "The router holds the line",
+          "body": "A swap sent through KawalRouter carries the preview's limits. If the chain gives a worse result, the swap reverts and only gas is spent."
+        }
+      },
+      "use": {
+        "title": "Use so far",
+        "body": "Kawal counts only requests from outside the project. Its own wallets, its tests and visits by judges or agents are left out. The current counts are on the usage page.",
+        "link": "Open the usage page"
+      },
+      "faq": {
+        "title": "Questions",
+        "funds": {
+          "q": "Does Kawal hold my funds or keys?",
+          "a": "No. Previews run on a copy of the chain and need no keys. KawalRouter has no owner, no admin function and no fee, and holds no balance after a call."
+        },
+        "wallet": {
+          "q": "Do I need to connect a wallet?",
+          "a": "Not to preview a transaction, check a token or read a wallet's approvals. Only a guarded swap asks your wallet to sign."
+        },
+        "wrong": {
+          "q": "Can a preview be wrong?",
+          "a": "A preview is a simulation at one block. If the chain changes before your transaction is mined, the result can differ. That is why swaps through KawalRouter check the limits again on chain."
+        },
+        "ai": {
+          "q": "Is there an AI model in the app?",
+          "a": "No. Every answer comes from QIE mainnet data, a copy of the chain and the rules in the project's configuration. AI agents can call Kawal through its MCP server, but Kawal itself calls no model."
+        },
+        "cost": {
+          "q": "What does it cost?",
+          "a": "Previews and token checks are free. A guarded swap costs the network's gas like any other transaction; KawalRouter takes no fee."
+        }
+      },
+      "built": {
+        "title": "Who builds it, and its limits",
+        "who": "Kawal is built and run by one person: Aiman Malib, a solo founder in Malaysia, for QIE Mainnet Hackathon 3.0.",
+        "ai": "AI coding agents wrote the code, the tests and the documentation from a written specification the founder approved. The founder pays for the server and the mainnet deployment, and is responsible for the project.",
+        "aiLink": "How AI was used",
+        "judge": "Check every claim on the judge page",
+        "limitsTitle": "Limits",
+        "limits": {
+          "block": "A preview is a simulation at one block; the real transaction can meet a different chain.",
+          "enforced": "Only swaps sent through KawalRouter are enforced; other transactions are only previewed.",
+          "oracle": "The price check trusts the QIE Oracle feeds.",
+          "beta": "Guarded swaps are a beta with a size limit set in the configuration."
+        },
+        "allLimits": "All limits in the README"
       }
     },
     "examples": {

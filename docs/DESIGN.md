@@ -11,7 +11,8 @@ proof (the block it was read at, the explorer link) right next to the answer.
   written label from the API in the reader's language.
 - Numbers, addresses, hashes and calldata are monospace with tabular figures. Prose is never monospace.
 - Every answer carries a **block stamp** ("Block 11,908,390"), linked to the explorer: the signature element.
-- Mobile first. Wider screens only add room (one breakpoint at 40rem).
+- Mobile first. Wider screens only add room (one breakpoint at 40rem; from 66rem the home page takes the header's
+  width, with section headings in a left column, decision 0038).
 - No animated blur, no `backdrop-filter`, no glass. The sticky header is solid.
 
 ## Tokens (`apps/web/src/styles/tokens.css`)
@@ -37,6 +38,8 @@ Motion: colour transitions and a 3 px arrow nudge, 180 ms ease-out; all off unde
 - **Warning:** level badge, title, one-sentence "why", rule id and an evidence link. Sorted danger → info.
 - **Ledger:** what changes for the sender; numbers right-aligned, green up / red down, USD and gas as sub-lines.
 - **Call tree:** closed `<details>`; depth shown by indent and a hairline.
+- **Answer frame (home):** a saved real answer under a plain browser bar, solid surface, its block stamp and a
+  link to run it again. Real media (demo video with a poster, screenshots) are WebP files with their pixel size.
 - **Board:** rows, not cards; verdict with icon; max tax in mono. Kawal's own test tokens carry a tag.
 
 ## Rules

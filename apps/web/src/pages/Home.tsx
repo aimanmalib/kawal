@@ -1,14 +1,17 @@
-// One box: paste an address, a transaction hash, calldata or a `.qie` name and go to the right place.
+// One box: paste an address, a transaction hash, calldata or a `.qie` name and go to the right place. Beside it, a
+// saved real answer; below, the story in order: the gap on QIE, the product, proof on mainnet, how it works, who it is
+// for, use so far, questions, and who builds it with its limits.
 import { useState, type FormEvent } from 'react';
+import { HomeFrame } from '../components/HomeFrame';
 import { HomeGallery } from '../components/HomeGallery';
+import { HomeBuilt, HomeFaq, HomeUse } from '../components/HomeMore';
+import { HomeHow, HomeProblem, HomeProduct, HomeProof } from '../components/HomeStory';
 import { HomeWho } from '../components/HomeWho';
 import { Icon } from '../components/Icon';
-import { Link } from '../components/Link';
 import { chain } from '../lib/chain';
 import { classify } from '../lib/classify';
 import { useT } from '../lib/locale';
 import { navigate } from '../lib/router';
-import { examples } from '../lib/examples';
 
 export function Home() {
   const { t } = useT();
@@ -36,53 +39,51 @@ export function Home() {
 
   return (
     <div className="home">
-      <h1 className="display">{t('app.tagline')}</h1>
-      <p className="lede">{t('web.home.lede')}</p>
-      <form className="omni" onSubmit={submit} role="search">
-        <label htmlFor="omni" className="sr-only">
-          {t('web.home.label')}
-        </label>
-        <input
-          id="omni"
-          className="input mono"
-          value={value}
-          onChange={(e) => {
-            setValue(e.target.value);
-            setNote(null);
-          }}
-          placeholder={t('web.home.placeholder', { tld: chain.tld })}
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          aria-describedby={note ? 'omni-note' : undefined}
-        />
-        <button type="submit" className="btn btn-accent">
-          {t('web.home.go')}
-          <Icon name="arrow" />
-        </button>
-      </form>
-      {note && (
-        <p id="omni-note" className="note" role="status">
-          {note}
-        </p>
-      )}
-      <section aria-labelledby="ex-h" className="examples">
-        <h2 id="ex-h" className="sec">{t('web.home.examples')}</h2>
-        <ul>
-          {examples().map((ex) => (
-            <li key={ex.key}>
-              <Link href={ex.href} className="example" data-testid={'example-' + ex.key}>
-                <span className="example-title">{t('web.examples.' + ex.key + '.title')}</span>
-                <span className="example-body">{t('web.examples.' + ex.key + '.body')}</span>
-                <Icon name="arrow" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="hero">
+        <div className="hero-text">
+          <h1 className="display">{t('app.tagline')}</h1>
+          <p className="lede">{t('web.home.lede')}</p>
+          <form className="omni" onSubmit={submit} role="search">
+            <label htmlFor="omni" className="sr-only">
+              {t('web.home.label')}
+            </label>
+            <input
+              id="omni"
+              className="input mono"
+              value={value}
+              onChange={(e) => {
+                setValue(e.target.value);
+                setNote(null);
+              }}
+              placeholder={t('web.home.placeholder', { tld: chain.tld })}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              aria-describedby={note ? 'omni-note' : undefined}
+            />
+            <button type="submit" className="btn btn-accent">
+              {t('web.home.go')}
+              <Icon name="arrow" />
+            </button>
+          </form>
+          {note && (
+            <p id="omni-note" className="note" role="status">
+              {note}
+            </p>
+          )}
+        </div>
+        <HomeFrame />
+      </div>
+      <HomeProblem />
+      <HomeProduct />
+      <HomeProof />
       <HomeGallery />
+      <HomeHow />
       <HomeWho />
+      <HomeUse />
+      <HomeFaq />
+      <HomeBuilt />
     </div>
   );
 }

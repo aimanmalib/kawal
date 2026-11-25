@@ -27,24 +27,40 @@ export function restoreTokenKeys(v: unknown): unknown {
   return v;
 }
 
-let pending: Promise<Gallery> | null = null;
+const pending = new Map<string, Promise<unknown>>();
 
-/** Fetched once per page load; a failed fetch is forgotten so the next visit to the page tries again. */
-export function loadGallery(): Promise<Gallery> {
-  pending ??= fetch(GALLERY_URL)
-    .then((res) => {
-      if (!res.ok) throw new Error('gallery ' + res.status);
-      return res.json().then((raw: unknown) => restoreTokenKeys(raw) as Gallery);
-    })
-    .catch((err: unknown) => {
-      pending = null;
-      throw err;
-    });
-  return pending;
+/** A saved file, fetched once per page load; a failed fetch is forgotten so the next visit to the page tries again. */
+export function loadSaved<T>(url: string): Promise<T> {
+  let p = pending.get(url);
+  if (!p) {
+    p = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(url + ' ' + res.status);
+        return res.json().then((raw: unknown) => restoreTokenKeys(raw));
+      })
+      .catch((err: unknown) => {
+        pending.delete(url);
+        throw err;
+      });
+    pending.set(url, p);
+  }
+  return p as Promise<T>;
 }
 
+export const loadGallery = (): Promise<Gallery> => loadSaved<Gallery>(GALLERY_URL);
+
+/** The answer shown in the home page's first screen (scripts/render-home-preview.ts). */
+export interface SavedPreview {
+  builtAt: string;
+  tx: { from: string; to: string; data: string; value: string };
+  preview: Record<string, ApiPreview>;
+}
+
+/** The preview form filled with a saved call, so pressing Preview runs it again on today's chain. */
+export const rerunHref = (tx: SavedPreview['tx']): string => '/tx?' + new URLSearchParams(tx).toString();
+
 /** The saved answer in the reader's language, or English when that language was not saved. */
-export const previewFor = (card: GalleryCard, locale: string): ApiPreview | undefined => card.preview[locale] ?? card.preview.en;
+export const previewFor = (card: { preview: Record<string, ApiPreview> }, locale: string): ApiPreview | undefined => card.preview[locale] ?? card.preview.en;
 
 /** Where a card leads: the preview form filled with the transaction, plus the card to show the saved answer for. */
 export function galleryHref(card: GalleryCard): string {

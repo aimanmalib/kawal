@@ -216,6 +216,96 @@
           "clean": "Berjaya tanpa amaran"
         },
         "saved": "Pratonton tersimpan bagi transaksi sebenar yang dihantar ke rantaian {date}, dibaca pada blok yang ditunjukkan. Tekan Pratonton untuk menjalankannya semula pada rantaian hari ini."
+      },
+      "hero": {
+        "loading": "Memuatkan pratonton yang disimpan…",
+        "error": "Pratonton yang disimpan tidak dapat dimuatkan. Tampal transaksi di atas untuk menjalankannya sekarang.",
+        "ask": "Dompet anda meminta anda meluluskan {symbol}",
+        "unlimited": "tanpa had",
+        "verdict": "Ia akan berjaya, dan Kawal memberi {count} amaran bahaya sebelum anda menandatangani.",
+        "caption": "Jawapan sebenar dari QIE mainnet, disimpan pada {date}: dompet demo projek meluluskan alamat pemegang tempat yang tiada kod.",
+        "rerun": "Jalankan semula pada rantaian hari ini"
+      },
+      "problem": {
+        "title": "Di QIE, dompet tidak dapat bertanya apa yang akan dibuat oleh sesuatu transaksi",
+        "body": "Di rantaian EVM lain, dompet mempratonton transaksi dengan meminta nod mensimulasikannya melalui eth_simulateV1. Bila ditanya soalan yang sama, RPC awam QIE menjawab dengan ralat:",
+        "ask": "eth_simulateV1, ditanya kepada {host} pada blok {block}",
+        "close": "Jadi orang menandatangani kelulusan dan tukaran tanpa melihat hasilnya. Kawal menjalankan transaksi itu pada salinan QIE mainnet miliknya sendiri, lalu menerangkan hasilnya dalam bahasa mudah.",
+        "check": "Tanya RPC itu sendiri di halaman juri"
+      },
+      "product": {
+        "title": "Lihat apa yang Kawal tunjukkan",
+        "lede": "Tampal transaksi, alamat token atau dompet. Kawal menjawab dengan apa yang anda hantar, apa yang anda dapat, apa yang anda benarkan dan blok yang dibacanya.",
+        "video": "Demo dirakam dari laman hidup di QIE mainnet. Narasi ialah suara sintetik, dengan sari kata dalam video."
+      },
+      "proof": {
+        "title": "Ditolak di mainnet, bukan sekadar diberi amaran",
+        "lede": "Untuk tukaran, KawalRouter menyemak semula had pratonton di rantaian dan berbalik (revert) bila had itu gagal. Dua pembelian token ujian Kawal sendiri telah ditolak dan dilombong sebagai revert:",
+        "oracle": "Setiap pembelian berkawal juga membandingkan harga dengan suapan QIE Oracle bagi token itu, dan berbalik bila harganya terlalu jauh di bawah nilai saksama.",
+        "shotAlt": "Halaman tukaran Kawal menyatakan KawalRouter akan menolak tukaran ini dengan SellProbeFailed, di atas had yang dikuatkuasakan router",
+        "shotCaption": "Halaman tukaran dengan token ujian yang tidak boleh dijual: penolakan dipaparkan sebelum apa-apa ditandatangani."
+      },
+      "how": {
+        "title": "Cara ia berfungsi",
+        "paste": {
+          "title": "Anda tampal, atau aplikasi anda bertanya",
+          "body": "Transaksi, alamat token atau dompet: dari halaman ini, API HTTP, SDK atau pelayan MCP."
+        },
+        "copy": {
+          "title": "Kawal menyalin mainnet",
+          "body": "Salinan baharu QIE mainnet pada blok terkini menjalankan transaksi itu tepat seperti ia akan ditandatangani. Tiada apa-apa dihantar ke rantaian sebenar."
+        },
+        "explain": {
+          "title": "Ia membaca hasilnya",
+          "body": "Baki, kelulusan, panggilan dan peristiwa menjadi amaran dalam bahasa mudah, setiap satu dengan tahapnya, peraturannya dan blok ia dibaca."
+        },
+        "enforce": {
+          "title": "Router mengekalkan had",
+          "body": "Tukaran yang dihantar melalui KawalRouter membawa had pratonton. Jika rantaian memberi hasil yang lebih buruk, tukaran berbalik dan hanya gas dibelanjakan."
+        }
+      },
+      "use": {
+        "title": "Penggunaan setakat ini",
+        "body": "Kawal hanya mengira permintaan dari luar projek. Dompet projek sendiri, ujiannya dan lawatan juri atau ejen tidak dikira. Kiraan semasa ada di halaman penggunaan.",
+        "link": "Buka halaman penggunaan"
+      },
+      "faq": {
+        "title": "Soalan",
+        "funds": {
+          "q": "Adakah Kawal memegang dana atau kunci saya?",
+          "a": "Tidak. Pratonton berjalan pada salinan rantaian dan tidak memerlukan kunci. KawalRouter tiada pemilik, tiada fungsi admin dan tiada yuran, dan tidak memegang baki selepas sesuatu panggilan."
+        },
+        "wallet": {
+          "q": "Perlukah saya menyambung dompet?",
+          "a": "Tidak untuk mempratonton transaksi, menyemak token atau membaca kelulusan dompet. Hanya tukaran berkawal meminta dompet anda menandatangani."
+        },
+        "wrong": {
+          "q": "Bolehkah pratonton tersilap?",
+          "a": "Pratonton ialah simulasi pada satu blok. Jika rantaian berubah sebelum transaksi anda dilombong, hasilnya boleh berbeza. Sebab itu tukaran melalui KawalRouter menyemak semula had di rantaian."
+        },
+        "ai": {
+          "q": "Adakah model AI dalam aplikasi ini?",
+          "a": "Tidak. Setiap jawapan datang dari data QIE mainnet, salinan rantaian dan peraturan dalam konfigurasi projek. Ejen AI boleh memanggil Kawal melalui pelayan MCP, tetapi Kawal sendiri tidak memanggil sebarang model."
+        },
+        "cost": {
+          "q": "Berapa kosnya?",
+          "a": "Pratonton dan semakan token adalah percuma. Tukaran berkawal dikenakan gas rangkaian seperti transaksi lain; KawalRouter tidak mengambil yuran."
+        }
+      },
+      "built": {
+        "title": "Siapa membinanya, dan hadnya",
+        "who": "Kawal dibina dan dikendalikan oleh seorang: Aiman Malib, pengasas solo di Malaysia, untuk QIE Mainnet Hackathon 3.0.",
+        "ai": "Ejen pengekodan AI menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis yang diluluskan pengasas. Pengasas membayar pelayan dan deployment mainnet, dan bertanggungjawab atas projek ini.",
+        "aiLink": "Cara AI digunakan",
+        "judge": "Semak setiap dakwaan di halaman juri",
+        "limitsTitle": "Had",
+        "limits": {
+          "block": "Pratonton ialah simulasi pada satu blok; transaksi sebenar boleh bertemu rantaian yang berbeza.",
+          "enforced": "Hanya tukaran yang dihantar melalui KawalRouter dikuatkuasakan; transaksi lain hanya dipratonton.",
+          "oracle": "Semakan harga mempercayai suapan QIE Oracle.",
+          "beta": "Tukaran berkawal ialah beta dengan had saiz yang ditetapkan dalam konfigurasi."
+        },
+        "allLimits": "Semua had dalam README"
       }
     },
     "examples": {

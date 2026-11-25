@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJson, root, rpc } from './lib/measured.ts';
+import { renameTokenKeys } from './lib/token-keys.ts';
 
 interface Entry { hash: string; label: string; kind: string }
 interface RpcTx { from: string; to: string | null; input: string; value: string; blockNumber: string | null }
@@ -36,14 +37,6 @@ async function preview(tx: RpcTx, lang: string): Promise<unknown> {
   });
   if (!res.ok) throw new Error(`preview answered HTTP ${res.status}`);
   return res.json();
-}
-
-/** The saved file names every `token` field `asset`: secret scanners read `"token":"0x…"` as a leaked key.
- * apps/web/src/lib/homeGallery.ts renames them back when it loads the file. */
-function renameTokenKeys(v: unknown): unknown {
-  if (Array.isArray(v)) return v.map(renameTokenKeys);
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k === 'token' ? 'asset' : k, renameTokenKeys(x)]));
-  return v;
 }
 
 const cards = [];
