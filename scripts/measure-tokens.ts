@@ -47,7 +47,7 @@ writeSection('measure-tokens', [
   `The board lists every token with a QIEDEX pair (the project's own test tokens are left out). Each was checked in turn through \`GET /v1/token/:address\`; a fresh check buys and sells a small amount on a private copy of the chain, a cached one is at most ${limits.tokenCheck.cacheMinutes} minutes old.`,
   '',
   `- Tokens with a QIEDEX pair on the board: ${listed.length}`,
-  `- Tokens checked: ${checked.length} of ${listed.length} (a check that did not answer was tried once more)`,
+  `- Tokens checked in this run: ${checked.length} (a check that did not answer was tried once more); the board is rebuilt from the chain, so it can list a different number on another day`,
   `- Verdicts: "${label(1)}" ${byVerdict(1)}, "${label(2)}" ${byVerdict(2)}, "${label(3)}" ${byVerdict(3)}`,
   `- Fresh checks in this run: ${fresh.length}; served from cache: ${checked.filter((r) => r.body?.cached === true).length}`,
   `- Time of a fresh check (buy and sell on a private copy of the chain): p50 ${seconds(percentile(ms, 50))}, p95 ${seconds(percentile(ms, 95))}, over ${ms.length} check${ms.length === 1 ? '' : 's'}`,

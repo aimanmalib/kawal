@@ -110,6 +110,7 @@
     },
     "reasons": {
       "noPool": "No QIEDEX pool with WQIE or QUSDC was found, so buying and selling could not be tried.",
+      "buyFailed": "Buying failed in the check, so selling could not be tried: {reason}",
       "sellFailed": "Selling failed in the check: {reason}",
       "severeTax": "Up to {percent}% was taken on a buy, transfer or sell.",
       "tax": "Up to {percent}% was taken on a buy, transfer or sell.",
@@ -553,7 +554,7 @@
       "sdkLede": "kawal-sdk is served from this site, not from npm. It works in Node 18+ and in the browser, with viem as a peer dependency.",
       "install": "Install",
       "example": "Preview every transaction your dApp asks a wallet to sign:",
-      "exampleNote": "If Kawal does not answer within 8 seconds the request goes on to the wallet. Pass failClosed: true to stop it instead.",
+      "exampleNote": "If Kawal does not answer within 15 seconds the request goes on to the wallet. Pass failClosed: true to stop it instead.",
       "api": "REST API",
       "apiLede": "Base URL {base}. Full description:",
       "rate": "Limit",
@@ -733,10 +734,7 @@
       "numbers": {
         "title": "Numbers, measured",
         "since": "Counting since {day}",
-        "milestonesTitle": "Next 90 days",
-        "m1": "Offer the preview API to QIE wallets and dApps as a check before signing (kawal-sdk wrapProvider).",
-        "m2": "Attest every QIEDEX token on chain on a schedule, so any contract can read the verdict.",
-        "m3": "Replay a failed transaction on a copy of the chain to show why it reverted."
+        "milestonesTitle": "Next 90 days"
       },
       "business": {
         "title": "Business model",

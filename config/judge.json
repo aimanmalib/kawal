@@ -1,5 +1,6 @@
 {
   "$comment": "What /judge and /pitch show besides config/mainnet.json. Rubric weights are the organiser's published ones (FAQ and the platform score sheet); each criterion links to where it can be checked. Text lives in config/i18n under web.judge and web.pitch.",
+  "docsBase": "https://github.com/aimanmalib/kawal/blob/main/docs/",
   "rubrics": [
     {
       "id": "faq",
@@ -116,11 +117,7 @@
       "points": [],
       "measured": "measure-coverage",
       "stats": true,
-      "milestones": [
-        "m1",
-        "m2",
-        "m3"
-      ]
+      "milestones": "measure-milestones"
     },
     {
       "id": "business",

@@ -11,6 +11,7 @@ import { measured, measuredSection } from '../lib/measured';
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Link, Outbound } from '../components/Link';
+import { MeasuredFact } from '../components/MeasuredFact';
 
 const STEPS = ['gap', 'preview', 'tokens', 'rejected', 'contracts', 'measured', 'rubrics', 'limits', 'team'] as const;
 type Step = (typeof STEPS)[number];
@@ -46,7 +47,9 @@ function Facts({ id }: { id: string }) {
   return (
     <ul className="judge-facts">
       {s.facts.map((f) => (
-        <li key={f}>{f}</li>
+        <li key={f}>
+          <MeasuredFact fact={f} />
+        </li>
       ))}
     </ul>
   );

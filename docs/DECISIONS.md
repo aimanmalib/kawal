@@ -40,5 +40,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0034](decisions/0034-video-source-in-repo.md) | Demo video source in the repository | accepted | 2026-11-23 |
 | [0035](decisions/0035-home-page-story-and-gallery.md) | Home page story and gallery of real transactions | accepted | 2026-11-24 |
 | [0036](decisions/0036-honest-usage-counts.md) | Usage counts that leave out known own and review traffic | accepted | 2026-11-24 |
+| [0037](decisions/0037-submission-text-matches-the-measurements.md) | Submission text that matches the measurements | accepted | 2026-11-25 |
 
 A new decision adds a file in `decisions/` and a row here.

@@ -13,7 +13,7 @@ A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrast
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/hantar/kawal-pitch.pdf))
 - **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (2 min 33 s, English narration
-  and subtitles), also at https://kawal.sasateguh.com/demo.mp4. The YouTube link is added here once it is published.
+  and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission.
 - **Contracts on QIE mainnet** (source verified on the explorer):
   [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
   [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,
@@ -56,14 +56,15 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | Qiedex router and factory | Token board, trial buy and sell, guarded swaps | `0x08cd2e72e156D8563B4351eb4065C262A9f553Ef` (router) |
 | QIE Oracle feeds | Fair value for the price check in `KawalRouter` and USD values in previews | `config/mainnet.json` `oracle` |
 | QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
-| `.qie` names | Read only, to show a name next to an address | `config/mainnet.json` `names` |
+| `.qie` names | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `config/mainnet.json` `names` |
 | QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
 
 Every address lives in [config/mainnet.json](config/mainnet.json); the code reads it, nothing is hard-coded.
 
 ## Mainnet evidence
 
-Every transaction below was sent by the project's own wallets and is marked internal.
+Every transaction below was sent by the project's own wallets and is marked internal. In all, `KawalRouter` has
+taken 35 calls: 33 went through and 2 were refused.
 
 - A guarded buy that went through:
   [`0xc392bd3c…fa502c`](https://mainnet.qie.digital/tx/0xc392bd3c1aeefb362067a7f736c7741f47ee41f4666f14471d59302622fa502c).
@@ -103,7 +104,7 @@ bash scripts/fork-tests.sh   # contract tests on a fork of QIE mainnet (needs ne
 ```ts
 import { wrapProvider } from 'kawal-sdk';
 // Every transaction on QIE opens a Kawal preview before the wallet sees it.
-// If Kawal does not answer in 8 s, the wallet keeps working (fail-open).
+// If Kawal does not answer in 15 s, the wallet keeps working (fail-open).
 const provider = wrapProvider(window.ethereum, { lang: 'en' });
 ```
 
@@ -117,8 +118,8 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 
 Two test tokens are part of the deployment, so the router can be shown working on mainnet: "Kawal Fixture Tax (test,
 do not buy)" takes a fixed transfer tax, and "Kawal Fixture Trap (test, do not buy)" cannot be sold by anyone but the
-deployer. Only Kawal's own wallets and `KawalRouter` can hold them. They are labelled as tests everywhere, left out of
-the token board, and every transaction with them is marked internal.
+deployer. Only Kawal's own wallets and `KawalRouter` can hold them. They are labelled as tests everywhere; if one shows
+on the token board it carries a "Kawal test token" tag; and every transaction with them is marked internal.
 
 ## Related work
 
@@ -146,6 +147,8 @@ No code from these projects is used; Kawal is written new in this repository.
   swaps sent that way were billed 182177 each ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)). A
   swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
 - Alerts go by web feed and webhook; there is no Telegram bot.
+- The SDK waits 15 s for an answer (`timeoutMs`), above the 13.1 s p95 preview time measured on mainnet. A slower
+  answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
 More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".
 
@@ -161,8 +164,8 @@ and targets: [`docs/MEASURED.md`](docs/MEASURED.md), section "Targets for the ne
 |---|---|---|
 | Wallets outside the project that made a guarded swap | 0 | 10 (minimum) |
 | Guarded swaps by wallets outside the project | 0 | 10 (minimum) |
-| Previews and token checks served outside the project | 60 | 300 |
-| Downloads of `kawal-sdk` from the site | 2 | 10 |
+| Previews and token checks served outside the project | 0 | 100 (minimum) |
+| Downloads of `kawal-sdk` from the site | 0 | 10 (minimum) |
 
 A refused swap reverts and leaves no event, so refusals are not counted here; they show in the explorer as
 failed calls to the router.

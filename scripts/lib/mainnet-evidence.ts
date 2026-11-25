@@ -1,4 +1,5 @@
-// Pure readers for the evidence files that scripts/deploy-contracts.sh and scripts/attest-tokens.sh write.
+// Pure readers for the evidence files that scripts/deploy-contracts.sh, scripts/attest-tokens.sh and
+// scripts/swap-mainnet.sh write.
 // scripts/measure-mainnet.ts turns their counts into a section of docs/MEASURED.md.
 
 export interface SwapCounts {
@@ -75,4 +76,22 @@ export function attestCounts(attestationsMd: string): AttestCounts {
     firstBlock: Math.min(...blocks),
     lastBlock: Math.max(...blocks),
   };
+}
+
+export interface RouterSwapRows {
+  /** Rows of the swap table in evidence/swaps.md: one guarded swap each, sent to KawalRouter. */
+  sent: number;
+  /** Of those, mined with status success. */
+  through: number;
+}
+
+/** Counts the guarded swaps of evidence/swaps.md by their Status column. */
+export function routerSwapRows(swapsMd: string): RouterSwapRows {
+  const table = swapsMd.split('\n').filter((l) => l.startsWith('|')).map(cells);
+  const head = table[0];
+  const status = head ? head.indexOf('Status') : -1;
+  if (status < 0) throw new Error('evidence/swaps.md has no table with a Status column');
+  const rows = table.filter((c) => /^\d+$/.test(c[0] ?? ''));
+  if (rows.length === 0) throw new Error('no swap rows in evidence/swaps.md');
+  return { sent: rows.length, through: rows.filter((c) => c[status] === 'success').length };
 }

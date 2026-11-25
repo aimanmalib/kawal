@@ -28,5 +28,31 @@ export function parseMeasured(text: string): MeasuredSection[] {
   return out;
 }
 
+export interface FactPart {
+  text: string;
+  /** Absolute http(s) address; relative links in MEASURED.md resolve against `docsBase`. */
+  href?: string;
+}
+
+/** Splits a fact into plain text and its markdown links, so a page shows "[text](href)" as a link, never as raw markup. */
+export function factParts(fact: string, docsBase: string): FactPart[] {
+  const parts: FactPart[] = [];
+  let at = 0;
+  for (const m of fact.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    if (m.index! > at) parts.push({ text: fact.slice(at, m.index) });
+    let href: string | undefined;
+    try {
+      const u = new URL(m[2]!, docsBase);
+      if (u.protocol === 'https:' || u.protocol === 'http:') href = u.href;
+    } catch {
+      href = undefined;
+    }
+    parts.push(href ? { text: m[1]!, href } : { text: m[1]! });
+    at = m.index! + m[0].length;
+  }
+  if (at < fact.length) parts.push({ text: fact.slice(at) });
+  return parts;
+}
+
 export const measured: MeasuredSection[] = parseMeasured(raw);
 export const measuredSection = (id: string): MeasuredSection | undefined => measured.find((s) => s.id === id);

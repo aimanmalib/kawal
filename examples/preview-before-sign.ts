@@ -5,7 +5,7 @@ import { addresses, qieMainnet } from 'kawal-sdk/registry';
 
 declare const injected: EIP1193Provider; // e.g. window.ethereum or a provider found through EIP-6963
 
-const provider = wrapProvider(injected, { lang: navigator.language }); // fail-open after 8 s; failClosed: true stops instead
+const provider = wrapProvider(injected, { lang: navigator.language }); // fail-open after 15 s; failClosed: true stops instead
 const wallet = createWalletClient({ chain: qieMainnet, transport: custom(provider) });
 
 const [account] = await wallet.requestAddresses();

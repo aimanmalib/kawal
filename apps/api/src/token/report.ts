@@ -1,5 +1,5 @@
 // The token report (PRD 4.6 step 4): facts, the round trip and a verdict, with a deterministic hash.
-// Verdict 3 = selling failed or a tax at or above `severeTaxBps`; 2 = a tax at or above `cautionTaxBps`,
+// Verdict 3 = buying or selling failed (a failed buy is named as such: nothing could be sold) or a tax at or above `severeTaxBps`; 2 = a tax at or above `cautionTaxBps`,
 // owner powers (R13), the largest non-pool holder above `topHolderBps`, or source not verified; 1 otherwise.
 // Every reason is a code with numbers; the HTTP layer words it. No moral labels.
 import { keccak256, stringToHex } from 'viem';
@@ -8,7 +8,7 @@ import type { RoundTrip } from './roundtrip.js';
 import type { StaticFacts } from './static.js';
 
 export type Verdict = 1 | 2 | 3;
-export type ReasonCode = 'sellFailed' | 'severeTax' | 'tax' | 'ownerPowers' | 'topHolder' | 'unverified' | 'noPool';
+export type ReasonCode = 'buyFailed' | 'sellFailed' | 'severeTax' | 'tax' | 'ownerPowers' | 'topHolder' | 'unverified' | 'noPool';
 
 export interface Reason {
   code: ReasonCode;
@@ -37,7 +37,8 @@ export function judge(trip: RoundTrip | null, facts: StaticFacts, t: Thresholds)
   const maxTaxBps = taxes.length ? Math.max(...taxes) : null;
 
   if (!trip) reasons.push({ code: 'noPool', params: {} });
-  if (trip && !trip.sellable) reasons.push({ code: 'sellFailed', params: { reason: (trip.sell ?? trip.buy).reason ?? 'reverted' } });
+  if (trip && !trip.buy.ok) reasons.push({ code: 'buyFailed', params: { reason: trip.buy.reason ?? 'reverted' } });
+  else if (trip && !trip.sellable) reasons.push({ code: 'sellFailed', params: { reason: (trip.sell ?? trip.buy).reason ?? 'reverted' } });
   if (maxTaxBps !== null && maxTaxBps >= t.severeTaxBps) reasons.push({ code: 'severeTax', params: { percent: percent(maxTaxBps) } });
   else if (maxTaxBps !== null && maxTaxBps >= t.cautionTaxBps) reasons.push({ code: 'tax', params: { percent: percent(maxTaxBps) } });
   if (facts.owner && facts.ownerPowers.length) reasons.push({ code: 'ownerPowers', params: { functions: facts.ownerPowers.join(', ') } });
@@ -46,7 +47,7 @@ export function judge(trip: RoundTrip | null, facts: StaticFacts, t: Thresholds)
   if (facts.verified === false) reasons.push({ code: 'unverified', params: {} });
 
   const has = (c: ReasonCode) => reasons.some((r) => r.code === c);
-  const verdict: Verdict = has('sellFailed') || has('severeTax') ? 3 : reasons.some((r) => r.code !== 'noPool') ? 2 : 1;
+  const verdict: Verdict = has('buyFailed') || has('sellFailed') || has('severeTax') ? 3 : reasons.some((r) => r.code !== 'noPool') ? 2 : 1;
   return { verdict, reasons, maxTaxBps };
 }
 

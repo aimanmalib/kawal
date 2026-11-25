@@ -9,6 +9,7 @@ import { groupInt } from '../lib/format';
 import { measuredSection } from '../lib/measured';
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
+import { MeasuredFact } from '../components/MeasuredFact';
 
 interface Slide {
   id: string;
@@ -16,7 +17,8 @@ interface Slide {
   measured?: string;
   evidence?: boolean;
   stats?: boolean;
-  milestones?: string[];
+  /** MEASURED.md section with the 90-day targets: the same set as the README. */
+  milestones?: string;
 }
 
 const slides = judge.slides as Slide[];
@@ -27,7 +29,9 @@ function Measured({ id }: { id: string }) {
   return (
     <ul className="slide-facts mono">
       {s.facts.map((f) => (
-        <li key={f}>{f}</li>
+        <li key={f}>
+          <MeasuredFact fact={f} />
+        </li>
       ))}
     </ul>
   );
@@ -96,11 +100,7 @@ export function Pitch() {
             {s.milestones && (
               <div>
                 <h3>{t('web.pitch.' + s.id + '.milestonesTitle')}</h3>
-                <ol className="slide-points">
-                  {s.milestones.map((m) => (
-                    <li key={m}>{t('web.pitch.' + s.id + '.' + m)}</li>
-                  ))}
-                </ol>
+                <Measured id={s.milestones} />
               </div>
             )}
           </div>

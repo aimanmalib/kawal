@@ -110,6 +110,7 @@
     },
     "reasons": {
       "noPool": "Tiada kolam QIEDEX dengan WQIE atau QUSDC ditemui, jadi beli dan jual tidak dapat dicuba.",
+      "buyFailed": "Belian gagal dalam semakan, jadi jualan tidak dapat dicuba: {reason}",
       "sellFailed": "Jualan gagal dalam semakan: {reason}",
       "severeTax": "Sehingga {percent}% diambil semasa beli, pindah atau jual.",
       "tax": "Sehingga {percent}% diambil semasa beli, pindah atau jual.",
@@ -553,7 +554,7 @@
       "sdkLede": "kawal-sdk dimuat turun dari laman ini, bukan dari npm. Ia berjalan dalam Node 18+ dan dalam pelayar, dengan viem sebagai kebergantungan rakan.",
       "install": "Pasang",
       "example": "Pratonton setiap transaksi yang dApp anda minta dompet tandatangani:",
-      "exampleNote": "Jika Kawal tidak menjawab dalam 8 saat, permintaan diteruskan ke dompet. Beri failClosed: true untuk menghentikannya.",
+      "exampleNote": "Jika Kawal tidak menjawab dalam 15 saat, permintaan diteruskan ke dompet. Beri failClosed: true untuk menghentikannya.",
       "api": "API REST",
       "apiLede": "URL asas {base}. Huraian penuh:",
       "rate": "Had",
@@ -733,10 +734,7 @@
       "numbers": {
         "title": "Angka, diukur",
         "since": "Dikira sejak {day}",
-        "milestonesTitle": "90 hari seterusnya",
-        "m1": "Tawarkan API pratonton kepada dompet dan dApp QIE sebagai semakan sebelum menandatangani (kawal-sdk wrapProvider).",
-        "m2": "Atestasi setiap token QIEDEX di rantaian mengikut jadual, supaya mana-mana kontrak boleh membaca keputusannya.",
-        "m3": "Ulang transaksi yang gagal atas salinan rantaian untuk menunjukkan sebab ia dibatalkan."
+        "milestonesTitle": "90 hari seterusnya"
       },
       "business": {
         "title": "Model perniagaan",

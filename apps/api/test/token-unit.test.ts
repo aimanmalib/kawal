@@ -56,6 +56,14 @@ describe('judge (verdict thresholds from config)', () => {
     expect(r.reasons[0]).toEqual({ code: 'sellFailed', params: { reason: 'nope' } });
   });
 
+  it('a failed buy is named a failed buy, not a failed sale, and still gives verdict 3', () => {
+    const failedBuy: RoundTrip = { buy: { ...leg(null, false), reason: 'BUY_BLOCKED' }, transfer: null, sell: null, sellable: false };
+    const r = judge(failedBuy, facts(), t);
+    expect(r.verdict).toBe(3);
+    expect(codes(r)).toEqual(['buyFailed']);
+    expect(r.reasons[0]).toEqual({ code: 'buyFailed', params: { reason: 'BUY_BLOCKED' } });
+  });
+
   it('verdict 2 for owner powers, a large holder or unverified source', () => {
     expect(codes(judge(trip(0, 0, 0), facts({ owner: '0x1', ownerPowers: ['mint(address,uint256)'] }), t))).toEqual(['ownerPowers']);
     expect(judge(trip(0, 0, 0), facts({ owner: null, ownerPowers: ['mint(address,uint256)'] }), t).verdict).toBe(1);

@@ -27,7 +27,7 @@ const provider = wrapProvider(window.ethereum, { lang: 'ms' });
 approvals, warnings with a level icon and a written label). "Cancel" rejects with EIP-1193 code 4001;
 the wallet never sees the request. Other methods and other chains pass through untouched.
 
-- **Fail-open:** if Kawal does not answer within 8 s (`timeoutMs`), the transaction continues with a
+- **Fail-open:** if Kawal does not answer within 15 s (`timeoutMs`), the transaction continues with a
   short "preview unavailable" notice. Set `failClosed: true` to stop it instead.
 - **Your own UI:** pass `onPreview(outcome)` and return `true` to continue or `false` to cancel.
   `summarize(preview, translator(lang))` turns a preview into plain lines you can render.

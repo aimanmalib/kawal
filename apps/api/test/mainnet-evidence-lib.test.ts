@@ -1,6 +1,6 @@
 // The pure parts of scripts/measure-mainnet.ts: counts read from the evidence files, on frozen fixtures.
 import { describe, expect, it } from 'vitest';
-import { attestCounts, swapCounts } from '../../../scripts/lib/mainnet-evidence.ts';
+import { attestCounts, routerSwapRows, swapCounts } from '../../../scripts/lib/mainnet-evidence.ts';
 
 const tx = (n: number) => `0x${String(n).repeat(64).slice(0, 64)}`;
 const mainnet = [
@@ -57,5 +57,17 @@ describe('attestCounts', () => {
 
   it('fails when the stated count and the table disagree', () => {
     expect(() => attestCounts(attestations(4, [10, 12]))).toThrow(/states 4 tokens/);
+  });
+});
+
+describe('routerSwapRows', () => {
+  const head = '| # | Kind | Transaction | Block | Status | Delivered |\n|---|---|---|---|---|---|';
+  it('counts the swap rows and those that went through, by the Status column', () => {
+    const md = ['- Swaps sent exactly as quoted: 3', head, `| 1 | as quoted | \`${tx(1)}\` | 10 | success | 5 |`, `| 2 | trial sale | \`${tx(2)}\` | 11 | reverted | 0 |`, `| 3 | as quoted | \`${tx(3)}\` | 12 | success | 5 |`].join('\n');
+    expect(routerSwapRows(md)).toEqual({ sent: 3, through: 2 });
+  });
+  it('fails without a Status column or without rows', () => {
+    expect(() => routerSwapRows('no table')).toThrow(/Status/);
+    expect(() => routerSwapRows(head)).toThrow(/no swap rows/);
   });
 });

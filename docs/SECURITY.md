@@ -101,5 +101,5 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
 - **Wallets, keys and phishing.** Kawal never holds user keys and cannot stop a user from signing elsewhere.
 - **A swap that does not use the router.** Only swaps sent through KawalRouter are enforced on chain. A swap sent
   straight to Qiedex is only previewed.
-- **Kawal being down.** The SDK fails open after 8 seconds: a wallet that wraps its provider with `kawal-sdk` keeps
+- **Kawal being down.** The SDK fails open after 15 seconds: a wallet that wraps its provider with `kawal-sdk` keeps
   working without a preview when Kawal does not answer. The contracts do not depend on the web service.

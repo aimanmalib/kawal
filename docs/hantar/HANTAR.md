@@ -43,29 +43,31 @@ description:
 
 ## Description
 
-Kawal shows you what a transaction will do before you sign it on QIE.
+Kawal shows what a transaction will do on QIE before you sign it.
 
-QIE's public RPC has no simulation or trace methods, so wallets cannot preview a transaction. The usual safety tools
-do not support chain 1990. People on QIE sign blind.
+Check every claim in five minutes, no wallet needed: https://kawal.sasateguh.com/judge
+Live app: https://kawal.sasateguh.com · Pitch deck and team: https://kawal.sasateguh.com/pitch · Docs, SDK and API: https://kawal.sasateguh.com/docs · Code (MIT): https://github.com/aimanmalib/kawal
 
-Kawal runs your transaction on a fresh copy of QIE mainnet and tells you in plain words what leaves your wallet, what
-comes in, who gets permission to spend, and what looks wrong.
+I'm Aiman, a solo founder in Malaysia. On QIE a wallet cannot preview a transaction. All five public RPC endpoints answer eth_simulateV1 with error -32601, and debug_traceCall and trace_call get the same answer. GoPlus and honeypot.is do not support chain 1990. So people approve and swap without seeing the result.
 
-For swaps on Qiedex it goes one step further. Our router contract reverts the swap if the real result is worse than
-the preview, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small
-test sale of the token fails.
+What Kawal does on mainnet today:
+- Preview. Paste a transaction. Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 5.3 s over 50 real mainnet transactions.
+- Token check. Kawal buys, transfers and sells a small amount of any Qiedex token on the fork and reports the tax at each step.
+- Guarded swap. KawalRouter wraps a Qiedex swap and reverts it on chain if you would get less than the preview showed, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small trial sale fails in the same transaction.
+- Approvals, QIELend health and wallet alerts, all without an account.
+- For builders: an SDK that opens the preview before the wallet does, a REST API, and an MCP server with five read-only tools, so an AI agent can check a transaction before it asks anyone to sign.
 
-It also lists and revokes old approvals, watches a wallet or a QIELend position and sends alerts, and gives developers
-an SDK, an API and an MCP server for AI agents.
+On chain, source verified on the explorer:
+KawalRouter 0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A
+KawalAttest 0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7
+KawalLens 0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9
+The router has taken 35 calls: 33 went through and 2 were refused, one for tax (0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4) and one because the trial sale failed (0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65). 25 swaps sent exactly as the site quoted them delivered the previewed amount to the unit. 17 token verdicts are attested on KawalAttest.
 
-Live today at kawal.sasateguh.com on QIE mainnet. KawalRouter (0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) and
-KawalAttest (0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) are deployed and verified on the explorer; the router has
-refused two test buys on chain, and the verdicts of 17 Qiedex tokens are attested. In the published measurement,
-16 tokens were checked by a real buy and sell on a copy of the chain and 50 recent mainnet transactions were
-previewed with a median answer of 5.3 s. The
-contracts pass 91 tests with 100% line coverage. Open source, MIT.
+Tests: 467 pass from a clean clone. 91 are contract tests with 100% line coverage. The other 376 cover the API, the web app and the SDK.
 
-Built with AI coding agents, which this hackathon encourages. I run the service and I am responsible for it.
+Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic, and my 90-day targets are in the repo.
+
+Built with AI coding agents (Claude Code), which the FAQ encourages. I approved the spec, I pay for and run the service, and I answer for every claim here.
 
 ## Links not used
 LinkedIn, Twitter/X, Discord and Telegram are left empty unless the participant adds their own.

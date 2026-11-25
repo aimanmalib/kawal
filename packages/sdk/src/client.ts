@@ -3,14 +3,14 @@
 import type { ApiAnswer, GuardedSwapQuote, GuardedSwapRequest, Preview, TokenReport, TxRequest } from './types.js';
 
 export const DEFAULT_BASE_URL = 'https://kawal.sasateguh.com';
-export const DEFAULT_TIMEOUT_MS = 8000;
+export const DEFAULT_TIMEOUT_MS = 15000;
 
 export interface KawalOptions {
   /** API origin; defaults to the public Kawal service. */
   baseUrl?: string;
   /** Language for warning text ("en" or "ms"); the API falls back to English. */
   lang?: string;
-  /** Per-request time limit in milliseconds (default 8000). */
+  /** Per-request time limit in milliseconds (default 15000, above the 13.1 s p95 preview time measured on mainnet). */
   timeoutMs?: number;
   /** Custom fetch (tests, proxies); defaults to the global fetch. */
   fetch?: typeof fetch;

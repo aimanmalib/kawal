@@ -32,7 +32,7 @@ Numbers are in [`docs/MEASURED.md`](../MEASURED.md); limits are in the README an
 
 1. Keep the token verdicts on `KawalAttest` current, so wallets can read them without calling Kawal.
 2. Offer the preview to QIE Wallet and to dApps on QIE through `kawal-sdk`.
-3. The three 90-day milestones in the README, counted on chain and on `/stats`.
+3. The four 90-day targets in the README and on `/pitch` (the same set), counted on chain and on `/stats`.
 
 The service stays free during the beta. The plan after that is a paid API for wallets and dApps with higher limits,
 while the web app and the contracts stay free and open.
