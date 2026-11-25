@@ -11,6 +11,7 @@ import { measuredSection, parseTarget } from '../lib/measured';
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { MeasuredFact } from '../components/MeasuredFact';
+import { WhoBuilt } from '../components/WhoBuilt';
 
 interface Slide {
   id: string;
@@ -20,6 +21,8 @@ interface Slide {
   stats?: boolean;
   /** MEASURED.md section with the 90-day targets: the same set as the README. */
   milestones?: string;
+  /** The 'Who built this' box with the AI disclosure, the same one /judge shows. */
+  who?: boolean;
 }
 
 const slides = judge.slides as Slide[];
@@ -109,6 +112,7 @@ export function Pitch() {
             {String(i + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')} · Kawal
           </p>
           <h2 id={'slide-' + s.id}>{t('web.pitch.' + s.id + '.title')}</h2>
+          {s.who && <WhoBuilt />}
           {s.points.length > 0 && (
             <ul className="slide-points">
               {s.points.map((p) => (

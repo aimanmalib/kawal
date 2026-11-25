@@ -128,7 +128,16 @@
       "yes": "Ya",
       "no": "Tidak",
       "offline": "Kawal tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
-      "loadingPage": "Membuka halaman…"
+      "loadingPage": "Membuka halaman…",
+      "aiDisclosure": "Saya Aiman Malib, pengasas solo di Malaysia. Saya membina dengan ejen pengekodan AI (Claude Code) yang berjalan di pelayan saya sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI. Ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis yang saya luluskan sebelum binaan bermula, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum dan semasa binaan. Saya membayar deployment mainnet, saya mengendalikan perkhidmatan ini, dan saya bertanggungjawab atas projek ini. Setiap dakwaan di sini boleh disemak di mainnet QIE melalui /judge. Narasi dalam video demo ialah klon AI suara saya sendiri.",
+      "whoBuilt": {
+        "title": "Siapa membina ini",
+        "role": "Pengasas solo di Malaysia. Membina dan mengendalikan Kawal.",
+        "links": "Profil awam",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "aiTitle": "Pengisytiharan AI"
+      }
     },
     "nav": {
       "home": "Laman utama Kawal",
@@ -813,10 +822,7 @@
       },
       "team": {
         "title": "Pasukan dan pengisytiharan AI",
-        "lede": "Siapa membina Kawal dan bagaimana.",
-        "who": "Kawal dibina oleh seorang pembangun yang bekerja dengan ejen pengekodan AI. Setiap perubahan ialah komit dalam sejarah projek, dibuat semasa acara.",
-        "aiTitle": "Pengisytiharan AI",
-        "ai": "Saya membina dengan ejen pengekodan AI (Claude Code) yang saya jalankan di pelayan sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI. Ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum binaan bermula. Saya mengendalikan dan membayar perkhidmatan ini dan saya bertanggungjawab atas projek ini."
+        "lede": "Siapa membina Kawal dan bagaimana."
       }
     },
     "pitch": {
@@ -876,8 +882,6 @@
       },
       "team": {
         "title": "Pasukan, AI dan langkah seterusnya",
-        "who": "Seorang pembangun, membina dengan ejen pengekodan AI.",
-        "ai": "Pengisytiharan AI: ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis; saya mengendalikan perkhidmatan ini dan saya bertanggungjawab atasnya.",
         "next": "Seterusnya: API pratonton untuk dompet dan dApp, atestasi berjadual setiap token QIEDEX, dan main semula transaksi yang gagal."
       }
     }

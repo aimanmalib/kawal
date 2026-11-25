@@ -12,6 +12,7 @@ import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Link, Outbound } from '../components/Link';
 import { MeasuredFact } from '../components/MeasuredFact';
+import { WhoBuilt } from '../components/WhoBuilt';
 
 const STEPS = ['gap', 'preview', 'tokens', 'rejected', 'contracts', 'measured', 'rubrics', 'limits', 'team'] as const;
 type Step = (typeof STEPS)[number];
@@ -192,9 +193,7 @@ export function Judge() {
       </Step>
 
       <Step id="team">
-        <p>{t('web.judge.team.who')}</p>
-        <h3>{t('web.judge.team.aiTitle')}</h3>
-        <p>{t('web.judge.team.ai')}</p>
+        <WhoBuilt />
       </Step>
     </div>
   );

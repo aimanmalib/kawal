@@ -2,10 +2,12 @@
 
 ## Who
 
-Kawal is entered as the team "Kawal". The project owner runs and pays for the service, answers for every claim made
-about it, and keeps it running after the event. The code, tests and documentation are built with AI coding agents
-from a written specification; how that works is described in [`POLISI-AI.md`](POLISI-AI.md) and in the README section
-"AI disclosure".
+Kawal is built and run by one person. I'm Aiman Malib, a solo founder in Malaysia. I pay for the server and the
+mainnet deployment, I keep the service running after the event, and I answer for every claim made about it. You can
+reach me on LinkedIn (linkedin.com/in/aimanmalib) or on X (@aimanmalib_).
+
+How AI is used to build it is in [`POLISI-AI.md`](POLISI-AI.md), the README section "AI disclosure" and
+[`AI_USAGE.md`](../../AI_USAGE.md).
 
 ## Why
 

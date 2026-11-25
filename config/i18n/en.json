@@ -128,7 +128,16 @@
       "yes": "Yes",
       "no": "No",
       "offline": "Kawal could not be reached. Check your connection and try again.",
-      "loadingPage": "Opening the page…"
+      "loadingPage": "Opening the page…",
+      "aiDisclosure": "I'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server. The hackathon FAQ encourages AI-assisted development. The agents wrote the code, the tests and the documentation from a written specification that I approved before the build started, and separate AI review sessions challenged the design before and during the build. I paid for the mainnet deployment, I run the service, and I am responsible for this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone of my own voice.",
+      "whoBuilt": {
+        "title": "Who built this",
+        "role": "Solo founder in Malaysia. Builds and runs Kawal.",
+        "links": "Public profiles",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "aiTitle": "AI disclosure"
+      }
     },
     "nav": {
       "home": "Kawal home",
@@ -813,10 +822,7 @@
       },
       "team": {
         "title": "Team and AI disclosure",
-        "lede": "Who builds Kawal and how.",
-        "who": "Kawal is built by one developer working with AI coding agents. Every change is a commit in the project's history, made during the event.",
-        "aiTitle": "AI disclosure",
-        "ai": "I build with AI coding agents (Claude Code) that I run on my own server. The hackathon FAQ encourages AI-assisted development. The agents write the code, tests and documentation from a written specification, and separate AI review sessions challenged the design before the build started. I operate and pay for the service and I am responsible for this project."
+        "lede": "Who builds Kawal and how."
       }
     },
     "pitch": {
@@ -876,8 +882,6 @@
       },
       "team": {
         "title": "Team, AI and what is next",
-        "who": "One developer, building with AI coding agents.",
-        "ai": "AI disclosure: the agents write the code, tests and documentation from a written specification; I operate the service and I am responsible for it.",
         "next": "Next: the preview API for wallets and dApps, scheduled attestation of every QIEDEX token, and replays of failed transactions."
       }
     }

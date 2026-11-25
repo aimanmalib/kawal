@@ -1,0 +1,12 @@
+{
+  "$comment": "Who builds and runs Kawal: the name and public profiles shown in the 'Who built this' box on /judge and /pitch. The words around them live in config/i18n (web.common.whoBuilt, web.common.aiDisclosure).",
+  "name": "Aiman Malib",
+  "links": [
+    {
+      "id": "linkedin",
+      "href": "https://www.linkedin.com/in/aimanmalib",
+      "label": "linkedin.com/in/aimanmalib"
+    },
+    { "id": "x", "href": "https://x.com/aimanmalib_", "label": "@aimanmalib_" }
+  ]
+}

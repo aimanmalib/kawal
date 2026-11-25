@@ -4,13 +4,22 @@ How AI was used to build Kawal, what it did not do, and how a judge can check ea
 The hackathon FAQ encourages AI-assisted development; the full policy note is
 [`docs/hantar/POLISI-AI.md`](docs/hantar/POLISI-AI.md).
 
+## Disclosure
+
+I'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server.
+The hackathon FAQ encourages AI-assisted development. The agents wrote the code, the tests and the documentation from
+a written specification that I approved before the build started, and separate AI review sessions challenged the
+design before and during the build. I paid for the mainnet deployment, I run the service, and I am responsible for
+this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone
+of my own voice.
+
 ## Tools
 
 | Tool | Used for | How to check |
 |---|---|---|
 | Claude Code (AI coding agent) | Writing the contracts, API, web app, SDK, tests, scripts and documentation | Commits made by the agent end with a `Co-Authored-By: Claude …` trailer: `git log --grep='Co-Authored-By: Claude'` |
 | Separate AI review sessions | Challenging the written specification and design before and during the build | The design choices made are recorded in [`docs/DECISIONS.md`](docs/DECISIONS.md) |
-| Text to speech service | The narration in the demo video (a synthetic voice) | Lines and timings in [`docs/hantar/NARATOR.md`](docs/hantar/NARATOR.md); subtitles in `docs/hantar/video/kawal-demo.srt` |
+| Text to speech service | The narration in the demo video (an AI clone of the author's own voice) | Lines and timings in [`docs/hantar/NARATOR.md`](docs/hantar/NARATOR.md); subtitles in `docs/hantar/video/kawal-demo.srt` |
 
 ## What AI does not do
 

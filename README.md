@@ -184,12 +184,16 @@ Settings (addresses, rules, limits, translations) are files in [config](config).
 
 ## AI disclosure
 
-I build with AI coding agents (Claude Code) that I run on my own server. The hackathon FAQ encourages AI-assisted
-development. The agents wrote the code, tests and documentation from a written specification, and separate AI review
-sessions challenged the design before and during the build. Every claim in this README can be checked on QIE mainnet
-(see [/judge](https://kawal.sasateguh.com/judge)). I operate and pay for the service and I am responsible for this
-project. The narration in the demo video is synthetic. Tools and how to check each claim:
-[`AI_USAGE.md`](AI_USAGE.md); policy note: [`docs/hantar/POLISI-AI.md`](docs/hantar/POLISI-AI.md).
+I'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server.
+The hackathon FAQ encourages AI-assisted development. The agents wrote the code, the tests and the documentation from
+a written specification that I approved before the build started, and separate AI review sessions challenged the
+design before and during the build. I paid for the mainnet deployment, I run the service, and I am responsible for
+this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone
+of my own voice.
+
+Tools and how to check each claim: [`AI_USAGE.md`](AI_USAGE.md); policy note:
+[`docs/hantar/POLISI-AI.md`](docs/hantar/POLISI-AI.md). Who to contact: [LinkedIn](https://www.linkedin.com/in/aimanmalib),
+[X @aimanmalib_](https://x.com/aimanmalib_).
 
 ## Privacy
 
