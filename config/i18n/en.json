@@ -424,7 +424,13 @@
       "verdict": "Last check",
       "tax": "Max tax",
       "notChecked": "Not checked yet",
-      "fixture": "Kawal test token"
+      "fixture": "Kawal test token",
+      "refresh": "Every token is checked again every {hours} hours, one at a time; the time under each verdict says when its last check ran.",
+      "checkedAgo": {
+        "minutes": "checked {n} min ago",
+        "hours": "checked {n} h ago",
+        "days": "checked {n} d ago"
+      }
     },
     "notFound": {
       "title": "Nothing here",

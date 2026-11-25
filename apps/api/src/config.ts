@@ -100,6 +100,10 @@ export const limitsSchema = z.object({
     verdict: z.object({ severeTaxBps: positiveInt.max(10000), cautionTaxBps: positiveInt.max(10000), topHolderBps: positiveInt.max(10000) }),
     boardRefreshHours: positiveInt,
     boardReadConcurrency: positiveInt.max(16),
+    boardReadRetries: z.number().int().min(0).max(10),
+    boardRetryMs: positiveInt,
+    boardRetryMinutes: positiveInt,
+    boardBackoffMaxMs: positiveInt,
   }),
   // PRD 4.10 defaults for POST /v1/swap/quote; `enabled: false` closes /swap without a code change (PRD 7 R1).
   swap: z.object({

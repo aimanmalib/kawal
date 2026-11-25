@@ -116,7 +116,10 @@ export async function mockApi(page: Page, opts: { swap?: boolean } = {}): Promis
     if (lendOwner) return json(lendReport(lendOwner));
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
-      b.tokens = b.tokens.map((e: { report: { verdict: number } | null }) => (e.report ? { ...e, report: { ...e.report, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e));
+      const checkedAt = Date.now() - 2 * 3_600_000 - 60_000;
+      b.tokens = b.tokens.map((e: { report: { verdict: number } | null }) =>
+        e.report ? { ...e, report: { ...e.report, checkedAt, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e,
+      );
       return json(b);
     }
     return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'not_found', message: t(lang, 'errors.notFound') }) });

@@ -424,7 +424,13 @@
       "verdict": "Semakan terakhir",
       "tax": "Cukai maks",
       "notChecked": "Belum disemak",
-      "fixture": "Token ujian Kawal"
+      "fixture": "Token ujian Kawal",
+      "refresh": "Setiap token disemak semula setiap {hours} jam, satu demi satu; masa di bawah setiap keputusan menyatakan bila semakan terakhirnya.",
+      "checkedAgo": {
+        "minutes": "disemak {n} min lalu",
+        "hours": "disemak {n} jam lalu",
+        "days": "disemak {n} hari lalu"
+      }
     },
     "notFound": {
       "title": "Tiada apa di sini",

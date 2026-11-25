@@ -73,6 +73,9 @@ test('the board lists tokens with their last verdict', async ({ page }, info) =>
   await expect(page.getByTestId('board').locator('li')).toHaveCount(3);
   await expect(page.getByTestId('board')).toContainText('Kawal test token');
   await expect(page.getByTestId('board')).toContainText('Not checked yet');
+  await expect(page.getByTestId('board').locator('li').first()).toContainText('Sample USD Coin');
+  await expect(page.getByTestId('board').locator('li').first()).toContainText('checked 2 h ago');
+  await expect(page.getByText('checked again every 6 hours')).toBeVisible();
   await noSideScroll(page, 'tokens');
   await shot(page, 'tokens', info.project.name);
 });

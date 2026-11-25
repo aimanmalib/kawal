@@ -134,14 +134,18 @@ describe('GET /v1/tokens (recorded chain head)', () => {
     expect(first.tokens.map((t: { token: string }) => t.token)).toContain(TOKEN_CASES.direct);
   });
 
-  it('serves a partial read without keeping it', async () => {
+  it('serves a partial read, and keeps every token it had when a later read is partial too', async () => {
     let fail = true;
     const { service } = replayTokenService('board', {
       override: (key) => (fail && key.includes('"data":"0x0dfe1681"') ? { error: { message: 'eth_call: HTTP 429' } } : undefined),
     });
     const partial = await service.list();
     fail = false;
+    expect((await service.refreshBoard()).complete).toBe(true);
     const full = await service.list();
     expect(full.tokens.length).toBeGreaterThan(partial.tokens.length);
+    fail = true;
+    expect((await service.refreshBoard()).complete).toBe(false);
+    expect((await service.list()).tokens.map((t) => t.token)).toEqual(full.tokens.map((t) => t.token));
   });
 });

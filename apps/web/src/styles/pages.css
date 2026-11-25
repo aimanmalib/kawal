@@ -548,10 +548,24 @@
 
 .board-verdict {
   grid-column: 1;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-1);
+  gap: 0 var(--space-1);
   font-size: var(--step--1);
+}
+
+.board-name {
+  font-weight: 400;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* When the last check ran: its own line under the verdict label, in the label's column. */
+.board-when {
+  grid-column: 2;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
 }
 
 .board-tax {

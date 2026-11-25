@@ -67,11 +67,21 @@ export interface ApiBoardEntry {
   token: string;
   pairs: string[];
   fixture: boolean;
-  report: { verdict: 1 | 2 | 3; verdictLabel: string; maxTaxBps: number | null; block: number; symbol: string | null; sellable: boolean | null } | null;
+  report: {
+    verdict: 1 | 2 | 3;
+    verdictLabel: string;
+    maxTaxBps: number | null;
+    block: number;
+    checkedAt: number;
+    symbol: string | null;
+    name?: string | null;
+    sellable: boolean | null;
+  } | null;
 }
 
 export interface ApiBoard {
   builtAt: number;
+  refreshHours?: number;
   tokens: ApiBoardEntry[];
 }
 

@@ -1,13 +1,14 @@
-// Token checks with a cache (PRD 4.6 step 5) and the `/tokens` board (step 6). Until KawalLens is on
-// mainnet the board reads the QIEDEX factory directly (allPairs) at the chain head; it is rebuilt every
-// `boardRefreshHours`. Concurrent requests for the same token share one fork run.
-import { zeroAddress } from 'viem';
+// Token checks with a cache (PRD 4.6 step 5) and the `/tokens` board (step 6). The board reads the QIEDEX
+// factory directly (allPairs) at the chain head and keeps the list and every token's last report in a
+// BoardStore; a scheduled sweep (server.ts) refreshes both. Concurrent requests for one token share a fork run.
+import { zeroAddress, type Abi } from 'viem';
 import type { Mainnet } from '../config.js';
 import { v2FactoryAbi, v2PairAbi } from '../engine/abi.js';
 import { Chain } from '../engine/chain.js';
 import { mapLimited } from '../engine/map-limited.js';
 import type { PoolLike } from '../engine/service.js';
 import { checkToken, type CheckOptions } from './check.js';
+import { BoardStore } from './board-store.js';
 import { reportHash, type TokenReport } from './report.js';
 
 export interface CheckedReport extends TokenReport {
@@ -20,7 +21,7 @@ export interface BoardEntry {
   token: string;
   pairs: string[];
   fixture: boolean;
-  report: Pick<CheckedReport, 'verdict' | 'maxTaxBps' | 'block' | 'checkedAt' | 'reportHash'> & { symbol: string | null; sellable: boolean | null } | null;
+  report: (Pick<CheckedReport, 'verdict' | 'maxTaxBps' | 'block' | 'checkedAt' | 'reportHash'> & { symbol: string | null; name: string | null; sellable: boolean | null }) | null;
 }
 
 export interface TokenServiceOptions {
@@ -30,6 +31,8 @@ export interface TokenServiceOptions {
   upstreamUrl: string;
   /** Called with every finished check (A4 keeps the verdict history); errors in it are ignored. */
   onReport?: (token: string, verdict: number, block: number) => void;
+  /** Where the board and the last reports are kept; in memory when not given. */
+  store?: BoardStore;
   now?: () => number;
 }
 
@@ -38,11 +41,14 @@ const lc = (a: string) => a.toLowerCase();
 export class TokenService {
   private readonly cache = new Map<string, Omit<CheckedReport, 'cached'>>();
   private readonly inflight = new Map<string, Promise<Omit<CheckedReport, 'cached'>>>();
-  private board: { at: number; tokens: { token: string; pairs: string[] }[] } | null = null;
+  private refreshing: Promise<{ complete: boolean; count: number }> | null = null;
+  private sweeping: Promise<{ checked: number; failed: number; pending: boolean }> | null = null;
   private readonly now: () => number;
+  private readonly store: BoardStore;
 
   constructor(private readonly o: TokenServiceOptions) {
     this.now = o.now ?? Date.now;
+    this.store = o.store ?? new BoardStore(':memory:');
   }
 
   private get ttlMs(): number {
@@ -61,6 +67,7 @@ export class TokenService {
         .then((report) => {
           const done = { ...report, reportHash: reportHash(report), checkedAt: this.now() };
           this.remember(key, done);
+          this.store.saveReport({ ...done, token: key });
           try {
             this.o.onReport?.(key, done.verdict, done.block);
           } catch {
@@ -89,40 +96,100 @@ export class TokenService {
     });
   }
 
-  /** Every token in a QIEDEX pool with WQIE or a configured stable, with its last report when there is one. */
-  async list(): Promise<{ builtAt: number; tokens: BoardEntry[] }> {
-    const hours = this.o.check.tokenCheck.boardRefreshHours;
-    let current = this.board;
-    if (!current || this.now() - current.at >= hours * 3_600_000) {
-      const read = await readBoard(this.o.check, this.o.upstreamUrl);
-      const fresh = { at: this.now(), tokens: read.tokens };
-      // A partial read is kept only when there is nothing better; it is read again on the next request.
-      if (read.complete) this.board = fresh;
-      current = read.complete || !current ? fresh : current;
-    }
+  /**
+   * The board as last stored: the token list from the last QIEDEX read and each token's last report, however
+   * old (its `checkedAt` says when). Only the very first request, before any read was stored, waits for one.
+   */
+  async list(): Promise<{ builtAt: number; refreshHours: number; tokens: BoardEntry[] }> {
+    const current = this.store.board() ?? (await this.refreshBoard(), this.store.board()!);
     const fixtures = new Set(Object.values(this.o.check.mainnet.kawal.fixtures).filter((a): a is string => !!a).map(lc));
     const tokens = current.tokens.map((b) => {
-      const r = this.cached(b.token);
+      const r = this.store.report(b.token);
       return {
         ...b,
         fixture: fixtures.has(b.token),
         report: r
-          ? { verdict: r.verdict, maxTaxBps: r.maxTaxBps, block: r.block, checkedAt: r.checkedAt, reportHash: r.reportHash, symbol: r.facts.symbol, sellable: r.trip?.sellable ?? null }
+          ? {
+              verdict: r.verdict,
+              maxTaxBps: r.maxTaxBps,
+              block: r.block,
+              checkedAt: r.checkedAt,
+              reportHash: r.reportHash,
+              symbol: r.facts.symbol,
+              name: r.facts.name,
+              sellable: r.trip?.sellable ?? null,
+            }
           : null,
       };
     });
-    return { builtAt: current.at, tokens };
+    // Kawal's own test tokens go last, after every token someone else listed.
+    tokens.sort((a, b) => Number(a.fixture) - Number(b.fixture));
+    return { builtAt: current.at, refreshHours: this.o.check.tokenCheck.boardRefreshHours, tokens };
   }
 
-  /** Checks every board token without a fresh report, one at a time (the board refresher calls this). */
-  async sweep(): Promise<number> {
-    const { tokens } = await this.list();
-    let n = 0;
-    for (const t of tokens) {
-      if (this.cached(t.token)) continue;
-      await this.check(t.token).then(() => n++, () => undefined);
-    }
-    return n;
+  /**
+   * Reads the QIEDEX pools again. A complete read replaces the list; a partial one only adds tokens to the
+   * stored list (a pool that failed to answer never drops a token) and is marked incomplete.
+   */
+  async refreshBoard(): Promise<{ complete: boolean; count: number }> {
+    if (this.refreshing) return this.refreshing;
+    this.refreshing = (async () => {
+      const read = await readBoard(this.o.check, this.o.upstreamUrl);
+      const prev = this.store.board();
+      let tokens = read.tokens;
+      if (!read.complete && prev) {
+        const byToken = new Map(prev.tokens.map((t) => [t.token, t.pairs]));
+        for (const t of read.tokens) byToken.set(t.token, [...new Set([...(byToken.get(t.token) ?? []), ...t.pairs])]);
+        tokens = [...byToken.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([token, pairs]) => ({ token, pairs }));
+      }
+      this.store.saveBoard({ at: this.now(), complete: read.complete, tokens });
+      return { complete: read.complete, count: tokens.length };
+    })().finally(() => (this.refreshing = null));
+    return this.refreshing;
+  }
+
+  /**
+   * The scheduled pass: reads the pools when the stored list is missing, incomplete or older than
+   * `boardRefreshHours`, then checks, one fork run at a time, every token whose stored report is missing or
+   * older than that. A failed check waits (doubling from `boardRetryMs`, at most `boardBackoffMaxMs`) before
+   * the next one, because the public RPC answers bursts with HTTP 429. `pending` is true when the next pass
+   * should come after `boardRetryMinutes` instead of the full period.
+   */
+  async sweep(): Promise<{ checked: number; failed: number; pending: boolean }> {
+    if (this.sweeping) return this.sweeping;
+    this.sweeping = (async () => {
+      const tc = this.o.check.tokenCheck;
+      const periodMs = tc.boardRefreshHours * 3_600_000;
+      const sleep = this.o.check.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+      const stored = this.store.board();
+      const complete =
+        stored && stored.complete && this.now() - stored.at < periodMs ? true : await this.refreshBoard().then((r) => r.complete, () => false);
+      const board = this.store.board();
+      let checked = 0;
+      let failed = 0;
+      let streak = 0;
+      for (const t of board?.tokens ?? []) {
+        const last = this.store.report(t.token);
+        if (last && this.now() - last.checkedAt < periodMs) continue;
+        try {
+          await this.check(t.token, true);
+          checked++;
+          streak = 0;
+        } catch {
+          failed++;
+          await sleep(Math.min(tc.boardBackoffMaxMs, tc.boardRetryMs * 2 ** streak));
+          streak++;
+        }
+      }
+      return { checked, failed, pending: failed > 0 || !complete || !board };
+    })().finally(() => (this.sweeping = null));
+    return this.sweeping;
+  }
+
+  /** Milliseconds until the next sweep after one that returned `pending`. */
+  nextSweepMs(pending: boolean): number {
+    const tc = this.o.check.tokenCheck;
+    return pending ? tc.boardRetryMinutes * 60_000 : tc.boardRefreshHours * 3_600_000;
   }
 
   private remember(key: string, r: Omit<CheckedReport, 'cached'>): void {
@@ -137,15 +204,25 @@ export class TokenService {
 export async function readBoard(o: CheckOptions, url: string): Promise<{ tokens: { token: string; pairs: string[] }[]; complete: boolean }> {
   const chain = new Chain(url, o.rpc, o.rpcTimeoutMs);
   const m: Mainnet = o.mainnet;
+  const tc = o.tokenCheck;
+  const sleep = o.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  // Each read is tried `boardReadRetries` more times after a failure, waiting a little longer each time.
+  const read = async <T>(address: string, abi: Abi, fn: string, args: unknown[]): Promise<T | null> => {
+    for (let attempt = 0; ; attempt++) {
+      const v = await chain.read<T>(address, abi, fn, args, 'latest');
+      if (v !== null || attempt >= tc.boardReadRetries) return v;
+      await sleep(tc.boardRetryMs * (attempt + 1));
+    }
+  };
   const bases = new Set([lc(m.tokens.wqie!.address), ...m.stables.map((k) => lc(m.tokens[k]!.address))]);
-  const count = await chain.read<bigint>(m.qiedex.factory, v2FactoryAbi, 'allPairsLength', [], 'latest');
+  const count = await read<bigint>(m.qiedex.factory, v2FactoryAbi, 'allPairsLength', []);
   if (count === null) throw new Error('factory allPairsLength unreadable');
   const indexes = Array.from({ length: Number(count) }, (_, i) => i);
-  const pairs = await mapLimited(indexes, o.tokenCheck.boardReadConcurrency, async (i) => {
-    const pair = await chain.read<string>(m.qiedex.factory, v2FactoryAbi, 'allPairs', [BigInt(i)], 'latest');
+  const pairs = await mapLimited(indexes, tc.boardReadConcurrency, async (i) => {
+    const pair = await read<string>(m.qiedex.factory, v2FactoryAbi, 'allPairs', [BigInt(i)]);
     if (!pair || pair === zeroAddress) return null;
-    const t0 = await chain.read<string>(pair, v2PairAbi, 'token0', [], 'latest');
-    const t1 = await chain.read<string>(pair, v2PairAbi, 'token1', [], 'latest');
+    const t0 = await read<string>(pair, v2PairAbi, 'token0', []);
+    const t1 = await read<string>(pair, v2PairAbi, 'token1', []);
     return t0 && t1 ? { pair: lc(pair), t0: lc(t0), t1: lc(t1) } : null;
   });
   const byToken = new Map<string, string[]>();

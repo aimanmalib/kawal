@@ -5,6 +5,7 @@ import { loadConfig } from '../src/config.js';
 import { ExplorerAbis, type Fetcher } from '../src/engine/explorer.js';
 import type { PoolLike } from '../src/engine/service.js';
 import { RpcError, type RpcCall } from '../src/engine/rpc.js';
+import type { BoardStore } from '../src/token/board-store.js';
 import { TokenService } from '../src/token/service.js';
 import type { TokenCase } from './token-cases.js';
 
@@ -17,7 +18,10 @@ export const tokenFixture = JSON.parse(readFileSync(new URL('./fixtures/token-li
 export const config = loadConfig();
 export type Override = (key: string) => Reply | undefined;
 
-export function replayTokenService(name: TokenCase | 'board', o: { override?: Override; now?: () => number } = {}) {
+export function replayTokenService(
+  name: TokenCase | 'board',
+  o: { override?: Override; now?: () => number; store?: BoardStore; pool?: PoolLike } = {},
+) {
   const runs: number[] = [];
   const rpc: RpcCall = async (_url, method, params) => {
     const key = `${method} ${JSON.stringify(params)}`;
@@ -28,7 +32,7 @@ export function replayTokenService(name: TokenCase | 'board', o: { override?: Ov
   };
   const fetcher: Fetcher = async (url) => tokenFixture.explorer[url] ?? { status: 404, body: null };
   const source = new ExplorerAbis({ apiV2: config.mainnet.explorer.apiV2, cacheHours: 24, timeoutMs: 1000, dbFile: ':memory:', fetcher });
-  const pool: PoolLike = {
+  const pool: PoolLike = o.pool ?? {
     run: (job) => {
       runs.push(Date.now());
       return job({ url: 'http://127.0.0.1:1', block: BigInt(tokenFixture.block), forkUrl: config.mainnet.rpc[0]! });
@@ -38,6 +42,7 @@ export function replayTokenService(name: TokenCase | 'board', o: { override?: Ov
   const service = new TokenService({
     pool,
     upstreamUrl: config.mainnet.rpc[0]!,
+    ...(o.store ? { store: o.store } : {}),
     ...(o.now ? { now: o.now } : {}),
     check: {
       mainnet: config.mainnet,

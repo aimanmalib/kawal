@@ -12,6 +12,7 @@ import { TxLookupService } from './receipt/service.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
 import { PreviewService } from './engine/service.js';
+import { BoardStore } from './token/board-store.js';
 import { TokenService } from './token/service.js';
 import { QuoteService } from './swap/quote.js';
 import { swapRouter } from './routes/swap.js';
@@ -50,8 +51,11 @@ const contracts = new ExplorerAbis({
 
 // Verdicts go to the file kawal-watch reads for A4 (held token got worse).
 const verdicts = new VerdictLog(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
+// The token list and every token's last report survive restarts (board.sqlite).
+const boardStore = new BoardStore(dataDir ? join(dataDir, 'board.sqlite') : ':memory:');
 const tokens = new TokenService({
   pool,
+  store: boardStore,
   onReport: (token, verdict, block) => verdicts.record(token, verdict, block),
   upstreamUrl: config.mainnet.rpc[0]!,
   check: {
@@ -148,16 +152,34 @@ const shutdown = async () => {
   watchStore.close();
   verdicts.close();
   usage.close();
+  clearTimeout(sweepTimer);
+  boardStore.close();
   process.exit(0);
 };
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
 
-// The board is rebuilt and its tokens checked on the refresh period, one fork run at a time.
-const sweepMs = config.limits.tokenCheck.boardRefreshHours * 3_600_000;
-const sweep = () => tokens.sweep().catch((err: Error) => app.log.warn({ err }, 'token board sweep failed'));
-const sweepTimer = setInterval(sweep, sweepMs);
-sweepTimer.unref();
+// The board is read again and its tokens checked every `boardRefreshHours`, one fork run at a time; a pass
+// that left a token unchecked or a pool unread runs again after `boardRetryMinutes`.
+let sweepTimer: NodeJS.Timeout | undefined;
+const sweep = (): void => {
+  tokens
+    .sweep()
+    .then(
+      (r) => {
+        app.log.info(r, 'token board sweep');
+        return r.pending;
+      },
+      (err: Error) => {
+        app.log.warn({ err }, 'token board sweep failed');
+        return true;
+      },
+    )
+    .then((pending) => {
+      sweepTimer = setTimeout(sweep, tokens.nextSweepMs(pending));
+      sweepTimer.unref();
+    });
+};
 
 pool.start().then(sweep, (err: Error) => app.log.error({ err }, 'preview pool failed to start'));
 await app.listen({ host: process.env.HOST ?? '127.0.0.1', port: Number(process.env.PORT ?? 8080) });
