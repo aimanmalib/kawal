@@ -1,9 +1,10 @@
 // The judge's path without a wallet: the /judge example opens /tx with its preview already run (once, fields still
 // editable), and /swap quotes as the demo wallet, read only, for a listed token and for the refused test token,
-// with amounts in whole tokens. WebKit on iPhone 13 and desktop Chromium; no side scroll at 320 px.
+// with amounts in whole tokens. Both run under the live Content-Security-Policy with no console error. WebKit on iPhone 13 and desktop Chromium; no side scroll at 320 px.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { enforceCsp, type Csp } from './csp';
 import { mockApi } from './mock-api';
 
 const root = join(import.meta.dirname, '..');
@@ -15,8 +16,8 @@ const refusedToken = mainnet.kawal.fixtures[gallery.swapRefused]!;
 const short = (a: string) => a.slice(0, 6) + '…' + a.slice(-4);
 
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
-const shot = async (page: Page, name: string, project: string) => {
-  if (shots) await page.screenshot({ path: join(shots, `kawal-j4a-${project}-${name}.png`), fullPage: true });
+const shot = async (page: Page, csp: Csp, name: string, project: string) => {
+  if (shots) await csp.quietly(() => page.screenshot({ path: join(shots, `kawal-j4a-${project}-${name}.png`), fullPage: true }));
 };
 async function noSideScroll(page: Page, where: string) {
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -26,7 +27,10 @@ async function noSideScroll(page: Page, where: string) {
 
 test('the /judge example opens /tx with the preview already run, once, and the form still editable', async ({ page }, info) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  const seen = await mockApi(page);
+  // Answered as the live site answers (swap open, a status reply), so any console error left is the page's own.
+  const seen = await mockApi(page, { swap: true });
+  await page.route('**/v1/status*', (r) => r.fulfill({ contentType: 'application/json', body: readFileSync(join(root, 'e2e/fixtures/status.json'), 'utf8') }));
+  const csp = await enforceCsp(page);
   await page.goto('/judge');
   await page.getByRole('link', { name: text.en.judge.preview.open }).click();
   await expect(page).toHaveURL(/\/tx\?.*run=1/);
@@ -35,7 +39,14 @@ test('the /judge example opens /tx with the preview already run, once, and the f
   expect(seen.simulate[0]).toMatchObject({ from: mainnet.attesters.kawal });
   await expect(page.locator('#tx-from')).toBeEditable();
   await noSideScroll(page, '/tx example at 320 px');
-  await shot(page, 'tx-example', info.project.name);
+  await shot(page, csp, 'tx-example', info.project.name);
+
+  // The call tree indents a nested call without an inline style (the CSP refuses those).
+  await page.locator('details.calls summary').click();
+  const pad = (d: number) =>
+    page.locator(`.tree li[data-depth="${d}"]`).first().evaluate((el) => parseFloat(getComputedStyle(el).paddingInlineStart));
+  expect(await pad(1)).toBeGreaterThan(await pad(0));
+  await expect(page.locator('.tree li[style]')).toHaveCount(0);
 
   // The visitor's own run replaces the example's answer; nothing runs a second time on its own.
   await page.locator('#tx-value').fill('1');
@@ -45,6 +56,7 @@ test('the /judge example opens /tx with the preview already run, once, and the f
   await page.reload();
   await expect(page.getByTestId('preview')).toBeVisible();
   expect(seen.simulate).toHaveLength(3);
+  expect(csp.problems).toEqual([]);
 });
 
 test('a /tx link without run=1 waits for the visitor', async ({ page }) => {
@@ -59,6 +71,7 @@ test.describe('/swap without a wallet', () => {
   test('quotes a listed token as the demo wallet, read only, then the refused test token in whole tokens', async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await mockApi(page, { swap: true });
+    const csp = await enforceCsp(page);
     await page.goto('/swap');
     await expect(page.getByTestId('swap-demo')).toContainText(text.en.swap.demoIntro);
 
@@ -70,9 +83,9 @@ test.describe('/swap without a wallet', () => {
     await expect(page.getByTestId('swap-demo-note')).toContainText(short(gallery.previewFrom));
     await expect(page.getByTestId('swap-sign')).toHaveCount(0);
     await expect(page.locator('#swap-amount')).toHaveValue(gallery.swapAmount);
-    await expect(page.locator('.swap-preview summary')).toHaveText(text.en.swap.previewDemo);
+    await expect(page.locator('.swap-preview > summary')).toHaveText(text.en.swap.previewDemo);
     await noSideScroll(page, 'demo quote at 320 px');
-    await shot(page, 'swap-demo', info.project.name);
+    await shot(page, csp, 'swap-demo', info.project.name);
 
     const refused = page.waitForRequest((r) => r.url().includes('/v1/swap/quote'));
     await page.getByTestId('swap-demo-refused').click();
@@ -83,7 +96,8 @@ test.describe('/swap without a wallet', () => {
     await expect(page.locator('#swap-custom')).toHaveValue(refusedToken);
     await expect(page.getByTestId('swap-sign')).toHaveCount(0);
     await noSideScroll(page, 'refused demo quote at 320 px');
-    await shot(page, 'swap-demo-refused', info.project.name);
+    await shot(page, csp, 'swap-demo-refused', info.project.name);
+    expect(csp.problems).toEqual([]);
   });
 
   test('says so plainly when a token does not report its decimals, and reads in Malay', async ({ page }) => {

@@ -122,7 +122,7 @@ export function PreviewView({ p }: { p: ApiPreview }) {
           </summary>
           <ol className="tree">
             {p.calls.map((c, i) => (
-              <li key={i} style={{ paddingInlineStart: Math.min(c.depth, 8) * 14 }} className={c.error ? 'tone-danger' : undefined}>
+              <li key={i} data-depth={Math.min(Math.max(c.depth, 0), 8)} className={c.error ? 'tone-danger' : undefined}>
                 <span className="mono call-type">{c.type}</span> {c.to ? <Addr a={c.to} names={p.names} /> : '—'}{' '}
                 <span className="mono">{c.function ?? c.selector ?? ''}</span>
                 {c.value !== '0' && <span className="mono"> · {formatUnits(c.value, 18)} {chain.native.symbol}</span>}

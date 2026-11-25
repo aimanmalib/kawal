@@ -439,9 +439,20 @@
 }
 
 .tree li {
+  --depth: 0;
   border-left: 1px solid var(--line);
-  padding-left: var(--space-2);
+  padding-inline-start: calc(var(--space-2) + var(--depth) * var(--space-3));
 }
+
+/* Nesting comes from data-depth, not an inline style: the page's CSP (style-src 'self') refuses inline styles. */
+.tree li[data-depth='1'] { --depth: 1; }
+.tree li[data-depth='2'] { --depth: 2; }
+.tree li[data-depth='3'] { --depth: 3; }
+.tree li[data-depth='4'] { --depth: 4; }
+.tree li[data-depth='5'] { --depth: 5; }
+.tree li[data-depth='6'] { --depth: 6; }
+.tree li[data-depth='7'] { --depth: 7; }
+.tree li[data-depth='8'] { --depth: 8; }
 
 .call-type {
   color: var(--text-3);
