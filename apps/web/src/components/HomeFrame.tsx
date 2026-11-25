@@ -11,6 +11,9 @@ import { Link, Outbound } from './Link';
 import { LevelBadge } from './Warnings';
 
 const SPENDER_AT = 10; // approve(address spender, uint256 amount): the spender is the first argument.
+const ADDRESS = /0x[0-9a-fA-F]{40}/g;
+/** A narrow frame shows each full address in the API's text in its short form, so no line breaks inside one. */
+const shortenAddresses = (text: string) => text.replace(ADDRESS, (a) => shortAddress(a));
 
 export function HomeFrame() {
   const { t, locale } = useT();
@@ -61,7 +64,7 @@ function Answer({ saved, locale }: { saved: SavedPreview; locale: string }) {
           <li key={w.id}>
             <LevelBadge level={w.level} label={w.levelLabel} />
             <strong>{w.title}</strong>
-            <span>{w.detail}</span>
+            <span>{shortenAddresses(w.detail)}</span>
           </li>
         ))}
       </ul>

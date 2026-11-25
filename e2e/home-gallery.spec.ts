@@ -37,6 +37,8 @@ test('home tells who Kawal is for and links the source of its real-world case', 
 });
 
 test('a gallery card opens the saved preview without running one', async ({ page }, info) => {
+  // Opens the (long) home page once per card: give it three times the default time on a busy machine.
+  test.slow();
   const seen = await mockApi(page);
   await page.goto('/?lang=en');
   for (const { label } of config.homeGallery) {
