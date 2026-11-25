@@ -21,6 +21,8 @@ First version, built for QIE Mainnet Hackathon 3.0. It is tagged when the reposi
 - SDK `kawal-sdk` 0.1.0 (`packages/sdk`): API client, an EIP-1193 provider wrapper that fails open after 15 s,
   and a typed QIE mainnet registry. Served as a tarball from the live site; no npm package.
 - Daily on-chain attestation of the token board.
+- Pitch deck from one source, `deck/kandungan.json` (Malay copy `deck/kandungan.ms.json`): `/pitch` renders it and
+  the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
 [0.1.0]: https://github.com/aimanmalib/kawal

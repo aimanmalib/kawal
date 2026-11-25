@@ -1,5 +1,5 @@
 {
-  "$comment": "What /judge and /pitch show besides config/mainnet.json. Rubric weights are the organiser's published ones (FAQ and the platform score sheet); each criterion links to where it can be checked. Text lives in config/i18n under web.judge and web.pitch. `paths` = the four ways in at the top of /judge (href: app path, `#step`, a file, `example:<key>` or `repo:<path>`); `oracle.function` = the KawalRouter function the oracle panel quotes. `guide` = the new-user guide per language, under docsBase, linked from the footer.",
+  "$comment": "What /judge shows besides config/mainnet.json (/pitch reads deck/kandungan.json). Rubric weights are the organiser's published ones (FAQ and the platform score sheet); each criterion links to where it can be checked. Text lives in config/i18n under web.judge. `paths` = the four ways in at the top of /judge (href: app path, `#step`, a file, `example:<key>` or `repo:<path>`); `oracle.function` = the KawalRouter function the oracle panel quotes. `guide` = the new-user guide per language, under docsBase, linked from the footer.",
   "docsBase": "https://github.com/aimanmalib/kawal/blob/main/docs/",
   "repo": "https://github.com/aimanmalib/kawal",
   "guide": {
@@ -140,74 +140,5 @@
     "oracle",
     "readOnly",
     "beta"
-  ],
-  "slides": [
-    {
-      "id": "problem",
-      "points": [
-        "p1",
-        "p2"
-      ],
-      "measured": "measure-gap"
-    },
-    {
-      "id": "solution",
-      "points": [
-        "check",
-        "preview",
-        "enforce",
-        "watch"
-      ]
-    },
-    {
-      "id": "how",
-      "points": [
-        "p1",
-        "p2",
-        "p3",
-        "p4"
-      ]
-    },
-    {
-      "id": "enforce",
-      "points": [
-        "p1",
-        "p2"
-      ],
-      "evidence": true,
-      "measured": "measure-coverage"
-    },
-    {
-      "id": "ecosystem",
-      "points": [
-        "wallet",
-        "dex",
-        "oracle",
-        "lend",
-        "names"
-      ]
-    },
-    {
-      "id": "numbers",
-      "points": [],
-      "measured": "measure-coverage",
-      "stats": true,
-      "milestones": "measure-milestones"
-    },
-    {
-      "id": "business",
-      "points": [
-        "p1",
-        "p2",
-        "p3"
-      ]
-    },
-    {
-      "id": "team",
-      "points": [
-        "next"
-      ],
-      "who": true
-    }
   ]
 }

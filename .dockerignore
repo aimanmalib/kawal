@@ -21,6 +21,11 @@
 !packages/sdk/src/**
 !examples/preview-before-sign.ts
 !docs/MEASURED.md
+!docs/deck.pdf
+!deck/kandungan.json
+!deck/kandungan.ms.json
+!docs/hantar/img/0*.png
+!docs/guide/*.webp
 !contracts/src/KawalRouter.sol
 !docs/hantar/video/kawal-demo.mp4
 **/node_modules

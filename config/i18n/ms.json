@@ -863,7 +863,7 @@
           },
           "presentation": {
             "name": "Pembentangan",
-            "how": "Dek lapan slaid, halaman ini dan dokumentasi."
+            "how": "Dek pembentangan (juga sebagai PDF), halaman ini dan dokumentasi."
           }
         }
       },
@@ -879,63 +879,7 @@
     },
     "pitch": {
       "label": "Dek pembentangan Kawal",
-      "problem": {
-        "title": "Di QIE anda menandatangani tanpa melihat",
-        "p1": "Dompet menunjukkan kesan transaksi dengan memanggil eth_simulateV1. Di QIE mainnet panggilan itu tidak wujud.",
-        "p2": "Jadi orang menandatangani kelulusan dan tukaran tanpa pratonton: elaun tanpa had, token yang tidak boleh dijual, cukai yang tidak pernah dilihat."
-      },
-      "solution": {
-        "title": "Kawal: tahu sebelum menandatangani",
-        "check": "Semak: mana-mana token QIEDEX, diuji dengan membeli, memindah dan menjualnya pada salinan rantaian.",
-        "preview": "Pratonton: apa yang transaksi akan buat kepada baki anda, dalam bahasa biasa, sebelum anda menandatangani.",
-        "enforce": "Kuatkuasa: KawalRouter membatalkan tukaran yang melanggar had yang anda lihat.",
-        "watch": "Pantau: amaran untuk kelulusan baharu, risiko pinjaman dan pergerakan harga, melalui suapan atau webhook."
-      },
-      "how": {
-        "title": "Cara ia berfungsi",
-        "p1": "Salinan tempatan QIE mainnet, dicabang pada blok terkini, menjalankan setiap transaksi sebelum anda menandatangani.",
-        "p2": "Baki sebelum dan selepas serta setiap panggilan dinyahkod dan disemak dengan peraturan yang diterbitkan.",
-        "p3": "KawalRouter mengulang semakan di rantaian: jumlah minimum, cukai maksimum, sisihan oracle dan probe jualan.",
-        "p4": "KawalAttest merekod keputusan token di rantaian; pemantau memberi amaran bila sesuatu berubah."
-      },
-      "enforce": {
-        "title": "Dikuatkuasakan di rantaian, bukan sekadar dipapar",
-        "p1": "Had dalam pratonton dimasukkan ke dalam tukaran itu sendiri.",
-        "p2": "Jika token atau harga melanggarnya, transaksi dibatalkan dan dana kekal dengan anda.",
-        "pending": "Pelancaran mainnet belum dibuat: hash transaksi akan dipapar di sini dan di /judge. Ujian kontrak setakat ini:"
-      },
-      "ecosystem": {
-        "title": "Dibina di atas QIE",
-        "wallet": "QIE Wallet dan MetaMask melalui EIP-6963, rantaian 1990 ditambah dengan satu klik; pelayan MCP Kawal bersebelahan pelayan MCP dompet QIE sendiri.",
-        "dex": "QIEDEX: setiap pasangan dibaca untuk papan token; tukaran ke QIEDEX di belakang kawalan KawalRouter.",
-        "oracle": "Suapan oracle QIE: nilai USD dan semakan harga yang dikuatkuasakan router.",
-        "lend": "QIELend: kedudukan dan gelangsar harga yang menunjukkan jarak setiap satu dari pembubaran.",
-        "names": "Nama .qie: tampal nama di mana-mana tempat alamat diterima (baca sahaja, untuk paparan)."
-      },
-      "numbers": {
-        "title": "Angka, diukur",
-        "since": "Dikira sejak {day}",
-        "milestonesTitle": "90 hari seterusnya",
-        "targetLine": "{label}: {now} kini; sasaran {target} dalam 90 hari",
-        "targetMinimum": "(minimum)",
-        "notMeasured": "tidak diukur",
-        "targets": {
-          "wallets": "Dompet di luar projek yang membuat tukaran terkawal melalui KawalRouter",
-          "swaps": "Tukaran terkawal melalui KawalRouter oleh dompet di luar projek",
-          "checks": "Pratonton dan semakan token untuk permintaan dari luar projek",
-          "sdk": "Muat turun pakej kawal-sdk dari laman ini"
-        }
-      },
-      "business": {
-        "title": "Model perniagaan",
-        "p1": "Percuma semasa beta: aplikasi web, API, SDK dan pelayan MCP.",
-        "p2": "Kemudian API berbayar untuk dompet dan dApp yang mempratonton dalam jumlah besar; aplikasi web kekal percuma untuk orang ramai.",
-        "p3": "Pratonton berjalan pada salinan tempatan rantaian, jadi kos operasi ialah satu pelayan kecil."
-      },
-      "team": {
-        "title": "Pasukan, AI dan langkah seterusnya",
-        "next": "Seterusnya: API pratonton untuk dompet dan dApp, atestasi berjadual setiap token QIEDEX, dan main semula transaksi yang gagal."
-      }
+      "pdf": "Muat turun dek sebagai PDF (Bahasa Inggeris)"
     }
   },
   "watch": {

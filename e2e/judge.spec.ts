@@ -1,7 +1,7 @@
-// /judge and /pitch from fixtures: the footer links, ten numbered steps with the live eth_simulateV1 answer and
+// /judge from fixtures: the footer links, ten numbered steps with the live eth_simulateV1 answer and
 // the command to repeat it, contract and transaction rows that say "not deployed yet" while config has no
-// address and link the explorer once it has one, facts quoted from docs/MEASURED.md, both rubrics, Malay text, eight slides that print as eight
-// 16:9 pages, and no side scroll at 320 px after scrolling.
+// address and link the explorer once it has one, facts quoted from docs/MEASURED.md, both rubrics, Malay text, and no side
+// scroll at 320 px after scrolling. /pitch is covered by pitch.spec.ts.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +10,7 @@ import { mockApi } from './mock-api';
 const root = join(import.meta.dirname, '..');
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const text = { en: read('config/i18n/en.json').web, ms: read('config/i18n/ms.json').web };
-const judge = read('config/judge.json') as { rubrics: { id: string; criteria: unknown[] }[]; slides: unknown[] };
+const judge = read('config/judge.json') as { rubrics: { id: string; criteria: unknown[] }[]};
 const mainnet = read('config/mainnet.json') as {
   rpc: string[];
   explorer: { url: string };
@@ -75,60 +75,4 @@ test('judge page walks ten checks with the live gap, the contracts, measured fac
   await page.goto('/judge?lang=ms');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.ms.judge.title);
   await noSideScroll(page, '/judge ms at 320 px');
-});
-
-test('pitch shows eight slides and prints one 16:9 page per slide', async ({ page, browserName }, info) => {
-  await serve(page);
-  await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/pitch');
-  await expect(page.getByTestId('slide')).toHaveCount(judge.slides.length);
-  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(text.en.pitch.problem.title);
-  await expect(page.getByTestId('pitch-usage')).toBeVisible();
-  await noSideScroll(page, '/pitch at 320 px');
-  if (shots) await page.screenshot({ path: join(shots, `pitch-${info.project.name}.png`), fullPage: true });
-
-  if (browserName !== 'chromium') return;
-  await page.emulateMedia({ media: 'print' });
-  const sizes = await page.getByTestId('slide').evaluateAll((els) => els.map((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]));
-  expect(sizes).toHaveLength(judge.slides.length);
-  for (const [w, h] of sizes) expect([w, h]).toEqual([1280, 720]);
-  // Nothing on a printed slide may run past its frame: the PDF would cut it off.
-  const overflow = await page.getByTestId('slide').evaluateAll((els) =>
-    els
-      .filter((e) => {
-        const box = e.getBoundingClientRect();
-        const inner = box.bottom - parseFloat(getComputedStyle(e).paddingBottom);
-        return [...e.querySelectorAll('li, p, h2, h3')].some((x) => x.getBoundingClientRect().bottom > inner + 1);
-      })
-      .map((e) => e.getAttribute('aria-labelledby')),
-  );
-  expect(overflow).toEqual([]);
-  await expect(page.locator('.hdr')).toBeHidden();
-});
-
-test('pitch words the 90-day targets in Malay with the numbers from MEASURED.md', async ({ page, browserName }, info) => {
-  await serve(page);
-  await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto('/pitch?lang=ms');
-  const targets = page.getByTestId('pitch-targets').getByRole('listitem');
-  const lines = measured.slice(measured.indexOf('<!-- measure-milestones:start -->'), measured.indexOf('<!-- measure-milestones:end -->')).split('\n').filter((l) => l.startsWith('- '));
-  await expect(targets).toHaveCount(lines.length);
-  for (const [i, line] of lines.entries()) {
-    const [, target] = /target (\d+) in 90 days/.exec(line) ?? [];
-    await expect(targets.nth(i)).toContainText(`sasaran ${target} dalam 90 hari`);
-  }
-  await expect(targets.first()).toContainText(text.ms.pitch.numbers.targets.wallets);
-  await expect(page.getByTestId('pitch-targets')).not.toContainText('in 90 days');
-  await noSideScroll(page, '/pitch ms at 320 px');
-  if (shots) await page.getByTestId('pitch-targets').screenshot({ path: join(shots, `pitch-targets-ms-${info.project.name}.png`) });
-
-  // The Malay wording is longer: the printed numbers slide must still keep to its 16:9 frame.
-  if (browserName !== 'chromium') return;
-  await page.emulateMedia({ media: 'print' });
-  const slide = page.getByTestId('slide').filter({ has: page.getByTestId('pitch-targets') });
-  const past = await slide.evaluate((e) => {
-    const inner = e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e).paddingBottom);
-    return [...e.querySelectorAll('li, p, h2, h3')].filter((x) => x.getBoundingClientRect().bottom > inner + 1).length;
-  });
-  expect(past).toBe(0);
 });

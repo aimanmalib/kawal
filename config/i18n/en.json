@@ -863,7 +863,7 @@
           },
           "presentation": {
             "name": "Presentation",
-            "how": "An eight-slide deck, this page and the documentation."
+            "how": "The pitch deck (also as a PDF), this page and the documentation."
           }
         }
       },
@@ -879,63 +879,7 @@
     },
     "pitch": {
       "label": "Kawal pitch deck",
-      "problem": {
-        "title": "On QIE you sign blind",
-        "p1": "Wallets show what a transaction will do by calling eth_simulateV1. On QIE mainnet that call does not exist.",
-        "p2": "So people sign approvals and swaps without a preview: unlimited allowances, tokens that cannot be sold, taxes they never saw."
-      },
-      "solution": {
-        "title": "Kawal: know before you sign",
-        "check": "Check: any QIEDEX token, tested by buying, moving and selling it on a copy of the chain.",
-        "preview": "Preview: what a transaction will do to your balances, in plain words, before you sign.",
-        "enforce": "Enforce: KawalRouter reverts a swap that breaks the limits you saw.",
-        "watch": "Watch: alerts for new approvals, lending risk and price moves, by feed or webhook."
-      },
-      "how": {
-        "title": "How it works",
-        "p1": "A local copy of QIE mainnet, forked at the latest block, runs each transaction before you sign.",
-        "p2": "Balances before and after and every call are decoded and checked against published rules.",
-        "p3": "KawalRouter repeats the checks on chain: minimum out, maximum tax, oracle deviation and a sell probe.",
-        "p4": "KawalAttest records token verdicts on chain; the watcher alerts you when something changes."
-      },
-      "enforce": {
-        "title": "Enforced on chain, not only shown",
-        "p1": "The limits in the preview go into the swap itself.",
-        "p2": "If the token or the price breaks them, the transaction reverts and the funds stay with you.",
-        "pending": "Mainnet deployment is pending: the transaction hashes will appear here and on /judge. Contract tests so far:"
-      },
-      "ecosystem": {
-        "title": "Built on QIE",
-        "wallet": "QIE Wallet and MetaMask through EIP-6963, chain 1990 added in one click; Kawal's MCP server sits next to QIE's own wallet MCP server.",
-        "dex": "QIEDEX: every pair read for the token board; swaps go to QIEDEX behind KawalRouter's guard.",
-        "oracle": "QIE oracle feeds: USD values and the price check the router enforces.",
-        "lend": "QIELend: positions and a price slider showing how far each one is from liquidation.",
-        "names": ".qie names: paste a name wherever an address goes (read only, for display)."
-      },
-      "numbers": {
-        "title": "Numbers, measured",
-        "since": "Counting since {day}",
-        "milestonesTitle": "Next 90 days",
-        "targetLine": "{label}: {now} now; target {target} in 90 days",
-        "targetMinimum": "(the minimum)",
-        "notMeasured": "not measured",
-        "targets": {
-          "wallets": "Wallets outside the project that made a guarded swap through KawalRouter",
-          "swaps": "Guarded swaps through KawalRouter by wallets outside the project",
-          "checks": "Previews and token checks served to requests from outside the project",
-          "sdk": "Downloads of the kawal-sdk package from the site"
-        }
-      },
-      "business": {
-        "title": "Business model",
-        "p1": "Free during the beta: web app, API, SDK and MCP server.",
-        "p2": "Then a paid API for wallets and dApps that preview at volume; the web app stays free for people.",
-        "p3": "Previews run on a local copy of the chain, so the running cost is one small server."
-      },
-      "team": {
-        "title": "Team, AI and what is next",
-        "next": "Next: the preview API for wallets and dApps, scheduled attestation of every QIEDEX token, and replays of failed transactions."
-      }
+      "pdf": "Download the deck as PDF (English)"
     }
   },
   "watch": {

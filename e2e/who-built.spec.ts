@@ -1,6 +1,6 @@
-// "Who built this" on /judge and /pitch: the same box on both pages with the name and profiles from config/team.json
-// and the one AI disclosure text (web.common.aiDisclosure, equal to the marked block in docs/hantar/POLISI-AI.md), in
-// English and Malay, with no side scroll at 320 px, and on the team slide (printed, and on screen at 1440 px) nothing past its frame.
+// "Who built this" on /judge: the name and profiles from config/team.json and the one AI disclosure text
+// (web.common.aiDisclosure, equal to the marked block in docs/hantar/POLISI-AI.md), in English and Malay, with no
+// side scroll at 320 px. The /pitch team slide carries the same disclosure from the deck source (pitch.spec.ts).
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,7 +21,7 @@ test('the disclosure in the policy note is the text the pages show', () => {
   for (const f of ['README.md', 'AI_USAGE.md']) expect(norm(read(f)), f).toContain(disclosure);
 });
 
-for (const path of ['/judge', '/pitch']) {
+for (const path of ['/judge']) {
   test(`${path} shows who built Kawal with the AI disclosure in English and Malay`, async ({ page }, info) => {
     await mockApi(page);
     await page.setViewportSize({ width: 320, height: 720 });
@@ -41,40 +41,3 @@ for (const path of ['/judge', '/pitch']) {
     if (shots) await page.getByTestId('who-built').screenshot({ path: join(shots, `who-built${path.replace('/', '-')}-${info.project.name}.png`) });
   });
 }
-
-test('the printed team slide keeps the disclosure inside its 16:9 page in both languages', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'print layout is measured in Chromium, which makes the PDF');
-  await mockApi(page);
-  for (const lang of ['en', 'ms'] as const) {
-    await page.goto(`/pitch?lang=${lang}`);
-    await page.emulateMedia({ media: 'print' });
-    const slide = page.getByTestId('slide').filter({ has: page.getByTestId('who-built') });
-    await expect(slide).toHaveCount(1);
-    const past = await slide.evaluate((e) => {
-      const inner = e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e).paddingBottom);
-      return [...e.querySelectorAll('li, p, h2, h3')].filter((x) => x.getBoundingClientRect().bottom > inner + 1).map((x) => x.textContent?.slice(0, 40));
-    });
-    expect(past, lang).toEqual([]);
-    await page.emulateMedia({ media: 'screen' });
-  }
-});
-
-test('the team slide on screen at 1440 px shows the whole disclosure and the next point in both languages', async ({ page }, info) => {
-  await mockApi(page);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  for (const lang of ['en', 'ms'] as const) {
-    await page.goto(`/pitch?lang=${lang}`);
-    const slide = page.getByTestId('slide').filter({ has: page.getByTestId('who-built') });
-    await expect(slide).toHaveCount(1);
-    await slide.scrollIntoViewIfNeeded();
-    const m = await slide.evaluate((e) => {
-      const inner = e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e).paddingBottom);
-      const past = [...e.querySelectorAll('li, p, h2, h3')].filter((x) => x.getBoundingClientRect().bottom > inner + 1).map((x) => x.textContent?.slice(0, 40));
-      return { past, scroll: e.scrollHeight, client: e.clientHeight };
-    });
-    expect(m.past, `${lang} past the frame`).toEqual([]);
-    expect(m.scroll, `${lang} slide content height`).toBeLessThanOrEqual(m.client);
-    await expect(slide.getByTestId('ai-disclosure')).toBeInViewport();
-    if (shots) await slide.screenshot({ path: join(shots, `pitch-team-1440-${lang}-${info.project.name}.png`) });
-  }
-});

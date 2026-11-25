@@ -28,7 +28,11 @@ COPY config config
 COPY apps apps
 COPY packages packages
 COPY examples/preview-before-sign.ts examples/
-COPY docs/MEASURED.md docs/
+COPY docs/MEASURED.md docs/deck.pdf docs/
+# The pitch deck source and the screenshots its slides show (/pitch renders the same slides as docs/deck.pdf).
+COPY deck/kandungan.json deck/kandungan.ms.json deck/
+COPY docs/hantar/img/0*.png docs/hantar/img/
+COPY docs/guide docs/guide
 COPY contracts/src/KawalRouter.sol contracts/src/
 RUN pnpm --filter @kawal/web build && pnpm --filter @kawal/api build
 # The SDK tarball the site serves at /sdk/kawal-sdk-<version>.tgz.

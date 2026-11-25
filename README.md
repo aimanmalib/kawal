@@ -12,7 +12,7 @@ A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrast
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
-- **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/hantar/kawal-pitch.pdf))
+- **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
 - **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (2 min 33 s, English narration
   and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission.
 - **Contracts on QIE mainnet** (source verified on the explorer):

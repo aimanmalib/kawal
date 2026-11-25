@@ -1,0 +1,22 @@
+/* The site's two typefaces for the printed deck (latin subset; English and Malay need nothing else).
+   The deck engine embeds these files; they come from the web app's pinned @fontsource-variable packages. */
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../apps/web/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(../apps/web/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations');
+}
+/* Headings and numbers use the same sans as the site (docs/DESIGN.md: one family for text and display). */
+:root {
+  --font-display: var(--font-sans);
+  /* Secondary text in the deck: the site's second text colour. */
+  --muted: var(--text-2);
+}

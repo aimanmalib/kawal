@@ -1,0 +1,191 @@
+{
+  "_note": "Salinan Bahasa Melayu deck/kandungan.json, slaid demi slaid: /pitch?lang=ms memaparnya. Nombor, gambar dan id sama dengan versi Inggeris.",
+  "tajuk": "Kawal",
+  "bahasa": "ms",
+  "label": "Kawal · QIE Mainnet Hackathon 3.0",
+  "sumber": [
+    "docs/MEASURED.md",
+    "README.md",
+    "docs/hantar/PRESENTATION.md",
+    "config/mainnet.json"
+  ],
+  "tema": [
+    "apps/web/src/styles/tokens.css",
+    "deck/fonts.css"
+  ],
+  "slaid": [
+    {
+      "id": "cover",
+      "jenis": "kulit",
+      "tajuk": "Kawal",
+      "lead": "Ketahui apa yang transaksi akan buat sebelum anda menandatanganinya di QIE.",
+      "kaki": [
+        "https://kawal.sasateguh.com",
+        "Trek: Developer Infrastructure & Tooling. Dibina dan dijalankan oleh Aiman Malib, Malaysia."
+      ]
+    },
+    {
+      "id": "problem",
+      "jenis": "biasa",
+      "tajuk": "Masalahnya: di QIE anda menandatangan tanpa melihat",
+      "kriteria": "Kenapa penting",
+      "poin": [
+        "Kesemua 5 endpoint awam menjawab eth_simulateV1 dengan ralat -32601.",
+        "Alat keselamatan biasa tidak menyokong rantaian 1990, jadi kelulusan dan tukaran ditandatangani tanpa tahu apa yang ia buat.",
+        "Token yang tidak boleh dijual semula kelihatan sama seperti token lain sehingga terlambat."
+      ],
+      "kaki": [
+        "Diukur pada 2026-11-17 terhadap 5 daripada 5 endpoint"
+      ],
+      "lead": "Dompet memapar pratonton transaksi dengan meminta rantaian menyimulasikannya. RPC awam QIE tidak boleh."
+    },
+    {
+      "id": "innovation",
+      "jenis": "biasa",
+      "tajuk": "Inovasi: pratonton dikuatkuasakan di rantaian",
+      "kriteria": "Inovasi",
+      "poin": [
+        "jumlah diterima kurang daripada minimum sebut harga (MinOut)",
+        "jualan cubaan token itu gagal (SellProbeFailed)",
+        "cukai pindahan melebihi had (TaxTooHigh)",
+        "harga terlalu jauh daripada QIE Oracle (OracleDeviation)"
+      ],
+      "gambar": "../docs/hantar/img/07-swap-refused.png",
+      "kapsyen": "Belian yang ditolak router, di /swap",
+      "kaki": [
+        "Di mainnet router menolak 2 belian; kedua-duanya dipautkan ke penjelajah di https://kawal.sasateguh.com/judge"
+      ],
+      "lead": "KawalRouter hanya melengkapkan tukaran dalam had yang ditunjukkan pratonton. Ia menolak bila:"
+    },
+    {
+      "id": "works",
+      "jenis": "biasa",
+      "tajuk": "Apa yang berfungsi hari ini",
+      "kriteria": "Produk",
+      "poin": [
+        "Pratonton mana-mana transaksi dalam bahasa mudah",
+        "Semak mana-mana token Qiedex dengan belian dan jualan cubaan",
+        "Tukaran terkawal melalui KawalRouter",
+        "Senarai dan batalkan kelulusan",
+        "Kesihatan QIELend sesebuah dompet",
+        "Pantau dompet dan terima amaran"
+      ],
+      "gambar": "../docs/hantar/img/02-preview.png",
+      "kapsyen": "Pratonton kelulusan tanpa had, laman hidup"
+    },
+    {
+      "id": "quality",
+      "jenis": "angka",
+      "tajuk": "Kualiti Teknikal",
+      "kriteria": "Technical Quality",
+      "angka": [
+        {
+          "nilai": "472",
+          "label": "ujian lulus pada salinan bersih (91 forge, 381 vitest)"
+        },
+        {
+          "nilai": "100.00%",
+          "label": "liputan baris kontrak (302/302)"
+        },
+        {
+          "nilai": "2560",
+          "label": "panggilan invarian, 0 pelanggaran: router tidak memegang dana selepas sebarang panggilan"
+        }
+      ],
+      "kaki": [
+        "CI menjalankan gerbang luar talian yang sama pada setiap push. Setiap nombor dalam slaid ini datang daripada skrip pengukur dalam repo."
+      ]
+    },
+    {
+      "id": "mainnet",
+      "jenis": "angka",
+      "tajuk": "Integrasi Mainnet",
+      "kriteria": "Mainnet Integration",
+      "angka": [
+        {
+          "nilai": "3",
+          "label": "kontrak di QIE mainnet, kod sumber disahkan di penjelajah"
+        },
+        {
+          "nilai": "35",
+          "label": "panggilan ke KawalRouter: 33 berjaya, 2 ditolak"
+        },
+        {
+          "nilai": "37",
+          "label": "verdict token diatestasi di rantaian oleh kerja harian"
+        }
+      ],
+      "kaki": [
+        "Setiap pratonton ialah salinan QIE mainnet pada blok terkini. Router membaca 3 suapan QIE Oracle. Semua transaksi yang dikira milik projek sendiri, bukan pengguna."
+      ]
+    },
+    {
+      "id": "ux",
+      "jenis": "biasa",
+      "tajuk": "Pengalaman Pengguna",
+      "kriteria": "User Experience",
+      "poin": [
+        "Satu kotak: tampal transaksi, token atau nama .qie",
+        "Bahasa mudah, dalam Bahasa Melayu dan Inggeris",
+        "Median jawapan 5.3 s bagi 50 transaksi mainnet (p95 13.1 s)",
+        "Tiada dompet atau akaun diperlukan untuk menyemak"
+      ],
+      "gambar": "../docs/guide/ms-2-preview.webp",
+      "kapsyen": "iPhone 13, laman hidup"
+    },
+    {
+      "id": "business",
+      "jenis": "biasa",
+      "tajuk": "Potensi Perniagaan",
+      "kriteria": "Business Potential",
+      "poin": [
+        "Orang yang menukar di Qiedex: semak token sebelum membelinya",
+        "Dompet dan dApp di QIE: tambah pratonton dengan satu panggilan kawal-sdk",
+        "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
+        "Aplikasi web percuma semasa beta; API berbayar untuk dompet dan dApp dengan had lebih tinggi selepas itu",
+        "Berjalan pada satu pelayan kecil"
+      ]
+    },
+    {
+      "id": "use",
+      "jenis": "biasa",
+      "tajuk": "Penggunaan setakat ini, dengan jujur",
+      "kriteria": "Penggunaan",
+      "poin": [
+        "Dari luar projek: 0 dompet, 0 tukaran terkawal, 0 pratonton atau semakan token (2026-11-25)",
+        "Milik projek sendiri, tidak dikira sebagai penggunaan: 35 panggilan router, 50 pratonton ulang tayang untuk mengukur masa jawapan, 37 atestasi",
+        "Sasaran 90 hari: 10 dompet luar, 10 tukaran terkawal, 100 pratonton dan semakan, 10 muat turun SDK"
+      ],
+      "kaki": [
+        "Dikira di rantaian dan di https://kawal.sasateguh.com/stats"
+      ]
+    },
+    {
+      "id": "team",
+      "jenis": "biasa",
+      "tajuk": "Pasukan",
+      "kriteria": "Siapa",
+      "poin": [
+        "Saya Aiman Malib, pengasas solo di Malaysia. Saya membina dengan ejen pengekodan AI (Claude Code) yang berjalan di pelayan saya sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI.",
+        "Ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis yang saya luluskan sebelum binaan bermula, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum dan semasa binaan.",
+        "Saya membayar deployment mainnet, saya mengendalikan perkhidmatan ini, dan saya bertanggungjawab atas projek ini. Setiap dakwaan di sini boleh disemak di mainnet QIE melalui /judge. Narasi dalam video demo ialah klon AI suara saya sendiri."
+      ],
+      "lead": "Kawal dibina dan dijalankan oleh seorang, yang membayar pelayan dan deployment mainnet serta memastikan servis terus berjalan selepas acara. LinkedIn: linkedin.com/in/aimanmalib. X: @aimanmalib_"
+    },
+    {
+      "id": "next",
+      "jenis": "biasa",
+      "tajuk": "90 hari seterusnya",
+      "kriteria": "Pelan",
+      "poin": [
+        "Tawarkan pratonton kepada QIE Wallet dan dApp di QIE melalui kawal-sdk",
+        "Kekalkan verdict token di KawalAttest terkini setiap hari, supaya dompet boleh membacanya tanpa memanggil Kawal",
+        "Ulang tayang transaksi gagal dan terangkan kenapa ia gagal"
+      ],
+      "kaki": [
+        "Semak setiap dakwaan: https://kawal.sasateguh.com/judge",
+        "Video demo: https://kawal.sasateguh.com/demo.mp4"
+      ]
+    }
+  ]
+}

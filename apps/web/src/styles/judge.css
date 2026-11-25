@@ -1,4 +1,4 @@
-/* /judge: four ways in, then ten numbered steps; /pitch: the eight-slide deck (stacked on screen, one 16:9 page each in print). */
+/* /judge: four ways in, then ten numbered steps, and the "Who built this" box. /pitch has its own sheet, pitch.css. */
 .judge > * {
   min-width: 0;
 }
@@ -183,78 +183,6 @@
   color: var(--text-2);
 }
 
-.pitch {
-  display: grid;
-  gap: var(--space-5);
-}
-
-.slide {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
-  /* 16:9 is the least a slide takes on screen: with overflow visible, aspect-ratio lets a slide whose text needs
-     more room (the team slide in Malay) grow instead of clipping it. Print fixes the page size and clips. */
-  aspect-ratio: 16 / 9;
-  padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.slide > * {
-  min-width: 0;
-  margin: 0;
-}
-
-.slide-n {
-  color: var(--accent);
-  font-size: var(--step--1);
-}
-
-.slide h2 {
-  font-size: var(--step-2);
-  line-height: 1.15;
-}
-
-.slide h3 {
-  font-size: var(--step-0);
-  color: var(--text-2);
-}
-
-.slide-points {
-  display: grid;
-  gap: var(--space-2);
-  padding-left: var(--space-5);
-  max-width: 62rem;
-}
-
-.slide-facts {
-  padding-left: var(--space-5);
-  color: var(--text-2);
-  font-size: var(--step--1);
-  overflow-wrap: anywhere;
-}
-
-.slide-note {
-  color: var(--text-2);
-}
-
-.slide-cols {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  gap: var(--space-4);
-}
-
-.slide-cols > *,
-.slide-body > * {
-  min-width: 0;
-}
-
-.slide-cols h3 {
-  margin: 0 0 var(--space-2);
-}
-
 /* "Who built this": the person on the left, the AI disclosure beside it; stacked when there is no room. */
 .who-built {
   display: grid;
@@ -269,15 +197,6 @@
 
 .who-built > * {
   min-width: 0;
-}
-
-/* On a slide the slide is already the frame: no box inside a box, a rule above instead. */
-.slide .who-built {
-  padding: var(--space-4) 0 0;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
 }
 
 @media (max-width: 30rem) {
@@ -348,103 +267,4 @@
   gap: var(--space-2);
   max-width: var(--measure);
   color: var(--text-2);
-}
-
-/* Phones: a slide grows with its text instead of clipping it. */
-@media (max-width: 48rem) {
-  .slide {
-    aspect-ratio: auto;
-    min-height: 0;
-    padding: var(--space-4);
-  }
-}
-
-@media print {
-  @page {
-    size: 1280px 720px;
-    margin: 0;
-  }
-
-  body:has(.pitch) .hdr,
-  body:has(.pitch) .ftr,
-  body:has(.pitch) .skip,
-  .pitch-title {
-    display: none;
-  }
-
-  body:has(.pitch) .main {
-    padding: 0;
-    max-width: none;
-  }
-
-  .pitch {
-    gap: 0;
-  }
-
-  .slide {
-    width: 1280px;
-    height: 720px;
-    aspect-ratio: auto;
-    padding: 64px 80px;
-    overflow: hidden;
-    border: 0;
-    border-radius: 0;
-    break-after: page;
-  }
-
-  /* Fixed sizes: a printed slide is always 1280×720, whatever the screen's type scale. */
-  .slide-n {
-    font-size: 16px;
-  }
-
-  .slide h2 {
-    margin-bottom: 16px;
-    font-size: 56px;
-  }
-
-  .slide h3 {
-    font-size: 22px;
-  }
-
-  .slide-points {
-    gap: 16px;
-    font-size: 27px;
-    line-height: 1.35;
-  }
-
-  .slide-cols {
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-  }
-
-  .slide-facts,
-  .slide-note {
-    font-size: 21px;
-    line-height: 1.5;
-  }
-
-  /* The team slide carries the full disclosure: two columns, sized to stay inside the 1280×720 page. */
-  .slide .who-built {
-    grid-template-columns: 22rem 1fr;
-    gap: 48px;
-    padding: 24px 0 0;
-  }
-
-  .slide .who-built-name {
-    font-size: 32px;
-  }
-
-  .slide .who-built-role,
-  .slide .who-built-link a {
-    font-size: 19px;
-  }
-
-  .slide .who-built-site {
-    font-size: 15px;
-  }
-
-  .slide .who-built-ai p {
-    font-size: 18px;
-    line-height: 1.45;
-  }
 }

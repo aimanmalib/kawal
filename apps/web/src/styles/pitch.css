@@ -1,0 +1,183 @@
+/* /pitch: the deck from deck/kandungan.json, the same slides as docs/deck.pdf. Each slide is a framed panel at
+   least 16:9 that grows with its text (Malay runs longer); phones stack everything in one column. */
+
+.pitch {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.pitch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.pitch-title {
+  margin: 0;
+}
+
+.pitch-pdf {
+  overflow-wrap: anywhere;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.slide > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.slide-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-3);
+  font-size: var(--step--1);
+}
+
+.slide h2 {
+  max-width: 32ch;
+  font-size: var(--step-2);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.slide-lead {
+  max-width: 52ch;
+  color: var(--accent);
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+
+/* The cover: the name large, the line under it, the rest at the foot. */
+.slide-cover {
+  justify-content: flex-start;
+}
+
+.slide-cover h2 {
+  padding-top: var(--space-4);
+  border-top: 3px solid var(--accent);
+  font-size: var(--step-display);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  align-self: flex-start;
+}
+
+.slide-body {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.slide-body-figure {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.slide-points {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 62ch;
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.slide-points li::marker {
+  color: var(--accent);
+}
+
+.slide-figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.slide-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  /* A phone screenshot is tall: keep it within the slide's height on a wide screen. */
+  max-height: 28rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.slide-figure figcaption {
+  color: var(--text-3);
+  font-size: var(--step--1);
+}
+
+/* Measured numbers: each under a rule in the accent, label beneath. */
+.slide-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-5);
+  margin: var(--space-2) 0 0;
+}
+
+.slide-figures > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--accent);
+}
+
+.slide-figures dt {
+  color: var(--text);
+  /* Large, but a seven-character figure such as 100.00% still fits a third of the slide on one line. */
+  font-size: calc(var(--step-2) * 1.75);
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.slide-figures dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.slide-foot {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: auto;
+  color: var(--text-2);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+.slide-foot p {
+  margin: 0;
+}
+
+/* Phones and narrow windows: a slide grows with its text, a screenshot sits under its points. */
+@media (max-width: 48rem) {
+  .slide {
+    aspect-ratio: auto;
+    padding: var(--space-4);
+  }
+
+  .slide-body-figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .pitch-pdf {
+    display: none;
+  }
+}

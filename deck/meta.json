@@ -1,0 +1,85 @@
+[
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nKawal\n\nKnow what a transaction will do before you sign it on QIE.\n\nhttps://kawal.sasateguh.com\n\nTrack: Developer Infrastructure & Tooling. Built and run by Aiman Malib, Malaysia.",
+  "links": [
+   {
+    "href": "https://kawal.sasateguh.com/",
+    "x": 128,
+    "y": 889.8125,
+    "w": 305,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nWhy it matters\nThe problem: on QIE you sign blind\n\nWallets preview a transaction by asking the chain to simulate it. QIE's public RPC cannot.\n\nAll 5 public endpoints answer eth_simulateV1 with error -32601.\nThe usual safety tools do not support chain 1990, so approvals and swaps are signed without knowing what they do.\nA token that cannot be sold again looks like any other token until it is too late.\n\nMeasured on 2026-11-17 against 5 of 5 endpoints",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nInnovation\nInnovation: the preview is enforced on chain\n\nKawalRouter only completes a swap inside the limits the preview showed. It refuses when:\n\nless delivered than the quoted minimum (MinOut)\na trial sale of the token fails (SellProbeFailed)\nthe transfer tax is above the limit (TaxTooHigh)\nthe price is too far from the QIE Oracle (OracleDeviation)\nA buy the router refuses, on /swap\n\nOn mainnet the router refused 2 buys; both are linked to the explorer at https://kawal.sasateguh.com/judge",
+  "links": [
+   {
+    "href": "https://kawal.sasateguh.com/judge",
+    "x": 895,
+    "y": 929.40625,
+    "w": 372,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any Qiedex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health of a wallet\nWatch a wallet and get alerts\nPreview of an unlimited approval, live site",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTechnical Quality\nTechnical Quality\n472\ntests pass on a clean checkout (91 forge, 381 vitest)\n100.00%\nline coverage of the contracts (302/302)\n2560\ninvariant calls, 0 violations: the router holds no funds after any call\n\nCI runs the same offline gate on every push. Every number on these slides comes from a measuring script in the repo.",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter: 33 went through, 2 refused\n37\ntoken verdicts attested on chain by a daily job\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nUser Experience\nUser Experience\nOne box: paste a transaction, a token or a .qie name\nPlain words, in English and Bahasa Melayu\nMedian answer 5.3 s over 50 mainnet transactions (p95 13.1 s)\nNo wallet or account needed to check\niPhone 13, live site",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nPeople who swap on Qiedex: check a token before buying it\nWallets and dApps on QIE: add a preview with one kawal-sdk call\nAI agents: check a transaction through MCP before asking anyone to sign\nFree web app during the beta; a paid API for wallets and dApps with higher limits after it\nRuns on one small server",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTraction\nUse so far, honestly\nFrom outside the project: 0 wallets, 0 guarded swaps, 0 previews or token checks (2026-11-25)\nThe project's own, not counted as use: 35 router calls, 50 replayed previews to time answers, 37 attestations\n90-day targets: 10 outside wallets, 10 guarded swaps, 100 previews and checks, 10 SDK downloads\n\nCounted on chain and at https://kawal.sasateguh.com/stats",
+  "links": [
+   {
+    "href": "https://kawal.sasateguh.com/stats",
+    "x": 394,
+    "y": 929.40625,
+    "w": 366,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nWho\nTeam\n\nKawal is built and run by one person, who pays for the server and the mainnet deployment and keeps the service running after the event. LinkedIn: linkedin.com/in/aimanmalib. X: @aimanmalib_\n\nI'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server. The hackathon FAQ encourages AI-assisted development.\nThe agents wrote the code, the tests and the documentation from a written specification that I approved before the build started, and separate AI review sessions challenged the design before and during the build.\nI paid for the mainnet deployment, I run the service, and I am responsible for this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone of my own voice.",
+  "links": []
+ },
+ {
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nRoadmap\nNext 90 days\nOffer the preview to QIE Wallet and to dApps on QIE through kawal-sdk\nKeep the token verdicts on KawalAttest current every day, so wallets can read them without calling Kawal\nReplay failed transactions and explain why they failed\n\nCheck every claim: https://kawal.sasateguh.com/judge\n\nDemo video: https://kawal.sasateguh.com/demo.mp4",
+  "links": [
+   {
+    "href": "https://kawal.sasateguh.com/judge",
+    "x": 338,
+    "y": 889.8125,
+    "w": 372,
+    "h": 33
+   },
+   {
+    "href": "https://kawal.sasateguh.com/demo.mp4",
+    "x": 268,
+    "y": 929.40625,
+    "w": 429,
+    "h": 33
+   }
+  ]
+ }
+]

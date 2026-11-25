@@ -26,7 +26,7 @@ a preview with one SDK call, and an AI agent can check a transaction through MCP
   tests and 100% line coverage. One guarded buy and two refused buys are on record, and the verdicts of 17 Qiedex
   tokens are attested on chain (`docs/MEASURED.md`, from `evidence/mainnet.md` and `evidence/attestations.md`).
 - An SDK, an OpenAPI description, and an MCP server with five read-only tools.
-- `/judge`, a page that lets anyone verify the claims in five minutes, and `/pitch`, an eight-slide deck.
+- `/judge`, a page that lets anyone verify the claims in five minutes, and `/pitch`, the pitch deck (the same slides as [`docs/deck.pdf`](../deck.pdf)).
 
 Numbers are in [`docs/MEASURED.md`](../MEASURED.md); limits are in the README and [`docs/SECURITY.md`](../SECURITY.md).
 

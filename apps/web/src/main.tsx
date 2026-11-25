@@ -13,6 +13,7 @@ import './styles/lend.css';
 import './styles/status.css';
 import './styles/docs.css';
 import './styles/judge.css';
+import './styles/pitch.css';
 import { Layout } from './components/Layout';
 import { Link } from './components/Link';
 import { LocaleProvider, useT } from './lib/locale';
