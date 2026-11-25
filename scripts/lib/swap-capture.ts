@@ -31,13 +31,16 @@ export type QuoteRequest = {
   amount: string;
   /** Test id that appears once the answer is shown: `swap-expect` for a quote, `swap-refusal` for a refusal. */
   wait: string;
+  /** Page language (default English) and the wallet button's label in it. */
+  lang?: string;
+  connectLabel?: string;
 };
 
 /** Opens /swap, connects, asks for one quote and leaves the page with the answer on screen. */
 export async function quote(page: Page, q: QuoteRequest) {
-  await page.goto(`${q.web}/swap?lang=en`);
+  await page.goto(`${q.web}/swap?lang=${q.lang ?? 'en'}`);
   await page.locator('#swap-token').waitFor({ timeout: 60_000 });
-  const connect = page.getByRole('button', { name: 'Connect', exact: true }).last();
+  const connect = page.getByRole('button', { name: q.connectLabel ?? 'Connect', exact: true }).last();
   if (await connect.isVisible()) await connect.click();
   if (q.listed) {
     const value = await page

@@ -11,6 +11,7 @@ A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrast
 
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
+- **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/hantar/kawal-pitch.pdf))
 - **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (2 min 33 s, English narration
   and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission.
@@ -215,3 +216,4 @@ Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripa
 Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
+Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
