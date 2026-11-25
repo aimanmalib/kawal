@@ -13,6 +13,8 @@ import { classify } from '../lib/classify';
 import { useT } from '../lib/locale';
 import { navigate } from '../lib/router';
 
+const HERO_FACTS = ['copy', 'wallet', 'fee'] as const;
+
 export function Home() {
   const { t } = useT();
   const [value, setValue] = useState('');
@@ -72,6 +74,14 @@ export function Home() {
               {note}
             </p>
           )}
+          <ul className="hero-facts">
+            {HERO_FACTS.map((f) => (
+              <li key={f}>
+                <Icon name="ok" size={18} />
+                <span>{t('web.home.hero.facts.' + f)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <HomeFrame />
       </div>

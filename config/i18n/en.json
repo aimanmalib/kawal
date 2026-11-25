@@ -224,7 +224,12 @@
         "unlimited": "unlimited",
         "verdict": "It would go through, and Kawal raises {count} danger warnings before you sign.",
         "caption": "A real answer from QIE mainnet, saved on {date}: the project's demo wallet approving a placeholder address that has no code.",
-        "rerun": "Run it again on today's chain"
+        "rerun": "Run it again on today's chain",
+        "facts": {
+          "copy": "Answers from a copy of QIE mainnet at the latest block",
+          "wallet": "No wallet or account needed to check",
+          "fee": "Previews are free; KawalRouter takes no fee"
+        }
       },
       "problem": {
         "title": "On QIE, a wallet cannot ask what a transaction will do",

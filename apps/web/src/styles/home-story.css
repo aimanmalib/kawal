@@ -11,6 +11,11 @@
   font-size: var(--step-0);
 }
 
+/* Three plain facts under the box: wide screens only, so on a phone the saved answer stays close to the box. */
+.hero-facts {
+  display: none;
+}
+
 /* A small heading inside a section (examples, limits) opens a new group: more room above than below. */
 .story > .sec {
   margin: var(--space-3) 0 0;
@@ -397,11 +402,32 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
     gap: var(--space-7);
-    align-items: center;
+    align-items: start;
   }
 
   .hero-text {
-    align-content: center;
+    padding-top: var(--space-6);
+  }
+
+  .hero-facts {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-4) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    color: var(--text-2);
+  }
+
+  .hero-facts li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .hero-facts .icon {
+    color: var(--ok);
   }
 
   .story,

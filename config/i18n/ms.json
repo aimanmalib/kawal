@@ -224,7 +224,12 @@
         "unlimited": "tanpa had",
         "verdict": "Ia akan berjaya, dan Kawal memberi {count} amaran bahaya sebelum anda menandatangani.",
         "caption": "Jawapan sebenar dari QIE mainnet, disimpan pada {date}: dompet demo projek meluluskan alamat pemegang tempat yang tiada kod.",
-        "rerun": "Jalankan semula pada rantaian hari ini"
+        "rerun": "Jalankan semula pada rantaian hari ini",
+        "facts": {
+          "copy": "Jawapan dari salinan QIE mainnet pada blok terkini",
+          "wallet": "Tiada dompet atau akaun diperlukan untuk menyemak",
+          "fee": "Pratonton percuma; KawalRouter tidak mengambil yuran"
+        }
       },
       "problem": {
         "title": "Di QIE, dompet tidak dapat bertanya apa yang akan dibuat oleh sesuatu transaksi",
