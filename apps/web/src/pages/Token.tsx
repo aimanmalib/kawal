@@ -2,8 +2,8 @@
 import { Icon, type IconName } from '../components/Icon';
 import { Outbound } from '../components/Link';
 import { ShareReport } from '../components/ShareReport';
-import { tokenReport, type ApiLeg, type ApiTokenReport } from '../lib/api';
-import { explorerAddress, explorerBlock } from '../lib/chain';
+import { tokenReport, type ApiAttestation, type ApiLeg, type ApiTokenReport } from '../lib/api';
+import { explorerAddress, explorerBlock, explorerTx } from '../lib/chain';
 import { bpsToPercent, formatUnits, groupInt, shortAddress } from '../lib/format';
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
@@ -19,6 +19,21 @@ function LegRow({ name, leg }: { name: string; leg: ApiLeg | null }) {
       <td>{leg === null ? <span className="muted">{t('web.token.notRun')}</span> : leg.ok ? t('web.token.legOk') : <span className="tone-danger">{t('web.token.legFailed')}</span>}</td>
       <td className="num mono">{leg?.taxBps == null ? '—' : bpsToPercent(leg.taxBps) + '%'}</td>
     </tr>
+  );
+}
+
+/** Where this token's verdict stands on chain: the attestation transaction, and its verdict when it is older. */
+function OnChain({ r, a }: { r: ApiTokenReport; a: ApiAttestation | null }) {
+  const { t } = useT();
+  if (!a) return <p className="attested muted small">{t('web.token.attestedNone')}</p>;
+  const older = a.reportHash.toLowerCase() !== r.reportHash.toLowerCase();
+  return (
+    <p className="attested" data-testid="attested">
+      <Outbound href={explorerTx(a.tx)} className="stamp">
+        {t('web.token.attested', { block: groupInt(a.block) })}
+      </Outbound>
+      {older && <span className="muted small">{t('web.token.attestedThen', { label: a.verdictLabel, block: groupInt(a.reportBlock) })}</span>}
+    </p>
   );
 }
 
@@ -55,6 +70,7 @@ function Report({ r }: { r: ApiTokenReport }) {
           {t('web.common.atBlock', { block: groupInt(r.block) })}
         </Outbound>
       </section>
+      {r.attestation !== undefined && <OnChain r={r} a={r.attestation} />}
 
       {r.trip && (
         <section aria-labelledby="trip-h">

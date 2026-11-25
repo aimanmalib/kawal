@@ -47,5 +47,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0041](decisions/0041-one-ai-disclosure-and-who-built-this.md) | One AI disclosure text and a "Who built this" box | accepted | 2026-11-25 |
 | [0042](decisions/0042-judge-path-without-a-wallet.md) | A judge's path without a wallet | accepted | 2026-11-25 |
 | [0043](decisions/0043-four-ways-in-and-the-oracle-check-in-view.md) | Four ways into /judge, the oracle check in view, and a new-user guide | accepted | 2026-11-25 |
+| [0044](decisions/0044-daily-attestation.md) | Daily on-chain attestation of the token board, shown on every token page | accepted | 2026-11-25 |
 
 A new decision adds a file in `decisions/` and a row here.

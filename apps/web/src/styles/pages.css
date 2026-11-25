@@ -712,3 +712,17 @@ select.input {
   min-width: 0;
   color: var(--text-2);
 }
+
+/* On-chain attestation: the stamp links to the attesting transaction; any note about an older verdict wraps beside it. */
+.attested {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+/* The attestation stamp is a sentence, not a bare number: it may wrap on a narrow phone. */
+.attested .stamp {
+  white-space: normal;
+  max-width: 100%;
+}

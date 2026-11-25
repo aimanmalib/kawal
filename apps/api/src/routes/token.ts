@@ -5,6 +5,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Limits } from '../config.js';
 import { RateLimiter } from '../http/rate-limit.js';
 import type { Reason } from '../token/report.js';
+import type { Attestation, AttestationIndex } from '../token/attestations.js';
 import type { TokenService } from '../token/service.js';
 
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/;
@@ -13,7 +14,12 @@ function words(req: FastifyRequest, reasons: Reason[]) {
   return reasons.map((r) => ({ ...r, text: req.t(`token.reasons.${r.code}`, r.params) }));
 }
 
-export function registerToken(app: FastifyInstance, tokens: TokenService, limits: Limits): void {
+/** The latest on-chain attestation of a token, with its verdict worded; null when there is none (yet). */
+function attested(req: FastifyRequest, a: Attestation | null) {
+  return a ? { ...a, verdictLabel: req.t(`token.verdict.${a.verdict}`) } : null;
+}
+
+export function registerToken(app: FastifyInstance, tokens: TokenService, limits: Limits, attestations?: AttestationIndex): void {
   const fresh = new RateLimiter(limits.tokenCheck.freshPerMinutePerIp, 60_000, limits.rateLimit.maxTrackedIps);
   const cors = { 'access-control-allow-origin': '*' };
 
@@ -29,15 +35,21 @@ export function registerToken(app: FastifyInstance, tokens: TokenService, limits
       }
     }
     const report = await tokens.check(address, wantFresh);
-    return { ...report, verdictLabel: req.t(`token.verdict.${report.verdict}`), reasons: words(req, report.reasons) };
+    const onChain = attestations?.enabled ? { attestation: attested(req, attestations.latest(address)) } : {};
+    return { ...report, verdictLabel: req.t(`token.verdict.${report.verdict}`), reasons: words(req, report.reasons), ...onChain };
   });
 
   app.get('/v1/tokens', async (req, reply) => {
     reply.headers(cors);
     const board = await tokens.list();
+    const on = attestations?.enabled ? attestations : null;
     return {
       ...board,
-      tokens: board.tokens.map((t) => (t.report ? { ...t, report: { ...t.report, verdictLabel: req.t(`token.verdict.${t.report.verdict}`) } } : t)),
+      ...(on ? { attestations: on.summary() } : {}),
+      tokens: board.tokens.map((t) => {
+        const entry = t.report ? { ...t, report: { ...t.report, verdictLabel: req.t(`token.verdict.${t.report.verdict}`) } } : t;
+        return on ? { ...entry, attested: attested(req, on.latest(t.token)) } : entry;
+      }),
     };
   });
 }

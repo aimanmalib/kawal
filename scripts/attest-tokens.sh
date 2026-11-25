@@ -8,7 +8,10 @@
 # The tokens are those of GET /v1/tokens (the project's own test tokens left out). Each report comes from
 # GET /v1/token/<address>; its reportHash is recomputed before anything is sent (scripts/lib/attest-plan.py).
 # One attestBatch per report block. Reports and finished batches stay in KAWAL_WORK_DIR, so a run that stops
-# half way resumes without sending a batch twice; a new folder attests newer reports. Optional: QIE_RPC_URL.
+# half way resumes without sending a batch twice; a new folder attests newer reports. A token whose report is
+# already the latest attestation on chain is left out (nothing new to say).
+# Optional: QIE_RPC_URL; KAWAL_EVIDENCE_FILE (default evidence/attestations.md); KAWAL_STOP_FILE: while that
+# file exists nothing is sent and the run exits 5 (checked right before every batch).
 set -euo pipefail
 set +x
 
@@ -32,15 +35,24 @@ attester=$(jq -r .attesters.kawal config/mainnet.json)
 [ "$attest" != null ] || { echo "kawal.attest is not set in config/mainnet.json" >&2; exit 1; }
 [ "$(cast chain-id --rpc-url "$rpc")" = "$chain" ] || { echo "RPC is not chain $chain" >&2; exit 1; }
 export FOUNDRY_BROADCAST="$work/broadcast"
+evidence=${KAWAL_EVIDENCE_FILE:-evidence/attestations.md}
+stop_file=${KAWAL_STOP_FILE:-}
 
 fail() { [ -f "$work/out.txt" ] && tail -40 "$work/out.txt" >&2; echo "attest-tokens: FAIL ($1)" >&2; exit 1; }
 
+# "verdict block hash" of the attester's latest attestation of a token, as KawalAttest holds it.
+on_chain() {
+  # cast prints "(2, 11970264, 1794916058 [1.794e9], 0x…)": drop the bracketed short forms, then split.
+  cast call --rpc-url "$rpc" "$attest" 'latest(address,address)((uint8,uint64,uint64,bytes32))' "$attester" "$1" |
+    sed -E 's/ \[[^]]*\]//g' | tr -d '()' | tr ',' ' ' | awk '{print $1, $2, $4}'
+}
+
 # 1. Reports, saved once per work folder.
-if [ ! -s "$work/plan.tsv" ]; then
+if [ ! -e "$work/plan.tsv" ]; then
   curl -fsS -H "$header" "$site/v1/tokens" | jq -r '.tokens[] | select(.fixture | not) | .token' >"$work/tokens.txt"
   [ -s "$work/tokens.txt" ] || fail "the token board is empty"
   while read -r token; do
-    [ -s "$work/reports/$token.json" ] && continue
+    [ -s "$work/reports/$token.json" ] || [ -s "$work/unchanged/$token.json" ] && continue
     for try in 1 2; do
       if curl -fsS --max-time 90 -H "$header" "$site/v1/token/$token" >"$work/reports/$token.tmp"; then
         mv "$work/reports/$token.tmp" "$work/reports/$token.json"
@@ -49,6 +61,12 @@ if [ ! -s "$work/plan.tsv" ]; then
       [ "$try" = 2 ] && fail "no report for $token"
     done
   done <"$work/tokens.txt"
+  # A report already attested (same block and hash, or an attestation from a later block) is set aside.
+  mkdir -p "$work/unchanged"
+  for f in "$work"/reports/*.json; do
+    read -r _ at_block hash < <(on_chain "$(jq -r .token "$f")")
+    if [ "$at_block" -ge "$(jq -r .block "$f")" ] 2>/dev/null; then mv "$f" "$work/unchanged/"; fi
+  done
   python3 -I scripts/lib/attest-plan.py "$work/reports" >"$work/plan.tmp" || fail "report check"
   mv "$work/plan.tmp" "$work/plan.tsv"
 fi
@@ -58,7 +76,29 @@ fi
 batches=()
 while IFS=$'\t' read -r block subjects verdicts hashes; do
   done_file="$work/attest-$block.json"
+  intent="$work/attest-$block.intent"
+  if [ ! -s "$done_file" ] && [ -e "$intent" ]; then
+    # An earlier run decided to send this batch and stopped before it was recorded: its status is unknown.
+    # Ask the chain instead of sending it again blindly.
+    sent=1
+    IFS=, read -ra subj <<<"${subjects//[\[\]]/}"
+    IFS=, read -ra verd <<<"${verdicts//[\[\]]/}"
+    IFS=, read -ra hsh <<<"${hashes//[\[\]]/}"
+    for i in "${!subj[@]}"; do
+      [ "$(on_chain "${subj[$i]}")" = "${verd[$i]} $block ${hsh[$i]}" ] || sent=0
+    done
+    [ "$sent" = 1 ] || fail "batch for block $block may have been sent by an earlier run; look up the attester's transactions on the explorer, then delete $intent to send it again"
+    echo "attest-tokens: batch for block $block is already on chain (earlier run)" >&2
+    continue
+  fi
   if [ ! -s "$done_file" ]; then
+    # Owner's stop switch, right before the transaction.
+    if [ -n "$stop_file" ] && [ -e "$stop_file" ]; then
+      echo "attest-tokens: stopped by the stop switch ($stop_file); nothing more sent" >&2
+      exit 5
+    fi
+    # NIAT_KELUAR: the intent is written before the transaction, so a crash in between is reconciled above.
+    : >"$intent"
     (cd contracts && KAWAL_ATTESTER_KEY=$(tr -d '[:space:]' <"$keys/attester") forge script script/Attest.s.sol:Attest \
       --sig 'run(address,address[],uint8[],bytes32[],uint64)' "$attest" "$subjects" "$verdicts" "$hashes" "$block" \
       --rpc-url "$rpc" --broadcast --slow -vv) >"$work/out.txt" 2>&1 || fail "Attest.s.sol at block $block"
@@ -72,16 +112,21 @@ done <"$work/plan.tsv"
 rows=$(mktemp)
 trap 'rm -f "$rows"' EXIT
 for f in "$work"/reports/*.json; do
+  [ -e "$f" ] || continue
   token=$(jq -r .token "$f")
-  got=$(cast call --rpc-url "$rpc" "$attest" 'latest(address,address)((uint8,uint64,uint64,bytes32))' "$attester" "$token")
-  # cast prints "(2, 11970264, 1794916058 [1.794e9], 0x…)": drop the bracketed short forms, then split.
-  read -r verdict at_block _ hash < <(echo "$got" | sed -E 's/ \[[^]]*\]//g' | tr -d '()' | tr ',' ' ')
+  got=$(on_chain "$token")
   want=$(jq -r '"\(.verdict) \(.block) \(.reportHash)"' "$f")
-  [ "$verdict $at_block $hash" = "$want" ] || fail "chain holds '$verdict $at_block $hash' for $token, expected '$want'"
+  [ "$got" = "$want" ] || fail "chain holds '$got' for $token, expected '$want'"
   jq -r '"| `\(.token)` | \(.facts.symbol // "n/a" | tostring | gsub("\\|"; "\\\\|") | gsub("<"; "&lt;")) | \(.verdict) (\(.verdictLabel)) | \(.block) | `\(.reportHash)` |"' "$f" >>"$rows"
 done
 
 count=$(wc -l <"$rows")
+unchanged=$(find "$work/unchanged" -name '*.json' 2>/dev/null | wc -l)
+if [ "$count" = 0 ]; then
+  echo "attest-tokens: PASS, nothing new to attest ($unchanged tokens unchanged since their last attestation)"
+  exit 0
+fi
+mkdir -p "$(dirname "$evidence")"
 CALL_NAMES=$(jq -n --arg a "$attest" '{($a | ascii_downcase): "KawalAttest"}')
 export CALL_NAMES
 {
@@ -94,6 +139,7 @@ export CALL_NAMES
   echo "- KawalAttest: \`${attest}\`; attester \`${attester}\`"
   echo "- Reports: \`GET /v1/token/<address>\` on \`${site#https://}\` for every token on the board (test tokens left out)"
   echo "- Tokens attested: ${count}, in ${#batches[@]} batch$([ "${#batches[@]}" = 1 ] || echo es) (one per report block)"
+  echo "- Tokens left out because their report was already the latest attestation: ${unchanged}"
   echo
   echo "Each report hash was recomputed from the report before it was sent, and each attestation was read back with"
   echo "\`latest(attester, token)\` after the batches were mined: verdict, block and hash match the report."
@@ -105,6 +151,6 @@ export CALL_NAMES
   echo "## Transactions"
   echo
   broadcast_table "$rpc" "${batches[@]}"
-} >evidence/attestations.md
+} >"$evidence"
 
-echo "attest-tokens: PASS, ${count} tokens in ${#batches[@]} batches -> evidence/attestations.md"
+echo "attest-tokens: PASS, ${count} tokens in ${#batches[@]} batches -> $evidence"

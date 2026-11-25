@@ -1,10 +1,11 @@
 // The token board: every QIEDEX token we found, with its last check's verdict and when that check ran.
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
-import { Link } from '../components/Link';
+import { Link, Outbound } from '../components/Link';
 import { tokenBoard, type ApiBoardEntry } from '../lib/api';
 import { ageParts, bpsToPercent, groupInt, shortAddress } from '../lib/format';
 import { useT } from '../lib/locale';
+import { explorerTx } from '../lib/chain';
 import { useFetch } from '../lib/useFetch';
 import { verdictTone } from './Token';
 
@@ -38,6 +39,7 @@ function Row({ e, now }: { e: ApiBoardEntry; now: number }) {
           {tone && <Icon name={iconFor[tone]} size={16} />}
           <span>{r ? r.verdictLabel : t('web.tokens.notChecked')}</span>
           {r?.checkedAt != null && <CheckedAgo at={r.checkedAt} now={now} />}
+          {e.attested && <span className="board-when">{t('web.tokens.attested', { block: groupInt(e.attested.block) })}</span>}
         </span>
         <span className="board-tax mono">{r?.maxTaxBps != null ? bpsToPercent(r.maxTaxBps) + '%' : '—'}</span>
       </Link>
@@ -72,6 +74,14 @@ export function Tokens() {
             {t('web.tokens.count', { count: state.data.tokens.length })}
             {blocks.length > 0 && ' · ' + t('web.tokens.latestBlock', { block: groupInt(Math.max(...blocks)) })}
           </p>
+          {state.data.attestations?.last && (
+            <p className="attested muted small" data-testid="board-attested">
+              <span>{t('web.tokens.onChain', { count: state.data.attestations.count, batches: state.data.attestations.batches })}</span>
+              <Outbound href={explorerTx(state.data.attestations.last.tx)} className="stamp">
+                {t('web.tokens.latestAttest', { block: groupInt(state.data.attestations.last.block) })}
+              </Outbound>
+            </p>
+          )}
           <div className="board-head" aria-hidden="true">
             <span>{t('web.tokens.token')}</span>
             <span>{t('web.tokens.verdict')}</span>

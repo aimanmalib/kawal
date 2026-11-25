@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-HTTP_ONLY = ("reportHash", "checkedAt", "cached", "verdictLabel")
+HTTP_ONLY = ("reportHash", "checkedAt", "cached", "verdictLabel", "attestation")
 
 
 def canonical(report):

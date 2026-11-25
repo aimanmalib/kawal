@@ -19,6 +19,7 @@ import { clientIpResolver } from './http/client-ip.js';
 import { registerWeb, type WebOptions } from './http/web.js';
 import { registerOpenApi } from './http/openapi.js';
 import { registerMcp } from './mcp/server.js';
+import type { AttestationIndex } from './token/attestations.js';
 import type { TokenService } from './token/service.js';
 import { JobTimeoutError, PoolBusyError, PoolUnavailableError, UpstreamUnavailableError, type AnvilPool } from './engine/pool.js';
 
@@ -36,6 +37,8 @@ export interface AppDeps {
   pool?: Pick<AnvilPool, 'stats'>;
   service?: PreviewService;
   tokens?: TokenService;
+  /** KawalAttest's Attested events: /v1/token and /v1/tokens show each token's latest on-chain verdict. */
+  attestations?: AttestationIndex;
   /** Guarded swap quotes; /v1/swap/* answers 404 without it or without a router address in config. */
   quotes?: QuoteService;
   /** GET /v1/approvals/:owner; absent = 404. */
@@ -58,7 +61,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, quotes, approvals, watch, lend, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, attestations, quotes, approvals, watch, lend, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -111,7 +114,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
   });
 
   if (service) registerSimulate(app, service, config.limits);
-  if (tokens) registerToken(app, tokens, config.limits);
+  if (tokens) registerToken(app, tokens, config.limits, attestations);
   registerSwap(app, quotes, config);
   if (approvals) registerApprovals(app, approvals, config);
   if (watch) registerWatch(app, watch, config);

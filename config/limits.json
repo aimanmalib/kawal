@@ -177,6 +177,11 @@
     "cacheSeconds": 30,
     "rpcTimeoutMs": 5000
   },
+  "attest": {
+    "refreshSeconds": 600,
+    "minBalanceQie": "0.5",
+    "topUpQie": "1"
+  },
   "stats": {
     "cacheSeconds": 300,
     "days": 14,

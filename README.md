@@ -74,7 +74,9 @@ taken 35 calls: 33 went through and 2 were refused.
   `SellProbeFailed` on the "Trap" fixture
   ([`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)).
 - The same "Trap" token bought without the trial sale, then a plain sale that fails: what the router prevents.
-- 17 Qiedex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report.
+- Qiedex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report: once
+  on 17 Nov and daily since 25 Nov ([counted](docs/MEASURED.md#token-verdicts-attested-on-chain)); each token page
+  links its latest attestation. First daily run: [evidence/attestations-2026-11-25.md](evidence/attestations-2026-11-25.md).
 - 20 guarded swaps from the demo wallet, each sent exactly as the live site quoted it: all 20 delivered the amount
   the preview showed, to the unit ([measured](docs/MEASURED.md#guarded-swaps-on-mainnet),
   list in [evidence/swaps.md](evidence/swaps.md)).

@@ -13,6 +13,7 @@ import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
 import { PreviewService } from './engine/service.js';
 import { BoardStore } from './token/board-store.js';
+import { AttestationIndex } from './token/attestations.js';
 import { TokenService } from './token/service.js';
 import { QuoteService } from './swap/quote.js';
 import { swapRouter } from './routes/swap.js';
@@ -112,6 +113,19 @@ const approvals = {
   resolve: (label: string) => resolveName(upstream, config.mainnet.names.registry, label, config.mainnet.names.tld),
 };
 
+// The attester wallet's verdicts on KawalAttest, read from the chain's Attested events (first read now).
+const attestations = new AttestationIndex({
+  chain: upstream,
+  attest: config.mainnet.kawal.attest,
+  attester: config.mainnet.attesters.kawal ?? null,
+  fromBlock: config.mainnet.kawal.attestBlock,
+  chunkBlocks: config.limits.stats.logChunkBlocks,
+  refreshMs: config.limits.attest.refreshSeconds * 1000,
+});
+attestations.refresh().catch(() => {
+  // Fail soft: the first page request after refreshSeconds reads again.
+});
+
 // Subscriptions live in the file the kawal-watch process reads; without a data dir they stay in memory.
 const watchStore = new WatchStore(dataDir ? join(dataDir, 'watch.sqlite') : ':memory:');
 
@@ -130,6 +144,7 @@ const app = buildApp({
   service,
   quotes,
   tokens,
+  attestations,
   approvals,
   watch: { store: watchStore, resolve: approvals.resolve },
   lend: { service: new LendService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.lend }), resolve: approvals.resolve },

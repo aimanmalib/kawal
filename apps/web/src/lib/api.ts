@@ -38,6 +38,16 @@ export interface ApiLeg {
   reason: string | null;
 }
 
+/** The attester wallet's latest verdict for a token on KawalAttest (null = none yet). */
+export interface ApiAttestation {
+  verdict: 1 | 2 | 3;
+  verdictLabel: string;
+  reportBlock: number;
+  reportHash: string;
+  block: number;
+  tx: string;
+}
+
 export interface ApiTokenReport {
   token: string;
   block: number;
@@ -61,6 +71,8 @@ export interface ApiTokenReport {
     lpBurnedBps: number | null;
   };
   reasons: { code: string; text: string }[];
+  /** Absent when the server reads no attestations. */
+  attestation?: ApiAttestation | null;
 }
 
 export interface ApiBoardEntry {
@@ -77,12 +89,14 @@ export interface ApiBoardEntry {
     name?: string | null;
     sellable: boolean | null;
   } | null;
+  attested?: ApiAttestation | null;
 }
 
 export interface ApiBoard {
   builtAt: number;
   refreshHours?: number;
   tokens: ApiBoardEntry[];
+  attestations?: { count: number; batches: number; tokens: number; last: { block: number; tx: string } | null; toBlock: number } | null;
 }
 
 export class ApiError extends Error {

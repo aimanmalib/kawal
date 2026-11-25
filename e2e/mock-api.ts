@@ -23,6 +23,9 @@ export interface Seen {
   simulate: unknown[];
 }
 
+/** The attester wallet's latest attestation in the mocks: an older check of the token page's token, mined later. */
+export const ATTESTED = { verdict: 3, reportBlock: 11900002, reportHash: '0x' + 'cd'.repeat(32), block: 11908411, tx: '0x' + 'e7'.repeat(32) };
+
 export const SWAP_ROUTER = '0x00000000000000000000000000000000000a11ce';
 export const TRAP = '0x00000000000000000000000000000000000d0d0e';
 
@@ -111,6 +114,7 @@ export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object
         ...r,
         verdictLabel: t(lang, 'token.verdict.' + r.verdict),
         reasons: r.reasons.map((x: { code: string; params: Record<string, string> }) => ({ ...x, text: t(lang, 'token.reasons.' + x.code, x.params) })),
+        attestation: { ...ATTESTED, verdictLabel: t(lang, 'token.verdict.' + ATTESTED.verdict) },
       });
     }
     const owner = /^\/v1\/approvals\/([^/]+)$/.exec(url.pathname)?.[1];
@@ -124,9 +128,11 @@ export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
       const checkedAt = Date.now() - 2 * 3_600_000 - 60_000;
-      b.tokens = b.tokens.map((e: { report: { verdict: number } | null }) =>
-        e.report ? { ...e, report: { ...e.report, checkedAt, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e,
-      );
+      b.tokens = b.tokens.map((e: { report: { verdict: number } | null }, i: number) => ({
+        ...(e.report ? { ...e, report: { ...e.report, checkedAt, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e),
+        attested: i === 0 ? { ...ATTESTED, verdictLabel: t(lang, 'token.verdict.' + ATTESTED.verdict) } : null,
+      }));
+      b.attestations = { count: 41, batches: 38, tokens: 20, last: { block: ATTESTED.block, tx: ATTESTED.tx }, toBlock: ATTESTED.block + 5 };
       return json(b);
     }
     return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'not_found', message: t(lang, 'errors.notFound') }) });

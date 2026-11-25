@@ -445,7 +445,10 @@
         "text": "Kawal token check for {symbol} on QIE mainnet",
         "copied": "Link copied.",
         "manual": "Copy this link: {url}"
-      }
+      },
+      "attested": "Attested on chain at block {block}",
+      "attestedThen": "That attestation recorded “{label}” for the check at block {block}; the report above is newer.",
+      "attestedNone": "Not attested on chain yet. The attester wallet publishes the board’s verdicts once a day."
     },
     "tokens": {
       "title": "Token board",
@@ -463,7 +466,10 @@
         "minutes": "checked {n} min ago",
         "hours": "checked {n} h ago",
         "days": "checked {n} d ago"
-      }
+      },
+      "attested": "attested at block {block}",
+      "onChain": "The attester wallet has put {count} verdicts on chain in {batches} transactions.",
+      "latestAttest": "Latest at block {block}"
     },
     "notFound": {
       "title": "Nothing here",

@@ -52,6 +52,8 @@ export const mainnetSchema = z.object({
     fixtures: z.record(z.string(), nullableAddress),
     /** Block the router was deployed in; /stats reads GuardedSwap events from here. */
     routerBlock: z.number().int().nonnegative().nullable().default(null),
+    /** Block KawalAttest was deployed in; /v1/token reads Attested events from here. */
+    attestBlock: z.number().int().nonnegative().nullable().default(null),
     /** Transactions /judge links to (PRD 4.11): a guarded swap that went through and one the router refused. */
     evidence: z.object({ guarded: nullableTxHash, rejected: nullableTxHash }).default({ guarded: null, rejected: null }),
     /** The project's own wallets (deployer, attester, demo): their swaps are counted apart as internal (K16). */
@@ -212,6 +214,14 @@ export const limitsSchema = z.object({
   status: z.object({
     cacheSeconds: positiveInt,
     rpcTimeoutMs: positiveInt,
+  }),
+  /** On-chain attestations (J7): how often the API reads new Attested events, and the attester balance the daily run needs. */
+  attest: z.object({
+    refreshSeconds: positiveInt,
+    /** Below this balance (QIE) the daily attestation run stops before sending and asks for funds. */
+    minBalanceQie: z.string().regex(/^\d+(\.\d+)?$/),
+    /** What the low-balance request asks the owner to send (QIE). */
+    topUpQie: z.string().regex(/^\d+(\.\d+)?$/),
   }),
   /** GET /v1/stats (PRD 4.11, K16): real use only. */
   stats: z.object({
