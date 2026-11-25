@@ -1,6 +1,7 @@
 // Browser-side helpers for /swap: reading the QIE amount typed, and reading what KawalRouter delivered from
 // the receipt. No library: the router's only event, GuardedSwap, has three indexed topics and a fixed layout.
-import { formatUnits, signed } from './format';
+import type { ApiQuote } from './api';
+import { formatUnits, shortAddress, signed } from './format';
 
 /** Decimal QIE ("1.5") to wei; null when it is not a plain positive number with at most 18 decimals. */
 export function parseQie(text: string): bigint | null {
@@ -36,4 +37,18 @@ export function quoteIsStale(quoteBlock: number, currentBlock: number, staleAfte
 export function tokenAmount(raw: string | bigint, token: { symbol: string; decimals: number } | null, baseUnits: string, sign = false): string {
   if (!token) return (sign && BigInt(raw) > 0n ? '+' : '') + String(raw) + ' ' + baseUnits;
   return (sign ? signed(String(raw), token.decimals) : formatUnits(raw, token.decimals)) + ' ' + token.symbol;
+}
+
+/**
+ * Symbol and decimals to show a quote's amounts in: a listed token first, then what the preview read, then the
+ * token's own `symbol()`/`decimals()` answer (a refused buy has no preview reading). Null = decimals unknown.
+ */
+export function tokenMeta(listed: { address: string; symbol: string; decimals: number }[], q: Pick<ApiQuote, 'preview' | 'token'>, address: string): { symbol: string; decimals: number } | null {
+  const a = address.toLowerCase();
+  const hit = listed.find((x) => x.address.toLowerCase() === a);
+  if (hit) return { symbol: hit.symbol, decimals: hit.decimals };
+  const seen = q.preview.tokens.find((x) => x.token.toLowerCase() === a);
+  if (seen && seen.symbol && seen.decimals !== null) return { symbol: seen.symbol, decimals: seen.decimals };
+  const own = q.token;
+  return own && own.decimals !== null ? { symbol: own.symbol ?? shortAddress(address), decimals: own.decimals } : null;
 }

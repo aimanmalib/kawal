@@ -1,6 +1,8 @@
 // Counts public requests for /v1/stats (K16). A request is counted when its route is listed in
 // `stats.count`, it was answered below 400, and it is not internal: internal = the configured header is
-// present or the client address is in `internalRanges` (the host, containers and test runs).
+// present or the client address is in `internalRanges` (the host, containers and test runs). A preview or
+// quote asked for one of the project's own wallets (`kawal.internalWallets`: the ready-made example on /judge
+// and the demo-wallet quote on /swap) is not counted either: it shows Kawal, it is not someone using it.
 import { BlockList, isIP } from 'node:net';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Limits } from '../config.js';
@@ -36,13 +38,23 @@ export function counterFor(count: Record<string, string>): (method: string, rout
   };
 }
 
-export function registerUsageCounter(app: FastifyInstance, store: Pick<UsageStore, 'bump' | 'sawToken'>, lim: Limits['stats']): void {
+/** True when a JSON body's `from` is one of the project's own wallets. */
+export function projectWalletCheck(wallets: string[]): (body: unknown) => boolean {
+  const own = new Set(wallets.map((a) => a.toLowerCase()));
+  return (body) => {
+    const from = (body as { from?: unknown } | null | undefined)?.from;
+    return typeof from === 'string' && own.has(from.trim().toLowerCase());
+  };
+}
+
+export function registerUsageCounter(app: FastifyInstance, store: Pick<UsageStore, 'bump' | 'sawToken'>, lim: Limits['stats'], projectWallets: string[] = []): void {
   const internal = internalCheck(lim);
+  const ownWallet = projectWalletCheck(projectWallets);
   const counter = counterFor(lim.count);
   app.addHook('onResponse', async (req, reply) => {
     if (reply.statusCode >= 400) return;
     const kind = counter(req.method, req.routeOptions.url, req.url.split('?')[0]!);
-    if (!kind || internal(req)) return;
+    if (!kind || internal(req) || ownWallet(req.body)) return;
     try {
       store.bump(kind);
       const address = (req.params as { address?: string } | undefined)?.address;

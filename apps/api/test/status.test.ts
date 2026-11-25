@@ -162,6 +162,18 @@ describe('/v1/stats and request counting', () => {
     expect(body.excludes.internalWallets).toEqual(config.mainnet.kawal.internalWallets);
   });
 
+  it('does not count a preview asked for one of the project\'s own wallets (the /judge example, the demo quote)', async () => {
+    const cfg: Config = { ...config, limits: { ...config.limits, stats: { ...config.limits.stats, count: { 'POST /v1/i18n/:locale': 'previews' } } } };
+    const usage = new UsageStore(':memory:', () => NOW * 1000);
+    const status = { status: { get: async () => ({}) as never }, usage, swaps: { read: async () => null } };
+    const app = buildApp({ config: cfg, usage, status });
+    app.post('/v1/i18n/:locale', async () => ({ ok: true }));
+    const own = config.mainnet.kawal.internalWallets[0]!;
+    await app.inject({ method: 'POST', url: '/v1/i18n/en', remoteAddress: '8.8.8.8', payload: { from: own.toUpperCase().replace('0X', '0x') } });
+    await app.inject({ method: 'POST', url: '/v1/i18n/en', remoteAddress: '8.8.8.8', payload: { from: '0x00000000000000000000000000000000000c0ffe' } });
+    expect((await app.inject({ url: '/v1/stats', remoteAddress: '8.8.8.8' })).json().counters).toEqual({ previews: 1 });
+  });
+
   it('answers /v1/status with 503 when the reading fails', async () => {
     const usage = new UsageStore(':memory:');
     const app = buildApp({ config, usage, status: { status: { get: async () => Promise.reject(new Error('x')) }, usage, swaps: { read: async () => null } } });

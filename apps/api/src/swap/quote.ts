@@ -4,6 +4,7 @@
 import { decodeErrorResult, decodeFunctionResult, encodeFunctionData, toHex, type Hex } from 'viem';
 import type { Mainnet } from '../config.js';
 import { Chain } from '../engine/chain.js';
+import { erc20Abi } from '../engine/abi.js';
 import type { ForkLease } from '../engine/pool.js';
 import type { Preview, SimulateRequest } from '../engine/preview.js';
 import { RpcError } from '../engine/rpc.js';
@@ -30,6 +31,8 @@ export interface Quote {
   amountIn: string;
   priced: boolean;
   poolQuote: string;
+  /** What the bought token says about itself (`symbol()`, `decimals()`); null where it does not answer sensibly. */
+  token: TokenOut;
   measured: { delivered: string; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | null;
   refusal: Refusal | null;
   guard: { minOut: string; maxTaxBps: number; maxOracleDevBps: number; probeBps: number; maxOracleAge: number };
@@ -37,6 +40,21 @@ export interface Quote {
   deadline: number;
   tx: { chainId: number; from: string; to: string; data: Hex; value: string; gas: string };
   preview: Preview;
+}
+
+export interface TokenOut {
+  symbol: string | null;
+  decimals: number | null;
+}
+
+/** Longest symbol shown; a longer one is cut rather than trusted to fit the page. */
+const SYMBOL_MAX = 32;
+
+/** Keeps decimals a wallet could display (0–36) and a printable symbol; anything else is unknown. */
+export function tokenOut(symbol: unknown, decimals: unknown): TokenOut {
+  const d = typeof decimals === 'number' && Number.isInteger(decimals) && decimals >= 0 && decimals <= 36 ? decimals : null;
+  const s = typeof symbol === 'string' ? symbol.replace(/\p{Cc}/gu, '').trim().slice(0, SYMBOL_MAX) : '';
+  return { symbol: s || null, decimals: d };
 }
 
 export class SwapRouteError extends Error {
@@ -76,8 +94,12 @@ export class QuoteService {
     const poolQuote = amounts?.at(-1) ?? 0n;
     if (poolQuote === 0n) throw new SwapRouteError('no QIEDEX route from QIE to this token');
 
-    const feed = await chain.read<string>(o.router, routerAbi, 'feedOf', [req.tokenOut], tag);
-    const stable = await chain.read<boolean>(o.router, routerAbi, 'isStable', [req.tokenOut], tag);
+    const [feed, stable, symbol, decimals] = await Promise.all([
+      chain.read<string>(o.router, routerAbi, 'feedOf', [req.tokenOut], tag),
+      chain.read<boolean>(o.router, routerAbi, 'isStable', [req.tokenOut], tag),
+      chain.read<string>(req.tokenOut, erc20Abi, 'symbol', [], tag),
+      chain.read<number>(req.tokenOut, erc20Abi, 'decimals', [], tag),
+    ]);
     const priced = stable === true || (feed !== null && BigInt(feed) !== 0n);
 
     const deadline = Math.floor(o.nowSeconds?.() ?? Date.now() / 1000) + o.limits.deadlineSeconds;
@@ -98,6 +120,7 @@ export class QuoteService {
       amountIn: req.amountIn.toString(),
       priced,
       poolQuote: poolQuote.toString(),
+      token: tokenOut(symbol, decimals),
       measured: measured && { ...measured, delivered: measured.delivered.toString() },
       refusal,
       guard: { ...guard, minOut: guard.minOut.toString() },

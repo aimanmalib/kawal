@@ -486,6 +486,10 @@
       "errAmount": "Masukkan jumlah QIE lebih daripada sifar, paling banyak {max}.",
       "errToken": "Masukkan alamat token (0x diikuti 40 aksara heks).",
       "connectFirst": "Sambung dompet dahulu: sebut harga diukur untuk alamat anda sendiri.",
+      "demoIntro": "Tiada dompet? Kawal boleh memberi sebut harga sebagai dompet demo projek. Baca sahaja: tiada sambungan dan tiada tandatangan.",
+      "demoQuote": "Lihat sebut harga sebagai dompet demo",
+      "demoRefused": "Lihat belian yang Kawal tolak (token ujian Kawal, ujian, jangan beli)",
+      "demoNote": "Sebut harga untuk dompet demo {address}. Sebut harga ini baca sahaja: sambung dompet anda sendiri untuk sebut harga yang boleh ditandatangani.",
       "quote": "Dapatkan sebut harga terkawal",
       "quoting": "Mengukur di atas fork…",
       "quotingLong": "Kawal menjalankan tukaran di atas fork QIE mainnet dua kali: sekali untuk mengukur, sekali untuk pratonton panggilan sebenar. Ini mengambil beberapa saat.",
@@ -515,7 +519,8 @@
       "rejected": "Dompet tidak menghantar transaksi.",
       "wrongChain": "Tukar dompet ke QIE Mainnet dahulu.",
       "preview": "Pratonton penuh panggilan yang akan anda tandatangani",
-      "baseUnits": "unit asas (perpuluhan token tidak diketahui)"
+      "previewDemo": "Pratonton penuh panggilan, sebagai dompet demo",
+      "baseUnits": "unit terkecil (token ini tidak menyatakan bilangan perpuluhannya)"
     },
     "approvals": {
       "title": "Kelulusan",
@@ -742,7 +747,7 @@
       },
       "preview": {
         "title": "Satu pratonton",
-        "lede": "Kawal menjalankan transaksi pada salinan mainnet dan menerangkannya dalam bahasa biasa. Contoh ini meluluskan elaun tanpa had.",
+        "lede": "Kawal menjalankan transaksi pada salinan mainnet dan menerangkannya dalam bahasa biasa. Contoh ini meluluskan elaun tanpa had; halaman menjalankannya sebaik dibuka, dan anda boleh mengubah mana-mana medan lalu menjalankannya semula.",
         "open": "Buka contoh pratonton"
       },
       "tokens": {

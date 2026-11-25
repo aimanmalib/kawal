@@ -140,6 +140,8 @@ export interface ApiQuote {
   amountIn: string;
   priced: boolean;
   poolQuote: string;
+  /** The bought token's own `symbol()` and `decimals()`; null where it did not answer. */
+  token: { symbol: string | null; decimals: number | null };
   measured: { delivered: string; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | null;
   refusal: { error: string; args: string[] } | null;
   guard: { minOut: string; maxTaxBps: number; maxOracleDevBps: number; probeBps: number; maxOracleAge: number };

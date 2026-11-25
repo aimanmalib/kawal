@@ -26,9 +26,14 @@ export interface Seen {
 export const SWAP_ROUTER = '0x00000000000000000000000000000000000a11ce';
 export const TRAP = '0x00000000000000000000000000000000000d0d0e';
 
-/** A guarded quote shaped like POST /v1/swap/quote: QUSDC with the oracle acknowledgement, TRAP refused. */
+/**
+ * A guarded quote shaped like POST /v1/swap/quote: QUSDC with the oracle acknowledgement; TRAP and the configured
+ * trap test token refused. TRAP does not say its decimals; the configured one answers symbol() and decimals().
+ */
 function swapQuote(lang: string, body: { from: string; tokenOut: string; amountIn: string }) {
-  const trap = body.tokenOut.toLowerCase() === TRAP;
+  const out = body.tokenOut.toLowerCase();
+  const fixtureTrap = out === String(mainnet.kawal.fixtures.trap).toLowerCase();
+  const trap = out === TRAP || fixtureTrap;
   const p = fixture('simulate');
   p.warnings = [];
   return {
@@ -38,6 +43,7 @@ function swapQuote(lang: string, body: { from: string; tokenOut: string; amountI
     amountIn: body.amountIn,
     priced: !trap,
     poolQuote: '146900',
+    token: fixtureTrap ? { symbol: 'TRAP', decimals: 6 } : trap ? { symbol: null, decimals: null } : { symbol: 'QUSDC', decimals: 6 },
     measured: trap ? null : { delivered: '146536', buyTaxBps: 0, sellTaxBps: 0, oracleDevBps: 493 },
     refusal: trap ? { error: 'SellProbeFailed', args: [] } : null,
     guard: trap

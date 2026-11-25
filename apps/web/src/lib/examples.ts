@@ -15,7 +15,8 @@ export function examples(): Example[] {
   // approve(router, max uint256) from the project's demo wallet: shows the unlimited-approval warning.
   const data = '0x095ea7b3' + word(router) + MAX;
   const from = mainnet.attesters.kawal;
-  const tx = new URLSearchParams({ from, to: qusdc, data, value: '0' });
+  // run=1: /tx runs the preview once as it opens, so a judge sees the answer without a second click.
+  const tx = new URLSearchParams({ from, to: qusdc, data, value: '0', run: '1' });
   return [
     { key: 'approve', href: '/tx?' + tx.toString() },
     { key: 'token', href: '/token/' + qusdc },

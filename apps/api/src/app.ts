@@ -72,7 +72,7 @@ export function buildApp({ config, pool, service, tokens, quotes, approvals, wat
     req.t = i18n.translator(req.locale);
     req.clientIp = clientIp(req);
   });
-  if (usage) registerUsageCounter(app, usage, config.limits.stats);
+  if (usage) registerUsageCounter(app, usage, config.limits.stats, config.mainnet.kawal.internalWallets);
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     if (err instanceof PoolBusyError) {

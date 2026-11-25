@@ -8,7 +8,8 @@ import type { Preview } from '../src/engine/preview.js';
 import { RpcError, type RpcCall } from '../src/engine/rpc.js';
 import { dexQuoteAbi, routerAbi } from '../src/swap/abi.js';
 import { chooseGuard, measuringGuard, ORACLE_OFF, type SwapLimits } from '../src/swap/guard.js';
-import { decodeRefusal, QuoteService, signedGas } from '../src/swap/quote.js';
+import { erc20Abi } from '../src/engine/abi.js';
+import { decodeRefusal, QuoteService, signedGas, tokenOut } from '../src/swap/quote.js';
 import { config as baseConfig } from './simulate-replay.js';
 import { engineOptions } from './simulate-setup.js';
 
@@ -71,7 +72,7 @@ function fakePreview(block: number, success: boolean, gasUsed: string | null = '
 }
 
 /** A fork answering the reads the quote makes; `buy` answers a measured Result or a router error. */
-function forkRpc(opts: { priced: boolean; buy: { delivered: bigint; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | Hex; poolOut?: bigint }) {
+function forkRpc(opts: { priced: boolean; buy: { delivered: bigint; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | Hex; poolOut?: bigint; meta?: { symbol: string; decimals: number } }) {
   const calls: { method: string; params: unknown[] }[] = [];
   const rpc: RpcCall = async (_url, method, params) => {
     calls.push({ method, params });
@@ -79,6 +80,12 @@ function forkRpc(opts: { priced: boolean; buy: { delivered: bigint; buyTaxBps: n
     const tx = params[0] as { to: string; data: Hex };
     if (tx.to.toLowerCase() === baseConfig.mainnet.qiedex.router.toLowerCase()) {
       return encodeFunctionResult({ abi: dexQuoteAbi, functionName: 'getAmountsOut', result: [ONE, opts.poolOut ?? 5_000_000n] });
+    }
+    if (tx.to.toLowerCase() === TOKEN) {
+      if (!opts.meta) throw new RpcError('execution reverted', 3, '0x');
+      const fn = decodeFunctionData({ abi: erc20Abi, data: tx.data }).functionName;
+      if (fn === 'symbol') return encodeFunctionResult({ abi: erc20Abi, functionName: 'symbol', result: opts.meta.symbol });
+      if (fn === 'decimals') return encodeFunctionResult({ abi: erc20Abi, functionName: 'decimals', result: opts.meta.decimals });
     }
     const call = decodeFunctionData({ abi: routerAbi, data: tx.data });
     if (call.functionName === 'feedOf') return encodeFunctionResult({ abi: routerAbi, functionName: 'feedOf', result: opts.priced ? '0x000000000000000000000000000000000000feed' : '0x0000000000000000000000000000000000000000' });
@@ -151,6 +158,23 @@ describe('QuoteService', () => {
     expect(q.refusal).toEqual({ error: 'SellProbeFailed', args: [] });
     expect(q.measured).toBeNull();
     expect(q.guard).toMatchObject({ probeBps: limits.probeBps, maxTaxBps: limits.taxMarginBps, maxOracleDevBps: ORACLE_OFF });
+  });
+
+  it('reads the bought token\'s symbol and decimals, so a refused buy is still shown in whole tokens', async () => {
+    const data = encodeErrorResult({ abi: routerAbi, errorName: 'SellProbeFailed' });
+    const q = await service(forkRpc({ priced: false, buy: data, meta: { symbol: 'TRAP', decimals: 6 } }).rpc).quote({ from: FROM, tokenOut: TOKEN, amountIn: ONE });
+    expect(q.token).toEqual({ symbol: 'TRAP', decimals: 6 });
+    const silent = await service(forkRpc({ priced: false, buy: data }).rpc).quote({ from: FROM, tokenOut: TOKEN, amountIn: ONE });
+    expect(silent.token).toEqual({ symbol: null, decimals: null });
+  });
+
+  it('keeps only decimals a wallet can show and a printable symbol', () => {
+    expect(tokenOut('USDC', 6)).toEqual({ symbol: 'USDC', decimals: 6 });
+    expect(tokenOut('A\u0000B\n', 0)).toEqual({ symbol: 'AB', decimals: 0 });
+    expect(tokenOut('x'.repeat(40), 18).symbol).toHaveLength(32);
+    for (const d of [37, -1, 1.5, '6', null]) expect(tokenOut('T', d).decimals).toBeNull();
+    expect(tokenOut('  ', 18).symbol).toBeNull();
+    expect(tokenOut(7, 18).symbol).toBeNull();
   });
 
   it('refuses a token without a QIEDEX route', async () => {

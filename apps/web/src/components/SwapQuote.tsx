@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ApiQuote } from '../lib/api';
 import { chain, explorerTx } from '../lib/chain';
-import { bpsToPercent } from '../lib/format';
+import { bpsToPercent, shortAddress } from '../lib/format';
 import { useT } from '../lib/locale';
 import { deliveredFromReceipt, quoteIsStale, tokenAmount, type ReceiptLike } from '../lib/swap';
 import { useWallet } from '../lib/useWallet';
@@ -26,7 +26,8 @@ type Send =
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function SwapQuote({ q, token, onRefresh }: { q: ApiQuote; token: TokenMeta | null; onRefresh: () => void }) {
+/** `demo` is the demo wallet's address when the quote was asked for it: read only, so there is nothing to sign. */
+export function SwapQuote({ q, token, demo = null, onRefresh }: { q: ApiQuote; token: TokenMeta | null; demo?: string | null; onRefresh: () => void }) {
   const { t, locale } = useT();
   const wallet = useWallet();
   const [acked, setAcked] = useState(false);
@@ -96,7 +97,11 @@ export function SwapQuote({ q, token, onRefresh }: { q: ApiQuote; token: TokenMe
           <span>{t('web.swap.ack', { pct: bpsToPercent(q.measured.oracleDevBps) })}</span>
         </label>
       )}
-      {send.kind === 'stale' ? (
+      {demo ? (
+        <p className="note swap-demo-note" data-testid="swap-demo-note">
+          {t('web.swap.demoNote', { address: shortAddress(demo) })}
+        </p>
+      ) : send.kind === 'stale' ? (
         <div className="swap-stale" role="status">
           <p className="note">{t('web.swap.stale', { blocks: send.blocks })}</p>
           <button type="button" className="btn btn-accent btn-wide" onClick={onRefresh}>
@@ -140,7 +145,7 @@ export function SwapQuote({ q, token, onRefresh }: { q: ApiQuote; token: TokenMe
         </section>
       )}
       <details className="swap-preview">
-        <summary>{t('web.swap.preview')}</summary>
+        <summary>{t(demo ? 'web.swap.previewDemo' : 'web.swap.preview')}</summary>
         <PreviewView p={q.preview} />
       </details>
     </article>

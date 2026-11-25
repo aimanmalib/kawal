@@ -486,6 +486,10 @@
       "errAmount": "Enter an amount of QIE above zero, at most {max}.",
       "errToken": "Enter a token address (0x followed by 40 hex characters).",
       "connectFirst": "Connect a wallet first: the quote is measured for your own address.",
+      "demoIntro": "No wallet? Kawal can quote as the project's demo wallet instead. Read only: nothing connects and nothing is signed.",
+      "demoQuote": "See a quote as the demo wallet",
+      "demoRefused": "See a buy Kawal refuses (Kawal test token, test, do not buy)",
+      "demoNote": "Quoted for the demo wallet {address}. This quote is read only: connect your own wallet for one you can sign.",
       "quote": "Get guarded quote",
       "quoting": "Measuring on a fork…",
       "quotingLong": "Kawal runs the swap on a fork of QIE mainnet twice: once to measure, once to preview the exact call. This takes a few seconds.",
@@ -515,7 +519,8 @@
       "rejected": "The wallet did not send the transaction.",
       "wrongChain": "Switch the wallet to QIE Mainnet first.",
       "preview": "Full preview of the call you will sign",
-      "baseUnits": "base units (token decimals unknown)"
+      "previewDemo": "Full preview of the call, as the demo wallet",
+      "baseUnits": "smallest units (this token does not say how many decimals it has)"
     },
     "approvals": {
       "title": "Approvals",
@@ -742,7 +747,7 @@
       },
       "preview": {
         "title": "One preview",
-        "lede": "Kawal runs the transaction on a copy of mainnet and explains it in plain words. This example approves an unlimited allowance.",
+        "lede": "Kawal runs the transaction on a copy of mainnet and explains it in plain words. This example approves an unlimited allowance; the page runs it as it opens, and you can change any field and run it again.",
         "open": "Open the example preview"
       },
       "tokens": {

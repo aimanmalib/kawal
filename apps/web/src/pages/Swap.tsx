@@ -1,25 +1,23 @@
 // Guarded swap (PRD 4.11, beta): buy a token with QIE through KawalRouter. Hidden until the router is on
-// mainnet; the quote is always measured for the connected wallet's own address.
+// mainnet; the quote is measured for the connected wallet's own address. Without a wallet, a visitor can ask
+// for a read-only quote as the project's demo wallet (config/gallery.json previewFrom): nothing connects or signs.
+import gallery from '../../../../config/gallery.json';
+import mainnet from '../../../../config/mainnet.json';
 import { useRef, useState, type FormEvent } from 'react';
 import { Icon } from '../components/Icon';
-import { SwapQuote, type TokenMeta } from '../components/SwapQuote';
+import { SwapQuote } from '../components/SwapQuote';
 import { ApiError, swapQuote, type ApiQuote, type ApiSwapConfig } from '../lib/api';
 import { isAddress } from '../lib/classify';
 import { formatUnits } from '../lib/format';
 import { useT } from '../lib/locale';
-import { parseQie } from '../lib/swap';
+import { parseQie, tokenMeta } from '../lib/swap';
 import { useSwapConfig } from '../lib/useSwapConfig';
 import { useWallet } from '../lib/useWallet';
 
 const OTHER = 'other';
-
-function tokenMeta(cfg: ApiSwapConfig, q: ApiQuote, address: string): TokenMeta | null {
-  const a = address.toLowerCase();
-  const listed = cfg.tokens.find((x) => x.address.toLowerCase() === a);
-  if (listed) return listed;
-  const seen = q.preview.tokens.find((x) => x.token.toLowerCase() === a);
-  return seen && seen.symbol && seen.decimals !== null ? { symbol: seen.symbol, decimals: seen.decimals } : null;
-}
+const DEMO_FROM = gallery.previewFrom;
+const fixtures: Record<string, string | null> = mainnet.kawal.fixtures;
+const REFUSED = fixtures[gallery.swapRefused] ?? null;
 
 function SwapForm({ cfg }: { cfg: ApiSwapConfig }) {
   const { t, locale } = useT();
@@ -28,10 +26,21 @@ function SwapForm({ cfg }: { cfg: ApiSwapConfig }) {
   const [custom, setCustom] = useState('');
   const [amount, setAmount] = useState('');
   const [errors, setErrors] = useState<{ token?: string; amount?: string }>({});
-  const [state, setState] = useState<{ kind: 'idle' } | { kind: 'loading' } | { kind: 'done'; q: ApiQuote; n: number } | { kind: 'error'; msg: string }>({ kind: 'idle' });
+  const [state, setState] = useState<{ kind: 'idle' } | { kind: 'loading' } | { kind: 'done'; q: ApiQuote; n: number; token: string; demo: boolean } | { kind: 'error'; msg: string }>({ kind: 'idle' });
   const resultRef = useRef<HTMLDivElement>(null);
   const max = formatUnits(cfg.maxAmountWei, 18, 0);
   const token = choice === OTHER ? custom.trim() : choice;
+
+  const ask = async (from: string, tokenOut: string, wei: bigint, demo: boolean) => {
+    setState({ kind: 'loading' });
+    try {
+      const q = await swapQuote({ from, tokenOut, amountIn: wei.toString() }, locale);
+      setState((s) => ({ kind: 'done', q, n: s.kind === 'done' ? s.n + 1 : 0, token: tokenOut, demo }));
+      requestAnimationFrame(() => resultRef.current?.focus());
+    } catch (err) {
+      setState({ kind: 'error', msg: err instanceof ApiError && err.message ? err.message : t('web.common.offline') });
+    }
+  };
 
   const run = async (e?: FormEvent) => {
     e?.preventDefault();
@@ -42,14 +51,24 @@ function SwapForm({ cfg }: { cfg: ApiSwapConfig }) {
     setErrors(errs);
     if (errs.token) return document.getElementById(choice === OTHER ? 'swap-custom' : 'swap-token')?.focus();
     if (errs.amount || wei === null || !wallet.account) return document.getElementById('swap-amount')?.focus();
-    setState({ kind: 'loading' });
-    try {
-      const q = await swapQuote({ from: wallet.account, tokenOut: token, amountIn: wei.toString() }, locale);
-      setState((s) => ({ kind: 'done', q, n: s.kind === 'done' ? s.n + 1 : 0 }));
-      requestAnimationFrame(() => resultRef.current?.focus());
-    } catch (err) {
-      setState({ kind: 'error', msg: err instanceof ApiError && err.message ? err.message : t('web.common.offline') });
+    await ask(wallet.account, token, wei, false);
+  };
+
+  // Read only: the quote is measured for the demo wallet, so no wallet connects and the result cannot be signed.
+  // The form shows what was asked: the refused test token is filled in as "other", an empty amount gets the demo amount.
+  const demo = async (refused: boolean) => {
+    const tokenOut = refused && REFUSED ? REFUSED : isAddress(token) ? token : (cfg.tokens[0]?.address ?? '');
+    let wei = parseQie(amount);
+    if (wei === null || wei > BigInt(cfg.maxAmountWei)) {
+      setAmount(gallery.swapAmount);
+      wei = parseQie(gallery.swapAmount)!;
     }
+    if (refused && REFUSED) {
+      setChoice(OTHER);
+      setCustom(REFUSED);
+    }
+    setErrors({});
+    await ask(DEMO_FROM, tokenOut, wei, true);
   };
 
   return (
@@ -94,13 +113,26 @@ function SwapForm({ cfg }: { cfg: ApiSwapConfig }) {
               <Icon name="wallet" size={16} />
               {t('web.wallet.connect')}
             </button>
+            <div className="swap-demo" data-testid="swap-demo">
+              <p className="muted small">{t('web.swap.demoIntro')}</p>
+              <button type="button" className="btn btn-accent btn-wide" disabled={state.kind === 'loading'} onClick={() => void demo(false)} data-testid="swap-demo-quote">
+                {t('web.swap.demoQuote')}
+              </button>
+              {REFUSED && (
+                <button type="button" className="btn btn-text" disabled={state.kind === 'loading'} onClick={() => void demo(true)} data-testid="swap-demo-refused">
+                  {t('web.swap.demoRefused')}
+                </button>
+              )}
+            </div>
           </>
         )}
       </form>
       <div ref={resultRef} tabIndex={-1} className="result-slot">
         {state.kind === 'loading' && <p className="note" role="status">{t('web.swap.quotingLong')}</p>}
         {state.kind === 'error' && <p className="alert tone-danger" role="alert">{state.msg}</p>}
-        {state.kind === 'done' && <SwapQuote key={state.n} q={state.q} token={tokenMeta(cfg, state.q, token)} onRefresh={() => void run()} />}
+        {state.kind === 'done' && (
+          <SwapQuote key={state.n} q={state.q} token={tokenMeta(cfg.tokens, state.q, state.token)} demo={state.demo ? DEMO_FROM : null} onRefresh={() => void (state.demo ? demo(state.token === REFUSED) : run())} />
+        )}
       </div>
     </>
   );

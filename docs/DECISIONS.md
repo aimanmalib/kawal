@@ -45,5 +45,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0039](decisions/0039-token-board-kept-on-disk.md) | Token board kept on disk, refreshed by a scheduled sweep | accepted | 2026-11-25 |
 | [0040](decisions/0040-empty-pool-is-not-a-blocked-sale.md) | A pool that quotes 0 tokens is an empty pool, not a blocked sale | accepted | 2026-11-25 |
 | [0041](decisions/0041-one-ai-disclosure-and-who-built-this.md) | One AI disclosure text and a "Who built this" box | accepted | 2026-11-25 |
+| [0042](decisions/0042-judge-path-without-a-wallet.md) | A judge's path without a wallet | accepted | 2026-11-25 |
 
 A new decision adds a file in `decisions/` and a row here.

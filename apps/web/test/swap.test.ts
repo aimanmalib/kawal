@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deliveredFromReceipt, parseQie, quoteIsStale, tokenAmount } from '../src/lib/swap';
+import { deliveredFromReceipt, parseQie, quoteIsStale, tokenAmount, tokenMeta } from '../src/lib/swap';
 
 const ROUTER = '0x00000000000000000000000000000000000a11ce';
 const word = (n: bigint | number) => BigInt(n).toString(16).padStart(64, '0');
@@ -44,5 +44,28 @@ describe('tokenAmount', () => {
     expect(tokenAmount('753117501639822313200160', null, 'base units')).toBe('753117501639822313200160 base units');
     expect(tokenAmount(5n, null, 'base units', true)).toBe('+5 base units');
     expect(tokenAmount(-5n, null, 'base units', true)).toBe('-5 base units');
+  });
+});
+
+describe('tokenMeta', () => {
+  const T = '0x112211D4F62A11A62674Cb7DC4173c5dcC7Ad12f';
+  const listed = [{ address: '0x00000000000000000000000000000000000b0b00', symbol: 'QUSDC', decimals: 6 }];
+  const quote = (token: { symbol: string | null; decimals: number | null }, previewed: { token: string; symbol: string | null; decimals: number | null }[] = []) =>
+    ({ preview: { tokens: previewed }, token }) as unknown as Parameters<typeof tokenMeta>[1];
+
+  it('prefers the listed token, then the preview reading', () => {
+    expect(tokenMeta(listed, quote({ symbol: 'X', decimals: 0 }), listed[0]!.address.toUpperCase().replace('0X', '0x'))).toEqual({ symbol: 'QUSDC', decimals: 6 });
+    expect(tokenMeta([], quote({ symbol: null, decimals: null }, [{ token: T.toLowerCase(), symbol: 'TT', decimals: 9 }]), T)).toEqual({ symbol: 'TT', decimals: 9 });
+  });
+
+  it('shows a refused buy in whole tokens from the token\'s own decimals()', () => {
+    const meta = tokenMeta([], quote({ symbol: 'TRAP', decimals: 18 }), T);
+    expect(meta).toEqual({ symbol: 'TRAP', decimals: 18 });
+    expect(tokenAmount('1500000000000000000', meta, 'base units')).toBe('1.5 TRAP');
+    expect(tokenMeta([], quote({ symbol: null, decimals: 6 }), T)?.symbol).toBe('0x1122…d12f');
+  });
+
+  it('is null, so the amount is labelled honestly, when the token does not say its decimals', () => {
+    expect(tokenMeta([], quote({ symbol: 'TRAP', decimals: null }), T)).toBeNull();
   });
 });

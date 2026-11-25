@@ -90,6 +90,16 @@ export function Tx({ search }: { search: URLSearchParams }) {
     }
   };
 
+  // Opened with run=1 (the ready-made example on /judge and the home page): run it once, straight away. The
+  // fields stay editable and the visitor's own run replaces this answer.
+  const autoRun = useRef(!galleryLabel && search.get('run') === '1');
+  useEffect(() => {
+    if (!autoRun.current) return;
+    autoRun.current = false;
+    void run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on the form the query filled in
+  }, []);
+
   const field = (name: Field, multiline = false) => {
     const props = {
       id: 'tx-' + name,
