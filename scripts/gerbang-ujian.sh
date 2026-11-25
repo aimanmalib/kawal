@@ -56,6 +56,12 @@ if [ -d config/i18n ]; then
   ran=1
 fi
 
+if [ -f docs/hantar/HANTAR.md ] && [ -f docs/MEASURED.md ]; then
+  step "submission Description numbers match docs/MEASURED.md"
+  node scripts/check-description.mjs
+  ran=1
+fi
+
 if [ -f contracts/foundry.toml ]; then
   command -v forge >/dev/null || fail "forge is required for contracts/"
   [ -d node_modules/forge-std ] || fail "forge-std missing: run pnpm install"
