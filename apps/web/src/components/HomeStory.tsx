@@ -115,7 +115,7 @@ export function HomeProof() {
       )}
       <p className="who-lede">{t('web.home.proof.oracle')}</p>
       <figure className="media">
-        <img src={shot.src} width={shot.width} height={shot.height} alt={t('web.home.proof.shotAlt')} decoding="async" data-testid="home-shot" />
+        <img src={shot.src} width={shot.width} height={shot.height} alt={t('web.home.proof.shotAlt')} data-testid="home-shot" />
         <figcaption>{t('web.home.proof.shotCaption')}</figcaption>
       </figure>
     </section>
