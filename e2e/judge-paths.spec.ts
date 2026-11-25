@@ -79,6 +79,25 @@ test('four ways in, A to D, each link where config sends it, in English and Mala
   expect(csp.problems).toEqual([]);
 });
 
+test('on a wide screen the paths sit two by two and a shorter one keeps its spacing', async ({ page }) => {
+  await serve(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/judge');
+  await expect(page.locator('.path-body')).toHaveCount(judge.paths.length);
+  // From the top of a path's name to the top of its text is the same in every path, whatever the height of its
+  // neighbour (a stretched grid grows the name's own box, so its bottom edge would not show it).
+  const gaps = await page.locator('.path-body').evaluateAll((els) =>
+    els.map((el) => {
+      const h = el.querySelector('h3')!.getBoundingClientRect();
+      const p = el.querySelector('p')!.getBoundingClientRect();
+      return Math.round(p.top - h.top);
+    }),
+  );
+  expect(new Set(gaps).size, `gaps ${gaps.join(', ')}`).toBe(1);
+  const tops = await page.locator('.path').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+  expect(tops[0]).toBe(tops[1]);
+});
+
 test('the oracle panel quotes the router source, its feeds, the buy where the check ran and the measured facts', async ({ page }, info) => {
   const csp = await serve(page);
   await page.setViewportSize({ width: 320, height: 720 });
