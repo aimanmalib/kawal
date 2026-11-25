@@ -49,5 +49,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0043](decisions/0043-four-ways-in-and-the-oracle-check-in-view.md) | Four ways into /judge, the oracle check in view, and a new-user guide | accepted | 2026-11-25 |
 | [0044](decisions/0044-daily-attestation.md) | Daily on-chain attestation of the token board, shown on every token page | accepted | 2026-11-25 |
 | [0045](decisions/0045-one-deck-source-for-pitch-and-pdf.md) | One deck source for /pitch and the PDF | accepted | 2026-11-25 |
+| [0046](decisions/0046-demo-video-v2.md) | Demo video v2: the result on screen at second 8, under 90 seconds | accepted | 2026-11-26 |
 
 A new decision adds a file in `decisions/` and a row here.

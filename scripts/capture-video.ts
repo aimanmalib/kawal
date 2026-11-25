@@ -3,6 +3,8 @@
 //   boxes.json   page heights and the boxes ({x, y, w, h}, CSS px) of the elements each scene scrolls to or points at
 //   rpc.json     the raw answer of the first QIE RPC endpoint to eth_simulateV1
 //   mcp.json     the raw answer of the live MCP endpoint to one kawal_simulate_transaction call
+//   explorer-*.png  the QIE explorer page of the first swap sent as quoted (evidence/swaps.md) and of the refused buy
+//                   (config/mainnet.json kawal.evidence.rejected)
 // Usage: node scripts/capture-video.ts <out dir> [web origin]   (default https://kawal.sasateguh.com)
 // GET pages only, plus one preview, two /swap quotes (read-only stand-in wallet, never signs) and one MCP call; every request to the app carries `x-kawal-internal: 1`
 // so the capture is not counted in /stats (K16). The wallet used is the project's demo wallet from config/gallery.json.
@@ -21,7 +23,8 @@ const net = JSON.parse(readFileSync(join(root, 'config', 'mainnet.json'), 'utf8'
   chainId: number;
   rpc: string[];
   tokens: Record<string, { address: string }>;
-  kawal: { fixtures: Record<string, string> };
+  explorer: { url: string };
+  kawal: { fixtures: Record<string, string>; evidence: { rejected: string } };
 };
 const gallery = JSON.parse(readFileSync(join(root, 'config', 'gallery.json'), 'utf8')) as {
   previewFrom: string;
@@ -31,6 +34,15 @@ const gallery = JSON.parse(readFileSync(join(root, 'config', 'gallery.json'), 'u
   swapRefused: string;
   swapAmount: string;
 };
+// First swap of evidence/swaps.md sent exactly as quoted and mined with success: its preview and its delivered amount are equal.
+const asQuoted = readFileSync(join(root, 'evidence', 'swaps.md'), 'utf8')
+  .split('\n')
+  .map((l) => l.split('|').map((c) => c.trim()))
+  .find((c) => c[2] === 'as quoted' && c[9] === 'success');
+if (!asQuoted) throw new Error('evidence/swaps.md has no swap sent as quoted');
+const swapTx = asQuoted[7]!.replace(/`/g, '');
+// Explorer shots: viewport in CSS px, and the left edge of the page content (the explorer's side bar and logo are left out).
+const EXPLORER = { width: 1280, height: 860, contentLeft: 92 };
 const internal = { 'x-kawal-internal': '1', 'content-type': 'application/json' };
 
 const pad = (hex: string) => hex.toLowerCase().replace(/^0x/, '').padStart(64, '0');
@@ -98,7 +110,6 @@ try {
 
   await page.goto(`${web}/tx?${new URLSearchParams({ ...approval, lang: 'en' })}`);
   await page.getByRole('checkbox').first().check();
-  await shot(page, 'tx-form', { run: '[data-testid="run"]' });
   await page.getByTestId('run').click();
   await page.locator('.result-slot .result').first().waitFor({ timeout: 60_000 });
   await shot(page, 'tx-result', {
@@ -122,18 +133,27 @@ try {
   await shot(page, 'tokens', { board: '[data-testid="board"]' });
   await page.goto(new URL(first ?? '/tokens', web).toString());
   await page.getByTestId('token-report').waitFor({ timeout: 60_000 });
-  await shot(page, 'token', { report: '[data-testid="token-report"]', trip: ':text("Round trip")' });
+  await shot(page, 'token', { report: '[data-testid="token-report"]', attested: '[data-testid="attested"]' });
 
-  await page.goto(`${web}/approvals?lang=en`);
-  await shot(page, 'approvals', { main: 'main', button: 'main button[type="submit"]' });
-  await page.goto(`${web}/watch?lang=en`);
-  await shot(page, 'watch', { feed: '[data-testid="feed-list"]', market: ':text("Market alerts")' });
-  await page.goto(`${web}/lend?lang=en`);
-  await shot(page, 'lend', { main: 'main', button: 'main button[type="submit"]' });
+  await page.goto(`${web}/?lang=en`);
+  await page.getByTestId('home-use').waitFor({ timeout: 60_000 });
+  await shot(page, 'home-use', { use: '[data-testid="home-use"]' });
   await page.goto(`${web}/judge?lang=en`);
   await shot(page, 'judge', { main: 'main' });
-  await page.goto(`${web}/stats?lang=en`);
-  await shot(page, 'stats', { main: 'main' });
+
+  // The explorer is a third-party site: plain GETs, no header of ours, viewport-sized shots (its pages scroll inside panels).
+  const { width, height, contentLeft } = EXPLORER;
+  const ex = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1.5, locale: 'en-US', colorScheme: 'dark' });
+  const exPage = await ex.newPage();
+  for (const [name, hash] of [['explorer-swap', swapTx], ['explorer-refused', net.kawal.evidence.rejected]] as const) {
+    await exPage.goto(`${net.explorer.url.replace(/\/$/, '')}/tx/${hash}`, { waitUntil: 'networkidle', timeout: 90_000 }).catch(() => undefined);
+    await exPage.waitForTimeout(3_000);
+    const clip = { x: contentLeft, y: 0, width: width - contentLeft, height };
+    await exPage.screenshot({ path: join(out, `${name}.png`), clip, timeout: 120_000 });
+    boxes[name] = { height: Math.round((height * width) / clip.width) }; // shown 1280 CSS px wide in the video
+    process.stdout.write(`${name}.png\n`);
+  }
+  await ex.close();
 } finally {
   await browser.close();
 }

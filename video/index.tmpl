@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- SOURCE (index.tmpl, engine method v2). index.html is GENERATED from this file and filem.json by the engine video build.
      Every frame is a pure function of time: one paused GSAP tween drives seek(t), so a render is the same frame by frame.
-     Scenes and screens follow docs/hantar/SKRIP-VIDEO.md; every screen is a real capture of the live app (assets/shots/). -->
+     Scenes and screens follow docs/hantar/SKRIP-VIDEO.md; every screen is a real capture of the live app or the QIE explorer (assets/shots/). -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -30,7 +30,7 @@
       .pelayar { position: absolute; border-radius: 22px; background: var(--bingkai); border: 1px solid var(--garis); box-shadow: 0 40px 120px rgba(0,0,0,.7); overflow: hidden; }
       .pelayar .krom { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--garis); background: var(--krom); }
       .pelayar .krom i { width: 13px; height: 13px; border-radius: 50%; background: var(--butang); display: block; }
-      .pelayar .url { margin-left: 18px; flex: 1; height: 32px; border-radius: 9px; background: var(--url); color: var(--lembut); font-size: 17px; font-weight: 500; display: flex; align-items: center; padding: 0 16px; gap: 10px; }
+      .pelayar .url { margin-left: 18px; flex: 1; height: 32px; border-radius: 9px; background: var(--url); color: var(--lembut); font-size: 17px; font-weight: 500; display: flex; align-items: center; padding: 0 16px; gap: 10px; white-space: nowrap; overflow: hidden; }
       .pelayar .url b { color: var(--dakwat); font-weight: 600; }
       .skrin { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
       .skrin img { position: absolute; left: 0; top: 0; display: block; }
@@ -45,6 +45,13 @@
       .kod .c { color: var(--komen); } .kod .s { color: var(--rentetan); } .kod .k { color: var(--info); }
       .akhir { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
       .cap { position: absolute; left: 0; right: 0; top: 950px; text-align: center; z-index: 50; }
+      .bukti { font: 500 22px/1.45 var(--fon-mono); color: var(--lembut); margin-top: 34px; border-left: 3px solid var(--aksen); padding-left: 18px; }
+      .nama { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+      .angka { position: absolute; left: 560px; top: 150px; width: 1264px; }
+      .angka .jubin { border: 1px solid var(--garis); background: var(--permukaan); border-radius: 22px; padding: 34px 44px; margin-bottom: 28px; display: flex; align-items: baseline; gap: 40px; }
+      .angka .v { font: 700 112px/1 var(--fon-mono); color: var(--aksen); min-width: 300px; letter-spacing: -.03em; }
+      .angka .l { font: 600 36px/1.25 var(--fon-teks); color: var(--dakwat); }
+      .angka .src { font: 500 22px/1.3 var(--fon-mono); color: var(--lembut); margin-top: 8px; }
       .cap span { display: inline-block; font: 700 38px/1.3 var(--fon-teks); color: var(--dakwat); background: rgba(4,6,10,.82); border: 1px solid var(--garis); padding: 12px 30px; border-radius: 18px; max-width: 1600px; }
     </style>
   </head>
@@ -53,17 +60,35 @@
       <div id="X" hidden data-hos="{{hos}}" data-label_ai="{{label_ai}}" data-rpc_url="{{rpc_url}}" data-rpc_jawab="{{rpc_jawab}}"
            data-mcp_url="{{mcp_url}}" data-mcp_jawab="{{mcp_jawab}}" data-kod="{{kod}}"
            data-hook_k="{{hook_k}}" data-hook_h="{{hook_h}}" data-tx_k="{{tx_k}}" data-tx_h="{{tx_h}}" data-swap_k="{{swap_k}}" data-swap_h="{{swap_h}}"
-           data-tokens_k="{{tokens_k}}" data-tokens_h="{{tokens_h}}" data-tools_k="{{tools_k}}" data-tools_h="{{tools_h}}"
-           data-dev_k="{{dev_k}}" data-dev_h="{{dev_h}}" data-tutup_k="{{tutup_k}}" data-tutup_h="{{tutup_h}}"
-           data-akhir_h="{{akhir_h}}" data-akhir_url="{{akhir_url}}" data-akhir_sub="{{akhir_sub}}"></div>
-      <div id="s-hook" class="clip scene" data-start="{{b_hook_a}}" data-duration="17.5" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-tx" class="clip scene" data-start="{{b_tx_a}}" data-duration="31.5" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-swap" class="clip scene" data-start="{{b_swap_a}}" data-duration="18" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-tokens" class="clip scene" data-start="{{b_tokens_a}}" data-duration="20.5" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-tools" class="clip scene" data-start="{{b_tools_a}}" data-duration="22.5" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-dev" class="clip scene" data-start="{{b_dev_a}}" data-duration="24" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-tutup" class="clip scene" data-start="{{b_tutup_a}}" data-duration="19" data-track-index="1" data-track-kind="graphics"></div>
-      <div id="s-akhir" class="clip scene" data-start="{{t_akhir}}" data-duration="10.29" data-track-index="2" data-track-kind="graphics" style="background: var(--latar)">
+           data-swap_bukti="{{swap_bukti}}" data-swap_tx_url="{{swap_tx_url}}" data-trap_tx_url="{{trap_tx_url}}" data-trap_k="{{trap_k}}" data-trap_h="{{trap_h}}" data-trap_bukti="{{trap_bukti}}"
+           data-tokens_k="{{tokens_k}}" data-tokens_h="{{tokens_h}}" data-dev_k="{{dev_k}}" data-dev_h="{{dev_h}}"
+           data-judge_k="{{judge_k}}" data-judge_h="{{judge_h}}" data-use_k="{{use_k}}" data-use_h="{{use_h}}"
+           data-tutup_k="{{tutup_k}}" data-tutup_h="{{tutup_h}}"></div>
+      <div id="s-hook" class="clip scene" data-start="{{b_hook_a}}" data-duration="{{d_hook}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tx" class="clip scene" data-start="{{b_tx_a}}" data-duration="{{d_tx}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-nama" class="clip scene" data-start="{{b_nama_a}}" data-duration="{{d_nama}}" data-track-index="1" data-track-kind="graphics">
+        <div class="nama">
+          <div id="nm-k" class="kicker">{{nama_k}}</div>
+          <div id="nm-h" class="papar" style="font-size:120px">{{nama_h}}</div>
+          <div id="nm-s" style="font-size:44px;color:var(--lembut);margin-top:26px;font-weight:600">{{nama_s}}</div>
+          <div style="font:500 22px/1.3 var(--fon-mono);color:var(--lembut);margin-top:80px">{{label_ai}}</div>
+        </div>
+      </div>
+      <div id="s-swap" class="clip scene" data-start="{{b_swap_a}}" data-duration="{{d_swap}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-trap" class="clip scene" data-start="{{b_trap_a}}" data-duration="{{d_trap}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tokens" class="clip scene" data-start="{{b_tokens_a}}" data-duration="{{d_tokens}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-dev" class="clip scene" data-start="{{b_dev_a}}" data-duration="{{d_dev}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-judge" class="clip scene" data-start="{{b_judge_a}}" data-duration="{{d_judge}}" data-track-index="1" data-track-kind="graphics">
+        <div class="angka">
+          <div class="jubin" id="n1"><div class="v">{{n1_v}}</div><div class="l">{{n1_l}}</div></div>
+          <div class="jubin" id="n2"><div class="v">{{n2_v}}</div><div class="l">{{n2_l}}</div></div>
+          <div class="jubin" id="n3"><div class="v">{{n3_v}}</div><div class="l">{{n3_l}}</div></div>
+          <div class="src" id="n-src">{{n_sumber}}</div>
+        </div>
+      </div>
+      <div id="s-use" class="clip scene" data-start="{{b_use_a}}" data-duration="{{d_use}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-tutup" class="clip scene" data-start="{{b_tutup_a}}" data-duration="{{d_tutup}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-akhir" class="clip scene" data-start="{{t_akhir}}" data-duration="{{akhir_d}}" data-track-index="2" data-track-kind="graphics" style="background: var(--latar)">
         <div class="akhir">
           <img id="ak-logo" src="assets/logo.svg" alt="" style="width:132px;height:132px;display:block;margin:0 auto 30px" />
           <div class="papar" style="font-size:104px">Kawal</div>
@@ -81,21 +106,25 @@
     <script>
       // Scene windows and narration-aligned moments: filem.json (b_*, t_*).
       const TEMPOH = {{tempoh}};
-      const B = {hook: [{{b_hook_a}}, {{b_hook_b}}], tx: [{{b_tx_a}}, {{b_tx_b}}], swap: [{{b_swap_a}}, {{b_swap_b}}], tokens: [{{b_tokens_a}}, {{b_tokens_b}}],
-                 tools: [{{b_tools_a}}, {{b_tools_b}}], dev: [{{b_dev_a}}, {{b_dev_b}}], tutup: [{{b_tutup_a}}, {{b_tutup_b}}]};
-      const T = {jawab: {{t_jawab}}, tampal: {{t_tampal}}, lari: {{t_lari}}, dua: {{t_dua}}, bawah: {{t_bawah}}, petik: {{t_petik}}, tolak: {{t_tolak}},
-                 lapor: {{t_lapor}}, fakta: {{t_fakta}}, tonton: {{t_tonton}}, harga: {{t_harga}}, pinjam: {{t_pinjam}}, balut: {{t_balut}}, mcp: {{t_mcp}}, akhir: {{t_akhir}}};
+      const B = {hook: [{{b_hook_a}}, {{b_hook_b}}], tx: [{{b_tx_a}}, {{b_tx_b}}], nama: [{{b_nama_a}}, {{b_nama_b}}], swap: [{{b_swap_a}}, {{b_swap_b}}],
+                 trap: [{{b_trap_a}}, {{b_trap_b}}], tokens: [{{b_tokens_a}}, {{b_tokens_b}}], dev: [{{b_dev_a}}, {{b_dev_b}}], judge: [{{b_judge_a}}, {{b_judge_b}}],
+                 use: [{{b_use_a}}, {{b_use_b}}], tutup: [{{b_tutup_a}}, {{b_tutup_b}}]};
+      const T = {jawab: {{t_jawab}}, amaran: {{t_amaran}}, had: {{t_had}}, bukti: {{t_bukti}}, lihat: {{t_lihat}}, lapor: {{t_lapor}},
+                 balut: {{t_balut}}, mcp: {{t_mcp}}, n1: {{t_n1}}, n2: {{t_n2}}, n3: {{t_n3}}, akhir: {{t_akhir}}};
       const Xd = document.getElementById('X').dataset, X = {...Xd, kod: Xd.kod.split('\n'), mcp_jawab: Xd.mcp_jawab.split('\n')};
-      // Element boxes in CSS px of each capture (written by scripts/capture-video.ts; screenshots are 1280 CSS px at scale 1.5).
+      // Element boxes in CSS px of each capture (written by scripts/capture-video.ts into boxes.json; screenshots are 1280 CSS px at
+      // scale 1.5; the explorer shots are cut to 1188 CSS px and shown 1280 wide, so their boxes are measured on the shown image).
       const KOTAK = {
-        'tx-form': {height: 1054, run: {x: 272, y: 805, w: 736, h: 44}},
         'tx-result': {height: 1983, result: {x: 272, y: 873, w: 736, h: 929}, warnings: {x: 272, y: 1048, w: 736, h: 18}, changes: {x: 272, y: 1462, w: 736, h: 18}},
-        'swap-quote': {height: 1261, result: {x: 272, y: 590, w: 736, h: 489}},
-        'swap-refused': {height: 1389, result: {x: 272, y: 682, w: 736, h: 526}, answer: {x: 272, y: 682, w: 736, h: 76}},
-        'tokens': {height: 1294, board: {x: 272, y: 301, w: 736, h: 812}},
-        'token': {height: 1196},
-        'watch': {height: 1380, market: {x: 272, y: 755, w: 736, h: 28}},
-        'judge': {height: 5114}
+        'swap-quote': {height: 1261, result: {x: 272, y: 590, w: 736, h: 489}, button: {x: 272, y: 522, w: 736, h: 44}, answer: {x: 272, y: 621, w: 736, h: 25}},
+        'swap-refused': {height: 1364, result: {x: 272, y: 682, w: 736, h: 501}, button: {x: 272, y: 614, w: 736, h: 44}, answer: {x: 272, y: 682, w: 736, h: 76}},
+        'tokens': {height: 2456, board: {x: 272, y: 395, w: 736, h: 1879}},
+        'token': {height: 1322, report: {x: 272, y: 89, w: 736, h: 1052}, attested: {x: 272, y: 432, w: 736, h: 50}},
+        'home-use': {height: 7142, use: {x: 128, y: 5436, w: 1024, h: 531}},
+        'judge': {height: 8426, main: {x: 256, y: 57, w: 768, h: 8235}},
+        // Explorer rows: measured by hand on the shown image (third-party page, no selector of ours).
+        'explorer-swap': {height: 927, delivered: {x: 305, y: 745, w: 615, h: 56}},
+        'explorer-refused': {height: 927, status: {x: 52, y: 370, w: 385, h: 44}}
       };
 
       // ---------- time maths (no Date.now, no randomness, no CSS animation) ----------
@@ -134,7 +163,8 @@
       const maxR = h => Math.max(0, box(h, 'height') - VH);
       function kiri(ibu, k, h) { const w = el('div', 'kiri', null, null, ibu); const kk = el('div', 'kicker', null, esc(k), w);
         const hh = el('div', 'papar', null, null, w); return {kk, sp: kinetik(hh, h)}; }
-      function urlDi(span, laluanUrl) { span.innerHTML = `https://<b>${esc(X.hos)}</b>${esc(laluanUrl)}`; }
+      function urlDi(span, laluanUrl) { const m = /^https:\/\/([^/]+)(.*)$/.exec(laluanUrl), hos = m ? m[1] : X.hos, jalan = m ? m[2] : laluanUrl;
+        span.innerHTML = `https://<b>${esc(hos)}</b>${esc(jalan)}`; }
       /** Browser window with several captures (cross-fade) that scroll along a path [[t, y], …] in CSS px. */
       function skrinPelayar(ibu, imej) {
         const dev = pelayar(ibu, L);
@@ -153,7 +183,7 @@
       }
       function cincinDi(e, t, a, b, k, y0) { e.style.opacity = Math.min(eo(pr(t, a, a + .35)), 1 - pr(t, b - .3, b));
         Object.assign(e.style, {left: px(k.x - 10), top: px(k.y - y0 - 10), width: px(k.w + 20), height: px(k.h + 20)}); }
-
+      // ---------- scenes (docs/hantar/SKRIP-VIDEO.md) ----------
       // 1 HOOK: terminal, the real answer of a public QIE RPC endpoint
       const hK = kiri(S('hook'), X.hook_k, X.hook_h);
       const tw = pelayar(S('hook'), L); tw.url.parentNode.innerHTML = '<span style="font-family:var(--fon-mono)">~ bash</span>';
@@ -161,36 +191,38 @@
       const cmd = `curl -s ${X.rpc_url} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"eth_simulateV1",\n      "params":[{"blockStateCalls":[]},"latest"]}'`;
       const tCmd = el('span', '', null, null, term), tOut = el('span', 'er', null, null, term);
 
-      // 2 TX: preview of an unlimited approval
+      // 2 TX: the preview of an unlimited approval is already on screen when the scene opens (second 8)
       const xK = kiri(S('tx'), X.tx_k, X.tx_h);
-      const R = box('tx-form', 'run'), Wn = box('tx-result', 'warnings'), Ch = box('tx-result', 'changes'), RS = box('tx-result', 'result');
-      const yTx = y => Math.min(maxR('tx-result'), y), yForm = Math.min(maxR('tx-form'), R.y - 420);
+      const Wn = box('tx-result', 'warnings'), Ch = box('tx-result', 'changes'), RS = box('tx-result', 'result');
+      const yTx = y => Math.min(maxR('tx-result'), Math.max(0, y));
+      const WnBox = {x: Wn.x, y: Wn.y - 6, w: Wn.w, h: Ch.y - Wn.y - 40};
       const pTx = skrinPelayar(S('tx'), [
-        {f: 'tx-form', url: '/tx', dari: 0, tatal: [[T.tampal + .3, 0], [T.lari - 1.4, yForm]]},
-        {f: 'tx-result', url: '/tx', dari: T.lari + .7, tatal: [[0, yTx(RS.y - 90)], [T.dua - .6, yTx(RS.y - 90)], [T.dua + .4, yTx(Wn.y - 40)], [T.bawah - .2, yTx(Wn.y - 40)], [T.bawah + .8, yTx(Ch.y - 60)]]}]);
+        {f: 'tx-result', url: '/tx', dari: 0, tatal: [[B.tx[0] + 1.2, yTx(RS.y - 90)], [T.amaran - .8, yTx(RS.y - 90)], [T.amaran, yTx(Wn.y - 120)]]}]);
 
-      // 3 SWAP: a real quote, then the trap token refused
+      // 3 SWAP: a live quote, its limits, then one of the swaps sent exactly as quoted, on the QIE explorer
       const sK = kiri(S('swap'), X.swap_k, X.swap_h);
-      const SQ = {...box('swap-quote', 'result'), h: 330}, SR = box('swap-refused', 'answer');
-      const yS = h => Math.min(maxR(h), Math.max(0, box(h, 'result').y - 160));
+      const swB = el('div', 'bukti', {opacity: 0}, esc(X.swap_bukti), sK.kk.parentNode);
+      const SQ = box('swap-quote', 'result'), yS = h => Math.min(maxR(h), Math.max(0, box(h, 'result').y - 160));
+      const SQlim = {x: SQ.x, y: SQ.y + 90, w: SQ.w, h: 230};
+      const EXrow = box('explorer-swap', 'delivered');
       const pSw = skrinPelayar(S('swap'), [
-        {f: 'swap-quote', url: '/swap', dari: 0, tatal: [[T.petik - 1.2, 0], [T.petik + .2, yS('swap-quote')]]},
-        {f: 'swap-refused', url: '/swap', dari: T.tolak, tatal: [[0, yS('swap-refused')]]}]);
+        {f: 'swap-quote', url: '/swap', dari: 0, tatal: [[B.swap[0] + .8, 0], [T.had - .2, yS('swap-quote')]]},
+        {f: 'explorer-swap', url: X.swap_tx_url, dari: T.bukti, tatal: [[0, maxR('explorer-swap')]]}]);
 
-      // 4 TOKENS: board, then one report
+      // 4 TRAP: the test token is refused before signing, and the refused buy on the explorer
+      const rK = kiri(S('trap'), X.trap_k, X.trap_h);
+      const trB = el('div', 'bukti', {opacity: 0}, esc(X.trap_bukti), rK.kk.parentNode);
+      const SR = box('swap-refused', 'answer'), EXfail = box('explorer-refused', 'status');
+      const pTr = skrinPelayar(S('trap'), [
+        {f: 'swap-refused', url: '/swap', dari: 0, tatal: [[0, yS('swap-refused')]]},
+        {f: 'explorer-refused', url: X.trap_tx_url, dari: T.lihat, tatal: [[0, 0]]}]);
+
+      // 5 TOKENS: the board with names and verdicts, then one report and its attestation
       const oK = kiri(S('tokens'), X.tokens_k, X.tokens_h);
-      const Bd = box('tokens', 'board');
+      const Bd = box('tokens', 'board'), At = box('token', 'attested');
       const pTo = skrinPelayar(S('tokens'), [
-        {f: 'tokens', url: '/tokens', dari: 0, tatal: [[B.tokens[0] + 2, 0], [T.lapor - .8, Math.min(maxR('tokens'), Bd.y - 40)]]},
-        {f: 'token', url: '/token', dari: T.lapor, tatal: [[T.fakta - .4, 0], [T.fakta + 1.2, maxR('token')]]}]);
-
-      // 5 TOOLS: approvals, watch, lending
-      const lK = kiri(S('tools'), X.tools_k, X.tools_h);
-      const Mk = box('watch', 'market');
-      const pTl = skrinPelayar(S('tools'), [
-        {f: 'approvals', url: '/approvals', dari: 0, tatal: [[0, 0]]},
-        {f: 'watch', url: '/watch', dari: T.tonton, tatal: [[T.harga - 1, 0], [T.harga + .3, Math.min(maxR('watch'), Mk.y - 40)]]},
-        {f: 'lend', url: '/lend', dari: T.pinjam, tatal: [[0, 0]]}]);
+        {f: 'tokens', url: '/tokens', dari: 0, tatal: [[B.tokens[0] + 1.5, 0], [T.lapor - .6, Math.min(maxR('tokens'), Bd.y + 420)]]},
+        {f: 'token', url: '/token', dari: T.lapor, tatal: [[0, 0]]}]);
 
       // 6 DEV: the real SDK example, then a real MCP answer
       const vK = kiri(S('dev'), X.dev_k, X.dev_h);
@@ -207,10 +239,20 @@
       el('span', '', null, `<span class="pr">$ </span>${esc(mcmd)}<span class="kb">// excerpt of result.content[0].text</span>\n`, mw);
       const mOut = el('span', '', null, null, mw);
 
-      // 7 TUTUP: /judge, then the end card (#s-akhir)
-      const uK = kiri(S('tutup'), X.tutup_k, X.tutup_h);
-      const pTu = skrinPelayar(S('tutup'), [{f: 'judge', url: '/judge', dari: 0, tatal: [[B.tutup[0] + 1.5, 0], [T.akhir - .5, Math.min(maxR('judge'), 1500)]]}]);
+      // 7 JUDGE: three measured numbers (docs/MEASURED.md)
+      const jK = kiri(S('judge'), X.judge_k, X.judge_h);
+      const jubin = ['n1', 'n2', 'n3'].map(id => document.getElementById(id)), nSrc = document.getElementById('n-src');
+
+      // 8 USE: the home page "Use so far" table, outside against the project's own
+      const uK = kiri(S('use'), X.use_k, X.use_h);
+      const Us = box('home-use', 'use'), UsT = {x: Us.x + 310, y: Us.y + 150, w: Us.w - 320, h: 190};
+      const pUs = skrinPelayar(S('use'), [{f: 'home-use', url: '/', dari: 0, tatal: [[0, Math.min(maxR('home-use'), Us.y - 40)]]}]);
+
+      // 9 TUTUP: /judge, then the end card (#s-akhir)
+      const cK = kiri(S('tutup'), X.tutup_k, X.tutup_h);
+      const pTu = skrinPelayar(S('tutup'), [{f: 'judge', url: '/judge', dari: 0, tatal: [[B.tutup[0] + .4, 0], [T.akhir, 260]]}]);
       const akLogo = document.getElementById('ak-logo'), akH = document.getElementById('ak-h'), akU = document.getElementById('ak-u'), akS = document.getElementById('ak-s');
+      const nmK = document.getElementById('nm-k'), nmH = document.getElementById('nm-h'), nmS = document.getElementById('nm-s');
 
       function adegan(t, b, kk, dev) { const k = babakK(t, b, .5, .4); kk.kk.parentNode.parentNode.style.opacity = k.o;
         kk.kk.style.opacity = eo(pr(t, b[0] + .1, b[0] + .6)); kinetikMain(kk.sp, t, b[0] + .25);
@@ -219,41 +261,55 @@
       function seek(t) {
         // hook: frame 0 already shows the terminal and title (social players use it as the thumbnail)
         adegan(t, B.hook, hK, tw.w); kinetikMain(hK.sp, t, -1);
-        tw.w.style.transformOrigin = '30% 30%'; tw.w.style.transform = `scale(${1 + .14 * pr(t, 0, B.hook[1])})`;
-        term.style.transform = `translateY(${230 - .55 * 24 * t}px)`; hK.kk.parentNode.style.transform = `translateY(${-14 * t}px)`;
-        S('hook').style.opacity = t < B.hook[1] - .4 ? 1 : 1 - pr(t, B.hook[1] - .4, B.hook[1]); hK.kk.style.opacity = 1;
-        const n = Math.round(cmd.length * pr(t, .5, 3.6));
-        tCmd.innerHTML = `<span class="pr">$ </span>${esc(cmd.slice(0, n))}${t < 3.8 && Math.floor(t * 2.5) % 2 === 0 ? '▍' : ''}\n\n`;
+        tw.w.style.transformOrigin = '30% 30%'; tw.w.style.transform = `scale(${1 + .1 * pr(t, 0, B.hook[1])})`;
+        term.style.transform = `translateY(${200 - 22 * pr(t, 0, B.hook[1]) * 8}px)`;
+        S('hook').style.opacity = t < B.hook[1] - .3 ? 1 : 1 - pr(t, B.hook[1] - .3, B.hook[1]); hK.kk.style.opacity = 1;
+        const n = Math.round(cmd.length * pr(t, .3, 2.8));
+        tCmd.innerHTML = `<span class="pr">$ </span>${esc(cmd.slice(0, n))}${t < 3 && Math.floor(t * 2.5) % 2 === 0 ? '▍' : ''}\n\n`;
         tOut.textContent = t >= T.jawab ? X.rpc_jawab : '';
         // tx
         adegan(t, B.tx, xK, pTx.dev.w); pTx.seek(t);
-        const sk0 = laluan(t, [[T.tampal + .3, 0], [T.lari - 1.4, yForm]]);
-        kursorDi(pTx.kur, t, [[B.tx[0], 900, 300 + sk0], [T.lari - 1.2, 900, 300 + sk0], [T.lari - .1, R.x + R.w / 2, R.y + R.h / 2]]);
-        pTx.kur.style.opacity = t < T.lari + .7 ? 1 : 0; riak(pTx.rk, t, T.lari, R.x + R.w / 2, R.y + R.h / 2, 1.4);
+        cincinDi(pTx.cin, t, T.amaran + .3, B.tx[1], WnBox, laluan(t, [[T.amaran - .8, yTx(RS.y - 90)], [T.amaran, yTx(Wn.y - 120)]]));
+        // name card
+        const kn = babakK(t, B.nama, .5, .4); S('nama').style.opacity = kn.o;
+        nmK.style.opacity = eo(pr(t, B.nama[0] + .1, B.nama[0] + .6)); nmH.style.opacity = eo(pr(t, B.nama[0] + .2, B.nama[0] + .8));
+        nmH.style.transform = `translateY(${(1 - eo(pr(t, B.nama[0] + .2, B.nama[0] + .9))) * 30}px)`; nmS.style.opacity = eo(pr(t, B.nama[0] + .9, B.nama[0] + 1.5));
         // swap
-        adegan(t, B.swap, sK, pSw.dev.w); pSw.seek(t);
-        if (t < T.tolak) cincinDi(pSw.cin, t, T.petik + .4, T.tolak, SQ, yS('swap-quote'));
-        else cincinDi(pSw.cin, t, T.tolak + .6, B.swap[1], SR, yS('swap-refused'));
-        // tokens, tools
+        adegan(t, B.swap, sK, pSw.dev.w); pSw.seek(t); swB.style.opacity = eo(pr(t, T.bukti + .4, T.bukti + .9));
+        if (t < T.bukti) cincinDi(pSw.cin, t, T.had + .2, T.bukti, SQlim, yS('swap-quote'));
+        else cincinDi(pSw.cin, t, T.bukti + .8, B.swap[1], EXrow, maxR('explorer-swap'));
+        // trap
+        adegan(t, B.trap, rK, pTr.dev.w); pTr.seek(t); trB.style.opacity = eo(pr(t, T.lihat + .4, T.lihat + .9));
+        if (t < T.lihat) cincinDi(pTr.cin, t, B.trap[0] + .8, T.lihat, SR, yS('swap-refused'));
+        else cincinDi(pTr.cin, t, T.lihat + .8, B.trap[1], EXfail, 0);
+        // tokens
         adegan(t, B.tokens, oK, pTo.dev.w); pTo.seek(t);
-        adegan(t, B.tools, lK, pTl.dev.w); pTl.seek(t);
+        if (t >= T.lapor) cincinDi(pTo.cin, t, T.lapor + .7, B.tokens[1], At, 0); else pTo.cin.style.opacity = 0;
         // dev
         adegan(t, B.dev, vK, kw.w);
         garisKod.forEach((g, i) => { g.style.background = i === iBalut && t >= T.balut && t < T.mcp ? 'rgba(196,239,106,.14)' : 'transparent';
           g.style.opacity = i === iBalut || t < T.balut || t >= T.mcp ? 1 : .55; });
         const mo = eo(pr(t, T.mcp, T.mcp + .45)); mw.style.opacity = mo;
         kod.style.opacity = 1 - mo; kod.style.visibility = mo >= 1 ? 'hidden' : 'visible';
-        const nm = Math.round(X.mcp_jawab.length * pr(t, T.mcp + .9, T.mcp + 2.4));
+        const nm = Math.round(X.mcp_jawab.length * pr(t, T.mcp + .6, T.mcp + 2.0));
         mOut.innerHTML = X.mcp_jawab.slice(0, nm).map(l => /"(R0\d|danger)"|"title"/.test(l) ? `<span class="er">${esc(l)}</span>`
           : /"success": true/.test(l) ? `<span class="ok">${esc(l)}</span>` : esc(l)).join('\n');
         kwUrl.innerHTML = `<span style="font-family:var(--fon-mono)">${t >= T.mcp ? 'bash' : 'examples/preview-before-sign.ts'}</span>`;
+        // judge: one tile per number, as it is said
+        const kj = adegan(t, B.judge, jK, null); S('judge').querySelector('.angka').style.opacity = kj.o;
+        [T.n1, T.n2, T.n3].forEach((tn, i) => { const k = eo(pr(t, tn - .25, tn + .3)); jubin[i].style.opacity = k;
+          jubin[i].style.transform = `translateY(${(1 - k) * 40}px)`; });
+        nSrc.style.opacity = eo(pr(t, T.n3 + .6, T.n3 + 1.1));
+        // use so far
+        adegan(t, B.use, uK, pUs.dev.w); pUs.seek(t);
+        cincinDi(pUs.cin, t, B.use[0] + 1.2, B.use[1], UsT, Math.min(maxR('home-use'), Us.y - 40));
         // tutup + end card
-        adegan(t, B.tutup, uK, pTu.dev.w); pTu.seek(t);
+        adegan(t, B.tutup, cK, pTu.dev.w); pTu.seek(t);
         const ka = Math.min(eo(pr(t, T.akhir, T.akhir + .6)), 1); S('akhir').style.opacity = ka;
         S('tutup').style.visibility = ka >= 1 ? 'hidden' : 'visible';
         akLogo.style.transform = `scale(${.85 + .15 * eb(pr(t, T.akhir, T.akhir + .7))})`;
-        akH.style.opacity = eo(pr(t, T.akhir + .9, T.akhir + 1.5)); akU.style.opacity = eo(pr(t, T.akhir + 1.6, T.akhir + 2.2));
-        akS.style.opacity = eo(pr(t, T.akhir + 2.2, T.akhir + 2.8));
+        akH.style.opacity = eo(pr(t, T.akhir + .5, T.akhir + 1.0)); akU.style.opacity = eo(pr(t, T.akhir + 1.0, T.akhir + 1.5));
+        akS.style.opacity = eo(pr(t, T.akhir + 1.4, T.akhir + 1.9));
       }
 
       window.__timelines = window.__timelines || {};

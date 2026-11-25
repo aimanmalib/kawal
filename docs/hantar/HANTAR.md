@@ -34,7 +34,7 @@ https://github.com/aimanmalib/kawal
 ## Video
 The YouTube link, pasted by the participant after the upload.
 
-File to upload: `docs/hantar/video/kawal-demo.mp4` (153 s, 1920×1080, subtitles in `kawal-demo.srt`). YouTube
+File to upload: `docs/hantar/video/kawal-demo.mp4` (88.5 s, 1920×1080, subtitles in `kawal-demo.srt`). YouTube
 description:
 
 > Kawal shows what a transaction will do on QIE mainnet before you sign it. Live app: https://kawal.sasateguh.com.

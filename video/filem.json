@@ -1,46 +1,50 @@
 {
- "_nota": "Film values (engine method v2) that can change without touching code: length, start second of each narration line, subtitle limits, and the {{key}} values in index.tmpl. Scene windows are b_<scene>_a/b; t_<event> are moments the picture follows (a word in the narration, measured from the voice timings). Screen boxes come from the capture script and live in index.tmpl. After a change: run the engine video build.",
- "tempoh": 153.0,
+ "_nota": "Film values (engine method v2) that can change without touching code: length, start second of each narration line, subtitle limits, and the {{key}} values in index.tmpl. Scene windows are b_<scene>_a/b; t_<event> are moments the picture follows (a word in the narration, measured from the voice timings). Screen boxes come from the capture script and live in index.tmpl. After a change: run the engine video build. Narration starts are 0.5 s after the previous line's audio ends; t_* are word starts from the voice timings (video/work/suara/*.json).",
+ "tempoh": 88.5,
  "sari": {
-  "maks_perkataan": 10,
+  "maks_perkataan": 16,
   "tanpa": []
  },
  "suara": [
   {
    "id": "hook",
-   "mula": 1.2
+   "mula": 0.2
   },
   {
    "id": "tx",
-   "mula": 19.0
+   "mula": 8.17
   },
   {
-   "id": "tx2",
-   "mula": 38.5
+   "id": "nama",
+   "mula": 18.23
   },
   {
    "id": "swap",
-   "mula": 50.3
+   "mula": 23.33
+  },
+  {
+   "id": "trap",
+   "mula": 34.59
   },
   {
    "id": "tokens",
-   "mula": 68.3
-  },
-  {
-   "id": "tools",
-   "mula": 88.8
+   "mula": 45.12
   },
   {
    "id": "dev",
-   "mula": 111.3
+   "mula": 57.43
   },
   {
-   "id": "dev2",
-   "mula": 125.5
+   "id": "judge",
+   "mula": 67.26
+  },
+  {
+   "id": "use",
+   "mula": 76.92
   },
   {
    "id": "tutup",
-   "mula": 135.3
+   "mula": 82.91
   }
  ],
  "teks": {
@@ -49,14 +53,30 @@
   "hook_h": "You sign blind.",
   "tx_k": "/tx · Preview",
   "tx_h": "Know what it does before you sign.",
+  "nama_k": "Made by",
+  "nama_h": "Aiman Malib",
+  "nama_s": "Malaysia",
   "swap_k": "/swap · Guarded swap",
-  "swap_h": "Refused on chain if it cannot be sold back.",
+  "swap_h": "Its limits go into the transaction.",
+  "swap_bukti": "Internal swap, 17 Nov: previewed 0.006131 QUSDC, delivered 0.006131 QUSDC.",
+  "trap_k": "/swap · Refused",
+  "trap_h": "Refused on chain if it cannot be sold back.",
+  "trap_bukti": "Test token, do not buy. The refused buy is mined as a failed transaction.",
   "tokens_k": "/tokens · Token board",
-  "tokens_h": "Measured with a real round trip.",
-  "tools_k": "Approvals · Watch · Lending",
-  "tools_h": "Revoke, watch and check health.",
+  "tokens_h": "Every verdict, also on chain.",
   "dev_k": "SDK · MCP",
   "dev_h": "The same check for dApps and agents.",
+  "judge_k": "/judge · Measured",
+  "judge_h": "Every number from a script.",
+  "n1_v": "3",
+  "n1_l": "contracts on QIE mainnet, source verified",
+  "n2_v": "35",
+  "n2_l": "calls to KawalRouter, 2 refused",
+  "n3_v": "470+",
+  "n3_l": "tests in the offline gate",
+  "n_sumber": "docs/MEASURED.md",
+  "use_k": "Use so far",
+  "use_h": "Nobody outside the project yet.",
   "tutup_k": "/judge",
   "tutup_h": "Every claim, checkable.",
   "akhir_h": "Know before you sign.",
@@ -66,39 +86,55 @@
   "rpc_url": "https://rpc1mainnet.qie.digital",
   "rpc_jawab": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32601, \"message\": \"the method eth_simulateV1 does not exist/is not available\"}}",
   "mcp_url": "https://kawal.sasateguh.com/mcp",
-  "kod": "// A dApp that shows a Kawal preview before every transaction the wallet is asked to sign.\nimport { createWalletClient, custom, parseEther, type EIP1193Provider } from 'viem';\nimport { wrapProvider } from 'kawal-sdk';\nimport { addresses, qieMainnet } from 'kawal-sdk/registry';\n\ndeclare const injected: EIP1193Provider; // e.g. window.ethereum or a provider found through EIP-6963\n\nconst provider = wrapProvider(injected, { lang: navigator.language }); // fail-open after 8 s; failClosed: true stops instead\nconst wallet = createWalletClient({ chain: qieMainnet, transport: custom(provider) });\n\nconst [account] = await wallet.requestAddresses();\nif (!account) throw new Error('no account');\n// Kawal's dialog opens first; the wallet only sees the request if the user presses \"Continue to wallet\".\nawait wallet.sendTransaction({ account, to: addresses.tokens.wqie.address, value: parseEther('1') });",
-  "mcp_jawab": "{\n  \"mode\": \"fork\",\n  \"chainId\": 1990,\n  \"block\": 11940324,\n  \"success\": true,\n  \"warnings\": [\n    {\n      \"id\": \"R01\",\n      \"level\": \"danger\",\n      \"title\": \"Unlimited approval\"\n    },\n    {\n      \"id\": \"R02\",\n      \"level\": \"danger\",\n      \"title\": \"Approval to a wallet, not a contract\"\n    }\n  ]\n}",
+  "kod": "// A dApp that shows a Kawal preview before every transaction the wallet is asked to sign.\nimport { createWalletClient, custom, parseEther, type EIP1193Provider } from 'viem';\nimport { wrapProvider } from 'kawal-sdk';\nimport { addresses, qieMainnet } from 'kawal-sdk/registry';\n\ndeclare const injected: EIP1193Provider; // e.g. window.ethereum or a provider found through EIP-6963\n\nconst provider = wrapProvider(injected, { lang: navigator.language }); // fail-open after 15 s; failClosed: true stops instead\nconst wallet = createWalletClient({ chain: qieMainnet, transport: custom(provider) });\n\nconst [account] = await wallet.requestAddresses();\nif (!account) throw new Error('no account');\n// Kawal's dialog opens first; the wallet only sees the request if the user presses \"Continue to wallet\".\nawait wallet.sendTransaction({ account, to: addresses.tokens.wqie.address, value: parseEther('1') });",
+  "mcp_jawab": "{\n  \"mode\": \"fork\",\n  \"chainId\": 1990,\n  \"block\": 12166897,\n  \"success\": true,\n  \"warnings\": [\n    {\n      \"id\": \"R01\",\n      \"level\": \"danger\",\n      \"title\": \"Unlimited approval\"\n    },\n    {\n      \"id\": \"R02\",\n      \"level\": \"danger\",\n      \"title\": \"Approval to a wallet, not a contract\"\n    }\n  ]\n}",
   "b_hook_a": 0,
-  "b_hook_b": 17.5,
-  "b_tx_a": 17.5,
-  "b_tx_b": 49,
-  "b_swap_a": 49,
-  "b_swap_b": 67,
-  "b_tokens_a": 67,
-  "b_tokens_b": 87.5,
-  "b_tools_a": 87.5,
-  "b_tools_b": 110,
-  "b_dev_a": 110,
-  "b_dev_b": 134,
-  "b_tutup_a": 134,
-  "b_tutup_b": 153,
-  "t_jawab": 9.68,
-  "t_buta": 13.327,
-  "t_tampal": 20.0,
-  "t_lari": 24.854,
-  "t_dua": 29.32,
-  "t_bawah": 38.3,
-  "t_petik": 54.21,
-  "t_tolak": 56.646,
-  "t_tepat": 60.866,
-  "t_lapor": 76.547,
-  "t_fakta": 79.62,
-  "t_tonton": 94.327,
-  "t_harga": 98.489,
-  "t_pinjam": 100.36,
-  "t_balut": 113.758,
-  "t_ejen": 119.059,
-  "t_mcp": 125.2,
-  "t_akhir": 142.71
+  "b_hook_b": 7.85,
+  "b_tx_a": 7.85,
+  "b_tx_b": 18.0,
+  "b_nama_a": 18.0,
+  "b_nama_b": 23.1,
+  "b_swap_a": 23.1,
+  "b_swap_b": 34.35,
+  "b_trap_a": 34.35,
+  "b_trap_b": 44.87,
+  "b_tokens_a": 44.87,
+  "b_tokens_b": 57.18,
+  "b_dev_a": 57.18,
+  "b_dev_b": 67.0,
+  "b_judge_a": 67.0,
+  "b_judge_b": 76.67,
+  "b_use_a": 76.67,
+  "b_use_b": 82.66,
+  "b_tutup_a": 82.66,
+  "b_tutup_b": 88.5,
+  "t_jawab": 6.08,
+  "t_amaran": 14.55,
+  "t_dompet": 15.91,
+  "t_had": 25.39,
+  "t_dua_puluh": 28.4,
+  "t_bukti": 31.84,
+  "t_tolak": 39.85,
+  "t_lihat": 41.76,
+  "t_lapor": 52.3,
+  "t_balut": 58.99,
+  "t_mcp": 64.05,
+  "t_n1": 69.61,
+  "t_n2": 71.53,
+  "t_n3": 74.12,
+  "t_akhir": 85.0,
+  "d_hook": 7.85,
+  "d_tx": 10.15,
+  "d_nama": 5.1,
+  "d_swap": 11.25,
+  "d_trap": 10.52,
+  "d_tokens": 12.31,
+  "d_dev": 9.82,
+  "d_judge": 9.67,
+  "d_use": 5.99,
+  "d_tutup": 5.84,
+  "akhir_d": 3.5,
+  "swap_tx_url": "https://mainnet.qie.digital/tx/0x39c9542f89e5e57cdd80bde883319250195b2873b372aee5c1dc0ffd6aff400e",
+  "trap_tx_url": "https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65"
  }
 }
