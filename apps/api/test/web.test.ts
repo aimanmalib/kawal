@@ -21,6 +21,8 @@ beforeAll(async () => {
   writeFileSync(join(dir, 'demo.mp4'), Buffer.from('0123456789'));
   writeFileSync(join(dir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
   for (const [locale, path] of Object.entries(config.share.image.paths)) writeFileSync(join(dir, path), Buffer.from(`card-${locale}`));
+  mkdirSync(join(dir, 'shots'));
+  writeFileSync(join(dir, 'shots', 'poster.webp'), Buffer.from('RIFF0000WEBP'));
   mkdirSync(join(dir, 'sdk'));
   writeFileSync(join(dir, 'sdk', 'kawal-sdk-9.9.9.tgz'), Buffer.from([0x1f, 0x8b]));
   app = buildApp({ config, web: { dir, commit: 'f'.repeat(40), tag: 'fffffff-202611150000' } });
@@ -86,6 +88,11 @@ describe('web app serving', () => {
     const res = await app.inject('/v1/nothing');
     expect(res.statusCode).toBe(404);
     expect(res.json().error).toBe('not_found');
+  });
+
+  it('serves the home page screenshots as WebP images', async () => {
+    const res = await app.inject('/shots/poster.webp');
+    expect([res.statusCode, res.headers['content-type']]).toEqual([200, 'image/webp']);
   });
 
   it('caches hashed assets for long and other files briefly', async () => {
