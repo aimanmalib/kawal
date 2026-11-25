@@ -33,17 +33,17 @@
     "source": "https://www.sushi.com/blog/routeprocessor2-post-mortem",
     "published": "2023-04-18"
   },
-  "_homeFirst": "homePreview is the saved answer in the home page's first screen: scripts/render-home-preview.ts previews an unlimited approval of previewToken from previewFrom to previewSpender on the live site and writes it to file. homeMedia are the real media on the home page: the demo video (poster is a frame of it) and one screenshot of the swap page, each with its pixel size. homeProof lists the two buys KawalRouter refused on mainnet (the same hashes as docs/MEASURED.md measure-mainnet) with the error each reverted with and the test token it tried to buy (a key of mainnet.json kawal.fixtures).",
+  "_homeFirst": "homePreview is the saved answer in the home page's first screen: scripts/render-home-preview.ts previews an unlimited approval of previewToken from previewFrom to previewSpender on the live site and writes it to file. homeMedia are the real media on the home page: the demo video (poster is a frame of it) and one screenshot of the swap page, each with its pixel size and ?v= the first 12 hex of the file's SHA-256 (the CDN keeps a file for hours, so a changed file needs a new address). homeProof lists the two buys KawalRouter refused on mainnet (the same hashes as docs/MEASURED.md measure-mainnet) with the error each reverted with and the test token it tried to buy (a key of mainnet.json kawal.fixtures).",
   "homePreview": "/home-preview.json",
   "homeMedia": {
     "video": "/demo.mp4",
     "poster": {
-      "src": "/shots/demo-poster.webp",
+      "src": "/shots/demo-poster.webp?v=ca93f59ccaab",
       "width": 1280,
       "height": 720
     },
     "shot": {
-      "src": "/shots/swap-refused.webp",
+      "src": "/shots/swap-refused.webp?v=85d2a694419e",
       "width": 784,
       "height": 500
     }
