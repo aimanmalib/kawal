@@ -67,7 +67,8 @@ for tool in forge cast jq curl python3; do command -v "$tool" >/dev/null || { sa
 [ -n "${PERANAN_HENTI:-}" ] || { say "FAIL: PERANAN_HENTI (stop-switch file) is not set; refusing to run"; exit 1; }
 keys=${KAWAL_KEYS_DIR:?KAWAL_KEYS_DIR is required}
 [ -r "$keys/attester" ] || { say "FAIL: no readable attester key file in KAWAL_KEYS_DIR"; exit 1; }
-# Owner's stop switch (PERANAN_HENTI): while the file exists, no transaction is sent.
+# Owner's stop switch (PERANAN_HENTI): while the file exists, no transaction is sent. The intent before each batch
+# (NIAT_KELUAR, reconciled with the chain after a crash) is written by scripts/attest-tokens.sh.
 [ -e "$PERANAN_HENTI" ] && stopped
 
 rpc=${QIE_RPC_URL:-$(jq -r '.rpc[0]' config/mainnet.json)}

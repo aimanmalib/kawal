@@ -92,7 +92,7 @@ while IFS=$'\t' read -r block subjects verdicts hashes; do
     continue
   fi
   if [ ! -s "$done_file" ]; then
-    # Owner's stop switch, right before the transaction.
+    # Owner's stop switch, right before the transaction (deploy/attest-daily.sh passes the PERANAN_HENTI file).
     if [ -n "$stop_file" ] && [ -e "$stop_file" ]; then
       echo "attest-tokens: stopped by the stop switch ($stop_file); nothing more sent" >&2
       exit 5
