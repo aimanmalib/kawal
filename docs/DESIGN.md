@@ -26,6 +26,7 @@ proof (the block it was read at, the explorer link) right next to the answer.
 | `--accent` | `#c4ef6a` (signal lime) | primary action, current nav item, focus ring, mark |
 | `--info` / `--caution` / `--danger` | `#8ec9ff` / `#f5c453` / `#ff7d6e` | warning levels (with `*-soft` fills) |
 | `--ok` | `#7fdca4` | success outcome, "no problems found", positive deltas |
+| `--danger-on-surface` | `#2d2422` | `--danger-soft` mixed over `--surface` as one opaque colour (the home answer's verdict) |
 
 Type: Hanken Grotesk (variable, self-hosted) for text; JetBrains Mono (variable, self-hosted) for data.
 Display size `clamp(2rem, …, 3.5rem)` with -0.03em tracking; body 16 px / 1.55.

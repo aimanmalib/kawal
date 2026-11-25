@@ -76,7 +76,7 @@
   align-items: start;
   padding: var(--space-3);
   border-radius: var(--radius-s);
-  background: var(--danger-soft);
+  background: var(--danger-on-surface);
   font-weight: 600;
 }
 

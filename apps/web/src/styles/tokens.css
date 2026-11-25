@@ -27,6 +27,8 @@
   --caution-soft: rgb(245 196 83 / 0.1);
   --danger: #ff7d6e;
   --danger-soft: rgb(255 125 110 / 0.1);
+  /* --danger-soft laid over --surface, as one opaque colour: for a tinted panel whose text is measured against it. */
+  --danger-on-surface: #2d2422;
   --ok: #7fdca4;
   --ok-soft: rgb(127 220 164 / 0.09);
 
