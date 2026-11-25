@@ -278,12 +278,12 @@
         "outside": "Dari luar",
         "own": "Milik Kawal",
         "rows": {
-          "wallets": "Dompet yang menukar melalui KawalRouter",
+          "wallets": "Dompet",
           "swaps": "Tukaran terkawal di QIE mainnet",
           "checks": "Pratonton dan semakan token"
         },
         "ownChecks": "tidak dikira",
-        "ownNote": "Permintaan Kawal sendiri tidak pernah dikira, jadi pratonton dan semakan token tiada nombor dalaman. Dompet dan tukaran projek dibaca dari QIE mainnet.",
+        "ownNote": "Dari luar, dompet dikira sebaik ia menukar melalui KawalRouter. Lajur milik Kawal menyenaraikan setiap dompet projek, semuanya diasingkan daripada kiraan. Permintaan Kawal sendiri tidak pernah dikira, jadi pratonton dan semakan token tiada nombor dalaman.",
         "zero": "Belum ada sesiapa dari luar projek menggunakan Kawal. Semak satu token dan anda yang pertama dalam jadual ini.",
         "try": "Semak token",
         "loading": "Membaca kiraan…",

@@ -278,12 +278,12 @@
         "outside": "From outside",
         "own": "Kawal's own",
         "rows": {
-          "wallets": "Wallets that swapped through KawalRouter",
+          "wallets": "Wallets",
           "swaps": "Guarded swaps on QIE mainnet",
           "checks": "Previews and token checks"
         },
         "ownChecks": "not counted",
-        "ownNote": "Kawal's own requests are never counted, so previews and token checks have no internal number. The project's wallets and swaps are read from QIE mainnet.",
+        "ownNote": "From outside, a wallet counts once it swaps through KawalRouter. Kawal's own column lists every wallet the project holds, all kept out of the counts. Kawal's own requests are never counted, so previews and token checks have no internal number.",
         "zero": "Nobody outside the project has used Kawal yet. Check a token and you are the first in this table.",
         "try": "Check a token",
         "loading": "Reading the counters…",
