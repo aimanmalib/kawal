@@ -31,7 +31,8 @@ test('the first screen shows a saved real preview with two danger warnings, with
   await expect(frame.locator('.frame-warnings')).not.toContainText(/0x[0-9a-fA-F]{40}/);
   await expect(frame.locator('a.stamp')).toHaveAttribute('href', /\/block\/\d+$/);
   await expect(page.locator('#omni')).toBeVisible();
-  if (info.project.name === 'chromium-desktop') await expect(frame.getByTestId('home-preview-verdict')).toBeInViewport();
+  // In the first screen on both: beside the box on a desktop, right under it on an iPhone 13.
+  await expect(frame.getByTestId('home-preview-verdict')).toBeInViewport({ ratio: 1 });
   expect(seen.simulate).toHaveLength(0);
   if (shots) await page.screenshot({ path: join(shots, `kawal-j11b-${info.project.name}-first.png`) });
 
