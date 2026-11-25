@@ -3,10 +3,11 @@
 // screen the slides stack (phones scroll); in print each slide is one 16:9 page, which is how the PDF is made.
 import judge from '../../../../config/judge.json';
 import mainnet from '../../../../config/mainnet.json';
+import measure from '../../../../config/measure.json';
 import { usageStats } from '../lib/api';
 import { explorerTx } from '../lib/chain';
 import { groupInt } from '../lib/format';
-import { measuredSection } from '../lib/measured';
+import { measuredSection, parseTarget } from '../lib/measured';
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { MeasuredFact } from '../components/MeasuredFact';
@@ -33,6 +34,31 @@ function Measured({ id }: { id: string }) {
           <MeasuredFact fact={f} />
         </li>
       ))}
+    </ul>
+  );
+}
+
+/** The 90-day targets from MEASURED.md, worded in the page language; the numbers stay those of the one section. */
+function Targets({ id }: { id: string }) {
+  const { t } = useT();
+  const s = measuredSection(id);
+  if (!s) return null;
+  const rows = s.facts.map((f) => parseTarget(f, measure.milestones.items));
+  if (rows.some((r) => r === null)) return <Measured id={id} />;
+  return (
+    <ul className="slide-facts mono" data-testid="pitch-targets">
+      {rows.map((r) =>
+        r ? (
+          <li key={r.id}>
+            {t('web.pitch.numbers.targetLine', {
+              label: t('web.pitch.numbers.targets.' + r.id),
+              now: r.now === null ? t('web.pitch.numbers.notMeasured') : groupInt(r.now),
+              target: groupInt(r.target),
+            })}
+            {r.fromMinimum ? ' ' + t('web.pitch.numbers.targetMinimum') : ''}
+          </li>
+        ) : null,
+      )}
     </ul>
   );
 }
@@ -99,7 +125,7 @@ export function Pitch() {
             {s.milestones && (
               <div>
                 <h3>{t('web.pitch.' + s.id + '.milestonesTitle')}</h3>
-                <Measured id={s.milestones} />
+                <Targets id={s.milestones} />
               </div>
             )}
           </div>

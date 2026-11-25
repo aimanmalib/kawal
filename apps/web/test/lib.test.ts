@@ -3,7 +3,8 @@ import { classify } from '../src/lib/classify';
 import { ageParts, bpsToPercent, formatUnits, shortAddress, signed, usd } from '../src/lib/format';
 import { parseRoute } from '../src/lib/router';
 import { examples } from '../src/lib/examples';
-import { factParts, measured, parseMeasured } from '../src/lib/measured';
+import { factParts, measured, measuredSection, parseMeasured, parseTarget } from '../src/lib/measured';
+import measure from '../../../config/measure.json';
 import { validate } from '../src/pages/Tx';
 
 const A = '0x' + 'ab'.repeat(20);
@@ -128,6 +129,23 @@ describe('measured', () => {
 
   it('leaves no raw markdown link in any fact the judge page and the deck show', () => {
     for (const s of measured) for (const f of s.facts) for (const p of factParts(f, 'https://example.org/docs/')) expect(p.text).not.toMatch(/\]\(/);
+  });
+
+  it('reads a 90-day target line back into numbers, and refuses lines it does not know', () => {
+    const items = [{ id: 'w', label: 'Wallets: outside' }];
+    expect(parseTarget('Wallets: outside: 0 now; target 10 in 90 days (the minimum)', items)).toEqual({ id: 'w', now: 0, target: 10, fromMinimum: true });
+    expect(parseTarget('Wallets: outside: 7 now; target 40 in 90 days', items)).toEqual({ id: 'w', now: 7, target: 40, fromMinimum: false });
+    expect(parseTarget('Wallets: outside: n/a now; target 10 in 90 days (the minimum)', items)?.now).toBeNull();
+    expect(parseTarget('Other: 1 now; target 10 in 90 days', items)).toBeNull();
+    expect(parseTarget('Wallets: outside: about 5 now', items)).toBeNull();
+  });
+
+  it('can word every 90-day target in docs/MEASURED.md in each language (one set of numbers)', () => {
+    const s = measuredSection('measure-milestones');
+    expect(s).toBeDefined();
+    const rows = s!.facts.map((f) => parseTarget(f, measure.milestones.items));
+    expect(rows.every((r) => r !== null)).toBe(true);
+    expect(rows.map((r) => r!.id)).toEqual(measure.milestones.items.map((i) => i.id));
   });
 
   it('finds the sections the judge page and the deck quote in docs/MEASURED.md', () => {

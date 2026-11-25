@@ -54,5 +54,26 @@ export function factParts(fact: string, docsBase: string): FactPart[] {
   return parts;
 }
 
+export interface TargetRow {
+  id: string;
+  /** null when the measurement had no value ("n/a"). */
+  now: number | null;
+  target: number;
+  fromMinimum: boolean;
+}
+
+/**
+ * Reads one line written by scripts/measure-milestones.ts ("<label>: <n|n/a> now; target <n> in 90 days[ (the minimum)]")
+ * back into numbers, so pages can show the same targets in every language. The label names the item in
+ * config/measure.json; a line that does not match returns null and the page quotes it as written.
+ */
+export function parseTarget(fact: string, items: { id: string; label: string }[]): TargetRow | null {
+  const item = items.find((i) => fact.startsWith(i.label + ': '));
+  if (!item) return null;
+  const m = /^(\d+|n\/a) now; target (\d+) in 90 days( \(the minimum\))?$/.exec(fact.slice(item.label.length + 2));
+  if (!m) return null;
+  return { id: item.id, now: m[1] === 'n/a' ? null : Number(m[1]), target: Number(m[2]), fromMinimum: Boolean(m[3]) };
+}
+
 export const measured: MeasuredSection[] = parseMeasured(raw);
 export const measuredSection = (id: string): MeasuredSection | undefined => measured.find((s) => s.id === id);

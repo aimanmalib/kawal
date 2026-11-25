@@ -734,7 +734,16 @@
       "numbers": {
         "title": "Numbers, measured",
         "since": "Counting since {day}",
-        "milestonesTitle": "Next 90 days"
+        "milestonesTitle": "Next 90 days",
+        "targetLine": "{label}: {now} now; target {target} in 90 days",
+        "targetMinimum": "(the minimum)",
+        "notMeasured": "not measured",
+        "targets": {
+          "wallets": "Wallets outside the project that made a guarded swap through KawalRouter",
+          "swaps": "Guarded swaps through KawalRouter by wallets outside the project",
+          "checks": "Previews and token checks served to requests from outside the project",
+          "sdk": "Downloads of the kawal-sdk package from the site"
+        }
       },
       "business": {
         "title": "Business model",

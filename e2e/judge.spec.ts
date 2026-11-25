@@ -101,3 +101,30 @@ test('pitch shows eight slides and prints one 16:9 page per slide', async ({ pag
   expect(overflow).toEqual([]);
   await expect(page.locator('.hdr')).toBeHidden();
 });
+
+test('pitch words the 90-day targets in Malay with the numbers from MEASURED.md', async ({ page, browserName }, info) => {
+  await serve(page);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/pitch?lang=ms');
+  const targets = page.getByTestId('pitch-targets').getByRole('listitem');
+  const lines = measured.slice(measured.indexOf('<!-- measure-milestones:start -->'), measured.indexOf('<!-- measure-milestones:end -->')).split('\n').filter((l) => l.startsWith('- '));
+  await expect(targets).toHaveCount(lines.length);
+  for (const [i, line] of lines.entries()) {
+    const [, target] = /target (\d+) in 90 days/.exec(line) ?? [];
+    await expect(targets.nth(i)).toContainText(`sasaran ${target} dalam 90 hari`);
+  }
+  await expect(targets.first()).toContainText(text.ms.pitch.numbers.targets.wallets);
+  await expect(page.getByTestId('pitch-targets')).not.toContainText('in 90 days');
+  await noSideScroll(page, '/pitch ms at 320 px');
+  if (shots) await page.getByTestId('pitch-targets').screenshot({ path: join(shots, `pitch-targets-ms-${info.project.name}.png`) });
+
+  // The Malay wording is longer: the printed numbers slide must still keep to its 16:9 frame.
+  if (browserName !== 'chromium') return;
+  await page.emulateMedia({ media: 'print' });
+  const slide = page.getByTestId('slide').filter({ has: page.getByTestId('pitch-targets') });
+  const past = await slide.evaluate((e) => {
+    const inner = e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e).paddingBottom);
+    return [...e.querySelectorAll('li, p, h2, h3')].filter((x) => x.getBoundingClientRect().bottom > inner + 1).length;
+  });
+  expect(past).toBe(0);
+});

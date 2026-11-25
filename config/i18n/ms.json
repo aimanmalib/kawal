@@ -734,7 +734,16 @@
       "numbers": {
         "title": "Angka, diukur",
         "since": "Dikira sejak {day}",
-        "milestonesTitle": "90 hari seterusnya"
+        "milestonesTitle": "90 hari seterusnya",
+        "targetLine": "{label}: {now} kini; sasaran {target} dalam 90 hari",
+        "targetMinimum": "(minimum)",
+        "notMeasured": "tidak diukur",
+        "targets": {
+          "wallets": "Dompet di luar projek yang membuat tukaran terkawal melalui KawalRouter",
+          "swaps": "Tukaran terkawal melalui KawalRouter oleh dompet di luar projek",
+          "checks": "Pratonton dan semakan token untuk permintaan dari luar projek",
+          "sdk": "Muat turun pakej kawal-sdk dari laman ini"
+        }
       },
       "business": {
         "title": "Model perniagaan",
