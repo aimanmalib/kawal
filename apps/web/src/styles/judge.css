@@ -101,9 +101,10 @@
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
+  /* 16:9 is the least a slide takes on screen: with overflow visible, aspect-ratio lets a slide whose text needs
+     more room (the team slide in Malay) grow instead of clipping it. Print fixes the page size and clips. */
   aspect-ratio: 16 / 9;
   padding: var(--space-5);
-  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -293,6 +294,7 @@
     height: 720px;
     aspect-ratio: auto;
     padding: 64px 80px;
+    overflow: hidden;
     border: 0;
     border-radius: 0;
     break-after: page;
