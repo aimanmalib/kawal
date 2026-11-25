@@ -88,5 +88,16 @@ test('pitch shows eight slides and prints one 16:9 page per slide', async ({ pag
   const sizes = await page.getByTestId('slide').evaluateAll((els) => els.map((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]));
   expect(sizes).toHaveLength(judge.slides.length);
   for (const [w, h] of sizes) expect([w, h]).toEqual([1280, 720]);
+  // Nothing on a printed slide may run past its frame: the PDF would cut it off.
+  const overflow = await page.getByTestId('slide').evaluateAll((els) =>
+    els
+      .filter((e) => {
+        const box = e.getBoundingClientRect();
+        const inner = box.bottom - parseFloat(getComputedStyle(e).paddingBottom);
+        return [...e.querySelectorAll('li, p, h2, h3')].some((x) => x.getBoundingClientRect().bottom > inner + 1);
+      })
+      .map((e) => e.getAttribute('aria-labelledby')),
+  );
+  expect(overflow).toEqual([]);
   await expect(page.locator('.hdr')).toBeHidden();
 });

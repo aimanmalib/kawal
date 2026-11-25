@@ -61,14 +61,13 @@ function Usage() {
   const { t, locale } = useT();
   const s = useFetch(usageStats, locale, 'stats');
   if (s.kind !== 'done') return null;
+  // One line, not a row per counter: the numbers slide must keep to its 16:9 frame next to the targets.
+  const counts = Object.entries(s.data.counters)
+    .map(([kind, n]) => `${t('web.stats.counters.' + kind)}: ${groupInt(n)}`)
+    .join('; ');
   return (
     <ul className="slide-facts mono" data-testid="pitch-usage">
-      {Object.entries(s.data.counters).map(([kind, n]) => (
-        <li key={kind}>
-          {t('web.stats.counters.' + kind)}: {groupInt(n)}
-        </li>
-      ))}
-      <li>{s.data.since ? t('web.pitch.numbers.since', { day: s.data.since }) : t('web.stats.nothingYet')}</li>
+      <li>{s.data.since ? `${t('web.pitch.numbers.since', { day: s.data.since })}. ${counts}` : t('web.stats.nothingYet')}</li>
     </ul>
   );
 }
