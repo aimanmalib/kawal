@@ -390,7 +390,7 @@
           "tokens"
         ],
         "summary": "List checked tokens",
-        "description": "The token board: every token with a QIEDEX pair and its latest verdict.",
+        "description": "The token board: every token with a QIEDEX pair and its latest verdict with its reasons, most severe first. reasonCounts counts each reason over the tokens other people listed (Kawal's test tokens are left out).",
         "parameters": [
           {
             "name": "lang",

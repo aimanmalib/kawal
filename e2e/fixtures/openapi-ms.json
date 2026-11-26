@@ -390,7 +390,7 @@
           "tokens"
         ],
         "summary": "Senarai token disemak",
-        "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya.",
+        "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya bersama sebabnya, yang paling teruk dahulu. reasonCounts mengira setiap sebab bagi token yang disenaraikan orang lain (token ujian Kawal tidak dikira).",
         "parameters": [
           {
             "name": "lang",
