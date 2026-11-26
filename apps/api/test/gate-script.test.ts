@@ -9,7 +9,7 @@ const lineOf = (re: RegExp) => commands.findIndex((l) => re.test(l));
 
 describe('scripts/gerbang-ujian.sh', () => {
   it('runs forge build before the vitest suites', () => {
-    const build = lineOf(/forge build\b/);
+    const build = lineOf(/\(cd contracts && forge build\b/);
     const tests = lineOf(/pnpm -r .*run test\b/);
     expect(build).toBeGreaterThanOrEqual(0);
     expect(tests).toBeGreaterThanOrEqual(0);
