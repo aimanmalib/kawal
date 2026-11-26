@@ -24,7 +24,7 @@ const gallery = read('config/gallery.json') as {
   previewToken: string;
   swapRefused: string;
   swapAmount: string;
-  deckShots: { desktop: { width: number; height: number }; scale: number; maxHeight: number; phoneHeight: number };
+  deckShots: { desktop: { width: number; height: number }; scale: number; margin: number; maxHeight: number; phoneHeight: number };
 };
 const cfg = gallery.deckShots;
 
@@ -39,13 +39,21 @@ const previewUrl = (lang: string) =>
     lang,
   })}`;
 
-/** Screenshot of one element, cut at `maxHeight` CSS pixels from its top. */
+/** Screenshot of one element plus a small margin, cut at `maxHeight` CSS pixels from its top. The sticky header is
+ *  set static first (through the CSSOM, which the page's CSP allows), so it never lands on top of the crop. */
 async function crop(page: Page, el: Locator, name: string, maxHeight: number) {
   await page.waitForLoadState('networkidle').catch(() => undefined);
-  await el.scrollIntoViewIfNeeded();
-  const box = await el.boundingBox();
-  if (!box) throw new Error(`${name}: element not on the page`);
-  await page.screenshot({ path: join(out, name), clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, maxHeight) } });
+  await page.evaluate(() => document.querySelector<HTMLElement>('.hdr')?.style.setProperty('position', 'static'));
+  const box = await el.evaluate((e) => {
+    const r = e.getBoundingClientRect();
+    return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height };
+  });
+  const m = cfg.margin;
+  await page.screenshot({
+    path: join(out, name),
+    fullPage: true,
+    clip: { x: Math.max(0, box.x - m), y: Math.max(0, box.y - m), width: box.width + 2 * m, height: Math.min(box.height, maxHeight) + 2 * m },
+  });
   process.stdout.write(`deck/img/${name}\n`);
 }
 
@@ -69,7 +77,7 @@ try {
   await frame.locator('.stamp').first().waitFor({ timeout: 60_000 });
   const firstWarning = await frame.locator('.frame-warnings > li').first().boundingBox();
   const top = (await frame.boundingBox())!.y;
-  await crop(page, frame, 'cover.png', firstWarning ? firstWarning.y + firstWarning.height + 16 - top : cfg.maxHeight);
+  await crop(page, frame, 'cover.png', firstWarning ? firstWarning.y + firstWarning.height + 4 - cfg.margin - top : cfg.maxHeight);
 
   await runPreview(page, 'en');
   await crop(page, page.locator('.result-slot .result').first(), 'preview.png', cfg.maxHeight);
