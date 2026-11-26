@@ -139,11 +139,11 @@
       "tajuk": "Business Potential",
       "kriteria": "Business Potential",
       "poin": [
-        "People who swap on Qiedex: check a token before buying it",
-        "Wallets and dApps on QIE: add a preview with one kawal-sdk call",
+        "Need, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a Qiedex pair (6 pools almost empty, 3 with no pool)",
+        "19 of 20 are marked “Check before buying”; 16 have no verified source code",
+        "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
-        "Free web app during the beta; a paid API for wallets and dApps with higher limits after it",
-        "Runs on one small server"
+        "Free per IP during the beta: 30 previews and 1 fresh token check a minute. A paid API for wallets and dApps raises these limits; pricing after the beta"
       ]
     },
     {

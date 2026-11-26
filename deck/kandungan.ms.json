@@ -139,11 +139,11 @@
       "tajuk": "Potensi Perniagaan",
       "kriteria": "Business Potential",
       "poin": [
-        "Orang yang menukar di Qiedex: semak token sebelum membelinya",
-        "Dompet dan dApp di QIE: tambah pratonton dengan satu panggilan kawal-sdk",
+        "Keperluan, dari papan token kami sendiri pada 26 Nov: belian kecil tidak dapat membeli 9 daripada 20 token yang berpasangan di Qiedex (6 kolam hampir kosong, 3 tiada kolam)",
+        "19 daripada 20 ditanda “Semak sebelum membeli”; 16 tiada kod sumber yang disahkan",
+        "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
-        "Aplikasi web percuma semasa beta; API berbayar untuk dompet dan dApp dengan had lebih tinggi selepas itu",
-        "Berjalan pada satu pelayan kecil"
+        "Percuma bagi setiap IP semasa beta: 30 pratonton dan 1 semakan token baharu seminit. API berbayar untuk dompet dan dApp menaikkan had ini; harga selepas beta"
       ]
     },
     {

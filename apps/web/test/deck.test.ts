@@ -59,6 +59,20 @@ describe("deck source", () => {
     }
   });
 
+  it("takes every number on the business slide from the measure-business section of docs/MEASURED.md, and names no price", () => {
+    const measured = readFileSync(join(deckDir, "..", "docs", "MEASURED.md"), "utf8");
+    const section = /<!-- measure-business:start -->([\s\S]*?)<!-- measure-business:end -->/.exec(measured)?.[1];
+    expect(section).toBeDefined();
+    const source = new Set(section!.match(/\d[\d,.]*\d|\d/g));
+    for (const deck of [en as Deck, ms as Deck]) {
+      const business = deck.slaid.find((s) => s.id === "business")!;
+      const shown = numbers(business);
+      expect(shown.length).toBeGreaterThan(0);
+      for (const n of shown) expect(source.has(n), `${n} on the business slide`).toBe(true);
+      expect(JSON.stringify(business)).not.toMatch(/\$ ?\d|\bUSD ?\d|\bRM ?\d|per month|\/month|a month\b|sebulan/i);
+    }
+  });
+
   it("carries the one AI disclosure word for word on the team slide", () => {
     for (const [deck, disclosure] of [
       [en as Deck, textEn.web.common.aiDisclosure],

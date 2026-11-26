@@ -158,6 +158,26 @@ No code from these projects is used; Kawal is written new in this repository.
 
 More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".
 
+## Business
+
+Every number here comes from [`docs/MEASURED.md`](docs/MEASURED.md), section "Business: demand, integration cost
+and free limits", written by `scripts/measure-business.ts`.
+
+- **Need, from our own token board on 26 Nov 2026 (UTC):** a small buy through Qiedex could not get 9 of the 20
+  tokens with a Qiedex pair (6 pools hold almost none of the token, 3 tokens have no pool with `WQIE` or `QUSDC`).
+  19 of 20 are marked "Check before buying"; 16 have no verified source code; 1 has one address holding more than
+  50.00% of the supply, not counting the pool.
+- **Cost to integrate:** the example that previews every signature in a dApp is 9 lines of `kawal-sdk`
+  ([`examples/preview-before-sign.ts`](examples/preview-before-sign.ts)); checking a token before a buy is 8. Neither
+  the examples nor the SDK send an API key or a secret, and no account is needed.
+- **Who would pay:** wallets and dApps on QIE that want previews and token checks above the free limits, and teams
+  running AI agents that call the MCP server.
+- **What is free during the beta, per IP address** (`config/limits.json`): 30 previews a minute, 1 fresh token
+  check a minute (others come from a cache at most 30 minutes old), 10 swap quotes a minute, 20 approval,
+  transaction and QIELend lookups a minute each, and 10 new wallet watches a day. A paid API would raise these
+  limits for wallets and dApps. Pricing comes after the beta and is not set yet.
+- **Running cost:** the site, the API and the token board run on one small server.
+
 ## Milestones we commit to for the next 90 days
 
 Each one is counted on QIE mainnet (`GuardedSwap` events of `KawalRouter`) or on the public `/stats` page, and
@@ -222,3 +242,9 @@ Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau k
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
+
+**Perniagaan** (angka dari `docs/MEASURED.md`, bahagian "Business"): pada 26 Nov 2026 (UTC), belian kecil melalui
+Qiedex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 19 daripada
+20 ditanda "Semak sebelum membeli". Contoh dApp yang memapar pratonton bagi setiap tandatangan hanya 9 baris
+`kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan
+token baharu seminit. API berbayar untuk dompet dan dApp akan menaikkan had ini; harga ditetapkan selepas beta.
