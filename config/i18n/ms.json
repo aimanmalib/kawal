@@ -448,7 +448,24 @@
       },
       "attested": "Diatestasi di rantaian pada blok {block}",
       "attestedThen": "Atestasi itu merekod “{label}” untuk semakan pada blok {block}; laporan di atas lebih baharu.",
-      "attestedNone": "Belum diatestasi di rantaian. Dompet attester menyiarkan keputusan papan sekali sehari."
+      "attestedNone": "Belum diatestasi di rantaian. Dompet attester menyiarkan keputusan papan sekali sehari.",
+      "chain": {
+        "title": "Semak sendiri di rantaian",
+        "how": "Pelayar anda bertanya RPC awam QIE di {host} tentang keputusan terkini yang ditulis attester Kawal ke KawalAttest. Pelayan Kawal tidak terlibat.",
+        "button": "Baca di rantaian",
+        "again": "Baca semula",
+        "reading": "Membaca dari {host}…",
+        "failed": "RPC QIE tidak menjawab ({error}). Cuba lagi sebentar lagi.",
+        "verdict": "Keputusan di rantaian",
+        "noVerdict": "Tiada yang ditulis",
+        "block": "Blok semakan",
+        "written": "Ditulis",
+        "hash": "Hash laporan",
+        "matches": "Sepadan dengan rekod Kawal: keputusan, blok semakan dan hash laporan yang sama.",
+        "differs": "Berbeza daripada rekod Kawal di atas. Rantaian ialah rekod yang dipercayai.",
+        "none": "Attester Kawal belum menulis keputusan untuk token ini.",
+        "newer": "Laporan di atas datang dari semakan yang lebih baharu (blok {block}); atestasi harian berikutnya akan membawanya."
+      }
     },
     "tokens": {
       "title": "Papan token",

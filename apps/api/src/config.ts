@@ -171,6 +171,8 @@ export const limitsSchema = z.object({
     fileMaxAgeSeconds: positiveInt,
     /** Files served under a content-hashed name; the plain path is an uncached redirect (ADR 0023). */
     versionedFiles: z.array(z.string().regex(/^\/[\w./-]+\.\w+$/)),
+    /** How long the token page waits for the public RPC when a visitor reads a verdict on chain. */
+    chainReadTimeoutMs: positiveInt,
     contentSecurityPolicy: z.string().min(1),
   }),
   proxy: z.object({
@@ -349,6 +351,13 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
   const limits = readJson(join(dir, 'limits.json'), limitsSchema);
   if (limits.pool.hardfork !== mainnet.hardfork) {
     throw new ConfigError(`limits.json pool.hardfork must match mainnet.json hardfork (${mainnet.hardfork})`);
+  }
+  // The token page reads KawalAttest from the first public RPC in the browser, so the CSP must let it connect there.
+  // A loopback fork (end-to-end runs) is never served to a browser, so it needs no entry.
+  const rpcOrigin = new URL(mainnet.rpc[0] ?? '').origin;
+  const connect = /(?:^|;)\s*connect-src([^;]*)/.exec(limits.web.contentSecurityPolicy)?.[1]?.trim().split(/\s+/) ?? [];
+  if (!rpcOrigin.startsWith('http://127.0.0.1') && !connect.includes(rpcOrigin)) {
+    throw new ConfigError(`limits.json web.contentSecurityPolicy connect-src must allow ${rpcOrigin} (mainnet.json rpc[0])`);
   }
   for (const s of mainnet.stables) {
     if (!mainnet.tokens[s]) throw new ConfigError(`mainnet.json stables: unknown token key "${s}"`);

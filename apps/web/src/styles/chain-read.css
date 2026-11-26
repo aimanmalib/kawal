@@ -1,0 +1,73 @@
+/* "Read it on chain" (token page): a quiet panel under the attestation line. The answer comes from the public RPC,
+   so it sits in its own bordered box rather than inside the report, and its agreement line carries the tone. */
+.chain-read {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.chain-read .sec {
+  margin-bottom: var(--space-1);
+}
+
+.chain-read-intro,
+.chain-read-out {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.chain-read-out:empty {
+  display: none;
+}
+
+.chain-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.chain-agree svg {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+/* Values here are long (a 66-character hash), so the value column shrinks and wraps; on a phone each value goes under
+   its label instead of beside it. Padding, not a column gap, keeps each row's rule unbroken. */
+.chain-read .facts {
+  grid-template-columns: auto minmax(0, 1fr);
+  width: 100%;
+}
+
+.chain-read .facts dd {
+  min-width: 0;
+  padding-left: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.chain-read .facts code {
+  font-size: var(--step--1);
+}
+
+@media (max-width: 30rem) {
+  .chain-read .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chain-read .facts dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .chain-read .facts dd {
+    padding-top: var(--space-1);
+    padding-left: 0;
+    text-align: left;
+  }
+}

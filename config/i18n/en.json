@@ -448,7 +448,24 @@
       },
       "attested": "Attested on chain at block {block}",
       "attestedThen": "That attestation recorded “{label}” for the check at block {block}; the report above is newer.",
-      "attestedNone": "Not attested on chain yet. The attester wallet publishes the board’s verdicts once a day."
+      "attestedNone": "Not attested on chain yet. The attester wallet publishes the board’s verdicts once a day.",
+      "chain": {
+        "title": "Check it on chain yourself",
+        "how": "Your browser asks the public QIE RPC at {host} for the latest verdict Kawal’s attester wrote to KawalAttest. Kawal’s server is not in the loop.",
+        "button": "Read it on chain",
+        "again": "Read again",
+        "reading": "Reading from {host}…",
+        "failed": "The QIE RPC did not answer ({error}). Try again in a moment.",
+        "verdict": "Verdict on chain",
+        "noVerdict": "None written",
+        "block": "Check block",
+        "written": "Written",
+        "hash": "Report hash",
+        "matches": "Matches Kawal’s record: the same verdict, check block and report hash.",
+        "differs": "Differs from Kawal’s record above. The chain is the record to trust.",
+        "none": "Kawal’s attester has not written a verdict for this token yet.",
+        "newer": "The report above comes from a newer check (block {block}); the next daily attestation will carry it."
+      }
     },
     "tokens": {
       "title": "Token board",

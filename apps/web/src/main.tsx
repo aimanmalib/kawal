@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/pages.css';
+import './styles/chain-read.css';
 import './styles/home.css';
 import './styles/home-story.css';
 import './styles/approvals.css';

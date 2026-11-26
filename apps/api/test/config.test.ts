@@ -35,6 +35,16 @@ describe('loadConfig', () => {
     expect(Object.keys(c.i18n)).toEqual(expect.arrayContaining(['en', 'ms']));
   });
 
+  it('requires the CSP to let the browser reach the first public RPC, which the token page reads on chain', () => {
+    const c = loadConfig(repoConfig);
+    const connect = /connect-src([^;]*)/.exec(c.limits.web.contentSecurityPolicy)?.[1] ?? '';
+    expect(connect.trim().split(/\s+/)).toContain(new URL(c.mainnet.rpc[0]!).origin);
+    const dir = copyConfig((d) =>
+      editJson(join(d, 'mainnet.json'), (m) => (m.rpc = ['https://rpc.example', ...(m.rpc as string[])])),
+    );
+    expect(() => loadConfig(dir)).toThrow(/connect-src must allow https:\/\/rpc\.example/);
+  });
+
   it('honours KAWAL_CONFIG_DIR', () => {
     expect(defaultConfigDir({ KAWAL_CONFIG_DIR: '/srv/kawal/config' })).toBe('/srv/kawal/config');
   });
