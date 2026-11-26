@@ -51,5 +51,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0045](decisions/0045-one-deck-source-for-pitch-and-pdf.md) | One deck source for /pitch and the PDF | accepted | 2026-11-25 |
 | [0046](decisions/0046-demo-video-v2.md) | Demo video v2: the result on screen at second 8, under 90 seconds | accepted | 2026-11-26 |
 | [0047](decisions/0047-final-measurement-pass.md) | Final measurement pass before submission | accepted | 2026-11-26 |
+| [0048](decisions/0048-github-about-and-topics.md) | GitHub About, homepage and topics set while the repository is private | accepted | 2026-11-26 |
 
 A new decision adds a file in `decisions/` and a row here.
