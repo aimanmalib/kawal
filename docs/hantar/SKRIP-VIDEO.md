@@ -2,7 +2,7 @@
 
 The demo video is `docs/hantar/video/kawal-demo.mp4`: 88.5 s, 1920×1080, 30 frames per second, English narration with
 burned-in subtitles and the same subtitles in `kawal-demo.srt`. A copy is served at https://kawal.sasateguh.com/demo.mp4.
-The narration is a synthetic voice: an AI clone of the author's own voice, made with a text to speech service (see
+The narration is an AI clone of the author's own voice, made with a text to speech service (see
 `POLISI-AI.md`). The name card and the end card say so too. The lines are in `NARATOR.md`; ADR 0046 records why the
 video is built this way.
 

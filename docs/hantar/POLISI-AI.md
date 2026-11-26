@@ -9,11 +9,11 @@ This is the one disclosure text. The README, `AI_USAGE.md`, `/judge` and `/pitch
 
 <!-- disclosure -->
 I'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server.
-The hackathon FAQ encourages AI-assisted development. The agents wrote the code, the tests and the documentation from
-a written specification that I approved before the build started, and separate AI review sessions challenged the
-design before and during the build. I paid for the mainnet deployment, I run the service, and I am responsible for
-this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone
-of my own voice.
+The hackathon FAQ encourages AI-assisted development. For Kawal, AI planning sessions wrote the specification under
+rules I set, and separate AI review sessions challenged the design before and during the build. The agents wrote the
+code from that specification, with its tests and documentation. I registered for the event and paid for the mainnet
+deployment. I pay for the server Kawal runs on, and I am responsible for this project. Every claim here can be checked
+on QIE mainnet at /judge. The narration in the demo video is an AI clone of my own voice.
 <!-- /disclosure -->
 
 ## What the event says

@@ -2,9 +2,9 @@
 
 ## Who
 
-Kawal is built and run by one person. I'm Aiman Malib, a solo founder in Malaysia. I pay for the server and the
-mainnet deployment, I keep the service running after the event, and I answer for every claim made about it. You can
-reach me on LinkedIn (linkedin.com/in/aimanmalib) or on X (@aimanmalib_).
+Kawal has one person behind it. I'm Aiman Malib, a solo founder in Malaysia. I pay for the server and the mainnet
+deployment, and I keep the service running after the event. I answer for every claim made about it. You can reach me on
+LinkedIn (linkedin.com/in/aimanmalib) or on X (@aimanmalib_).
 
 How AI is used to build it is in [`POLISI-AI.md`](POLISI-AI.md), the README section "AI disclosure" and
 [`AI_USAGE.md`](../../AI_USAGE.md).

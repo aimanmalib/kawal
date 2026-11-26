@@ -166,9 +166,7 @@
       "tajuk": "Pasukan",
       "kriteria": "Siapa",
       "poin": [
-        "Saya Aiman Malib, pengasas solo di Malaysia. Saya membina dengan ejen pengekodan AI (Claude Code) yang berjalan di pelayan saya sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI.",
-        "Ejen menulis kod, ujian dan dokumentasi daripada spesifikasi bertulis yang saya luluskan sebelum binaan bermula, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum dan semasa binaan.",
-        "Saya membayar deployment mainnet, saya mengendalikan perkhidmatan ini, dan saya bertanggungjawab atas projek ini. Setiap dakwaan di sini boleh disemak di mainnet QIE melalui /judge. Narasi dalam video demo ialah klon AI suara saya sendiri."
+        "Saya Aiman Malib, pengasas solo di Malaysia. Saya membina dengan ejen pengekodan AI (Claude Code) yang berjalan di pelayan saya sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI. Untuk Kawal, sesi perancangan AI menulis spesifikasi di bawah peraturan yang saya tetapkan, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum dan semasa binaan. Ejen menulis kod daripada spesifikasi itu, berserta ujian dan dokumentasinya. Saya mendaftar untuk acara ini dan membayar deployment mainnet. Saya membayar pelayan tempat Kawal berjalan, dan saya bertanggungjawab atas projek ini. Setiap dakwaan di sini boleh disemak di mainnet QIE melalui /judge. Narasi dalam video demo ialah klon AI suara saya sendiri."
       ],
       "lead": "Kawal dibina dan dijalankan oleh seorang, yang membayar pelayan dan deployment mainnet serta memastikan servis terus berjalan selepas acara. LinkedIn: linkedin.com/in/aimanmalib. X: @aimanmalib_"
     },

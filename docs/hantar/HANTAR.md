@@ -34,12 +34,25 @@ https://github.com/aimanmalib/kawal
 ## Video
 The YouTube link, pasted by the participant after the upload.
 
-File to upload: `docs/hantar/video/kawal-demo.mp4` (88.5 s, 1920×1080, subtitles in `kawal-demo.srt`). YouTube
-description:
+File to upload: `docs/hantar/video/kawal-demo.mp4` (88.5 s, 1920×1080, subtitles in `kawal-demo.srt`). Visibility
+Public; audience "No, it's not made for kids".
 
-> Kawal shows what a transaction will do on QIE mainnet before you sign it. Live app: https://kawal.sasateguh.com.
-> Check every claim in five minutes: https://kawal.sasateguh.com/judge. Code: https://github.com/aimanmalib/kawal.
-> The narration is a synthetic voice; every screen is captured from the live app.
+YouTube title:
+
+> Kawal: know what a QIE transaction will do before you sign (QIE Mainnet Hackathon 3.0)
+
+YouTube description:
+
+> Kawal previews any transaction on QIE mainnet before you sign it. Its router contract reverts a swap that breaks the
+> limits you saw.
+>
+> Live app: kawal.sasateguh.com
+> Check every claim in five minutes: kawal.sasateguh.com/judge
+> Code (MIT): github.com/aimanmalib/kawal
+>
+> Built for QIE Mainnet Hackathon 3.0, Developer Infrastructure and Tooling, by Aiman Malib in Malaysia.
+> The narration is an AI clone of my own voice. Every screen is real: the live app, a public QIE RPC answer, the SDK
+> example and a live MCP answer.
 
 ## Description
 
@@ -67,7 +80,7 @@ Tests: 526 pass on a clean checkout. 91 are contract tests with 100% line covera
 
 Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic, and my 90-day targets are in the repo.
 
-Built with AI coding agents (Claude Code), which the FAQ encourages. I approved the spec, I pay for and run the service, and I answer for every claim here.
+Built with AI coding agents (Claude Code), which the FAQ encourages: they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and I pay for the server. I answer for every claim here.
 
 ## Links not used
 LinkedIn, Twitter/X, Discord and Telegram are left empty unless the participant adds their own.
