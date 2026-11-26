@@ -111,8 +111,8 @@
           "label": "panggilan ke KawalRouter: 33 berjaya, 2 ditolak"
         },
         {
-          "nilai": "37",
-          "label": "verdict token diatestasi di rantaian oleh kerja harian"
+          "nilai": "20",
+          "label": "token, diatestasi setiap hari sejak 25 Nov: verdict papan di rantaian"
         }
       ],
       "kaki": [
@@ -153,7 +153,7 @@
       "kriteria": "Penggunaan",
       "poin": [
         "Dari luar projek: 0 dompet, 0 tukaran terkawal, 0 pratonton atau semakan token (2026-11-25)",
-        "Milik projek sendiri, tidak dikira sebagai penggunaan: 35 panggilan router, 50 pratonton ulang tayang untuk mengukur masa jawapan, 37 atestasi",
+        "Milik projek sendiri, tidak dikira sebagai penggunaan: 35 panggilan router, 50 pratonton ulang tayang untuk mengukur masa jawapan, 20 atestasi sehari sejak 25 Nov",
         "Sasaran 90 hari: 10 dompet luar, 10 tukaran terkawal, 100 pratonton dan semakan, 10 muat turun SDK"
       ],
       "kaki": [

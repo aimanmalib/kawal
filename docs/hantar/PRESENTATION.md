@@ -23,8 +23,9 @@ a preview with one SDK call, and an AI agent can check a transaction through MCP
 - A live app at https://kawal.sasateguh.com, in English and Bahasa Melayu, that previews any transaction, checks any
   Qiedex token, lists and revokes approvals, shows QIELend health, and sends alerts.
 - Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`) on QIE mainnet and verified on the explorer, with 91
-  tests and 100% line coverage. One guarded buy and two refused buys are on record, and the verdicts of 17 Qiedex
-  tokens are attested on chain (`docs/MEASURED.md`, from `evidence/mainnet.md` and `evidence/attestations.md`).
+  tests and 100% line coverage. The router has taken 35 calls: 33 went through and 2 were refused, one for tax and
+  one because the trial sale failed. A daily job attests the token board's verdicts on chain, 20 tokens a day since
+  25 Nov (`docs/MEASURED.md`, from `evidence/mainnet.md`, `evidence/swaps.md` and the chain).
 - An SDK, an OpenAPI description, and an MCP server with five read-only tools.
 - `/judge`, a page that lets anyone verify the claims in five minutes, and `/pitch`, the pitch deck (the same slides as [`docs/deck.pdf`](../deck.pdf)).
 

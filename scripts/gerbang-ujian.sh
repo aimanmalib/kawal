@@ -68,7 +68,7 @@ fi
 
 if [ -f docs/hantar/HANTAR.md ] && [ -f docs/MEASURED.md ]; then
   step "submission Description numbers match docs/MEASURED.md"
-  node scripts/check-description.mjs
+  node scripts/check-description.ts
   ran=1
 fi
 
