@@ -10,7 +10,7 @@ export interface KawalOptions {
   baseUrl?: string;
   /** Language for warning text ("en" or "ms"); the API falls back to English. */
   lang?: string;
-  /** Per-request time limit in milliseconds (default 15000, above the 14.2 s p95 preview time measured on mainnet). */
+  /** Per-request time limit in milliseconds (default 15000, above the 9.1 s p95 preview time measured on mainnet). */
   timeoutMs?: number;
   /** Custom fetch (tests, proxies); defaults to the global fetch. */
   fetch?: typeof fetch;

@@ -37,7 +37,7 @@ export function deckFor(locale: string): Deck {
 
 // Slide images are paths relative to deck/; the build turns each one into a hashed asset URL.
 const images = import.meta.glob(
-  ["../../../../docs/hantar/img/0*.png", "../../../../docs/guide/*.webp"],
+  ["../../../../docs/hantar/img/0*.png", "../../../../docs/guide/*.webp", "../../../../deck/img/*.png"],
   {
     eager: true,
     query: "?url",
@@ -45,9 +45,9 @@ const images = import.meta.glob(
   },
 ) as Record<string, string>;
 
-/** `../docs/guide/en-2-preview.webp` (relative to deck/) → the built asset URL, or null when the file is not bundled. */
+/** `../docs/guide/en-2-preview.webp` or `img/cover.png` (relative to deck/) → the built asset URL, or null when the file is not bundled. */
 export function deckImage(path: string): string | null {
-  const fromRepo = path.replace(/^\.\.\//, "");
+  const fromRepo = path.startsWith("../") ? path.slice(3) : "deck/" + path;
   return images["../../../../" + fromRepo] ?? null;
 }
 

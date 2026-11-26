@@ -153,7 +153,7 @@ No code from these projects is used; Kawal is written new in this repository.
   swaps sent that way were billed 182177 each ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)). A
   swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
 - Alerts go by web feed and webhook; there is no Telegram bot.
-- The SDK waits 15 s for an answer (`timeoutMs`), above the 14.2 s p95 preview time measured on mainnet. A slower
+- The SDK waits 15 s for an answer (`timeoutMs`), above the 9.1 s p95 preview time measured on mainnet. A slower
   answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
 More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".
@@ -165,8 +165,8 @@ and free limits", written by `scripts/measure-business.ts`.
 
 - **Need, from our own token board on 26 Nov 2026 (UTC):** a small buy through Qiedex could not get 9 of the 20
   tokens with a Qiedex pair (6 pools hold almost none of the token, 3 tokens have no pool with `WQIE` or `QUSDC`).
-  19 of 20 are marked "Check before buying"; 16 have no verified source code; 1 has one address holding more than
-  50.00% of the supply, not counting the pool.
+  20 of 20 are marked "Check before buying"; 16 have no verified source code; 13 have one address holding more
+  than 50.00% of the supply, not counting the pool.
 - **Cost to integrate:** the example that previews every signature in a dApp is 9 lines of `kawal-sdk`
   ([`examples/preview-before-sign.ts`](examples/preview-before-sign.ts)); checking a token before a buy is 8. Neither
   the examples nor the SDK send an API key or a secret, and no account is needed.
@@ -244,7 +244,7 @@ Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
 
 **Perniagaan** (angka dari `docs/MEASURED.md`, bahagian "Business"): pada 26 Nov 2026 (UTC), belian kecil melalui
-Qiedex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 19 daripada
+Qiedex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 20 daripada
 20 ditanda "Semak sebelum membeli". Contoh dApp yang memapar pratonton bagi setiap tandatangan hanya 9 baris
 `kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan
 token baharu seminit. API berbayar untuk dompet dan dApp akan menaikkan had ini; harga ditetapkan selepas beta.

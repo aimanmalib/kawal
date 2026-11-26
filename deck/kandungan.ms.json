@@ -22,7 +22,9 @@
       "kaki": [
         "https://kawal.sasateguh.com",
         "Trek: Developer Infrastructure & Tooling. Dibina dan dijalankan oleh Aiman Malib, Malaysia."
-      ]
+      ],
+      "gambar": "img/cover.png",
+      "kapsyen": "Jawapan sebenar dari QIE mainnet, laman hidup"
     },
     {
       "id": "problem",
@@ -50,7 +52,7 @@
         "cukai pindahan melebihi had (TaxTooHigh)",
         "harga terlalu jauh daripada QIE Oracle (OracleDeviation)"
       ],
-      "gambar": "../docs/hantar/img/07-swap-refused.png",
+      "gambar": "img/refused.png",
       "kapsyen": "Belian yang ditolak router, di /swap",
       "kaki": [
         "Di mainnet router menolak 2 belian; kedua-duanya dipautkan ke penjelajah di https://kawal.sasateguh.com/judge"
@@ -70,7 +72,7 @@
         "Kesihatan QIELend sesebuah dompet",
         "Pantau dompet dan terima amaran"
       ],
-      "gambar": "../docs/hantar/img/02-preview.png",
+      "gambar": "img/preview.png",
       "kapsyen": "Pratonton kelulusan tanpa had, laman hidup"
     },
     {
@@ -80,8 +82,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "532",
-          "label": "ujian lulus pada salinan bersih (91 forge, 441 vitest)"
+          "nilai": "553",
+          "label": "ujian lulus pada salinan bersih (91 forge, 462 vitest)"
         },
         {
           "nilai": "100.00%",
@@ -127,10 +129,10 @@
       "poin": [
         "Satu kotak: tampal transaksi, token atau nama .qie",
         "Bahasa mudah, dalam Bahasa Melayu dan Inggeris",
-        "Median jawapan 4.3 s bagi 50 transaksi mainnet (p95 14.2 s)",
+        "Median jawapan 3.9 s bagi 50 transaksi mainnet (p95 9.1 s)",
         "Tiada dompet atau akaun diperlukan untuk menyemak"
       ],
-      "gambar": "../docs/guide/ms-2-preview.webp",
+      "gambar": "img/ms-phone.png",
       "kapsyen": "iPhone 13, laman hidup"
     },
     {
@@ -140,7 +142,7 @@
       "kriteria": "Business Potential",
       "poin": [
         "Keperluan, dari papan token kami sendiri pada 26 Nov: belian kecil tidak dapat membeli 9 daripada 20 token yang berpasangan di Qiedex (6 kolam hampir kosong, 3 tiada kolam)",
-        "19 daripada 20 ditanda “Semak sebelum membeli”; 16 tiada kod sumber yang disahkan",
+        "20 daripada 20 ditanda “Semak sebelum membeli”; 16 tiada kod sumber yang disahkan; pada 13, satu alamat memegang lebih 50.00% bekalan (tidak termasuk kolam)",
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
         "Percuma bagi setiap IP semasa beta: 30 pratonton dan 1 semakan token baharu seminit. API berbayar untuk dompet dan dApp menaikkan had ini; harga selepas beta"

@@ -3,7 +3,7 @@
 //   cover.png          the home page's saved answer: wallet ask, verdict and the first warning      (slide 1)
 //   refused.png        /swap with Kawal's untradeable test token: the refusal before signing       (slide 3)
 //   preview.png        /tx: the outcome and warnings of an unlimited approval                       (slide 4)
-//   phone-en.png, phone-ms.png  the same preview on an iPhone 13 screen, English and Malay          (slide 7)
+//   en-phone.png, ms-phone.png  the same preview on an iPhone 13 screen, English and Malay          (slide 7)
 // Usage: node scripts/render-deck-shots.ts [web origin]   (default https://kawal.sasateguh.com)
 // Every /v1 request carries `x-kawal-internal: 1`, so these visits are not counted in /stats. The swap shot uses the
 // read-only stand-in wallet from scripts/lib/swap-capture.ts: it asks for a quote and never signs or sends.
@@ -24,7 +24,7 @@ const gallery = read('config/gallery.json') as {
   previewToken: string;
   swapRefused: string;
   swapAmount: string;
-  deckShots: { desktop: { width: number; height: number }; scale: number; margin: number; maxHeight: number; phoneHeight: number };
+  deckShots: { desktop: { width: number; height: number }; narrow: { width: number; height: number }; scale: number; margin: number; maxHeight: number; refusedHeight: number; phoneHeight: number };
 };
 const cfg = gallery.deckShots;
 
@@ -79,14 +79,18 @@ try {
   const top = (await frame.boundingBox())!.y;
   await crop(page, frame, 'cover.png', firstWarning ? firstWarning.y + firstWarning.height + 4 - cfg.margin - top : cfg.maxHeight);
 
-  await runPreview(page, 'en');
-  await crop(page, page.locator('.result-slot .result').first(), 'preview.png', cfg.maxHeight);
+  const narrow = { ...opts, viewport: cfg.narrow };
+  const slim = await browser.newContext(narrow);
+  await slim.route('**/v1/**', (route) => route.continue({ headers: { ...route.request().headers(), 'x-kawal-internal': '1' } }));
+  const slimPage = await slim.newPage();
+  await runPreview(slimPage, 'en');
+  await crop(slimPage, slimPage.locator('.result-slot .result').first(), 'preview.png', cfg.maxHeight);
 
-  const swapCtx = await browser.newContext(opts);
+  const swapCtx = await browser.newContext(narrow);
   await prepareSwapContext(swapCtx, gallery.previewFrom, net.chainId);
   const swap = await swapCtx.newPage();
   await quote(swap, { web, token: net.kawal.fixtures[gallery.swapRefused]!, listed: false, amount: gallery.swapAmount, wait: 'swap-refusal' });
-  await crop(swap, swap.locator('.result-slot'), 'refused.png', cfg.maxHeight);
+  await crop(swap, swap.locator('.result-slot'), 'refused.png', cfg.refusedHeight);
 
   const d = devices['iPhone 13'];
   const iphone = { viewport: d.viewport, deviceScaleFactor: d.deviceScaleFactor, isMobile: d.isMobile, hasTouch: d.hasTouch, userAgent: d.userAgent };
@@ -97,8 +101,8 @@ try {
     await runPreview(p, lang);
     await p.locator('.result-slot').evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 72));
     await p.waitForLoadState('networkidle').catch(() => undefined);
-    await p.screenshot({ path: join(out, `phone-${lang}.png`), clip: { x: 0, y: 0, width: iphone.viewport.width, height: cfg.phoneHeight } });
-    process.stdout.write(`deck/img/phone-${lang}.png\n`);
+    await p.screenshot({ path: join(out, `${lang}-phone.png`), clip: { x: 0, y: 0, width: iphone.viewport.width, height: cfg.phoneHeight } });
+    process.stdout.write(`deck/img/${lang}-phone.png\n`);
     await phone.close();
   }
 } finally {

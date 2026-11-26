@@ -22,7 +22,9 @@
       "kaki": [
         "https://kawal.sasateguh.com",
         "Track: Developer Infrastructure & Tooling. Built and run by Aiman Malib, Malaysia."
-      ]
+      ],
+      "gambar": "img/cover.png",
+      "kapsyen": "A real answer from QIE mainnet, live site"
     },
     {
       "id": "problem",
@@ -50,7 +52,7 @@
         "the transfer tax is above the limit (TaxTooHigh)",
         "the price is too far from the QIE Oracle (OracleDeviation)"
       ],
-      "gambar": "../docs/hantar/img/07-swap-refused.png",
+      "gambar": "img/refused.png",
       "kapsyen": "A buy the router refuses, on /swap",
       "kaki": [
         "On mainnet the router refused 2 buys; both are linked to the explorer at https://kawal.sasateguh.com/judge"
@@ -70,7 +72,7 @@
         "QIELend health of a wallet",
         "Watch a wallet and get alerts"
       ],
-      "gambar": "../docs/hantar/img/02-preview.png",
+      "gambar": "img/preview.png",
       "kapsyen": "Preview of an unlimited approval, live site"
     },
     {
@@ -80,8 +82,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "532",
-          "label": "tests pass on a clean checkout (91 forge, 441 vitest)"
+          "nilai": "553",
+          "label": "tests pass on a clean checkout (91 forge, 462 vitest)"
         },
         {
           "nilai": "100.00%",
@@ -127,10 +129,10 @@
       "poin": [
         "One box: paste a transaction, a token or a .qie name",
         "Plain words, in English and Bahasa Melayu",
-        "Median answer 4.3 s over 50 mainnet transactions (p95 14.2 s)",
+        "Median answer 3.9 s over 50 mainnet transactions (p95 9.1 s)",
         "No wallet or account needed to check"
       ],
-      "gambar": "../docs/guide/en-2-preview.webp",
+      "gambar": "img/en-phone.png",
       "kapsyen": "iPhone 13, live site"
     },
     {
@@ -140,7 +142,7 @@
       "kriteria": "Business Potential",
       "poin": [
         "Need, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a Qiedex pair (6 pools almost empty, 3 with no pool)",
-        "19 of 20 are marked “Check before buying”; 16 have no verified source code",
+        "20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)",
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
         "Free per IP during the beta: 30 previews and 1 fresh token check a minute. A paid API for wallets and dApps raises these limits; pricing after the beta"

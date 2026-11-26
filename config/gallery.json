@@ -60,15 +60,20 @@
       "fixture": "trap"
     }
   ],
-  "_deckShots": "scripts/render-deck-shots.ts: product crops for the pitch deck. desktop = CSS viewport, scale = device pixel ratio, margin = CSS px kept around each crop, maxHeight = tallest crop in CSS px, phoneHeight = iPhone crop height in CSS px.",
+  "_deckShots": "scripts/render-deck-shots.ts: product crops for the pitch deck. desktop = CSS viewport for the home answer, narrow = CSS viewport for the preview and the refusal (narrower reads larger on a slide), scale = device pixel ratio, margin = CSS px kept around each crop, maxHeight = tallest crop in CSS px, phoneHeight = iPhone crop height in CSS px. maxHeight and refusedHeight follow the shape of the picture area on the slide (wide on slide 3, which has a lead): the refusal crop keeps the warning and the first limits.",
   "deckShots": {
     "desktop": {
       "width": 1280,
       "height": 800
     },
+    "narrow": {
+      "width": 560,
+      "height": 900
+    },
     "scale": 2,
     "margin": 16,
-    "maxHeight": 560,
-    "phoneHeight": 560
+    "maxHeight": 430,
+    "phoneHeight": 560,
+    "refusedHeight": 290
   }
 }
