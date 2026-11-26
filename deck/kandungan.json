@@ -80,8 +80,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "526",
-          "label": "tests pass on a clean checkout (91 forge, 435 vitest)"
+          "nilai": "532",
+          "label": "tests pass on a clean checkout (91 forge, 441 vitest)"
         },
         {
           "nilai": "100.00%",
