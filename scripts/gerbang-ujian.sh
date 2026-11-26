@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Single test entry point for Kawal: lint, type check, offline unit tests, i18n parity, forge tests without fork.
+# Single test entry point for Kawal: forge build, lint, type check, offline unit tests, i18n parity, forge tests without fork.
 # Each step runs only once the part it checks exists, so the gate stays green while the repo grows.
 # Live-RPC suites (fork, spike) are NOT run here; see contracts/test/fork and contracts/test/spike.
 set -euo pipefail
@@ -35,6 +35,16 @@ if [ -f pnpm-lock.yaml ] && [ ! -d node_modules ]; then
   pnpm install --frozen-lockfile --reporter=silent
 fi
 
+# Compile the contracts before the unit tests: the SDK test that checks the generated registry against the
+# compiled ABIs reads contracts/out, and a clean checkout has none. KAWAL_GATE=1 turns that skip into a failure.
+if [ -f contracts/foundry.toml ]; then
+  command -v forge >/dev/null || fail "forge is required for contracts/"
+  [ -d node_modules/forge-std ] || fail "forge-std missing: run pnpm install"
+  step "forge build (contracts, before the unit tests)"
+  (cd contracts && forge build -q)
+fi
+export KAWAL_GATE=1
+
 workspaces=$(find apps packages -mindepth 2 -maxdepth 2 -name package.json 2>/dev/null | sort || true)
 if [ -n "$workspaces" ]; then
   [ "$(node_major)" -ge 22 ] || fail "Node 22 or newer is required"
@@ -63,8 +73,6 @@ if [ -f docs/hantar/HANTAR.md ] && [ -f docs/MEASURED.md ]; then
 fi
 
 if [ -f contracts/foundry.toml ]; then
-  command -v forge >/dev/null || fail "forge is required for contracts/"
-  [ -d node_modules/forge-std ] || fail "forge-std missing: run pnpm install"
   step "forge test (no fork)"
   (cd contracts && forge test --no-match-path 'test/{fork,spike}/**' -q)
   ran=1

@@ -5,30 +5,34 @@ export interface SuiteCount {
   name: string;
   passed: number;
   failed: number;
+  /** Skipped and todo tests: neither passed nor failed, but a clean run of the gate should have none. */
+  skipped: number;
 }
 
-/** Counts from `vitest run --reporter=json`; skipped and todo tests are neither passed nor failed. */
+/** Counts from `vitest run --reporter=json`; skipped (pending) and todo tests count as skipped. */
 export function vitestCount(name: string, report: unknown): SuiteCount {
-  const r = report as { numPassedTests?: unknown; numFailedTests?: unknown };
+  const r = report as { numPassedTests?: unknown; numFailedTests?: unknown; numPendingTests?: unknown; numTodoTests?: unknown };
   if (typeof r?.numPassedTests !== 'number' || typeof r?.numFailedTests !== 'number') throw new Error(`${name}: not a vitest JSON report`);
-  return { name, passed: r.numPassedTests, failed: r.numFailedTests };
+  const n = (v: unknown) => (typeof v === 'number' ? v : 0);
+  return { name, passed: r.numPassedTests, failed: r.numFailedTests, skipped: n(r.numPendingTests) + n(r.numTodoTests) };
 }
 
 /** Counts from the last "Ran N test suites … X tests passed, Y failed" line `forge test` prints. */
 export function forgeCount(output: string): SuiteCount {
-  const all = [...output.matchAll(/(\d+) tests passed, (\d+) failed/g)];
+  const all = [...output.matchAll(/(\d+) tests passed, (\d+) failed(?:, (\d+) skipped)?/g)];
   const last = all.at(-1);
   if (!last) throw new Error('forge printed no test summary');
-  return { name: 'contracts', passed: Number(last[1]), failed: Number(last[2]) };
+  return { name: 'contracts', passed: Number(last[1]), failed: Number(last[2]), skipped: Number(last[3] ?? 0) };
 }
 
 export function testLines(suites: SuiteCount[]): string[] {
-  const sum = (k: 'passed' | 'failed', list = suites) => list.reduce((n, s) => n + s[k], 0);
+  const sum = (k: 'passed' | 'failed' | 'skipped', list = suites) => list.reduce((n, s) => n + s[k], 0);
   const contracts = suites.filter((s) => s.name === 'contracts');
   const rest = suites.filter((s) => s.name !== 'contracts');
   return [
     `- Tests: ${sum('passed')} passed, ${sum('failed')} failed`,
     `- Contract tests (forge): ${sum('passed', contracts)} passed; API, web app and SDK tests (vitest): ${sum('passed', rest)} passed`,
-    ...suites.map((s) => `- \`${s.name}\`: ${s.passed} passed, ${s.failed} failed`),
+    `- Skipped: ${sum('skipped')}`,
+    ...suites.map((s) => `- \`${s.name}\`: ${s.passed} passed, ${s.failed} failed, ${s.skipped} skipped`),
   ];
 }

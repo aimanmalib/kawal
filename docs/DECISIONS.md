@@ -53,5 +53,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0047](decisions/0047-final-measurement-pass.md) | Final measurement pass before submission | accepted | 2026-11-26 |
 | [0048](decisions/0048-github-about-and-topics.md) | GitHub About, homepage and topics set while the repository is private | accepted | 2026-11-26 |
 | [0049](decisions/0049-token-board-reasons.md) | The token board shows why each token got its verdict | accepted | 2026-11-26 |
+| [0050](decisions/0050-gate-builds-contracts-first.md) | The gate compiles the contracts before the unit tests | accepted | 2026-11-26 |
 
 A new decision adds a file in `decisions/` and a row here.

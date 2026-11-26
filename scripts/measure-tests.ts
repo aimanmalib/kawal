@@ -11,11 +11,17 @@ import { forgeCount, testLines, vitestCount, type SuiteCount } from './lib/test-
 
 const env = { ...process.env };
 for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k];
+env.KAWAL_GATE = '1'; // as in the gate: a test that needs the compiled contracts fails rather than skips
 const run = (cmd: string, args: string[], cwd = root): string =>
   execFileSync(cmd, args, { cwd, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 
 if (run('git', ['status', '--porcelain']).trim()) throw new Error('commit or stash changes first: the count must belong to one commit');
 const commit = run('git', ['rev-parse', '--short', 'HEAD']).trim();
+
+const local = join(homedir(), '.foundry', 'bin', 'forge');
+const forge = existsSync(local) ? local : 'forge';
+// Same order as scripts/gerbang-ujian.sh: compile first, so the SDK registry test runs on a clean checkout too.
+run(forge, ['build', '-q'], join(root, 'contracts'));
 
 const suites: SuiteCount[] = [];
 const out = mkdtempSync(join(tmpdir(), 'kawal-tests-'));
@@ -34,8 +40,6 @@ try {
 } finally {
   rmSync(out, { recursive: true, force: true });
 }
-const local = join(homedir(), '.foundry', 'bin', 'forge');
-const forge = existsSync(local) ? local : 'forge';
 suites.push(forgeCount(stripVTControlCharacters(run(forge, ['test', '--no-match-path', 'test/{fork,spike}/**'], join(root, 'contracts')))));
 
 writeSection('measure-tests', [
@@ -46,5 +50,5 @@ writeSection('measure-tests', [
   '',
   ...testLines(suites),
 ]);
-process.stdout.write(`tests: ${suites.map((s) => `${s.name} ${s.passed}/${s.failed}`).join(', ')} -> docs/MEASURED.md\n`);
-if (suites.some((s) => s.failed > 0)) process.exitCode = 1;
+process.stdout.write(`tests: ${suites.map((s) => `${s.name} ${s.passed}/${s.failed}/${s.skipped}`).join(', ')} -> docs/MEASURED.md\n`);
+if (suites.some((s) => s.failed > 0 || s.skipped > 0)) process.exitCode = 1;

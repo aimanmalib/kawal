@@ -25,8 +25,10 @@ describe('kawal-sdk/registry', () => {
     expect(explorerUrl('tx', '0xabc')).toBe(`${mainnet.explorer.url}/tx/0xabc`);
   });
 
-  // contracts/out exists after `forge build` (the gate builds it); in a bare checkout only the addresses are checked.
-  it.skipIf(!existsSync(new URL('contracts/out/KawalRouter.sol/KawalRouter.json', root)))('is regenerated from the current config and contracts', () => {
+  // contracts/out exists after `forge build`. The gate builds it first and sets KAWAL_GATE=1, so there a missing build
+  // fails this test instead of skipping it; a bare `pnpm test` without a build checks only the addresses.
+  const compiled = existsSync(new URL('contracts/out/KawalRouter.sol/KawalRouter.json', root));
+  it.skipIf(!compiled && process.env.KAWAL_GATE !== '1')('is regenerated from the current config and contracts', () => {
     expect(() => execFileSync(process.execPath, ['scripts/gen-registry.mjs', '--check'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' })).not.toThrow();
   });
 });
