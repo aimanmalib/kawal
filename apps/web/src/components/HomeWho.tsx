@@ -3,6 +3,7 @@
 import { Icon, type IconName } from './Icon';
 import { Link, Outbound } from './Link';
 import { useT } from '../lib/locale';
+import { SecHead } from './SecHead';
 import gallery from '../../../../config/gallery.json';
 
 const USERS: { key: string; icon: IconName; href: string }[] = [
@@ -15,9 +16,7 @@ export function HomeWho() {
   const { t } = useT();
   return (
     <section aria-labelledby="who-h" className="who" data-testid="home-who">
-      <h2 id="who-h" className="sec-lg">
-        {t('web.home.who.title')}
-      </h2>
+      <SecHead sec="who" />
       <p className="who-lede">{t('web.home.who.lede')}</p>
       <ul className="who-list">
         {USERS.map((u) => (

@@ -95,8 +95,12 @@ test('the language switch changes UI and API text and is remembered', async ({ p
 test('a wallet found by EIP-6963 connects and adds QIE mainnet', async ({ page }) => {
   await page.addInitScript(fakeWalletScript);
   await page.goto('/tx');
+  const menu = page.getByRole('button', { name: 'Menu' });
+  const phone = await menu.isVisible();
+  if (phone) await menu.click(); // on a phone the wallet button sits in the menu
   await page.getByTestId('wallet').click();
   await expect(page.getByTestId('wallet')).toContainText('0x4ddb…0030');
+  if (phone) await page.keyboard.press('Escape');
   const calls = await page.evaluate(() => (window as unknown as { __walletCalls: { method: string; params?: { chainId: string }[] }[] }).__walletCalls);
   const added = calls.find((c) => c.method === 'wallet_addEthereumChain');
   expect(added?.params?.[0]?.chainId).toBe('0x7c6');
@@ -112,9 +116,10 @@ test('no page scrolls sideways at 320 px, header included', async ({ page }) => 
     await page.evaluate(() => window.scrollTo(0, 400));
     await noSideScroll(page, path);
   }
-  // The wallet note opens under the sticky header after scrolling; it must stay inside the screen.
+  // The wallet note opens in the menu sheet after scrolling; it must stay inside the screen.
   await page.goto('/tx');
   await page.evaluate(() => window.scrollTo(0, 300));
+  await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByTestId('wallet').click();
   const note = page.locator('.wallet-note');
   await expect(note).toBeVisible();

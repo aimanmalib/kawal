@@ -3,6 +3,7 @@
 import { usageStats, type ApiStats } from "../lib/api";
 import { groupInt } from "../lib/format";
 import { useT } from "../lib/locale";
+import { SecHead } from "./SecHead";
 import { useFetch } from "../lib/useFetch";
 import { Icon } from "./Icon";
 import { Link } from "./Link";
@@ -96,9 +97,7 @@ export function HomeUse() {
   const state = useFetch((lang) => usageStats(lang), locale, "home-use");
   return (
     <section aria-labelledby="use-h" className="story" data-testid="home-use">
-      <h2 id="use-h" className="sec-lg">
-        {t("web.home.useSoFar.title")}
-      </h2>
+      <SecHead sec="useSoFar" />
       <p className="who-lede">{t("web.home.useSoFar.body")}</p>
       {state.kind === "loading" && (
         <p className="muted small" role="status">

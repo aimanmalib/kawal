@@ -109,8 +109,9 @@ test('the page reads in Malay', async ({ page }, info) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pantau');
   await expect(page.getByRole('button', { name: 'Mula pantau' })).toBeVisible();
   await noSideScroll(page, 'malay at 320 px');
-  // The nav row scrolls at 320 px; the current page's link is brought fully into view.
+  await shot(page, 'ms', info.project.name);
+  // At 320 px the places sit in the menu; the current page is marked there and fits the screen.
+  await page.getByRole('button', { name: 'Menu' }).click();
   const box = await page.locator('.nav a[aria-current="page"]').boundingBox();
   expect(box && box.x >= 0 && box.x + box.width <= 320).toBe(true);
-  await shot(page, 'ms', info.project.name);
 });

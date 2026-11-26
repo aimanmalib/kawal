@@ -22,6 +22,9 @@ test('stays closed and out of the menu while the router is not on mainnet', asyn
   await mockApi(page);
   await page.goto('/swap');
   await expect(page.getByTestId('swap-closed')).toBeVisible();
+  const menu = page.getByRole('button', { name: 'Menu' });
+  if (await menu.isVisible()) await menu.click();
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Tokens' })).toBeVisible();
   await expect(page.getByRole('navigation').getByRole('link', { name: 'Swap' })).toHaveCount(0);
 });
 
@@ -34,6 +37,7 @@ test.describe('open', () => {
   test('a guarded buy: acknowledgement, stale quote refreshed, then preview against actual', async ({ page }, info) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/');
+    await page.getByRole('button', { name: 'Menu' }).click();
     await page.getByRole('navigation').getByRole('link', { name: 'Swap' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Guarded swap');
     await page.getByRole('button', { name: 'Connect', exact: true }).last().click();
@@ -76,18 +80,14 @@ test.describe('open', () => {
     }
   });
 
-  test('on a narrow screen the nav row scrolls to the Swap link once it appears', async ({ page }) => {
+  test('on a narrow screen the menu lists the Swap link once it appears', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/swap');
-    const nav = page.getByRole('navigation').first();
-    const link = nav.getByRole('link', { name: 'Swap' });
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const link = page.getByRole('navigation').getByRole('link', { name: 'Swap' });
     await expect(link).toBeVisible();
-    await expect
-      .poll(async () => {
-        const [n, l] = await Promise.all([nav.boundingBox(), link.boundingBox()]);
-        return !!n && !!l && l.x >= n.x - 0.5 && l.x + l.width <= n.x + n.width + 0.5;
-      })
-      .toBe(true);
+    const box = await link.boundingBox();
+    expect(box && box.x >= 0 && box.x + box.width <= 320 && box.y + box.height <= 720).toBe(true);
   });
 
   test('a refused buy says so before signing and after the receipt', async ({ page }, info) => {

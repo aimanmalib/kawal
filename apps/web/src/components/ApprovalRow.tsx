@@ -8,6 +8,7 @@ import { ageParts, formatUnits, groupInt, shortAddress } from '../lib/format';
 import { useT } from '../lib/locale';
 import { useWallet } from '../lib/useWallet';
 import { ensureChain } from '../lib/wallet';
+import { Icon } from './Icon';
 import { Outbound } from './Link';
 import { PreviewView } from './PreviewView';
 import { Warnings } from './Warnings';
@@ -125,7 +126,13 @@ export function ApprovalRow({ a, owner }: { a: ApiApproval; owner: string }) {
             ) : wallet.account ? (
               <p className="note">{t('web.approvals.wrongAccount', { account: shortAddress(wallet.account) })}</p>
             ) : (
-              <p className="note">{t('web.approvals.connect')}</p>
+              <>
+                <p className="note">{t('web.approvals.connect')}</p>
+                <button type="button" className="btn btn-quiet" onClick={() => void wallet.start()} data-testid="revoke-connect">
+                  <Icon name="wallet" size={16} />
+                  {t('web.wallet.connect')}
+                </button>
+              </>
             ))}
           {(step.kind === 'signing' || step.kind === 'sent') && (
             <p className="note" role="status">

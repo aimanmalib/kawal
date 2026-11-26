@@ -12,6 +12,20 @@
   font-weight: 650;
 }
 
+/* Section heading with its tag: the interface the section is about, in mono, in the mark's lime. */
+.sec-head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sec-tag {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
 .who-lede {
   color: var(--text-2);
   max-width: 60ch;

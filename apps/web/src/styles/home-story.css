@@ -15,6 +15,10 @@
    explanation below it, so the verdict is in the first screen. Reading order in the document is unchanged. */
 .hero .display {
   max-width: none;
+  font-size: var(--step-hero);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 .hero-text {
@@ -400,7 +404,7 @@
   }
 
   .hero .display {
-    max-width: 16ch;
+    max-width: 15ch;
   }
 
   .refused li {
@@ -466,13 +470,19 @@
     border-top: 1px solid var(--line);
   }
 
-  .story > .sec-lg,
-  .gallery > .sec-lg,
-  .who > .sec-lg {
+  .story > .sec-head,
+  .gallery > .sec-head,
+  .who > .sec-head {
     position: absolute;
     left: 0;
     top: var(--space-7);
     width: 17rem;
-    line-height: 1.2;
+    gap: var(--space-2);
+  }
+
+  .sec-head .sec-lg {
+    font-size: var(--step-3);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
   }
 }

@@ -59,5 +59,15 @@
       "error": "SellProbeFailed",
       "fixture": "trap"
     }
-  ]
+  ],
+  "_deckShots": "scripts/render-deck-shots.ts: product crops for the pitch deck. desktop = CSS viewport, scale = device pixel ratio, maxHeight = tallest crop in CSS px, phoneHeight = iPhone crop height in CSS px.",
+  "deckShots": {
+    "desktop": {
+      "width": 1280,
+      "height": 800
+    },
+    "scale": 2,
+    "maxHeight": 560,
+    "phoneHeight": 560
+  }
 }

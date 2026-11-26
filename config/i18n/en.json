@@ -155,7 +155,8 @@
       "docs": "Developers",
       "judge": "For judges",
       "pitch": "Pitch",
-      "guide": "Guide"
+      "guide": "Guide",
+      "menu": "Menu"
     },
     "footer": {
       "what": "Kawal runs your transaction on a copy of QIE mainnet and shows what would change. It never holds funds or keys.",
@@ -201,7 +202,8 @@
           "close": "Kawal names every approval before you sign it, and lists the ones a wallet has already given.",
           "source": "Sushi post-mortem, 18 Apr 2023",
           "approvals": "Check a wallet's approvals"
-        }
+        },
+        "tag": "kawal-sdk"
       },
       "gallery": {
         "title": "Real transactions, previewed again",
@@ -226,7 +228,8 @@
           "receives": "Goes through: {amount} {symbol} to the sender",
           "clean": "Goes through with no warnings"
         },
-        "saved": "Saved preview of a real transaction sent on chain {date}, read at the block shown. Press Preview to run it again on today's chain."
+        "saved": "Saved preview of a real transaction sent on chain {date}, read at the block shown. Press Preview to run it again on today's chain.",
+        "tag": "GET /v1/tx/:hash"
       },
       "hero": {
         "loading": "Loading a saved preview…",
@@ -247,12 +250,14 @@
         "body": "On other EVM chains a wallet previews a transaction by asking the node to simulate it with eth_simulateV1. Asked the same question, QIE's public RPC answers with an error:",
         "ask": "eth_simulateV1, asked of {host} at block {block}",
         "close": "So people sign approvals and swaps without seeing the result. Kawal runs the transaction on its own copy of QIE mainnet instead, and reads the result back in plain words.",
-        "check": "Ask the RPC yourself on the judge page"
+        "check": "Ask the RPC yourself on the judge page",
+        "tag": "eth_simulateV1"
       },
       "product": {
         "title": "See what Kawal shows",
         "lede": "Paste a transaction, a token address or a wallet. Kawal answers with what you send, what you get, what you allow and the block it read.",
-        "video": "Demo recorded from the live site on QIE mainnet. The narration is an AI clone of my own voice, with subtitles in the video."
+        "video": "Demo recorded from the live site on QIE mainnet. The narration is an AI clone of my own voice, with subtitles in the video.",
+        "tag": "POST /v1/simulate"
       },
       "proof": {
         "title": "Refused on mainnet, not only warned",
@@ -260,7 +265,8 @@
         "oracle": "Each guarded buy also compares the price with the QIE Oracle feed for the token, and reverts when it is too far below fair value.",
         "shotAlt": "Kawal's swap page saying KawalRouter will refuse this swap with SellProbeFailed, above the limits the router enforces",
         "shotCaption": "The swap page with the test token that cannot be sold: the refusal shows before anything is signed.",
-        "oracleLink": "See the check in the router's source"
+        "oracleLink": "See the check in the router's source",
+        "tag": "KawalRouter.buy"
       },
       "how": {
         "title": "How it works",
@@ -279,7 +285,8 @@
         "enforce": {
           "title": "The router holds the line",
           "body": "A swap sent through KawalRouter carries the preview's limits. If the chain gives a worse result, the swap reverts and only gas is spent."
-        }
+        },
+        "tag": "GET /v1/openapi"
       },
       "useSoFar": {
         "title": "Use so far",
@@ -299,7 +306,8 @@
         "try": "Check a token",
         "loading": "Reading the counters…",
         "unread": "The counters could not be read just now. The usage page has them.",
-        "link": "Open the usage page"
+        "link": "Open the usage page",
+        "tag": "GET /v1/stats"
       },
       "faq": {
         "title": "Questions",
@@ -322,7 +330,8 @@
         "cost": {
           "q": "What does it cost?",
           "a": "Previews and token checks are free. A guarded swap costs the network's gas like any other transaction; KawalRouter takes no fee."
-        }
+        },
+        "tag": "/docs"
       },
       "built": {
         "title": "Who builds it, and its limits",
@@ -337,7 +346,8 @@
           "oracle": "The price check trusts the QIE Oracle feeds.",
           "beta": "Guarded swaps are a beta with a size limit set in the configuration."
         },
-        "allLimits": "All limits in the README"
+        "allLimits": "All limits in the README",
+        "tag": "/judge"
       }
     },
     "examples": {

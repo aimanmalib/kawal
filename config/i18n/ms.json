@@ -155,7 +155,8 @@
       "docs": "Pembangun",
       "judge": "Untuk juri",
       "pitch": "Pembentangan",
-      "guide": "Panduan"
+      "guide": "Panduan",
+      "menu": "Menu"
     },
     "footer": {
       "what": "Kawal menjalankan transaksi anda pada salinan QIE mainnet dan menunjukkan apa yang akan berubah. Ia tidak pernah memegang dana atau kunci.",
@@ -201,7 +202,8 @@
           "close": "Kawal menamakan setiap kelulusan sebelum anda menandatangani, dan menyenaraikan kelulusan yang sudah diberi oleh sesebuah dompet.",
           "source": "Post-mortem Sushi, 18 Apr 2023",
           "approvals": "Semak kelulusan dompet"
-        }
+        },
+        "tag": "kawal-sdk"
       },
       "gallery": {
         "title": "Transaksi sebenar, dipratonton semula",
@@ -226,7 +228,8 @@
           "receives": "Berjaya: {amount} {symbol} kepada penghantar",
           "clean": "Berjaya tanpa amaran"
         },
-        "saved": "Pratonton tersimpan bagi transaksi sebenar yang dihantar ke rantaian {date}, dibaca pada blok yang ditunjukkan. Tekan Pratonton untuk menjalankannya semula pada rantaian hari ini."
+        "saved": "Pratonton tersimpan bagi transaksi sebenar yang dihantar ke rantaian {date}, dibaca pada blok yang ditunjukkan. Tekan Pratonton untuk menjalankannya semula pada rantaian hari ini.",
+        "tag": "GET /v1/tx/:hash"
       },
       "hero": {
         "loading": "Memuatkan pratonton yang disimpan…",
@@ -247,12 +250,14 @@
         "body": "Di rantaian EVM lain, dompet mempratonton transaksi dengan meminta nod mensimulasikannya melalui eth_simulateV1. Bila ditanya soalan yang sama, RPC awam QIE menjawab dengan ralat:",
         "ask": "eth_simulateV1, ditanya kepada {host} pada blok {block}",
         "close": "Jadi orang menandatangani kelulusan dan tukaran tanpa melihat hasilnya. Kawal menjalankan transaksi itu pada salinan QIE mainnet miliknya sendiri, lalu menerangkan hasilnya dalam bahasa mudah.",
-        "check": "Tanya RPC itu sendiri di halaman juri"
+        "check": "Tanya RPC itu sendiri di halaman juri",
+        "tag": "eth_simulateV1"
       },
       "product": {
         "title": "Lihat apa yang Kawal tunjukkan",
         "lede": "Tampal transaksi, alamat token atau dompet. Kawal menjawab dengan apa yang anda hantar, apa yang anda dapat, apa yang anda benarkan dan blok yang dibacanya.",
-        "video": "Demo dirakam dari laman hidup di QIE mainnet. Narasi ialah klon AI suara saya sendiri, dengan sari kata dalam video."
+        "video": "Demo dirakam dari laman hidup di QIE mainnet. Narasi ialah klon AI suara saya sendiri, dengan sari kata dalam video.",
+        "tag": "POST /v1/simulate"
       },
       "proof": {
         "title": "Ditolak di mainnet, bukan sekadar diberi amaran",
@@ -260,7 +265,8 @@
         "oracle": "Setiap pembelian berkawal juga membandingkan harga dengan suapan QIE Oracle bagi token itu, dan berbalik bila harganya terlalu jauh di bawah nilai saksama.",
         "shotAlt": "Halaman tukaran Kawal menyatakan KawalRouter akan menolak tukaran ini dengan SellProbeFailed, di atas had yang dikuatkuasakan router",
         "shotCaption": "Halaman tukaran dengan token ujian yang tidak boleh dijual: penolakan dipaparkan sebelum apa-apa ditandatangani.",
-        "oracleLink": "Lihat semakan itu dalam kod sumber penghala"
+        "oracleLink": "Lihat semakan itu dalam kod sumber penghala",
+        "tag": "KawalRouter.buy"
       },
       "how": {
         "title": "Cara ia berfungsi",
@@ -279,7 +285,8 @@
         "enforce": {
           "title": "Router mengekalkan had",
           "body": "Tukaran yang dihantar melalui KawalRouter membawa had pratonton. Jika rantaian memberi hasil yang lebih buruk, tukaran berbalik dan hanya gas dibelanjakan."
-        }
+        },
+        "tag": "GET /v1/openapi"
       },
       "useSoFar": {
         "title": "Penggunaan setakat ini",
@@ -299,7 +306,8 @@
         "try": "Semak token",
         "loading": "Membaca kiraan…",
         "unread": "Kiraan tidak dapat dibaca sekarang. Halaman penggunaan memaparnya.",
-        "link": "Buka halaman penggunaan"
+        "link": "Buka halaman penggunaan",
+        "tag": "GET /v1/stats"
       },
       "faq": {
         "title": "Soalan",
@@ -322,7 +330,8 @@
         "cost": {
           "q": "Berapa kosnya?",
           "a": "Pratonton dan semakan token adalah percuma. Tukaran berkawal dikenakan gas rangkaian seperti transaksi lain; KawalRouter tidak mengambil yuran."
-        }
+        },
+        "tag": "/docs"
       },
       "built": {
         "title": "Siapa membinanya, dan hadnya",
@@ -337,7 +346,8 @@
           "oracle": "Semakan harga mempercayai suapan QIE Oracle.",
           "beta": "Tukaran berkawal ialah beta dengan had saiz yang ditetapkan dalam konfigurasi."
         },
-        "allLimits": "Semua had dalam README"
+        "allLimits": "Semua had dalam README",
+        "tag": "/judge"
       }
     },
     "examples": {

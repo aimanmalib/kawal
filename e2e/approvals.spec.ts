@@ -53,7 +53,7 @@ test('a name from the home box lists approvals, previews a revoke and lets the o
   expect(seen.simulate.at(-1)).toMatchObject({ from: NAMED_OWNER, to: '0x00000000000000000000000000000000000000a0', data: expect.stringMatching(/^0x095ea7b3/) });
   await expect(rows.first()).toContainText('Connect the wallet that owns this address');
 
-  await page.getByRole('button', { name: 'Connect', exact: true }).last().click();
+  await rows.first().getByTestId('revoke-connect').click();
   await rows.first().getByTestId('revoke-sign').click();
   await expect(rows.first().getByTestId('revoke-done')).toContainText('Revoke confirmed', { timeout: 15_000 });
   const sent = await page.evaluate(() => (window as unknown as { __sent: Record<string, string> }).__sent);
@@ -67,7 +67,12 @@ test('a name from the home box lists approvals, previews a revoke and lets the o
 test('a wallet that is not the owner cannot sign; Malay wording; empty and unknown names', async ({ page }, info) => {
   await mockApi(page);
   await page.goto('/approvals/0x00000000000000000000000000000000000000aa');
+  // On a phone the header's wallet button sits in the menu.
+  const menu = page.getByRole('button', { name: 'Menu' });
+  const phone = await menu.isVisible();
+  if (phone) await menu.click();
   await page.getByRole('button', { name: 'Connect', exact: true }).last().click();
+  if (phone) await page.keyboard.press('Escape');
   const row = page.getByTestId('approval').first();
   await row.getByTestId('revoke-preview').click();
   await expect(row.getByTestId('revoke-result')).toBeVisible();

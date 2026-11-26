@@ -6,6 +6,7 @@ import { examples } from '../lib/examples';
 import { shortAddress } from '../lib/format';
 import { measuredSection } from '../lib/measured';
 import { useT } from '../lib/locale';
+import { SecHead } from './SecHead';
 import { Icon } from './Icon';
 import { Link, Outbound } from './Link';
 import { MeasuredFact } from './MeasuredFact';
@@ -19,9 +20,7 @@ export function HomeProblem() {
   const count = fact('measure-gap', 'Endpoints without');
   return (
     <section aria-labelledby="problem-h" className="story" data-testid="home-problem">
-      <h2 id="problem-h" className="sec-lg">
-        {t('web.home.problem.title')}
-      </h2>
+      <SecHead sec="problem" />
       <p className="who-lede">{t('web.home.problem.body')}</p>
       {row && (
         <figure className="rpc">
@@ -53,9 +52,7 @@ export function HomeProduct() {
   const { video, poster } = gallery.homeMedia;
   return (
     <section aria-labelledby="product-h" className="story" data-testid="home-product">
-      <h2 id="product-h" className="sec-lg">
-        {t('web.home.product.title')}
-      </h2>
+      <SecHead sec="product" />
       <p className="who-lede">{t('web.home.product.lede')}</p>
       <figure className="media">
         <video controls preload="none" playsInline poster={poster.src} width={poster.width} height={poster.height} data-testid="home-video">
@@ -89,9 +86,7 @@ export function HomeProof() {
   const { shot } = gallery.homeMedia;
   return (
     <section aria-labelledby="proof-h" className="story" data-testid="home-proof">
-      <h2 id="proof-h" className="sec-lg">
-        {t('web.home.proof.title')}
-      </h2>
+      <SecHead sec="proof" />
       <p className="who-lede">{t('web.home.proof.lede')}</p>
       <ul className="refused">
         {gallery.homeProof.map((r) => (
@@ -130,9 +125,7 @@ export function HomeHow() {
   const { t } = useT();
   return (
     <section aria-labelledby="how-h" className="story" data-testid="home-how">
-      <h2 id="how-h" className="sec-lg">
-        {t('web.home.how.title')}
-      </h2>
+      <SecHead sec="how" />
       <ol className="steps">
         {STEPS.map((s) => (
           <li key={s}>

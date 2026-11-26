@@ -57,5 +57,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0051](decisions/0051-dated-daily-counts.md) | Counts that grow every day carry their date | accepted | 2026-11-26 |
 | [0052](decisions/0052-business-numbers-measured.md) | Business Potential quotes measured demand, integration size and free limits, with no price | accepted | 2026-11-26 |
 | [0053](decisions/0053-read-verdict-in-browser.md) | The token page reads its verdict from the chain in the browser, without the Kawal API | accepted | 2026-11-26 |
+| [0054](decisions/0054-phone-menu-mark-section-tags.md) | A phone menu, one mark everywhere, and section tags that name an interface | accepted | 2026-11-26 |
 
 A new decision adds a file in `decisions/` and a row here.

@@ -11,9 +11,12 @@ proof (the block it was read at, the explorer link) right next to the answer.
   written label from the API in the reader's language.
 - Numbers, addresses, hashes and calldata are monospace with tabular figures. Prose is never monospace.
 - Every answer carries a **block stamp** ("Block 11,908,390"), linked to the explorer: the signature element.
+- The **mark** is a lime tile with a tick over a rule ("checked, at this block"), drawn once in `Mark.tsx` and used in
+  the header, the home page's saved answer, the footer and the favicon (decision 0054).
 - Mobile first. Wider screens only add room (one breakpoint at 40rem; from 66rem the home page takes the header's
   width, with section headings in a left column, decision 0038).
-- No animated blur, no `backdrop-filter`, no glass. The sticky header is solid.
+- No animated blur, no `backdrop-filter`, no glass. The sticky header is solid. Below 66rem the places and the wallet
+  sit in a solid Menu sheet under the header; the page behind it is locked on `html`.
 
 ## Tokens (`apps/web/src/styles/tokens.css`)
 
@@ -29,7 +32,9 @@ proof (the block it was read at, the explorer link) right next to the answer.
 | `--danger-on-surface` | `#2d2422` | `--danger-soft` mixed over `--surface` as one opaque colour (the home answer's verdict) |
 
 Type: Hanken Grotesk (variable, self-hosted) for text; JetBrains Mono (variable, self-hosted) for data.
-Display size `clamp(2rem, …, 3.5rem)` with -0.03em tracking; body 16 px / 1.55.
+Display size `clamp(2rem, …, 3.5rem)` with -0.03em tracking; the home headline alone uses `--step-hero` (up to 76 px,
+-0.035em); body 16 px / 1.55. Home section headings carry a small mono tag in the accent naming the interface the
+section is about (an RPC method, an API route, a contract function), never a decorative number.
 Radius 6 px on controls, 12 px on panels. Elevation only on popovers (one soft shadow).
 Motion: colour transitions and a 3 px arrow nudge, 180 ms ease-out; all off under `prefers-reduced-motion`.
 

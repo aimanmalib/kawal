@@ -2,6 +2,7 @@
 // Text lives in config/i18n under web.home; links to repository files resolve against config/judge.json docsBase.
 import judge from '../../../../config/judge.json';
 import { useT } from '../lib/locale';
+import { SecHead } from './SecHead';
 import { Icon } from './Icon';
 import { Link, Outbound } from './Link';
 
@@ -15,9 +16,7 @@ export function HomeFaq() {
   const { t } = useT();
   return (
     <section aria-labelledby="faq-h" className="story" data-testid="home-faq">
-      <h2 id="faq-h" className="sec-lg">
-        {t('web.home.faq.title')}
-      </h2>
+      <SecHead sec="faq" />
       <div className="faq">
         {FAQ.map((q) => (
           <details key={q}>
@@ -37,9 +36,7 @@ export function HomeBuilt() {
   const { t } = useT();
   return (
     <section aria-labelledby="built-h" className="story" data-testid="home-built">
-      <h2 id="built-h" className="sec-lg">
-        {t('web.home.built.title')}
-      </h2>
+      <SecHead sec="built" />
       <p className="who-lede">{t('web.home.built.who')}</p>
       <p className="who-lede">{t('web.home.built.ai')}</p>
       <p className="built-links">

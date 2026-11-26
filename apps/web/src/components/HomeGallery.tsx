@@ -6,6 +6,7 @@ import { Link } from './Link';
 import { groupInt, shortAddress } from '../lib/format';
 import { galleryHref, loadGallery, outcomeOf, previewFor, sentDate, type Gallery } from '../lib/homeGallery';
 import { useT } from '../lib/locale';
+import { SecHead } from './SecHead';
 
 const ICON = { ok: 'ok', caution: 'caution', danger: 'danger' } as const;
 
@@ -25,9 +26,7 @@ export function HomeGallery() {
 
   return (
     <section aria-labelledby="gallery-h" className="gallery" data-testid="home-gallery">
-      <h2 id="gallery-h" className="sec-lg">
-        {t('web.home.gallery.title')}
-      </h2>
+      <SecHead sec="gallery" />
       <p className="who-lede">{t('web.home.gallery.lede')}</p>
       {state.kind === 'loading' && <p className="muted">{t('web.home.gallery.loading')}</p>}
       {state.kind === 'error' && <p className="note">{t('web.home.gallery.error')}</p>}

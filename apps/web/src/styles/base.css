@@ -127,12 +127,13 @@ code {
 .hdr-row {
   max-width: calc(var(--measure) + 2 * var(--space-4));
   margin: 0 auto;
-  padding: var(--space-2) var(--space-4);
+  padding: 0 var(--space-4);
+  min-height: var(--header-h);
   display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: 'mark tools' 'nav nav';
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: 'mark . lang menu';
   align-items: center;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-2);
 }
 
 .mark {
@@ -140,44 +141,88 @@ code {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--accent);
   text-decoration: none;
-  font-weight: 700;
-  font-size: var(--step-1);
-  letter-spacing: -0.02em;
-}
-
-.mark span {
   color: var(--text);
+  font-weight: 750;
+  font-size: var(--step-1);
+  letter-spacing: -0.03em;
 }
 
-.nav {
-  grid-area: nav;
-  display: flex;
-  gap: var(--space-1);
-  min-width: 0;
-  /* More links than a 320 px row holds: the row scrolls inside itself, words never break. */
-  overflow-x: auto;
-  scrollbar-width: none;
+.mark-tile {
+  flex: none;
+  display: block;
 }
 
-.nav::-webkit-scrollbar {
+/* Phone: one button opens the places and the wallet as a sheet under the header (solid, no blur). */
+.menu-btn {
+  grid-area: menu;
+  min-width: 2.75rem;
+  padding: 0 var(--space-3);
+}
+
+.menu-btn span {
+  font-size: var(--step--1);
+}
+
+.hdr-menu {
   display: none;
 }
 
-.nav a {
-  flex: none;
-  white-space: nowrap;
-  padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
-  text-decoration: none;
+.hdr-menu[data-open] {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  z-index: 5;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nav-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+
+.nav-more a {
   color: var(--text-2);
-  font-weight: 550;
-  font-size: 0.9375rem;
+  padding: var(--space-2) 0;
+}
+
+@media (max-width: 65.99rem) {
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+.nav {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--step-1);
 }
 
 .nav a:hover {
-  color: var(--text);
+  background: var(--surface);
 }
 
 .nav a[aria-current='page'] {
@@ -185,16 +230,8 @@ code {
   background: var(--accent);
 }
 
-.hdr-tools {
-  grid-area: tools;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
 .lang {
+  grid-area: lang;
   display: inline-flex;
   flex: none;
   border: 1px solid var(--line);
@@ -262,6 +299,18 @@ code {
   box-shadow: var(--shadow-pop);
 }
 
+.hdr-menu[data-open] .wallet-btn {
+  width: 100%;
+}
+
+.hdr-menu[data-open] .wallet-pick,
+.hdr-menu[data-open] .wallet-note {
+  position: static;
+  width: auto;
+  max-width: none;
+  margin-top: var(--space-2);
+}
+
 .main {
   flex: 1;
   width: 100%;
@@ -284,6 +333,16 @@ code {
   font-size: var(--step--1);
   display: grid;
   gap: var(--space-2);
+}
+
+.ftr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 750;
+  font-size: var(--step-1);
+  letter-spacing: -0.03em;
 }
 
 .ftr-small {
@@ -384,14 +443,57 @@ textarea.input {
 }
 
 @media (min-width: 40rem) {
-  .hdr-row {
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: 'mark nav tools';
-    min-height: var(--header-h);
-  }
-
   h1 {
     font-size: 2rem;
+  }
+}
+
+/* Wide: the sheet's contents join the header row; visual order mark, places, language, wallet. */
+@media (min-width: 66rem) {
+  .hdr-row {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: 'mark nav lang wallet';
+    gap: var(--space-3);
+  }
+
+  .menu-btn,
+  .nav-more {
+    display: none;
+  }
+
+  .hdr-menu,
+  .hdr-menu[data-open] {
+    display: contents;
+  }
+
+  .nav {
+    grid-area: nav;
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .hdr-menu .wallet {
+    grid-area: wallet;
+  }
+
+  .nav a {
+    flex: none;
+    white-space: nowrap;
+    min-height: 2.25rem;
+    padding: 0 var(--space-3);
+    border-radius: 999px;
+    color: var(--text-2);
+    font-weight: 550;
+    font-size: 0.9375rem;
+  }
+
+  .nav a:hover {
+    background: none;
+    color: var(--text);
+  }
+
+  .nav a[aria-current='page'] {
+    color: var(--accent-ink);
   }
 }
 

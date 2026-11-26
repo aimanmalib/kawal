@@ -7,6 +7,7 @@ import { loadSaved, previewFor, rerunHref, sentDate, type SavedPreview } from '.
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Icon } from './Icon';
+import { Mark } from './Mark';
 import { Link, Outbound } from './Link';
 import { LevelBadge } from './Warnings';
 
@@ -23,7 +24,7 @@ export function HomeFrame() {
   return (
     <figure className="answer-frame" data-testid="home-preview">
       <div className="frame-bar" aria-hidden="true">
-        <Icon name="shield" size={14} />
+        <Mark size={14} />
         <span className="mono">{host}/tx</span>
       </div>
       <div className="frame-body">
