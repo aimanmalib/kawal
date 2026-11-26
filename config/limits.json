@@ -55,7 +55,8 @@
     "boardReadRetries": 3,
     "boardRetryMs": 2000,
     "boardRetryMinutes": 10,
-    "boardBackoffMaxMs": 60000
+    "boardBackoffMaxMs": 60000,
+    "reasonOrder": ["sellFailed", "buyFailed", "severeTax", "tax", "ownerPowers", "topHolder", "emptyPool", "unverified", "noPool"]
   },
   "swap": {
     "enabled": true,

@@ -27,6 +27,15 @@ export function translate(locale: string, key: string, params?: Params): string 
   return format(text, params);
 }
 
+/**
+ * The key of a plural form: `<key>.<category>` (Intl.PluralRules: `one`, `other`, …) when the locale has it,
+ * else `<key>.other`. Malay has no plural forms, so it always reads `.other`.
+ */
+export function pluralKey(locale: string, key: string, n: number): string {
+  const category = new Intl.PluralRules(locale).select(n);
+  return lookup(catalogs[locale], `${key}.${category}`) !== undefined ? `${key}.${category}` : `${key}.other`;
+}
+
 export function pickLocale(query: string | null, stored: string | null, browser: readonly string[]): string {
   for (const candidate of [query, stored, ...browser.map((b) => b.slice(0, 2).toLowerCase())]) {
     if (candidate && locales.includes(candidate)) return candidate;

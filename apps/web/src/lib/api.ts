@@ -88,6 +88,8 @@ export interface ApiBoardEntry {
     symbol: string | null;
     name?: string | null;
     sellable: boolean | null;
+    /** Most severe first (config `tokenCheck.reasonOrder`), worded in the request's language. */
+    reasons?: { code: string; params: Record<string, string | number>; text: string }[];
   } | null;
   attested?: ApiAttestation | null;
 }
@@ -95,6 +97,8 @@ export interface ApiBoardEntry {
 export interface ApiBoard {
   builtAt: number;
   refreshHours?: number;
+  /** Reason code → how many tokens other people listed carry it, most severe first. */
+  reasonCounts?: Record<string, number>;
   tokens: ApiBoardEntry[];
   attestations?: { count: number; batches: number; tokens: number; last: { block: number; tx: string } | null; toBlock: number } | null;
 }

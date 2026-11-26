@@ -469,7 +469,56 @@
       },
       "attested": "attested at block {block}",
       "onChain": "The attester wallet has put {count} verdicts on chain in {batches} transactions.",
-      "latestAttest": "Latest at block {block}"
+      "latestAttest": "Latest at block {block}",
+      "why": "Why",
+      "moreReasons": {
+        "one": "+{n} more reason",
+        "other": "+{n} more reasons"
+      },
+      "summary": {
+        "lead": {
+          "one": "Why, from the last check of the {count} token other people listed. A token can have more than one reason.",
+          "other": "Why, from the last checks of the {count} tokens other people listed. A token can have more than one reason."
+        },
+        "items": {
+          "sellFailed": {
+            "one": "{n} token where selling failed in the check",
+            "other": "{n} tokens where selling failed in the check"
+          },
+          "buyFailed": {
+            "one": "{n} token where buying failed in the check",
+            "other": "{n} tokens where buying failed in the check"
+          },
+          "severeTax": {
+            "one": "{n} token with a very high tax on a buy, transfer or sell",
+            "other": "{n} tokens with a very high tax on a buy, transfer or sell"
+          },
+          "tax": {
+            "one": "{n} token with a high tax on a buy, transfer or sell",
+            "other": "{n} tokens with a high tax on a buy, transfer or sell"
+          },
+          "ownerPowers": {
+            "one": "{n} token whose owner can call functions that change it",
+            "other": "{n} tokens whose owner can call functions that change it"
+          },
+          "topHolder": {
+            "one": "{n} token where one address holds a large share of the supply",
+            "other": "{n} tokens where one address holds a large share of the supply"
+          },
+          "emptyPool": {
+            "one": "{n} token whose QIEDEX pool holds almost none of the token",
+            "other": "{n} tokens whose QIEDEX pool holds almost none of the token"
+          },
+          "unverified": {
+            "one": "{n} token whose source code is not verified on the QIE explorer",
+            "other": "{n} tokens whose source code is not verified on the QIE explorer"
+          },
+          "noPool": {
+            "one": "{n} token with no QIEDEX pool against WQIE or QUSDC",
+            "other": "{n} tokens with no QIEDEX pool against WQIE or QUSDC"
+          }
+        }
+      }
     },
     "notFound": {
       "title": "Nothing here",
@@ -965,7 +1014,7 @@
         },
         "listTokens": {
           "summary": "List checked tokens",
-          "description": "The token board: every token with a QIEDEX pair and its latest verdict."
+          "description": "The token board: every token with a QIEDEX pair and its latest verdict with its reasons, most severe first. reasonCounts counts each reason over the tokens other people listed (Kawal's test tokens are left out)."
         },
         "swapConfig": {
           "summary": "Guarded swap settings",

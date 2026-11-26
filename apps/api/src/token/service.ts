@@ -9,7 +9,7 @@ import { mapLimited } from '../engine/map-limited.js';
 import type { PoolLike } from '../engine/service.js';
 import { checkToken, type CheckOptions } from './check.js';
 import { BoardStore } from './board-store.js';
-import { reportHash, type TokenReport } from './report.js';
+import { reportHash, type ReasonCode, type TokenReport } from './report.js';
 
 export interface CheckedReport extends TokenReport {
   reportHash: `0x${string}`;
@@ -21,7 +21,43 @@ export interface BoardEntry {
   token: string;
   pairs: string[];
   fixture: boolean;
-  report: (Pick<CheckedReport, 'verdict' | 'maxTaxBps' | 'block' | 'checkedAt' | 'reportHash'> & { symbol: string | null; name: string | null; sellable: boolean | null }) | null;
+  report:
+    | (Pick<CheckedReport, 'verdict' | 'maxTaxBps' | 'block' | 'checkedAt' | 'reportHash' | 'reasons'> & {
+        symbol: string | null;
+        name: string | null;
+        sellable: boolean | null;
+      })
+    | null;
+}
+
+export interface Board {
+  builtAt: number;
+  refreshHours: number;
+  /** How many tokens other people listed (not Kawal's test tokens) carry each reason, most severe reason first. */
+  reasonCounts: Partial<Record<ReasonCode, number>>;
+  tokens: BoardEntry[];
+}
+
+/**
+ * Board order: other people's tokens first; checked before unchecked; higher verdict first; then the most
+ * severe reason by `order` (config `tokenCheck.reasonOrder`). Each row's reasons are put in that order too.
+ * The sort is stable, so ties keep the pool-read order.
+ */
+export function orderBoard(tokens: BoardEntry[], order: readonly ReasonCode[]): { tokens: BoardEntry[]; reasonCounts: Board['reasonCounts'] } {
+  const rank = (c: ReasonCode) => (order.indexOf(c) === -1 ? order.length : order.indexOf(c));
+  const rows = tokens.map((t) => (t.report ? { ...t, report: { ...t.report, reasons: [...t.report.reasons].sort((a, b) => rank(a.code) - rank(b.code)) } } : t));
+  const key = (t: BoardEntry) => [Number(t.fixture), t.report ? 0 : 1, -(t.report?.verdict ?? 0), t.report?.reasons[0] ? rank(t.report.reasons[0].code) : order.length + 1];
+  rows.sort((a, b) => {
+    const ka = key(a);
+    const kb = key(b);
+    for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i]! - kb[i]!;
+    return 0;
+  });
+  const counts = new Map<ReasonCode, number>();
+  for (const t of rows) if (!t.fixture) for (const r of t.report?.reasons ?? []) counts.set(r.code, (counts.get(r.code) ?? 0) + 1);
+  const reasonCounts: Board['reasonCounts'] = {};
+  for (const c of [...counts.keys()].sort((a, b) => rank(a) - rank(b))) reasonCounts[c] = counts.get(c)!;
+  return { tokens: rows, reasonCounts };
 }
 
 export interface TokenServiceOptions {
@@ -100,7 +136,7 @@ export class TokenService {
    * The board as last stored: the token list from the last QIEDEX read and each token's last report, however
    * old (its `checkedAt` says when). Only the very first request, before any read was stored, waits for one.
    */
-  async list(): Promise<{ builtAt: number; refreshHours: number; tokens: BoardEntry[] }> {
+  async list(): Promise<Board> {
     const current = this.store.board() ?? (await this.refreshBoard(), this.store.board()!);
     const fixtures = new Set(Object.values(this.o.check.mainnet.kawal.fixtures).filter((a): a is string => !!a).map(lc));
     const tokens = current.tokens.map((b) => {
@@ -115,6 +151,7 @@ export class TokenService {
               block: r.block,
               checkedAt: r.checkedAt,
               reportHash: r.reportHash,
+              reasons: r.reasons ?? [],
               symbol: r.facts.symbol,
               name: r.facts.name,
               sellable: r.trip?.sellable ?? null,
@@ -122,9 +159,9 @@ export class TokenService {
           : null,
       };
     });
-    // Kawal's own test tokens go last, after every token someone else listed.
-    tokens.sort((a, b) => Number(a.fixture) - Number(b.fixture));
-    return { builtAt: current.at, refreshHours: this.o.check.tokenCheck.boardRefreshHours, tokens };
+    // Kawal's own test tokens go last, after every token someone else listed; the rest by severity.
+    const ordered = orderBoard(tokens, this.o.check.tokenCheck.reasonOrder);
+    return { builtAt: current.at, refreshHours: this.o.check.tokenCheck.boardRefreshHours, ...ordered };
   }
 
   /**

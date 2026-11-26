@@ -469,7 +469,56 @@
       },
       "attested": "diatestasi pada blok {block}",
       "onChain": "Dompet attester telah meletakkan {count} keputusan di rantaian dalam {batches} transaksi.",
-      "latestAttest": "Terkini pada blok {block}"
+      "latestAttest": "Terkini pada blok {block}",
+      "why": "Sebab",
+      "moreReasons": {
+        "one": "+{n} sebab lagi",
+        "other": "+{n} sebab lagi"
+      },
+      "summary": {
+        "lead": {
+          "one": "Sebabnya, dari semakan terakhir {count} token yang disenaraikan orang lain. Satu token boleh ada lebih daripada satu sebab.",
+          "other": "Sebabnya, dari semakan terakhir {count} token yang disenaraikan orang lain. Satu token boleh ada lebih daripada satu sebab."
+        },
+        "items": {
+          "sellFailed": {
+            "one": "{n} token yang jualannya gagal dalam semakan",
+            "other": "{n} token yang jualannya gagal dalam semakan"
+          },
+          "buyFailed": {
+            "one": "{n} token yang beliannya gagal dalam semakan",
+            "other": "{n} token yang beliannya gagal dalam semakan"
+          },
+          "severeTax": {
+            "one": "{n} token dengan cukai sangat tinggi semasa beli, pindah atau jual",
+            "other": "{n} token dengan cukai sangat tinggi semasa beli, pindah atau jual"
+          },
+          "tax": {
+            "one": "{n} token dengan cukai tinggi semasa beli, pindah atau jual",
+            "other": "{n} token dengan cukai tinggi semasa beli, pindah atau jual"
+          },
+          "ownerPowers": {
+            "one": "{n} token yang pemiliknya boleh memanggil fungsi yang mengubahnya",
+            "other": "{n} token yang pemiliknya boleh memanggil fungsi yang mengubahnya"
+          },
+          "topHolder": {
+            "one": "{n} token dengan satu alamat memegang bahagian besar bekalan",
+            "other": "{n} token dengan satu alamat memegang bahagian besar bekalan"
+          },
+          "emptyPool": {
+            "one": "{n} token yang kolam QIEDEXnya hampir tidak memegang token itu",
+            "other": "{n} token yang kolam QIEDEXnya hampir tidak memegang token itu"
+          },
+          "unverified": {
+            "one": "{n} token yang kod sumbernya tidak disahkan di penjelajah QIE",
+            "other": "{n} token yang kod sumbernya tidak disahkan di penjelajah QIE"
+          },
+          "noPool": {
+            "one": "{n} token tanpa kolam QIEDEX dengan WQIE atau QUSDC",
+            "other": "{n} token tanpa kolam QIEDEX dengan WQIE atau QUSDC"
+          }
+        }
+      }
     },
     "notFound": {
       "title": "Tiada apa di sini",
@@ -965,7 +1014,7 @@
         },
         "listTokens": {
           "summary": "Senarai token disemak",
-          "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya."
+          "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya bersama sebabnya, yang paling teruk dahulu. reasonCounts mengira setiap sebab bagi token yang disenaraikan orang lain (token ujian Kawal tidak dikira)."
         },
         "swapConfig": {
           "summary": "Tetapan tukaran terkawal",

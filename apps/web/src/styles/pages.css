@@ -534,7 +534,8 @@
   border-bottom: 1px solid var(--line-strong);
 }
 
-.board-head span:nth-child(2) {
+.board-head span:nth-child(2),
+.board-head span:nth-child(3) {
   display: none;
 }
 
@@ -585,6 +586,54 @@
   text-align: right;
 }
 
+/* Why: the main reason in the API's words, under the row on a phone, its own column from 40rem. */
+.board-reason {
+  grid-column: 1 / -1;
+  font-size: var(--step--1);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* No reason: the dash only keeps the column on wide screens; on a phone it would be an empty line. */
+.board-reason-none {
+  display: none;
+}
+
+.board-more {
+  margin-inline-start: var(--space-1);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* The reasons counted over the board, above it: a plain wrapped list, most severe first. */
+.board-why {
+  margin-block: var(--space-3) var(--space-4);
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
+.board-why p {
+  margin: 0 0 var(--space-2);
+}
+
+.board-why ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-why li {
+  max-width: 100%;
+  padding: 0.1rem var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
 .tag {
   font-size: 0.75rem;
   font-weight: 600;
@@ -612,10 +661,24 @@
 
   .board-head,
   .board-row {
-    grid-template-columns: minmax(0, 1fr) 14rem 5rem;
+    grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1.2fr) 4.5rem;
   }
 
-  .board-head span:nth-child(2) {
+  .board-head span:nth-child(2),
+  .board-head span:nth-child(3) {
+    display: block;
+  }
+
+  .board-head span:nth-child(4) {
+    text-align: right;
+  }
+
+  .board-reason {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .board-reason-none {
     display: block;
   }
 
@@ -624,7 +687,7 @@
   }
 
   .board-tax {
-    grid-column: 3;
+    grid-column: 4;
     grid-row: 1;
   }
 }

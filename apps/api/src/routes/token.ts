@@ -1,6 +1,7 @@
 // GET /v1/token/:address (PRD 4.6) and GET /v1/tokens (the board). `?fresh=1` skips the 30-minute cache
 // and is limited to `tokenCheck.freshPerMinutePerIp` per IP. Verdict and reasons are worded in the
-// caller's language; the report and its hash stay language-neutral.
+// caller's language; the report and its hash stay language-neutral. The board carries each token's stored
+// reasons (no new check) and `reasonCounts`, the reasons counted over tokens other people listed.
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Limits } from '../config.js';
 import { RateLimiter } from '../http/rate-limit.js';
@@ -47,7 +48,9 @@ export function registerToken(app: FastifyInstance, tokens: TokenService, limits
       ...board,
       ...(on ? { attestations: on.summary() } : {}),
       tokens: board.tokens.map((t) => {
-        const entry = t.report ? { ...t, report: { ...t.report, verdictLabel: req.t(`token.verdict.${t.report.verdict}`) } } : t;
+        const entry = t.report
+          ? { ...t, report: { ...t.report, verdictLabel: req.t(`token.verdict.${t.report.verdict}`), reasons: words(req, t.report.reasons) } }
+          : t;
         return on ? { ...entry, attested: attested(req, on.latest(t.token)) } : entry;
       }),
     };

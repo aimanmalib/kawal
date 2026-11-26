@@ -106,6 +106,8 @@ export const limitsSchema = z.object({
     boardRetryMs: positiveInt,
     boardRetryMinutes: positiveInt,
     boardBackoffMaxMs: positiveInt,
+    /** Most severe first: sorts the board, each board row's reasons and `reasonCounts` (decision 0049). */
+    reasonOrder: z.array(z.enum(['buyFailed', 'sellFailed', 'severeTax', 'tax', 'ownerPowers', 'topHolder', 'emptyPool', 'unverified', 'noPool'])).min(1),
   }),
   // PRD 4.10 defaults for POST /v1/swap/quote; `enabled: false` closes /swap without a code change (PRD 7 R1).
   swap: z.object({

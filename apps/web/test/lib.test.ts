@@ -6,6 +6,7 @@ import { examples } from '../src/lib/examples';
 import { factParts, measured, measuredSection, parseMeasured, parseTarget } from '../src/lib/measured';
 import measure from '../../../config/measure.json';
 import { validate } from '../src/pages/Tx';
+import { pluralKey, translate } from '../src/lib/i18n';
 
 const A = '0x' + 'ab'.repeat(20);
 
@@ -160,5 +161,18 @@ describe('measured', () => {
     const ids = measured.map((s) => s.id);
     expect(ids).toEqual(expect.arrayContaining(['measure-gap', 'measure-coverage']));
     for (const s of measured) expect(s.facts.length).toBeGreaterThan(0);
+  });
+});
+
+describe('pluralKey', () => {
+  it('picks the one/other form in English and the only form in Malay', () => {
+    expect(translate('en', pluralKey('en', 'web.tokens.moreReasons', 1), { n: 1 })).toBe('+1 more reason');
+    expect(translate('en', pluralKey('en', 'web.tokens.moreReasons', 2), { n: 2 })).toBe('+2 more reasons');
+    expect(pluralKey('ms', 'web.tokens.moreReasons', 1)).toBe('web.tokens.moreReasons.other');
+  });
+
+  it('has a summary line for every reason code the API can count', () => {
+    for (const code of ['buyFailed', 'sellFailed', 'severeTax', 'tax', 'ownerPowers', 'topHolder', 'unverified', 'noPool', 'emptyPool'])
+      for (const l of ['en', 'ms']) expect(translate(l, pluralKey(l, 'web.tokens.summary.items.' + code, 3), { n: 3 })).toMatch(/^3 token/);
   });
 });

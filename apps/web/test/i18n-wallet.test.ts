@@ -15,7 +15,8 @@ describe('ui text', () => {
     for (const f of sources(src)) for (const m of readFileSync(f, 'utf8').matchAll(/'(web\.[A-Za-z.]+[A-Za-z])'/g)) if (m[1]) keys.add(m[1]);
     expect(keys.size).toBeGreaterThan(40);
     for (const [locale, tree] of Object.entries(catalogs)) {
-      const missing = [...keys].filter((k) => lookup(tree, k) === undefined);
+      // A plural key (read through pluralKey) is used by its stem: its `.other` form must exist.
+      const missing = [...keys].filter((k) => lookup(tree, k) === undefined && lookup(tree, k + '.other') === undefined);
       expect(missing, locale).toEqual([]);
     }
   });
@@ -25,6 +26,9 @@ describe('ui text', () => {
       ...['approve', 'token', 'board'].flatMap((k) => ['title', 'body'].map((p) => `web.examples.${k}.${p}`)),
       ...['buy', 'transfer', 'sell'].map((k) => `web.token.leg.${k}`),
       ...['from', 'to', 'data', 'value'].flatMap((k) => [`web.tx.${k}`, `web.tx.${k}Hint`]),
+      ...['buyFailed', 'sellFailed', 'severeTax', 'tax', 'ownerPowers', 'topHolder', 'unverified', 'noPool', 'emptyPool'].map(
+        (k) => `web.tokens.summary.items.${k}.other`,
+      ),
     ];
     for (const [locale, tree] of Object.entries(catalogs)) expect(built.filter((k) => lookup(tree, k) === undefined), locale).toEqual([]);
   });

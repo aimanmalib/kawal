@@ -128,8 +128,12 @@ export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
       const checkedAt = Date.now() - 2 * 3_600_000 - 60_000;
-      b.tokens = b.tokens.map((e: { report: { verdict: number } | null }, i: number) => ({
-        ...(e.report ? { ...e, report: { ...e.report, checkedAt, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict) } } : e),
+      type Reason = { code: string; params: Record<string, string | number> };
+      const words = (rs: Reason[] = []) => rs.map((x) => ({ ...x, text: t(lang, 'token.reasons.' + x.code, x.params) }));
+      b.tokens = b.tokens.map((e: { report: { verdict: number; reasons?: Reason[] } | null }, i: number) => ({
+        ...(e.report
+          ? { ...e, report: { ...e.report, checkedAt, verdictLabel: t(lang, 'token.verdict.' + e.report.verdict), reasons: words(e.report.reasons) } }
+          : e),
         attested: i === 0 ? { ...ATTESTED, verdictLabel: t(lang, 'token.verdict.' + ATTESTED.verdict) } : null,
       }));
       b.attestations = { count: 41, batches: 38, tokens: 20, last: { block: ATTESTED.block, tx: ATTESTED.tx }, toBlock: ATTESTED.block + 5 };
