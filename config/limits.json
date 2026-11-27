@@ -210,7 +210,8 @@
       { "day": "2026-11-22", "kind": "previews", "n": 1, "reason": "review" },
       { "day": "2026-11-22", "kind": "sdkDownloads", "n": 1, "reason": "review" },
       { "day": "2026-11-22", "kind": "tokenChecks", "n": 4, "reason": "review" },
-      { "day": "2026-11-22", "kind": "txLookups", "n": 1, "reason": "review" }
+      { "day": "2026-11-22", "kind": "txLookups", "n": 1, "reason": "review" },
+      { "day": "2026-11-26", "kind": "tokenChecks", "n": 16, "reason": "ownTests" }
     ]
   }
 }

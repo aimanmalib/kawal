@@ -1,6 +1,6 @@
 // /v1/stats leaves out rows known not to be outside use (ADR 0036): subtraction without going below zero,
 // tokens first checked on a fully left-out day, the day window, and the configured list against the
-// reading taken on 23 Nov 2026 (every row was the project's own runs or a review session, so nothing is left).
+// readings taken on 23 and 26 Nov 2026 (every row was the project's own runs or a review session, so nothing is left).
 import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { loadConfig, type Config } from '../src/config.js';
@@ -10,8 +10,9 @@ import { UsageStore } from '../src/stats/usage.js';
 const config = loadConfig();
 const KINDS = [...new Set(Object.values(config.limits.stats.count))];
 
-/** GET /v1/stats as read on 23 Nov 2026 (internal header), frozen. */
-const READING_23_NOV: UsageSummary = {
+/** Raw usage behind GET /v1/stats, frozen: the rows read on 23 Nov 2026 plus the 16 token checks of 26 Nov
+ *  (two review sessions opened /token/<a> on the live site without the internal header). */
+const READING: UsageSummary = {
   rows: [
     { day: '2026-11-15', kind: 'previews', n: 10 },
     { day: '2026-11-15', kind: 'sdkDownloads', n: 2 },
@@ -23,8 +24,9 @@ const READING_23_NOV: UsageSummary = {
     { day: '2026-11-22', kind: 'sdkDownloads', n: 1 },
     { day: '2026-11-22', kind: 'tokenChecks', n: 4 },
     { day: '2026-11-22', kind: 'txLookups', n: 1 },
+    { day: '2026-11-26', kind: 'tokenChecks', n: 16 },
   ],
-  tokensByDay: { '2026-11-22': 3 },
+  tokensByDay: { '2026-11-22': 3, '2026-11-26': 2 },
 };
 
 const ex = (day: string, kind: string, n: number, reason: Excluded['reason'] = 'ownTests'): Excluded => ({ day, kind, n, reason });
@@ -57,19 +59,19 @@ describe('applyExclusions', () => {
     expect(r.since).toBe('2026-10-01');
   });
 
-  it('leaves nothing of the 23 Nov reading with the configured list', () => {
-    const r = applyExclusions(READING_23_NOV, config.limits.stats.excluded, KINDS, '2026-11-01');
+  it('leaves nothing of the 23 and 26 Nov readings with the configured list', () => {
+    const r = applyExclusions(READING, config.limits.stats.excluded, KINDS, '2026-11-01');
     expect(Object.values(r.counters).every((n) => n === 0)).toBe(true);
     expect(r).toMatchObject({ since: null, daily: [], uniqueTokens: 0 });
-    expect(r.excluded.reduce((s, e) => s + e.n, 0)).toBe(READING_23_NOV.rows.reduce((s, e) => s + e.n, 0));
+    expect(r.excluded.reduce((s, e) => s + e.n, 0)).toBe(READING.rows.reduce((s, e) => s + e.n, 0));
   });
 
   it('shows outside use again when any one configured entry is removed', () => {
     const list = config.limits.stats.excluded;
-    const covered = list.filter((e) => READING_23_NOV.rows.some((r) => r.day === e.day && r.kind === e.kind));
-    expect(covered.length).toBe(READING_23_NOV.rows.length);
+    const covered = list.filter((e) => READING.rows.some((r) => r.day === e.day && r.kind === e.kind));
+    expect(covered.length).toBe(READING.rows.length);
     for (const gone of covered) {
-      const r = applyExclusions(READING_23_NOV, list.filter((e) => e !== gone), KINDS, '2026-11-01');
+      const r = applyExclusions(READING, list.filter((e) => e !== gone), KINDS, '2026-11-01');
       expect(r.counters[gone.kind], `${gone.day} ${gone.kind}`).toBeGreaterThan(0);
     }
   });
