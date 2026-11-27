@@ -172,6 +172,7 @@
     },
     "home": {
       "lede": "Tampal transaksi atau alamat token. Kawal mencubanya pada salinan baharu QIE mainnet dan memberitahu, dalam bahasa mudah, apa yang anda hantar, apa yang anda dapat dan apa yang anda benarkan.",
+      "for": "Untuk sesiapa yang menukar token di Qiedex, dan untuk dompet serta dApp yang meminta mereka menandatangani.",
       "label": "Alamat, data transaksi atau nama",
       "placeholder": "Alamat 0x…, calldata atau nama.{tld}",
       "go": "Semak",

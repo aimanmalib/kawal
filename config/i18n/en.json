@@ -172,6 +172,7 @@
     },
     "home": {
       "lede": "Paste a transaction or a token address. Kawal tries it on a fresh copy of QIE mainnet and tells you, in plain words, what you would send, what you would get and what you would allow.",
+      "for": "For anyone who swaps on Qiedex, and for the wallets and dApps that ask them to sign.",
       "label": "Address, transaction data or name",
       "placeholder": "0x… address, calldata or name.{tld}",
       "go": "Check",

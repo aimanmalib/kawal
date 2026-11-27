@@ -84,3 +84,27 @@ test('the home page fits 320 px in both languages, with every question open', as
     await noSideScroll(page, 'home 320 ' + lang);
   }
 });
+
+// Who the page is for, in one line under the heading (round 4, J25): the words come from config/i18n in each language.
+const forLine = (lang: 'en' | 'ms') =>
+  (JSON.parse(readFileSync(join(root, 'config', 'i18n', `${lang}.json`), 'utf8')) as { web: { home: { for: string } } }).web.home.for;
+
+test('the line under the heading says who Kawal is for, in both languages', async ({ page }, info) => {
+  await mockApi(page);
+  if (info.project.name === 'chromium-desktop') await page.setViewportSize({ width: 1440, height: 900 });
+  for (const lang of ['en', 'ms'] as const) {
+    await page.goto(`/?lang=${lang}`);
+    const line = page.locator('.hero h1 + p');
+    await expect(line).toHaveText(forLine(lang));
+    await expect(line).toBeVisible();
+    await noSideScroll(page, 'home for-line ' + lang);
+    if (shots) await page.screenshot({ path: join(shots, `kawal-j25-${info.project.name}-${lang}.png`) });
+  }
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const lang of ['en', 'ms'] as const) {
+    await page.goto(`/?lang=${lang}`);
+    await expect(page.locator('.hero h1 + p')).toHaveText(forLine(lang));
+    await noSideScroll(page, 'home for-line 320 ' + lang);
+    if (shots) await page.screenshot({ path: join(shots, `kawal-j25-${info.project.name}-320-${lang}.png`) });
+  }
+});

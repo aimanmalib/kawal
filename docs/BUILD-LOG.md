@@ -2,6 +2,13 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-28 — One line under the home heading says who Kawal is for
+
+- The home page now says, right under its heading, who it is for: people who swap on Qiedex, and the wallets and dApps
+  that ask them to sign. The words live in `config/i18n` as `web.home.for` (English and Malay) and use an existing text
+  style; no new CSS or component. `e2e/home-story.spec.ts` checks the line in both languages on an iPhone 13 (WebKit),
+  at 320 px and at 1440 px, with nothing scrolling sideways.
+
 ## 2026-11-27 — Submission material regenerated from the current commit
 
 - The form sheet, the participant's step list and the briefing were rebuilt from `docs/hantar/HANTAR.md`, `docs/MEASURED.md`

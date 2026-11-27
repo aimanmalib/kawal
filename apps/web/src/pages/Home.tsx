@@ -44,6 +44,7 @@ export function Home() {
       <div className="hero">
         <div className="hero-text">
           <h1 className="display">{t('app.tagline')}</h1>
+          <p className="muted">{t('web.home.for')}</p>
           <p className="lede">{t('web.home.lede')}</p>
           <form className="omni" onSubmit={submit} role="search">
             <label htmlFor="omni" className="sr-only">
