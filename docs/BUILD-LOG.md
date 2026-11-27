@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-27 — Submission material regenerated from the current commit
+
+- The form sheet, the participant's step list and the briefing were rebuilt from `docs/hantar/HANTAR.md`, `docs/MEASURED.md`
+  and `docs/deck.pdf` at this commit, so they quote 553 tests, a 3.9 s median preview and 20 attestations a day since
+  25 Nov instead of the 25 Nov figures. The deck handed to the participant is byte for byte `docs/deck.pdf`.
+- The step list now starts with the YouTube upload (Public or Unlisted, not made for kids), then the repository going
+  public, the one-time-code login and the form in the order of its fields. No app, config or contract changed and
+  nothing was deployed.
+
 ## 2026-11-23 — Demo video rebuilt with the shared video engine
 
 - `docs/hantar/video/kawal-demo.mp4` is now the engine's `video/demo.mp4`, copied byte for byte; `video/JANA.json`
