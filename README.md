@@ -24,6 +24,20 @@ A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet H
 
 ![Preview of an unlimited approval with two warnings](docs/hantar/img/02-preview.png)
 
+## Judges in 2 minutes (no wallet)
+
+1. **The gap:** open [/judge](https://kawal.sasateguh.com/judge). It asks a public QIE RPC endpoint for `eth_simulateV1`
+   while you watch and shows the error -32601 it gets back.
+2. **The preview:** the [home page](https://kawal.sasateguh.com) opens on a real preview of an unlimited approval with two
+   danger warnings. Paste any transaction, token address or wallet to get your own.
+3. **Refused on chain:** two buys `KawalRouter` refused on mainnet,
+   [`0xf718d738…6c9ba4`](https://mainnet.qie.digital/tx/0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4)
+   (tax above the limit) and
+   [`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)
+   (the trial sale failed).
+4. **On any dApp:** load [Kawal Guard](https://kawal.sasateguh.com/docs#guard) in Chrome, Brave or Edge and send a
+   transaction on QIE from any dApp: Kawal's preview opens before the wallet does.
+
 ## The problem
 
 Wallets show a preview of a transaction by asking the chain to simulate it first. QIE's public RPC cannot do that:
