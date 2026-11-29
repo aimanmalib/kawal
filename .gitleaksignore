@@ -1,7 +1,9 @@
 # Findings checked by hand and known not to be secrets. One gitleaks fingerprint per line (commit:file:rule:line).
 #
 # e2e-guard/fixtures/simulate-*.json are answers of the public API recorded for the Kawal Guard test. The
-# generic-api-key rule matches `"token":"0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5"`: that is the QUSDC token
-# contract on QIE mainnet (config/mainnet.json tokens.qusdc), a public address, not a key.
+# generic-api-key rule matches the token field of an approval there, whose value is the QUSDC token contract on
+# QIE mainnet (config/mainnet.json tokens.qusdc): a public address, not a key. The first version of this file
+# quoted that field and matched the same rule, hence its own line below.
 348512e982f07de2c5871c13173b6b78c0fc3e85:e2e-guard/fixtures/simulate-en.json:generic-api-key:1
 348512e982f07de2c5871c13173b6b78c0fc3e85:e2e-guard/fixtures/simulate-ms.json:generic-api-key:1
+4cb4295fdd51446b70aff4492b6ce2e0c1486108:.gitleaksignore:generic-api-key:4
