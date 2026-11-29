@@ -145,7 +145,10 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 
 ## Kawal Guard: the preview on every dApp, with no change to the dApp
 
-![Kawal Guard stops a transaction on a dApp that has never heard of Kawal](docs/hantar/img/guard-preview.png)
+![Kawal Guard opening its preview over the Qiedex stake page, before the wallet](docs/hantar/img/guard-qiedex.png)
+
+*The official Qiedex stake page, 29 Nov 2026: staking 0.01 QIE opened Kawal's preview first. Captured with a stand-in
+wallet that cannot sign; nothing was sent.*
 
 Kawal Guard is a browser extension built from the same `wrapProvider`. Its page script runs before the page's own
 code and wraps every wallet the page can find: `window.ethereum`, `window.qie` (QIE Wallet sets both) and each wallet
@@ -160,7 +163,8 @@ transaction goes on with a notice.
 - **Source:** [`packages/sdk/src/guard.ts`](packages/sdk/src/guard.ts) (the wrapping) and
   [`packages/sdk/guard/`](packages/sdk/guard) (manifest, icons, English and Malay texts); built by
   `pnpm --filter kawal-sdk run pack:guard <dir>`, the same zip every time for the same source.
-- **Tests:** unit tests in [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
+- **Tests:** on the live Qiedex stake page as above (stand-in wallet, the Kawal API call marked internal), unit tests in
+  [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
   [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives a
   dApp page that contains no Kawal code (`pnpm e2e:guard`).
 - **Not done yet:** it is not in the Chrome Web Store, and it does not wrap the old `send`/`sendAsync` methods some
