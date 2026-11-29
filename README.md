@@ -81,7 +81,8 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 The judging page gives bonus points for five QIE components (QIE Wallet, QIE, QIE ID, Qiedex and the oracles); Kawal uses all five. QIE ID is QIE's
 name service ([id.qie.digital](https://id.qie.digital/)): its own app pays into
 `0x15a98EC8E602EA40B186A51755EAb362D0AE7b51`, whose `zoneAddress()` returns the zone contract above, so a name minted
-there is the name Kawal reads.
+there is the name Kawal reads. QIE's own QIE Wallet MCP uses the same words: its `qie_resolve_name` tool turns
+"QIE ID (`yourname.qie`)" into an address ([listing](https://github.com/qieadmin/qie-wallet-mcp-listing)).
 
 Every address lives in [config/mainnet.json](config/mainnet.json); the code reads it, nothing is hard-coded.
 
