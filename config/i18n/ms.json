@@ -586,6 +586,7 @@
       "maxTax": "Cukai pindahan tertinggi",
       "oracle": "Kekurangan terbesar berbanding harga oracle",
       "oracleOff": "Mati: token ini tiada harga oracle",
+      "oracleOffStale": "Mati: harga oracle terlalu lama",
       "probe": "Jualan percubaan {pct}% daripada token",
       "probeOff": "Tiada jualan percubaan (token ada harga oracle atau stabil)",
       "deadline": "Sah sehingga",

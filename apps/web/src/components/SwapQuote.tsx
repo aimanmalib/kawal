@@ -90,7 +90,7 @@ export function SwapQuote({ q, token, demo = null, onRefresh }: { q: ApiQuote; t
           <dt>{t('web.swap.maxTax')}</dt>
           <dd className="mono">{bpsToPercent(g.maxTaxBps)}%</dd>
           <dt>{t('web.swap.oracle')}</dt>
-          <dd className="mono">{g.maxOracleDevBps >= 10_000 ? t('web.swap.oracleOff') : bpsToPercent(g.maxOracleDevBps) + '%'}</dd>
+          <dd className="mono">{g.maxOracleDevBps >= 10_000 ? t(q.oracleStale ? 'web.swap.oracleOffStale' : 'web.swap.oracleOff') : bpsToPercent(g.maxOracleDevBps) + '%'}</dd>
           <dt>{t('web.swap.deadline')}</dt>
           <dd className="mono">{deadline}</dd>
         </dl>

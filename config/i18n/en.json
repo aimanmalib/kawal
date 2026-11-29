@@ -586,6 +586,7 @@
       "maxTax": "Highest transfer tax",
       "oracle": "Largest shortfall against the oracle price",
       "oracleOff": "Off: no oracle price for this token",
+      "oracleOffStale": "Off: the oracle price is too old",
       "probe": "Trial sell of {pct}% of the tokens",
       "probeOff": "No trial sell (the token has an oracle or stable price)",
       "deadline": "Valid until",

@@ -116,6 +116,7 @@ test.describe('open', () => {
     await expect(note).toContainText('27 h ago, more than the 24 h KawalRouter accepts');
     await expect(page.getByTestId('swap-refusal')).toHaveCount(0);
     await expect(page.getByTestId('swap-expect')).toBeVisible();
+    await expect(page.getByTestId('swap-quote')).toContainText('Off: the oracle price is too old');
   });
 
   test('checks the amount against the beta size limit', async ({ page }) => {
