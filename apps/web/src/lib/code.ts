@@ -1,7 +1,7 @@
 // What an address is, asked of the first public QIE RPC straight from the browser, so the token page can tell a wallet
 // or another contract from a token before running a token check. No viem: this runs on every token page.
 //   wallet   = no contract code (eth_getCode is empty)
-//   token    = code, and both decimals() and totalSupply() answer with one 32-byte word
+//   token    = code, and both decimals() and totalSupply() answer with at least one 32-byte word
 //   contract = code, but it does not answer as a token (a router, a vault…)
 //   null     = the RPC did not answer; the token check runs as before
 import limits from '../../../../config/limits.json';
@@ -31,7 +31,7 @@ async function ask(fetchFn: typeof fetch, method: string, params: unknown[]): Pr
 
 const DECIMALS = '0x313ce567';
 const TOTAL_SUPPLY = '0x18160ddd';
-const isWord = (a: Answer) => a.ok && a.result.length === 66;
+const isWord = (a: Answer) => a.ok && a.result.length >= 66;
 
 export async function kindOf(address: string, fetchFn: typeof fetch = fetch): Promise<AddressKind | null> {
   const code = await ask(fetchFn, 'eth_getCode', [address, 'latest']);

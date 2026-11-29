@@ -18,12 +18,17 @@ const word = (n: number | bigint) => BigInt(n).toString(16).padStart(64, '0');
 /** latest() as the contract would return the mocked attestation: (verdict, atBlock, atTime, reportHash). */
 const sameAsKawal = '0x' + word(ATTESTED.verdict) + word(ATTESTED.reportBlock) + word(1_795_000_000) + ATTESTED.reportHash.slice(2);
 
+/** Answers the public RPC: the token page's "what is this address" reads as a token, and KawalAttest.latest() with
+ *  `result`. Only the calls to KawalAttest are recorded. */
 async function answerRpc(page: Page, result: string) {
   const calls: { to: string; data: string }[] = [];
   await page.route(mainnet.rpc[0] + '**', async (route) => {
     const body = route.request().postDataJSON() as { method: string; params: [{ to: string; data: string }] };
+    const reply = (r: string) => route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, result: r }) });
+    if (body.method === 'eth_getCode') return reply('0x6080604052');
+    if (body.params[0]?.to?.toLowerCase() !== mainnet.kawal.attest.toLowerCase()) return reply('0x' + word(6));
     calls.push(body.params[0]);
-    await route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, result }) });
+    return reply(result);
   });
   return calls;
 }
