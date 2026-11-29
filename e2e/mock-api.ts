@@ -28,6 +28,8 @@ export const ATTESTED = { verdict: 3, reportBlock: 11900002, reportHash: '0x' + 
 
 export const SWAP_ROUTER = '0x00000000000000000000000000000000000a11ce';
 export const TRAP = '0x00000000000000000000000000000000000d0d0e';
+/** A token whose QIE Oracle feed is 27 h old: the quote falls back to a trial sale (oracle check off) and says so. */
+export const STALE = '0x00000000000000000000000000000000000057a1';
 
 /**
  * A guarded quote shaped like POST /v1/swap/quote: QUSDC with the oracle acknowledgement; TRAP and the configured
@@ -37,6 +39,7 @@ function swapQuote(lang: string, body: { from: string; tokenOut: string; amountI
   const out = body.tokenOut.toLowerCase();
   const fixtureTrap = out === String(mainnet.kawal.fixtures.trap).toLowerCase();
   const trap = out === TRAP || fixtureTrap;
+  const stale = out === STALE;
   const p = fixture('simulate');
   p.warnings = [];
   return {
@@ -49,10 +52,11 @@ function swapQuote(lang: string, body: { from: string; tokenOut: string; amountI
     token: fixtureTrap ? { symbol: 'TRAP', decimals: 6 } : trap ? { symbol: null, decimals: null } : { symbol: 'QUSDC', decimals: 6 },
     measured: trap ? null : { delivered: '146536', buyTaxBps: 0, sellTaxBps: 0, oracleDevBps: 493 },
     refusal: trap ? { error: 'SellProbeFailed', args: [] } : null,
-    guard: trap
+    guard: trap || stale
       ? { minOut: '145431', maxTaxBps: 100, maxOracleDevBps: 10000, probeBps: 100, maxOracleAge: 86400 }
       : { minOut: '145070', maxTaxBps: 100, maxOracleDevBps: 593, probeBps: 0, maxOracleAge: 86400 },
-    ack: trap ? null : 'oracle-deviation',
+    ack: trap || stale ? null : 'oracle-deviation',
+    oracleStale: stale ? { feed: '0x3Bc617cF3A4Bb77003e4c556B87b13D556903D17', ageSeconds: 97_200, maxAgeSeconds: 86_400 } : null,
     deadline: Math.floor(Date.now() / 1000) + 1200,
     staleAfterBlocks: 5,
     tx: { chainId: 1990, from: body.from, to: SWAP_ROUTER, data: '0x12345678', value: '0xde0b6b3a7640000', gas: '0xc3500' },

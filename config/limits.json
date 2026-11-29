@@ -68,6 +68,7 @@
     "oracleQuietMaxBps": 300,
     "oracleMarginBps": 100,
     "maxOracleAgeSeconds": 86400,
+    "staleOracleFallback": true,
     "deadlineSeconds": 1200,
     "maxAmountWei": "2000000000000000000000",
     "quotePerMinutePerIp": 10,

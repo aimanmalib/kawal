@@ -71,6 +71,11 @@ export function SwapQuote({ q, token, demo = null, onRefresh }: { q: ApiQuote; t
           {t('web.swap.refused', { reason: q.refusal.error })}
         </p>
       )}
+      {q.oracleStale && (
+        <p className="alert tone-caution" role="status" data-testid="swap-oracle-stale">
+          {t('web.swap.oracleStale', { hours: Math.floor(q.oracleStale.ageSeconds / 3600), max: Math.round(q.oracleStale.maxAgeSeconds / 3600) })}
+        </p>
+      )}
       {!q.refusal && (
         <section className="swap-expect" aria-labelledby="expect-h">
           <h2 id="expect-h" className="sec">{t('web.swap.expect')}</h2>

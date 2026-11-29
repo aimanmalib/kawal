@@ -162,6 +162,8 @@ export interface ApiQuote {
   token: { symbol: string | null; decimals: number | null };
   measured: { delivered: string; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | null;
   refusal: { error: string; args: string[] } | null;
+  /** The token's QIE Oracle feed was too old: the swap is guarded by a trial sale instead of the oracle check. */
+  oracleStale?: { feed: string; ageSeconds: number; maxAgeSeconds: number } | null;
   guard: { minOut: string; maxTaxBps: number; maxOracleDevBps: number; probeBps: number; maxOracleAge: number };
   ack: 'oracle-deviation' | null;
   deadline: number;

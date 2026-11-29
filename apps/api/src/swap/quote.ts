@@ -37,6 +37,11 @@ export interface Quote {
   refusal: Refusal | null;
   guard: { minOut: string; maxTaxBps: number; maxOracleDevBps: number; probeBps: number; maxOracleAge: number };
   ack: 'oracle-deviation' | null;
+  /**
+   * Set when the token's QIE Oracle feed was older than the router accepts: the swap is then guarded like an unpriced
+   * token (a trial sale in the same transaction, the oracle check off) instead of being refused for the feed's age.
+   */
+  oracleStale: { feed: string; ageSeconds: number; maxAgeSeconds: number } | null;
   deadline: number;
   tx: { chainId: number; from: string; to: string; data: Hex; value: string; gas: string };
   preview: Preview;
@@ -105,8 +110,18 @@ export class QuoteService {
     const deadline = Math.floor(o.nowSeconds?.() ?? Date.now() / 1000) + o.limits.deadlineSeconds;
     const encode = (g: Guard) => encodeFunctionData({ abi: routerAbi, functionName: 'buy', args: [path as `0x${string}`[], g, from as `0x${string}`, BigInt(deadline)] });
 
-    const { measured, refusal } = await this.measure(chain, tag, from, encode(measuringGuard(priced, o.limits)), req.amountIn);
-    const { guard, ack } = chooseGuard(measured, priced, poolQuote, o.limits);
+    let { measured, refusal } = await this.measure(chain, tag, from, encode(measuringGuard(priced, o.limits)), req.amountIn);
+    // A feed older than the router accepts says nothing about the token, yet it would refuse every swap until QIE
+    // updates the feed (the QIE/USD feed has gone a day without one). With the fallback on, the swap is guarded like an
+    // unpriced token instead: trial sale on, oracle check off, and the quote says why.
+    let oracleStale: Quote['oracleStale'] = null;
+    let checked = priced;
+    if (priced && o.limits.staleOracleFallback && refusal?.error === 'OracleStale') {
+      oracleStale = { feed: refusal.args[0] ?? '', ageSeconds: Number(refusal.args[1] ?? 0), maxAgeSeconds: o.limits.maxOracleAgeSeconds };
+      checked = false;
+      ({ measured, refusal } = await this.measure(chain, tag, from, encode(measuringGuard(false, o.limits)), req.amountIn));
+    }
+    const { guard, ack } = chooseGuard(measured, checked, poolQuote, o.limits);
     const data = encode(guard);
     const cap = BigInt(o.limits.gasLimit);
     const run = o.preview ?? simulateOnFork;
@@ -125,6 +140,7 @@ export class QuoteService {
       refusal,
       guard: { ...guard, minOut: guard.minOut.toString() },
       ack,
+      oracleStale,
       deadline,
       tx: { chainId: o.mainnet.chainId, from, to: o.router, data, value: toHex(req.amountIn), gas: toHex(gas) },
       preview,

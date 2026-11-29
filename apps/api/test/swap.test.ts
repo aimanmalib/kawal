@@ -17,6 +17,7 @@ const limits: SwapLimits = baseConfig.limits.swap;
 const ROUTER = '0x00000000000000000000000000000000000a11ce';
 const TOKEN = '0x00000000000000000000000000000000000b0b00';
 const FROM = '0x00000000000000000000000000000000000c0ffe';
+const FEED = '0x000000000000000000000000000000000000feed';
 const ONE = 10n ** 18n;
 
 describe('chooseGuard', () => {
@@ -72,7 +73,14 @@ function fakePreview(block: number, success: boolean, gasUsed: string | null = '
 }
 
 /** A fork answering the reads the quote makes; `buy` answers a measured Result or a router error. */
-function forkRpc(opts: { priced: boolean; buy: { delivered: bigint; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | Hex; poolOut?: bigint; meta?: { symbol: string; decimals: number } }) {
+function forkRpc(opts: {
+  priced: boolean;
+  buy: { delivered: bigint; buyTaxBps: number; sellTaxBps: number; oracleDevBps: number } | Hex;
+  poolOut?: bigint;
+  meta?: { symbol: string; decimals: number };
+  /** The token's feed is this old: a buy with the oracle check on reverts OracleStale, one with it off is answered. */
+  staleFeedAge?: bigint;
+}) {
   const calls: { method: string; params: unknown[] }[] = [];
   const rpc: RpcCall = async (_url, method, params) => {
     calls.push({ method, params });
@@ -90,6 +98,9 @@ function forkRpc(opts: { priced: boolean; buy: { delivered: bigint; buyTaxBps: n
     const call = decodeFunctionData({ abi: routerAbi, data: tx.data });
     if (call.functionName === 'feedOf') return encodeFunctionResult({ abi: routerAbi, functionName: 'feedOf', result: opts.priced ? '0x000000000000000000000000000000000000feed' : '0x0000000000000000000000000000000000000000' });
     if (call.functionName === 'isStable') return encodeFunctionResult({ abi: routerAbi, functionName: 'isStable', result: false });
+    if (opts.staleFeedAge !== undefined && call.functionName === 'buy' && (call.args?.[1] as { maxOracleDevBps: number }).maxOracleDevBps < 10_000) {
+      throw new RpcError('execution reverted', 3, encodeErrorResult({ abi: routerAbi, errorName: 'OracleStale', args: [FEED, opts.staleFeedAge] }));
+    }
     if (typeof opts.buy === 'string') throw new RpcError('execution reverted', 3, opts.buy);
     return encodeFunctionResult({ abi: routerAbi, functionName: 'buy', result: opts.buy });
   };
@@ -132,6 +143,38 @@ describe('QuoteService', () => {
     expect(q.tx).toMatchObject({ to: ROUTER, from: FROM, value: '0xde0b6b3a7640000', chainId: 1990 });
     expect(BigInt(q.tx.gas)).toBe(signedGas({ success: true, gasUsed: '204241' }, BigInt(limits.gasLimit), limits.gasMarginBps));
     expect(BigInt(q.tx.gas)).toBeLessThan(BigInt(limits.gasLimit));
+  });
+
+  it('guards a swap with a stale feed by a trial sale instead of refusing it, and says so', async () => {
+    const age = 27n * 3600n;
+    const { rpc } = forkRpc({ priced: true, staleFeedAge: age, buy: { delivered: 4_900_000n, buyTaxBps: 0, sellTaxBps: 0, oracleDevBps: 0 } });
+    const q = await service(rpc).quote({ from: FROM, tokenOut: TOKEN, amountIn: ONE });
+    expect(q.refusal).toBeNull();
+    expect(q.priced).toBe(true);
+    expect(q.oracleStale).toMatchObject({ ageSeconds: Number(age), maxAgeSeconds: limits.maxOracleAgeSeconds });
+    expect(q.oracleStale?.feed.toLowerCase()).toBe(FEED);
+    expect(q.guard).toMatchObject({ maxOracleDevBps: 10_000, probeBps: limits.probeBps });
+    expect(q.measured).toMatchObject({ delivered: '4900000' });
+    const signed = decodeFunctionData({ abi: routerAbi, data: q.tx.data });
+    expect(signed.args?.[1]).toMatchObject({ maxOracleDevBps: 10_000, probeBps: limits.probeBps });
+  });
+
+  it('refuses for a stale feed, as the router would, when the fallback is off', async () => {
+    const { rpc } = forkRpc({ priced: true, staleFeedAge: 27n * 3600n, buy: { delivered: 4_900_000n, buyTaxBps: 0, sellTaxBps: 0, oracleDevBps: 0 } });
+    const strict = new QuoteService({
+      pool: { run: (job) => job({ url: 'http://fork', block: 100n, forkUrl: 'http://up' }) },
+      engine: engineOptions(baseConfig, rpc),
+      mainnet: baseConfig.mainnet,
+      router: ROUTER,
+      limits: { ...limits, staleOracleFallback: false },
+      measureFundingWei: ONE,
+      nowSeconds: () => 1_000,
+      preview: async () => fakePreview(100, false),
+    });
+    const q = await strict.quote({ from: FROM, tokenOut: TOKEN, amountIn: ONE });
+    expect(q.refusal?.error).toBe('OracleStale');
+    expect(q.refusal?.args.map((a) => a.toLowerCase())).toEqual([FEED, String(27n * 3600n)]);
+    expect(q.oracleStale).toBeNull();
   });
 
   it('signs with the previewed gas plus the margin, within the previewed limit', () => {

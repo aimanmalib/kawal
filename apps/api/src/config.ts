@@ -121,6 +121,8 @@ export const limitsSchema = z.object({
     oracleQuietMaxBps: z.number().int().min(0).max(10000),
     oracleMarginBps: z.number().int().min(0).max(10000),
     maxOracleAgeSeconds: positiveInt,
+    /** A feed older than maxOracleAgeSeconds: guard the swap like an unpriced token (trial sale) instead of refusing it. */
+    staleOracleFallback: z.boolean(),
     deadlineSeconds: positiveInt,
     maxAmountWei: z.string().regex(/^[1-9][0-9]*$/),
     quotePerMinutePerIp: positiveInt,

@@ -2,7 +2,7 @@
 // buy with the oracle acknowledgement, the R16 freshness check, preview against actual, and a refused buy.
 import { expect, test, type Page } from '@playwright/test';
 import { join } from 'node:path';
-import { fakeWalletScript, mockApi, TRAP } from './mock-api';
+import { fakeWalletScript, mockApi, STALE, TRAP } from './mock-api';
 
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
 const shot = async (page: Page, name: string, project: string) => {
@@ -102,6 +102,20 @@ test.describe('open', () => {
     await page.getByTestId('swap-sign').click();
     await expect(page.getByTestId('swap-failed')).toBeVisible({ timeout: 15_000 });
     await shot(page, 'refused', info.project.name);
+  });
+
+  test('a token with a stale oracle feed is guarded by a trial sale, and the page says why', async ({ page }) => {
+    await page.goto('/swap');
+    await page.getByRole('button', { name: 'Connect', exact: true }).last().click();
+    await page.locator('#swap-token').selectOption('other');
+    await page.locator('#swap-custom').fill(STALE);
+    await page.locator('#swap-amount').fill('0.1');
+    await page.getByTestId('swap-quote-btn').click();
+    const note = page.getByTestId('swap-oracle-stale');
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('27 h ago, more than the 24 h KawalRouter accepts');
+    await expect(page.getByTestId('swap-refusal')).toHaveCount(0);
+    await expect(page.getByTestId('swap-expect')).toBeVisible();
   });
 
   test('checks the amount against the beta size limit', async ({ page }) => {
