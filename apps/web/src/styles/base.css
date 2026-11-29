@@ -198,9 +198,9 @@ code {
 }
 
 @media (max-width: 65.99rem) {
-  /* Phone header: the language switch and the menu button are 44 px tap targets. */
-  .lang button,
-  .menu-btn {
+  /* Phone header: the language switch and the menu button are 44 px tap targets (beats .lang button and .btn-quiet). */
+  .hdr .lang button,
+  .hdr .menu-btn {
     min-height: 2.75rem;
   }
 
