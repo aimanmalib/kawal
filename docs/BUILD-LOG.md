@@ -2,6 +2,22 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-29 — Fixes from an independent review: stale oracle feed, wallets on the token page, plain refusals
+
+- QIE's QIE/USD oracle feed went 27 hours without an update, so every guarded buy was refused with `OracleStale`.
+  A stale feed now makes the quote use a trial sale with the oracle check off, and `/swap` says why
+  ([0059](decisions/0059-stale-oracle-falls-back-to-a-trial-sale.md)); a live quote from the demo wallet succeeded.
+- The token page asks the public RPC what an address is first: a wallet gets a note with links to its approvals and
+  QIELend position, a contract that is not a token gets a note with a link to preview a call, and a token gets the
+  check as before.
+- `/swap` says each router refusal in a plain sentence with the error name as a small tag; R09 gives the oracle age
+  in hours; `wrapProvider` passes a request straight through when the wallet cannot say its chain.
+- Kawal Guard is on the home page ("Who it is for") and in the judge page's "Try it" path, and the README shows it
+  on the official Qiedex stake page (stand-in wallet, nothing sent). The README gained "Judges in 2 minutes".
+- `.gitleaksignore` records two false positives (the public QUSDC address in recorded API answers).
+- Checks: `pnpm gate` (SDK 27, web 73, API 376, forge); the full browser suite, then the affected specs again after
+  the last fix (63 passed); live checks on an iPhone 13 (WebKit) and desktop Chromium.
+
 ## 2026-11-29 — The demo video shows Kawal Guard and has a music bed
 
 - `docs/hantar/video/kawal-demo.mp4` is now 97.6 s: a new scene after the SDK and MCP one shows a dApp page with no
