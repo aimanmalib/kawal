@@ -90,8 +90,26 @@ function lendReport(who: string) {
   return r;
 }
 
+/** A wallet (no contract code): the token page shows the wallet note for it instead of a token check. */
+export const WALLET = '0x00000000000000000000000000000000000e0a11';
+/** A contract that is not a token (decimals() reverts): the token page shows the contract note. */
+export const CONTRACT = '0x00000000000000000000000000000000000c0de0';
+
 export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object } = {}): Promise<Seen> {
   const seen: Seen = { simulate: [] };
+  // The token page asks the public RPC what an address is: WALLET has no code, CONTRACT has code but is not a token,
+  // every other address answers as a token.
+  // A test that answers the RPC itself (chain-read) routes it again, and its route wins.
+  await page.route(mainnet.rpc[0] + '**', async (route) => {
+    const body = route.request().postDataJSON() as { method?: string; params?: unknown[] } | null;
+    const reply = (o: object) => route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, ...o }) });
+    if (body?.method === 'eth_getCode') return reply({ result: String(body.params?.[0] ?? '').toLowerCase() === WALLET ? '0x' : '0x6080604052' });
+    if (body?.method === 'eth_call') {
+      const to = String((body.params?.[0] as { to?: string })?.to ?? '').toLowerCase();
+      return to === CONTRACT ? reply({ error: { code: 3, message: 'execution reverted' } }) : reply({ result: '0x' + '0'.repeat(62) + '12' });
+    }
+    return route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '*' }, body: 'not mocked' });
+  });
   await page.route('**/v1/**', async (route) => {
     const url = new URL(route.request().url());
     const lang = url.searchParams.get('lang') ?? 'en';

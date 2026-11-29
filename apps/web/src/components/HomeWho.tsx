@@ -1,4 +1,4 @@
-// "Who it is for": the three kinds of user, each with the page that serves them, and one sourced real-world case
+// "Who it is for": the four kinds of user, each with the page that serves them, and one sourced real-world case
 // of what a forgotten approval cost. The text lives in config/i18n; the source link in config/gallery.json homeStory.
 import { Icon, type IconName } from './Icon';
 import { Link, Outbound } from './Link';
@@ -8,6 +8,7 @@ import gallery from '../../../../config/gallery.json';
 
 const USERS: { key: string; icon: IconName; href: string }[] = [
   { key: 'swapper', icon: 'swap', href: '/swap' },
+  { key: 'guard', icon: 'shield', href: '/docs#guard' },
   { key: 'builder', icon: 'code', href: '/docs#sdk' },
   { key: 'agent', icon: 'agent', href: '/docs#mcp' },
 ];

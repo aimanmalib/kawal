@@ -33,6 +33,12 @@ export function SwapQuote({ q, token, demo = null, onRefresh }: { q: ApiQuote; t
   const [acked, setAcked] = useState(false);
   const [send, setSend] = useState<Send>({ kind: 'idle' });
   const amount = (raw: string | bigint, sign = false) => tokenAmount(raw, token, t('web.swap.baseUnits'), sign);
+  // A router error in plain words; an error without a sentence (a token's own revert) is shown by its name.
+  const plainReason = (error: string): string | null => {
+    const key = 'web.swap.reasons.' + error;
+    const text = t(key);
+    return text === key ? null : text;
+  };
   const expected = q.measured?.delivered ?? q.poolQuote;
   const g = q.guard;
 
@@ -68,7 +74,8 @@ export function SwapQuote({ q, token, demo = null, onRefresh }: { q: ApiQuote; t
     <article className="result swap-quote" data-testid="swap-quote">
       {q.refusal && (
         <p className="alert tone-danger" role="alert" data-testid="swap-refusal">
-          {t('web.swap.refused', { reason: q.refusal.error })}
+          {t('web.swap.refused', { reason: plainReason(q.refusal.error) ?? q.refusal.error })}{' '}
+          {plainReason(q.refusal.error) && <code className="reason-code">{q.refusal.error}</code>}
         </p>
       )}
       {q.oracleStale && (

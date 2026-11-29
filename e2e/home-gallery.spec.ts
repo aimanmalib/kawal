@@ -24,7 +24,7 @@ test('home tells who Kawal is for and links the source of its real-world case', 
   await page.goto('/?lang=en');
   const who = page.getByTestId('home-who');
   await expect(who.getByRole('heading', { level: 2 })).toHaveText('Who it is for');
-  await expect(who.getByRole('heading', { level: 3 })).toHaveCount(4);
+  await expect(who.getByRole('heading', { level: 3 })).toHaveCount(5);
   await expect(page.getByTestId('home-story').locator(`a[href="${config.homeStory.source}"]`)).toBeVisible();
   await expect(page.getByTestId('home-gallery').locator('a.shot')).toHaveCount(config.homeGallery.length);
   await noSideScroll(page, 'home');

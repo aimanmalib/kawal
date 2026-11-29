@@ -1,9 +1,10 @@
 // Token check (PRD 4.6): verdict, the measured buy / transfer / sell round trip, and static facts, all at block N.
 import { ChainRead } from '../components/ChainRead';
 import { Icon, type IconName } from '../components/Icon';
-import { Outbound } from '../components/Link';
+import { Link, Outbound } from '../components/Link';
 import { ShareReport } from '../components/ShareReport';
 import { tokenReport, type ApiAttestation, type ApiLeg, type ApiTokenReport } from '../lib/api';
+import { kindOf } from '../lib/code';
 import { explorerAddress, explorerBlock, explorerTx } from '../lib/chain';
 import { bpsToPercent, formatUnits, groupInt, shortAddress } from '../lib/format';
 import { useT } from '../lib/locale';
@@ -127,7 +128,66 @@ function Report({ r }: { r: ApiTokenReport }) {
   );
 }
 
+/** A wallet address pasted where a token was expected: say so, and offer what Kawal shows for a wallet. */
+function WalletNote({ address }: { address: string }) {
+  const { t } = useT();
+  return (
+    <article className="result" data-testid="token-wallet">
+      <h1>{t('web.token.wallet.title')}</h1>
+      <p className="mono wrap">{address}</p>
+      <p>{t('web.token.wallet.body')}</p>
+      <ul className="plain wallet-next">
+        <li>
+          <Link href={'/approvals/' + address}>{t('web.token.wallet.approvals')}</Link>
+        </li>
+        <li>
+          <Link href={'/lend/' + address}>{t('web.token.wallet.lend')}</Link>
+        </li>
+      </ul>
+    </article>
+  );
+}
+
+/** A contract that does not answer as a token (a router, a vault…): no verdict, a way to preview a call to it instead. */
+function ContractNote({ address }: { address: string }) {
+  const { t } = useT();
+  return (
+    <article className="result" data-testid="token-contract">
+      <h1>{t('web.token.contract.title')}</h1>
+      <p className="mono wrap">{address}</p>
+      <p>{t('web.token.contract.body')}</p>
+      <ul className="plain wallet-next">
+        <li>
+          <Link href="/tx">{t('web.token.contract.preview')}</Link>
+        </li>
+        <li>
+          <Outbound href={explorerAddress(address)}>{t('web.token.contract.explorer')}</Outbound>
+        </li>
+      </ul>
+    </article>
+  );
+}
+
+/** A token page: a wallet or a contract that is not a token gets a note instead of a token check (the chain says which). */
 export function Token({ address }: { address: string }) {
+  const { t, locale } = useT();
+  const code = useFetch(() => kindOf(address), locale, 'kind:' + address);
+  if (code.kind === 'loading') {
+    return (
+      <div className="page">
+        <p className="note" role="status">
+          {t('web.token.loading')}
+        </p>
+      </div>
+    );
+  }
+  if (code.kind === 'done' && (code.data === 'wallet' || code.data === 'contract')) {
+    return <div className="page">{code.data === 'wallet' ? <WalletNote address={address} /> : <ContractNote address={address} />}</div>;
+  }
+  return <TokenCheck address={address} />;
+}
+
+function TokenCheck({ address }: { address: string }) {
   const { t, locale } = useT();
   const state = useFetch((lang) => tokenReport(address, lang), locale, address);
   return (

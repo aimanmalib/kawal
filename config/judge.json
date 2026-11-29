@@ -50,6 +50,10 @@
         {
           "id": "tx",
           "href": "/tx"
+        },
+        {
+          "id": "guard",
+          "href": "/docs#guard"
         }
       ]
     },

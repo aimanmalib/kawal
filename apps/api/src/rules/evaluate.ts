@@ -60,7 +60,7 @@ export function evaluate(p: Preview, f: RuleFacts, rules: Rules, router: string)
   // R09: the oracle price shown is older than maxAgeSeconds (only when a price was used).
   const priced = Object.values(p.usd.tokens).length > 0 || f.value > 0n;
   if (priced && p.usd.qie && p.usd.qie.ageSeconds > rules.R09.maxAgeSeconds) {
-    push('R09', rules.R09.level, p.usd.qie.feed, { minutes: Math.floor(p.usd.qie.ageSeconds / 60) });
+    push('R09', rules.R09.level, p.usd.qie.feed, { minutes: Math.floor(p.usd.qie.ageSeconds / 60), hours: Math.floor(p.usd.qie.ageSeconds / 3600) });
   }
 
   // R11: QIE sent to a contract whose source is not verified.

@@ -66,7 +66,7 @@
     },
     "R09": {
       "title": "Harga oracle sudah lama",
-      "detail": "Harga QIE Oracle yang dipakai di sini kali terakhir dikemas kini {minutes} minit lalu."
+      "detail": "Harga QIE Oracle yang dipakai di sini kali terakhir dikemas kini {hours} jam lalu."
     },
     "R10": {
       "title": "Transaksi gagal",
@@ -188,6 +188,11 @@
           "title": "Orang yang menukar token di QIEDEX",
           "body": "Lihat apa yang anda hantar, apa yang anda dapat dan apa yang anda benarkan sebelum dompet bertanya. Tukaran melalui kontrak Kawal berhenti di rantaian jika hasilnya lebih buruk daripada pratonton.",
           "link": "Buka tukaran"
+        },
+        "guard": {
+          "title": "Sesiapa yang memakai dApp QIE",
+          "body": "Muat Kawal Guard dalam Chrome, Brave atau Edge: setiap transaksi yang anda hantar di QIE memaparkan pratonton Kawal sebelum dompet anda dibuka, di mana-mana dApp, tanpa perubahan pada dApp itu.",
+          "link": "Dapatkan Kawal Guard"
         },
         "builder": {
           "title": "Dompet dan dApp QIE",
@@ -431,6 +436,18 @@
       "calls": "Panggilan dibuat ({count})"
     },
     "token": {
+      "contract": {
+        "title": "Ini kontrak, bukan token",
+        "body": "Ia ada kod di QIE mainnet tetapi tidak menjawab sebagai token (decimals dan jumlah bekalan), jadi tiada apa untuk dibeli atau dijual. Untuk melihat apa yang panggilan kepadanya akan buat, pratonton transaksi itu.",
+        "preview": "Pratonton transaksi",
+        "explorer": "Buka di penjelajah QIE"
+      },
+      "wallet": {
+        "title": "Ini dompet, bukan token",
+        "body": "Tiada kod kontrak pada alamat ini di QIE mainnet, jadi tiada apa untuk dibeli atau dijual. Untuk dompet, Kawal menunjukkan:",
+        "approvals": "Kelulusan yang telah diberi, dan cara membatalkannya",
+        "lend": "Kedudukan dan kesihatan QIELend dompet itu"
+      },
       "loading": "Membeli, memindah dan menjual pada salinan baharu mainnet…",
       "trip": "Pusingan penuh",
       "tripHow": "Belian kecil, pindahan ke dompet kedua dan jualan, semuanya atas fork. Cukai ialah apa yang hilang setiap langkah selain yuran kolam.",
@@ -591,6 +608,15 @@
       "probeOff": "Tiada jualan percubaan (token ada harga oracle atau stabil)",
       "deadline": "Sah sehingga",
       "refused": "KawalRouter akan menolak tukaran ini: {reason}. Jika anda tetap menandatangani, transaksi gagal di rantaian dan hanya gas dibelanjakan.",
+      "reasons": {
+        "SellProbeFailed": "jualan percubaan kecil token itu gagal, jadi anda mungkin tidak dapat menjualnya semula",
+        "TaxTooHigh": "token itu mengenakan cukai melebihi had",
+        "OracleDeviation": "harga QIEDEX terlalu jauh di bawah harga oracle QIE",
+        "MinOut": "anda akan menerima kurang daripada minimum yang ditetapkan sebut harga ini",
+        "OracleStale": "harga oracle QIE terlalu lama",
+        "NoOracle": "router tiada harga oracle untuk token ini",
+        "Reverted": "token atau kolam menolak dagangan itu"
+      },
       "oracleStale": "Harga oracle QIE bagi token ini kali terakhir dikemas kini {hours} jam lalu, melebihi {max} jam yang diterima KawalRouter. Jadi swap ini dikawal tanpa semakan oracle: router menjual semula sebahagian kecil token dalam transaksi yang sama, dengan had minimum dan cukai yang sama.",
       "ack": "Harga QIEDEX kini {pct}% lebih rendah daripada harga oracle. Teruskan juga?",
       "sign": "Tandatangan dengan dompet",
@@ -853,9 +879,10 @@
         },
         "try": {
           "name": "Cuba sendiri",
-          "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, atau tampal sebarang transaksi. Sambung dompet hanya jika anda mahu menandatangani.",
+          "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, tampal mana-mana transaksi, atau muat Kawal Guard dan guna mana-mana dApp QIE. Sambung dompet hanya jika anda mahu menandatangan.",
           "swap": "Dapatkan sebut harga tukaran",
-          "tx": "Pratonton transaksi"
+          "tx": "Pratonton transaksi",
+        "guard": "Muat Kawal Guard pada mana-mana dApp"
         },
         "code": {
           "name": "Baca kod",

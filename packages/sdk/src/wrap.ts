@@ -51,7 +51,8 @@ export function wrapProvider<P extends Eip1193Provider>(provider: P, options: Wr
 
   async function guard(args: { method: string; params?: unknown }): Promise<unknown> {
     const raw = (Array.isArray(args.params) ? args.params[0] : undefined) as Partial<TxRequest> | undefined;
-    const chainId = Number(await provider.request({ method: 'eth_chainId' }));
+    // A wallet that cannot say its chain (locked, mid-setup) gets the request untouched: the wrapper never breaks a dApp.
+    const chainId = Number(await provider.request({ method: 'eth_chainId' }).catch(() => null));
     if (!raw || chainId !== QIE_MAINNET_ID) return provider.request(args);
 
     const from = raw.from ?? ((await provider.request({ method: 'eth_accounts' })) as string[] | undefined)?.[0];

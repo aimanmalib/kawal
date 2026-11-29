@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fakeWalletScript, mockApi } from './mock-api';
+import { CONTRACT, fakeWalletScript, mockApi, WALLET } from './mock-api';
 
 const QUSDC = '0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5';
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
@@ -162,3 +162,29 @@ test('QIE Wallet is listed first with its tag, and the no-wallet note links to i
   await expect(get).toHaveText(en.web.wallet.get!.replace('{wallet}', mainnet.qieWallet.name));
   await expect(get).toHaveAttribute('href', mainnet.qieWallet.url);
 });
+
+test('a wallet address on the token page says it is a wallet and links to what Kawal shows for one', async ({ page }) => {
+  const en = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'config/i18n/en.json'), 'utf8')) as { web: { token: { wallet: Record<string, string> } } };
+  let tokenCalls = 0;
+  page.on('request', (r) => { if (r.url().includes('/v1/token/')) tokenCalls++; });
+  await page.goto('/token/' + WALLET);
+  const note = page.getByTestId('token-wallet');
+  await expect(note).toBeVisible();
+  await expect(note.getByRole('heading', { level: 1 })).toHaveText(en.web.token.wallet.title!);
+  await expect(note.getByRole('link', { name: en.web.token.wallet.approvals! })).toHaveAttribute('href', '/approvals/' + WALLET);
+  await expect(note.getByRole('link', { name: en.web.token.wallet.lend! })).toHaveAttribute('href', '/lend/' + WALLET);
+  await expect(page.getByTestId('token-report')).toHaveCount(0);
+  expect(tokenCalls).toBe(0);
+  await noSideScroll(page, 'wallet note');
+});
+
+test('a contract that is not a token gets a note, not a verdict', async ({ page }) => {
+  const en = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'config/i18n/en.json'), 'utf8')) as { web: { token: { contract: Record<string, string> } } };
+  await page.goto('/token/' + CONTRACT);
+  const note = page.getByTestId('token-contract');
+  await expect(note).toBeVisible();
+  await expect(note.getByRole('heading', { level: 1 })).toHaveText(en.web.token.contract.title!);
+  await expect(note.getByRole('link', { name: en.web.token.contract.preview! })).toHaveAttribute('href', '/tx');
+  await expect(page.getByTestId('token-report')).toHaveCount(0);
+});
+

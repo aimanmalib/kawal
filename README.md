@@ -73,7 +73,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | QIE Oracle feeds | Fair value for the price check in `KawalRouter` and USD values in previews | `config/mainnet.json` `oracle` |
 | QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
 | QIE ID (`.qie` names) | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `0x9aab56e7727af53A3131985BFB16d845319b7bdc` (zone contract) |
-| QIE Wallet | Found by its EIP-6963 id `me.qiewallet` and listed first when you connect; signs guarded swaps on `/swap` | `config/mainnet.json` `qieWallet` |
+| QIE Wallet | Found by its EIP-6963 id `me.qiewallet` (as QIE Wallet 4.2.5 announces itself) and listed first when you connect | `config/mainnet.json` `qieWallet` |
 | QIE Wallet MCP | Kawal's MCP server is meant to run next to it: the wallet MCP reads balances and names, Kawal previews | `mcp.qie.digital` |
 | QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
 

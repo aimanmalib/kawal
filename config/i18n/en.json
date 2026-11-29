@@ -66,7 +66,7 @@
     },
     "R09": {
       "title": "Oracle price is old",
-      "detail": "The QIE Oracle price used here was last updated {minutes} minutes ago."
+      "detail": "The QIE Oracle price used here was last updated {hours} h ago."
     },
     "R10": {
       "title": "Transaction fails",
@@ -188,6 +188,11 @@
           "title": "People who swap on QIEDEX",
           "body": "See what you send, what you get and what you allow before your wallet asks. Swaps through Kawal's contract stop on-chain if the result is worse than the preview.",
           "link": "Open the swap"
+        },
+        "guard": {
+          "title": "Anyone on a QIE dApp",
+          "body": "Load Kawal Guard in Chrome, Brave or Edge: every transaction you send on QIE shows Kawal's preview before your wallet opens, on any dApp, with no change to the dApp.",
+          "link": "Get Kawal Guard"
         },
         "builder": {
           "title": "QIE wallets and dApps",
@@ -431,6 +436,18 @@
       "calls": "Calls made ({count})"
     },
     "token": {
+      "contract": {
+        "title": "This is a contract, not a token",
+        "body": "It has code on QIE mainnet but does not answer as a token (decimals and total supply), so there is nothing to buy or sell. To see what a call to it would do, preview the transaction.",
+        "preview": "Preview a transaction",
+        "explorer": "Open it on the QIE explorer"
+      },
+      "wallet": {
+        "title": "This is a wallet, not a token",
+        "body": "There is no contract code at this address on QIE mainnet, so there is nothing to buy or sell. For a wallet, Kawal shows:",
+        "approvals": "The approvals it has given, and how to revoke them",
+        "lend": "Its QIELend position and health"
+      },
       "loading": "Buying, transferring and selling on a fresh copy of mainnet…",
       "trip": "Round trip",
       "tripHow": "A small buy, a transfer to a second wallet and a sell, all on a fork. Tax is what each step lost beyond the pool fee.",
@@ -591,6 +608,15 @@
       "probeOff": "No trial sell (the token has an oracle or stable price)",
       "deadline": "Valid until",
       "refused": "KawalRouter will refuse this swap: {reason}. If you sign it anyway, the transaction fails on chain and only gas is spent.",
+      "reasons": {
+        "SellProbeFailed": "a small trial sale of the token failed, so you may not be able to sell it again",
+        "TaxTooHigh": "the token takes more tax than the limit allows",
+        "OracleDeviation": "the QIEDEX price is too far below QIE's oracle price",
+        "MinOut": "you would get less than the minimum this quote sets",
+        "OracleStale": "QIE's oracle price is too old",
+        "NoOracle": "the router has no oracle price for this token",
+        "Reverted": "the token or the pool refused the trade"
+      },
       "oracleStale": "QIE's oracle price for this token was last updated {hours} h ago, more than the {max} h KawalRouter accepts. So this swap is guarded without the oracle check: the router sells a small part of the token back in the same transaction instead, with the same minimum and tax limits.",
       "ack": "The QIEDEX price is now {pct}% below the oracle price. Swap anyway?",
       "sign": "Sign with wallet",
@@ -853,9 +879,10 @@
         },
         "try": {
           "name": "Try it",
-          "body": "Get a guarded swap quote as the demo wallet, or paste any transaction. Connect a wallet only if you want to sign.",
+          "body": "Get a guarded swap quote as the demo wallet, paste any transaction, or load Kawal Guard and use any QIE dApp. Connect a wallet only if you want to sign.",
           "swap": "Get a swap quote",
-          "tx": "Preview a transaction"
+          "tx": "Preview a transaction",
+        "guard": "Load Kawal Guard on any dApp"
         },
         "code": {
           "name": "Read the code",

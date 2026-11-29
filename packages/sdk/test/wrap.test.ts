@@ -77,4 +77,20 @@ describe('wrapProvider', () => {
     expect((err as Error).message).toContain('upstream_unavailable');
     expect(calls).not.toContain('eth_sendTransaction');
   });
+
+  it('passes the request straight to a wallet that cannot say its chain (locked or mid-setup)', async () => {
+    const calls: string[] = [];
+    const provider = {
+      async request({ method }: { method: string; params?: unknown }) {
+        calls.push(method);
+        if (method === 'eth_chainId') throw Object.assign(new Error('locked'), { code: 4100 });
+        return '0xhash';
+      },
+    };
+    const kawal = kawalAnswering(async () => preview());
+    const wrapped = wrapProvider(provider, { kawal, onPreview: () => false });
+    expect(await wrapped.request(send)).toBe('0xhash');
+    expect(kawal.simulate).not.toHaveBeenCalled();
+    expect(calls).toEqual(['eth_chainId', 'eth_sendTransaction']);
+  });
 });

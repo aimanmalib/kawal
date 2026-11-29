@@ -105,7 +105,7 @@ describe('rules engine', () => {
 
   it('R09 oracle price older than maxAge when a price is used; not a fresh one', () => {
     const priced = (age: number) => preview({ usd: { qie: feed(age), tokens: { [TOKEN]: { price: 1, source: 'stable' } } } });
-    expect(run(priced(7200))).toEqual([{ id: 'R09', level: 'info', subject: feed(0).feed, params: { minutes: 120 } }]);
+    expect(run(priced(7200))).toEqual([{ id: 'R09', level: 'info', subject: feed(0).feed, params: { minutes: 120, hours: 2 } }]);
     expect(run(priced(600))).toEqual([]);
     expect(run(preview({ usd: { qie: feed(7200), tokens: {} } }))).toEqual([]); // nothing priced
   });
