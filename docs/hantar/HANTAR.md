@@ -80,7 +80,7 @@ KawalAttest 0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7
 KawalLens 0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9
 The router has taken 35 calls: 33 went through and 2 were refused, one for tax (0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4) and one because the trial sale failed (0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65). 20 swaps sent exactly as the site quoted them delivered the previewed amount to the unit. A daily job has written token verdicts to KawalAttest every day since 25 Nov, readable by any wallet or contract.
 
-Tests: 572 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 481 cover the API, the web app and the SDK.
+Tests: 573 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 482 cover the API, the web app and the SDK.
 
 Business: Guard reaches users on dApps that never integrated Kawal. Planned prices in QIE Stable Coin: free for people; 25 a month for dApps and AI agents; 250 a month for wallets; nothing charged in the beta. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
 
