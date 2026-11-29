@@ -67,12 +67,12 @@ I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QI
 What Kawal does on mainnet today:
 - Preview. Paste a transaction. Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 real mainnet transactions.
 - Token check. Kawal buys, transfers and sells a small amount of any Qiedex token on the fork and reports the tax at each step.
-- Guarded swap. KawalRouter wraps a Qiedex swap and reverts it on chain if you would get less than the preview showed, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small trial sale fails in the same transaction.
-- Approvals, QIELend health and wallet alerts, all without an account.
-- Kawal Guard, a browser extension: on any dApp, with no change to the dApp, a transaction on QIE opens Kawal's preview before QIE Wallet or any other wallet does. Download it from the docs page.
-- For builders: an SDK that opens the preview before the wallet does, a REST API, and an MCP server with five read-only tools, so an AI agent can check a transaction before it asks anyone to sign.
+- Guarded swap. KawalRouter wraps a Qiedex swap and reverts it on chain if you would get less than the preview showed, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small trial sale fails in the same transaction. When an oracle feed is over a day old, the quote says so and uses the trial sale instead.
+- Kawal Guard, a browser extension. On any dApp, with no change to the dApp, a transaction on QIE opens Kawal's preview before QIE Wallet or any other wallet does. It is on the docs page.
+- Approvals, QIELend health and wallet alerts, without an account.
+- For builders: an SDK that opens the preview before the wallet does, a REST API, and an MCP server with five read-only tools for AI agents.
 
-QIE parts it uses, all five that the judging bonus names: QIE Wallet (found by its wallet id me.qiewallet and listed first when you connect), QIE mainnet (all five RPC endpoints), QIE ID (.qie names, read from the same zone contract the QIE ID app uses), Qiedex (router, factory and pairs) and QIE Oracle price feeds. It also reads QIELend markets. Its MCP server is meant to sit next to the official QIE Wallet MCP in an agent's settings: the wallet MCP reads balances and names, Kawal previews the transaction.
+QIE parts it uses, all five that the judging bonus names: QIE Wallet (found by its wallet id me.qiewallet and listed first when you connect), QIE mainnet (all five RPC endpoints), QIE ID (.qie names, read from the same zone contract the QIE ID app uses), Qiedex (router, factory and pairs) and QIE Oracle price feeds. It also reads QIELend markets. Its MCP server is meant to sit next to the official QIE Wallet MCP: that one reads balances and names, Kawal previews the transaction.
 
 On chain, source verified on the explorer:
 KawalRouter 0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A
@@ -82,7 +82,7 @@ The router has taken 35 calls: 33 went through and 2 were refused, one for tax (
 
 Tests: 562 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 471 cover the API, the web app and the SDK.
 
-Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic, and my 90-day targets are in the repo.
+Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic. My 90-day targets are in the repo.
 
 Built with AI coding agents (Claude Code), which the FAQ encourages: they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and I pay for the server. I answer for every claim here.
 
