@@ -18,6 +18,6 @@ beside "Who it is for" against the design.
 
 ## Consequences
 
-After the change the same measurement finds none on `/`, `/judge`, `/swap`, `/tokens`, `/docs`, `/approvals` and
-`/stats`; on `/pitch` one link inside a slide frame stays smaller so the slide keeps its layout. Chips and links are
+After the change the same measurement finds none on `/`, `/judge`, `/swap`, `/tokens`, `/approvals` and `/stats`
+of the live site; the address links of any definition list (`dd.mono a`, on `/docs` and the token pages too) follow; on `/pitch` one link inside a slide frame stays smaller so the slide keeps its layout. Chips and links are
 taller on phones.

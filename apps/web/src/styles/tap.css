@@ -9,7 +9,7 @@
   .path-links a,
   .judge-toc a,
   .judge-step > p > a:only-child,
-  .judge dd.mono a,
+  dd.mono a,
   .oracle-src figcaption a,
   .who-built-link a,
   .pitch-pdf {
@@ -21,7 +21,7 @@
   .path-links a,
   .judge-toc a,
   .judge-step > p > a:only-child,
-  .judge dd.mono a,
+  dd.mono a,
   .oracle-src figcaption a,
   .who-built-link a,
   .pitch-pdf {
