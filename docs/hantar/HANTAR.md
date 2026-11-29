@@ -8,7 +8,7 @@
 
 - [ ] Official rules read again on the day (close time, video limits, tracks).
 - [ ] `POLISI-AI.md` matches the official text.
-- [ ] YouTube video is Public or Unlisted and marked "No, it's not made for kids".
+- [ ] The video link opens without signing in (Google Drive: "Anyone with the link" can view).
 - [ ] Live app opened from a private window and from a phone.
 - [ ] Repository is public; README names the event, explains how to run it and carries the AI disclosure.
 - [ ] Contract addresses in the Description match `config/mainnet.json` and `/judge`.
@@ -32,19 +32,19 @@ https://kawal.sasateguh.com
 https://github.com/aimanmalib/kawal
 
 ## Video
-The YouTube link, pasted by the participant after the upload.
+The Google Drive link of the file below, shared as "Anyone with the link can view" at the moment of submitting.
 
-File to upload: `docs/hantar/video/kawal-demo.mp4` (88.5 s, 1920×1080, subtitles in `kawal-demo.srt`). Visibility
-Public or Unlisted; audience "No, it's not made for kids".
+File: `docs/hantar/video/kawal-demo.mp4` (97.6 s, 1920×1080, subtitles in `kawal-demo.srt`), also served at
+https://kawal.sasateguh.com/demo.mp4.
 
-YouTube title:
+Video title:
 
 > Kawal: know what a QIE transaction will do before you sign (QIE Mainnet Hackathon 3.0)
 
-YouTube description:
+Video description:
 
 > Kawal previews any transaction on QIE mainnet before you sign it. Its router contract reverts a swap that breaks the
-> limits you saw.
+> limits you saw, and the Kawal Guard extension shows the same preview on any dApp before your wallet opens.
 >
 > Live app: kawal.sasateguh.com
 > Check every claim in five minutes: kawal.sasateguh.com/judge
@@ -52,7 +52,8 @@ YouTube description:
 >
 > Built for QIE Mainnet Hackathon 3.0, Developer Infrastructure and Tooling, by Aiman Malib, a diploma student in Malaysia.
 > The narration is an AI clone of my own voice. Every screen is real: the live app, a public QIE RPC answer, the SDK
-> example and a live MCP answer.
+> example, a live MCP answer and the Kawal Guard extension on a dApp page that has no Kawal code.
+> Music: Sascha Ende, ende.app (CC BY 4.0).
 
 ## Description
 

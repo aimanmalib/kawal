@@ -259,7 +259,7 @@
       "product": {
         "title": "See what Kawal shows",
         "lede": "Paste a transaction, a token address or a wallet. Kawal answers with what you send, what you get, what you allow and the block it read.",
-        "video": "Demo recorded from the live site on QIE mainnet. The narration is an AI clone of my own voice, with subtitles in the video.",
+        "video": "Demo recorded from the live site on QIE mainnet. The narration is an AI clone of my own voice, with subtitles in the video. Music: Sascha Ende, ende.app (CC BY 4.0).",
         "tag": "POST /v1/simulate"
       },
       "proof": {
@@ -776,7 +776,7 @@
       "lede": "Everything Kawal does on this site is also an API and a small TypeScript package. Nothing needs an account or a key.",
       "toc": "On this page",
       "guard": "Kawal Guard for your browser",
-      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on every dApp, with no change to the dApp. Before QIE Wallet, MetaMask or any other wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on.",
+      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on every dApp, with no change to the dApp. Before QIE Wallet, MetaMask or any other wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on. It runs in Chrome, Brave and Edge on a computer.",
       "guardDownload": "Download Kawal Guard {version} (.zip)",
       "guardSteps": {
         "download": "Download the file and unzip it.",

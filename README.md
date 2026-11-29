@@ -13,8 +13,9 @@ A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet H
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
-- **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 28 s, English narration
-  and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission.
+- **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
+  and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission. Music: Sascha Ende,
+  ende.app (CC BY 4.0).
 - **Contracts on QIE mainnet** (source verified on the explorer):
   [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
   [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,

@@ -2,6 +2,17 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-29 — The demo video shows Kawal Guard and has a music bed
+
+- `docs/hantar/video/kawal-demo.mp4` is now 97.6 s: a new scene after the SDK and MCP one shows a dApp page with no
+  Kawal code, then the Kawal Guard dialog opening before the wallet (`scripts/capture-guard.ts`, the unpacked
+  extension in Chromium, a live API answer recorded with the internal header). One new narration line in the same
+  cloned voice; the other ten lines are the audio already used. The name card says "Diploma student · Malaysia".
+- A CC BY 4.0 music bed (Sascha Ende, ende.app) sits 12.9 LU under the voice, ducked by it; the credit is under the
+  home page video, in the README and in the video description. Checks on the final file: audio = video = 97.6 s,
+  −16.5 LUFS, peak −2.9 dBTP; the new line read back by speech-to-text as written.
+- `/docs` says Kawal Guard runs in Chrome, Brave and Edge on a computer.
+
 ## 2026-11-29 — Kawal Guard, QIE Wallet listed first, `.qie` names named as QIE ID
 
 - **Kawal Guard** (`packages/sdk/src/guard.ts`, extension shell in `packages/sdk/guard/`, decision

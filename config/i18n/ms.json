@@ -259,7 +259,7 @@
       "product": {
         "title": "Lihat apa yang Kawal tunjukkan",
         "lede": "Tampal transaksi, alamat token atau dompet. Kawal menjawab dengan apa yang anda hantar, apa yang anda dapat, apa yang anda benarkan dan blok yang dibacanya.",
-        "video": "Demo dirakam dari laman hidup di QIE mainnet. Narasi ialah klon AI suara saya sendiri, dengan sari kata dalam video.",
+        "video": "Demo dirakam dari laman hidup di QIE mainnet. Narasi ialah klon AI suara saya sendiri, dengan sari kata dalam video. Muzik: Sascha Ende, ende.app (CC BY 4.0).",
         "tag": "POST /v1/simulate"
       },
       "proof": {
@@ -776,7 +776,7 @@
       "lede": "Semua yang Kawal buat di laman ini juga tersedia sebagai API dan pakej TypeScript kecil. Tiada akaun atau kunci diperlukan.",
       "toc": "Dalam halaman ini",
       "guard": "Kawal Guard untuk pelayar anda",
-      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di setiap dApp, tanpa sebarang perubahan pada dApp itu. Sebelum QIE Wallet, MetaMask atau dompet lain dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya.",
+      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di setiap dApp, tanpa sebarang perubahan pada dApp itu. Sebelum QIE Wallet, MetaMask atau dompet lain dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya. Ia berjalan dalam Chrome, Brave dan Edge di komputer.",
       "guardDownload": "Muat turun Kawal Guard {version} (.zip)",
       "guardSteps": {
         "download": "Muat turun fail itu dan nyahzip.",

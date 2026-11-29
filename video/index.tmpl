@@ -62,6 +62,7 @@
            data-hook_k="{{hook_k}}" data-hook_h="{{hook_h}}" data-tx_k="{{tx_k}}" data-tx_h="{{tx_h}}" data-swap_k="{{swap_k}}" data-swap_h="{{swap_h}}"
            data-swap_bukti="{{swap_bukti}}" data-swap_tx_url="{{swap_tx_url}}" data-trap_tx_url="{{trap_tx_url}}" data-trap_k="{{trap_k}}" data-trap_h="{{trap_h}}" data-trap_bukti="{{trap_bukti}}"
            data-tokens_k="{{tokens_k}}" data-tokens_h="{{tokens_h}}" data-dev_k="{{dev_k}}" data-dev_h="{{dev_h}}"
+           data-guard_k="{{guard_k}}" data-guard_h="{{guard_h}}" data-guard_bukti="{{guard_bukti}}"
            data-judge_k="{{judge_k}}" data-judge_h="{{judge_h}}" data-use_k="{{use_k}}" data-use_h="{{use_h}}"
            data-tutup_k="{{tutup_k}}" data-tutup_h="{{tutup_h}}"></div>
       <div id="s-hook" class="clip scene" data-start="{{b_hook_a}}" data-duration="{{d_hook}}" data-track-index="1" data-track-kind="graphics"></div>
@@ -78,6 +79,7 @@
       <div id="s-trap" class="clip scene" data-start="{{b_trap_a}}" data-duration="{{d_trap}}" data-track-index="1" data-track-kind="graphics"></div>
       <div id="s-tokens" class="clip scene" data-start="{{b_tokens_a}}" data-duration="{{d_tokens}}" data-track-index="1" data-track-kind="graphics"></div>
       <div id="s-dev" class="clip scene" data-start="{{b_dev_a}}" data-duration="{{d_dev}}" data-track-index="1" data-track-kind="graphics"></div>
+      <div id="s-guard" class="clip scene" data-start="{{b_guard_a}}" data-duration="{{d_guard}}" data-track-index="1" data-track-kind="graphics"></div>
       <div id="s-judge" class="clip scene" data-start="{{b_judge_a}}" data-duration="{{d_judge}}" data-track-index="1" data-track-kind="graphics">
         <div class="angka">
           <div class="jubin" id="n1"><div class="v">{{n1_v}}</div><div class="l">{{n1_l}}</div></div>
@@ -107,10 +109,10 @@
       // Scene windows and narration-aligned moments: filem.json (b_*, t_*).
       const TEMPOH = {{tempoh}};
       const B = {hook: [{{b_hook_a}}, {{b_hook_b}}], tx: [{{b_tx_a}}, {{b_tx_b}}], nama: [{{b_nama_a}}, {{b_nama_b}}], swap: [{{b_swap_a}}, {{b_swap_b}}],
-                 trap: [{{b_trap_a}}, {{b_trap_b}}], tokens: [{{b_tokens_a}}, {{b_tokens_b}}], dev: [{{b_dev_a}}, {{b_dev_b}}], judge: [{{b_judge_a}}, {{b_judge_b}}],
+                 trap: [{{b_trap_a}}, {{b_trap_b}}], tokens: [{{b_tokens_a}}, {{b_tokens_b}}], dev: [{{b_dev_a}}, {{b_dev_b}}], guard: [{{b_guard_a}}, {{b_guard_b}}], judge: [{{b_judge_a}}, {{b_judge_b}}],
                  use: [{{b_use_a}}, {{b_use_b}}], tutup: [{{b_tutup_a}}, {{b_tutup_b}}]};
       const T = {jawab: {{t_jawab}}, amaran: {{t_amaran}}, had: {{t_had}}, bukti: {{t_bukti}}, lihat: {{t_lihat}}, lapor: {{t_lapor}},
-                 balut: {{t_balut}}, mcp: {{t_mcp}}, n1: {{t_n1}}, n2: {{t_n2}}, n3: {{t_n3}}, akhir: {{t_akhir}}};
+                 balut: {{t_balut}}, mcp: {{t_mcp}}, guardBuka: {{t_guard_buka}}, guard: {{t_guard}}, n1: {{t_n1}}, n2: {{t_n2}}, n3: {{t_n3}}, akhir: {{t_akhir}}};
       const Xd = document.getElementById('X').dataset, X = {...Xd, kod: Xd.kod.split('\n'), mcp_jawab: Xd.mcp_jawab.split('\n')};
       // Element boxes in CSS px of each capture (written by scripts/capture-video.ts into boxes.json; screenshots are 1280 CSS px at
       // scale 1.5; the explorer shots are cut to 1188 CSS px and shown 1280 wide, so their boxes are measured on the shown image).
@@ -122,6 +124,9 @@
         'token': {height: 1322, report: {x: 272, y: 89, w: 736, h: 1052}, attested: {x: 272, y: 432, w: 736, h: 50}},
         'home-use': {height: 7142, use: {x: 128, y: 5436, w: 1024, h: 531}},
         'judge': {height: 8426, main: {x: 256, y: 57, w: 768, h: 8235}},
+        // Kawal Guard on a dApp page with no Kawal code (scripts/capture-guard.ts prints this box).
+        'guard-dapp-before': {height: 778},
+        'guard-dapp': {height: 778, dialog: {x: 420, y: 139, w: 440, h: 500}},
         // Explorer rows: measured by hand on the shown image (third-party page, no selector of ours).
         'explorer-swap': {height: 927, delivered: {x: 305, y: 745, w: 615, h: 56}},
         'explorer-refused': {height: 927, status: {x: 52, y: 370, w: 385, h: 44}}
@@ -239,6 +244,13 @@
       el('span', '', null, `<span class="pr">$ </span>${esc(mcmd)}<span class="kb">// excerpt of result.content[0].text</span>\n`, mw);
       const mOut = el('span', '', null, null, mw);
 
+      // 6b GUARD: the extension opens Kawal's preview on a dApp that has never heard of Kawal, before the wallet
+      const gK = kiri(S('guard'), X.guard_k, X.guard_h);
+      const guB = el('div', 'bukti', {opacity: 0}, esc(X.guard_bukti), gK.kk.parentNode);
+      const pGu = skrinPelayar(S('guard'), [
+        {f: 'guard-dapp-before', url: 'https://dapp.example/', dari: 0, tatal: [[0, 0]]},
+        {f: 'guard-dapp', url: 'https://dapp.example/', dari: T.guardBuka, tatal: [[0, 0]]}]);
+
       // 7 JUDGE: three measured numbers (docs/MEASURED.md)
       const jK = kiri(S('judge'), X.judge_k, X.judge_h);
       const jubin = ['n1', 'n2', 'n3'].map(id => document.getElementById(id)), nSrc = document.getElementById('n-src');
@@ -295,6 +307,9 @@
         mOut.innerHTML = X.mcp_jawab.slice(0, nm).map(l => /"(R0\d|danger)"|"title"/.test(l) ? `<span class="er">${esc(l)}</span>`
           : /"success": true/.test(l) ? `<span class="ok">${esc(l)}</span>` : esc(l)).join('\n');
         kwUrl.innerHTML = `<span style="font-family:var(--fon-mono)">${t >= T.mcp ? 'bash' : 'examples/preview-before-sign.ts'}</span>`;
+        // guard: the dApp alone, then the preview dialog opens before any wallet
+        adegan(t, B.guard, gK, pGu.dev.w); pGu.seek(t); guB.style.opacity = eo(pr(t, T.guard + .4, T.guard + .9));
+        if (t >= T.guardBuka) cincinDi(pGu.cin, t, T.guard, B.guard[1], box('guard-dapp', 'dialog'), 0); else pGu.cin.style.opacity = 0;
         // judge: one tile per number, as it is said
         const kj = adegan(t, B.judge, jK, null); S('judge').querySelector('.angka').style.opacity = kj.o;
         [T.n1, T.n2, T.n3].forEach((tn, i) => { const k = eo(pr(t, tn - .25, tn + .3)); jubin[i].style.opacity = k;

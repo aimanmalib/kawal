@@ -4,15 +4,18 @@ The owner posts this invitation; nothing here is posted by a machine. Real use i
 [/stats](https://kawal.sasateguh.com/stats) and in the "Use so far" table on the home page, where use from outside the
 project is shown apart from the project's own wallets, tests and review sessions.
 
-Ready to post: yes (25 Nov 2026, after the second hand check below). Check the board again on the day of posting: a
-new red verdict on a token listed by someone else is checked by hand before the post goes out.
+Ready to post: yes (25 Nov 2026, after the second hand check below; the text gained the Kawal Guard line on 29 Nov).
+Check the board again on the day of posting: a new red verdict on a token listed by someone else is checked by hand
+before the post goes out.
 
-## The invitation (79 words)
+## The invitation (84 words)
 
 ```text
 I made a free tool for QIE. Paste any Qiedex token address and it test-buys and test-sells a small amount on a fork of mainnet, then shows the tax at each step and whether you can sell it back. No wallet and no sign-up: kawal.sasateguh.com/tokens
 
-It also previews any transaction before you sign it and lists the approvals your wallet has given. It is my QIE Hackathon 3.0 entry. Tell me what breaks and I will fix it. Aiman
+New: Kawal Guard, a browser extension that shows what a transaction will do before your wallet opens, on any QIE dApp: kawal.sasateguh.com/docs
+
+It is my QIE Hackathon 3.0 entry. Tell me what breaks and I will fix it. Aiman
 ```
 
 Before posting: the text passed the submission tool's post check (no raw tags, no unsupported claims), the board at

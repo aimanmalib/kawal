@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (engine method v2) that can change without touching code: length, start second of each narration line, subtitle limits, and the {{key}} values in index.tmpl. Scene windows are b_<scene>_a/b; t_<event> are moments the picture follows (a word in the narration, measured from the voice timings). Screen boxes come from the capture script and live in index.tmpl. After a change: run the engine video build. Narration starts are 0.5 s after the previous line's audio ends; t_* are word starts from the voice timings (video/work/suara/*.json).",
- "tempoh": 88.5,
+ "tempoh": 97.59,
  "sari": {
   "maks_perkataan": 16,
   "tanpa": []
@@ -35,16 +35,20 @@
    "mula": 57.43
   },
   {
-   "id": "judge",
+   "id": "guard",
    "mula": 67.26
   },
   {
+   "id": "judge",
+   "mula": 76.35
+  },
+  {
    "id": "use",
-   "mula": 76.92
+   "mula": 86.01
   },
   {
    "id": "tutup",
-   "mula": 82.91
+   "mula": 92.0
   }
  ],
  "teks": {
@@ -55,7 +59,7 @@
   "tx_h": "Know what it does before you sign.",
   "nama_k": "Made by",
   "nama_h": "Aiman Malib",
-  "nama_s": "Malaysia",
+  "nama_s": "Diploma student · Malaysia",
   "swap_k": "/swap · Guarded swap",
   "swap_h": "Its limits go into the transaction.",
   "swap_bukti": "Internal swap, 17 Nov: previewed 0.006131 QUSDC, delivered 0.006131 QUSDC.",
@@ -66,6 +70,9 @@
   "tokens_h": "Every verdict, also on chain.",
   "dev_k": "SDK · MCP",
   "dev_h": "The same check for dApps and agents.",
+  "guard_k": "Kawal Guard · browser extension",
+  "guard_h": "The same preview on every dApp.",
+  "guard_bukti": "A dApp with no Kawal code. The preview is a live answer of the API, 29 Nov 2026.",
   "judge_k": "/judge · Measured",
   "judge_h": "Every number from a script.",
   "n1_v": "3",
@@ -102,12 +109,14 @@
   "b_tokens_b": 57.18,
   "b_dev_a": 57.18,
   "b_dev_b": 67.0,
-  "b_judge_a": 67.0,
-  "b_judge_b": 76.67,
-  "b_use_a": 76.67,
-  "b_use_b": 82.66,
-  "b_tutup_a": 82.66,
-  "b_tutup_b": 88.5,
+  "b_guard_a": 67.0,
+  "b_guard_b": 76.09,
+  "b_judge_a": 76.09,
+  "b_judge_b": 85.76,
+  "b_use_a": 85.76,
+  "b_use_b": 91.75,
+  "b_tutup_a": 91.75,
+  "b_tutup_b": 97.59,
   "t_jawab": 6.08,
   "t_amaran": 14.55,
   "t_dompet": 15.91,
@@ -119,10 +128,12 @@
   "t_lapor": 52.3,
   "t_balut": 58.99,
   "t_mcp": 64.05,
-  "t_n1": 69.61,
-  "t_n2": 71.53,
-  "t_n3": 74.12,
-  "t_akhir": 85.0,
+  "t_guard_buka": 70.43,
+  "t_guard": 71.07,
+  "t_n1": 78.7,
+  "t_n2": 80.62,
+  "t_n3": 83.21,
+  "t_akhir": 94.09,
   "d_hook": 7.85,
   "d_tx": 10.15,
   "d_nama": 5.1,
@@ -130,6 +141,7 @@
   "d_trap": 10.52,
   "d_tokens": 12.31,
   "d_dev": 9.82,
+  "d_guard": 9.09,
   "d_judge": 9.67,
   "d_use": 5.99,
   "d_tutup": 5.84,

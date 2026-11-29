@@ -95,33 +95,45 @@ AI agents call it through MCP.
 This is a real answer from the live endpoint.
 
 25
-00:01:07,210 --> 00:01:10,450
-Kawal is live on QIE mainnet: three contracts with verified source,
+00:01:07,210 --> 00:01:09,340
+And with the Kawal Guard extension,
 
 26
-00:01:10,460 --> 00:01:13,880
-thirty-five router calls with two refused,
+00:01:09,350 --> 00:01:13,880
+every dApp gets the same preview: before QIE Wallet or any other wallet opens,
 
 27
-00:01:13,890 --> 00:01:16,630
-and more than four hundred and seventy tests.
+00:01:13,890 --> 00:01:16,070
+you see what you are about to sign.
 
 28
-00:01:16,870 --> 00:01:19,770
-No one outside the project has used the guarded swap yet.
+00:01:16,300 --> 00:01:19,540
+Kawal is live on QIE mainnet: three contracts with verified source,
 
 29
-00:01:19,780 --> 00:01:22,610
-That is what the next ninety days are for.
+00:01:19,550 --> 00:01:22,970
+thirty-five router calls with two refused,
 
 30
-00:01:22,860 --> 00:01:24,830
-Every claim can be checked on the judge page.
+00:01:22,980 --> 00:01:25,720
+and more than four hundred and seventy tests.
 
 31
-00:01:24,840 --> 00:01:25,440
-Kawal.
+00:01:25,960 --> 00:01:28,860
+No one outside the project has used the guarded swap yet.
 
 32
-00:01:25,180 --> 00:01:27,480
+00:01:28,870 --> 00:01:31,700
+That is what the next ninety days are for.
+
+33
+00:01:31,950 --> 00:01:33,920
+Every claim can be checked on the judge page.
+
+34
+00:01:33,930 --> 00:01:34,530
+Kawal.
+
+35
+00:01:34,270 --> 00:01:36,570
 Know before you sign.
