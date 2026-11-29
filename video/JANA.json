@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "e30d642d4b43",
- "masa": "2026-11-29T14:14:13Z",
+ "masa": "2026-11-29T23:09:07Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "54953c62268eab332f075e04a1396b7aba153e6f5b1d8858d94293ea4bc6b987",
- "bait_mp4": 14169698,
+ "sha256_mp4": "3f797a240cd43fc846074f9639108b475b67918903fb4d34a1a28515c2ec6993",
+ "bait_mp4": 14607468,
  "ukur": {
   "fail": "video/demo.mp4",
   "tempoh_video": 97.6,
   "tempoh_audio": 97.6,
   "lufs": -16.5,
-  "puncak_dbtp": -2.9,
+  "puncak_dbtp": -3.1,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.5,
-  "puncak_dbtp": -1.1
+  "lufs": -14.6,
+  "puncak_dbtp": -1.2
  },
  "suara": {
   "penjana": "vp",
@@ -79,7 +79,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "c0a7f6baf1f6c65190c7127f6c980e541b65fc8bc849a597bad0910d73259d51"
+  "sha256": "0819bcc9ad54fb12c08487601a0461b85b067aff986995dc80ac18c07ecbe4d2"
  },
  "tema": {
   "fail": [

@@ -143,7 +143,7 @@
       "tajuk": "Business Potential",
       "kriteria": "Business Potential",
       "poin": [
-        "Need, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with no pool)",
+        "Need, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with no pool)",
         "20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)",
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",

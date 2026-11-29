@@ -227,7 +227,7 @@ More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not prote
 Every number here comes from [`docs/MEASURED.md`](docs/MEASURED.md), section "Business: demand, integration cost
 and free limits", written by `scripts/measure-business.ts`.
 
-- **Need, from our own token board on 26 Nov 2026 (UTC):** a small buy through QIE Dex could not get 9 of the 20
+- **Need, from our own token board on 29 Nov 2026 (UTC):** a small buy through QIE Dex could not get 9 of the 20
   tokens with a QIE Dex pair (6 pools hold almost none of the token, 3 tokens have no pool with `WQIE` or `QUSDC`).
   20 of 20 are marked "Check before buying"; 16 have no verified source code; 13 have one address holding more
   than 50.00% of the supply, not counting the pool.
@@ -316,12 +316,14 @@ Ia menyemak token QIE Dex dengan membeli, memindah dan menjual sedikit pada sali
 Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripada pratonton.
 Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
+Sambungan pelayar Kawal Guard membuka pratonton sebelum dompet di mana-mana dApp, tanpa mengubah dApp itu; diuji di
+halaman stake dan swap QIE Dex serta QIE Bridge (dompet ujian yang tidak boleh menandatangan, tiada apa dihantar).
 Ia menggunakan kelima-lima komponen QIE dalam bonus penjurian: QIE Wallet (disenarai dahulu bila menyambung), QIE
 mainnet, QIE ID (nama `.qie`), QIE Dex dan QIE Oracle, serta QIELend.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
 
-**Perniagaan** (angka dari `docs/MEASURED.md`, bahagian "Business"): pada 26 Nov 2026 (UTC), belian kecil melalui
+**Perniagaan** (angka dari `docs/MEASURED.md`, bahagian "Business"): pada 29 Nov 2026 (UTC), belian kecil melalui
 QIE Dex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 20 daripada
 20 ditanda "Semak sebelum membeli". Contoh dApp yang memapar pratonton bagi setiap tandatangan hanya 9 baris
 `kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan

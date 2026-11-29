@@ -16,7 +16,8 @@ Nothing was signed or sent. The dApps were not changed in any way.
 | QIE Dex, swap page, Native Swap (`swap.dex.qie.digital/swap`) | Wrap 0.01 QIE into WQIE | Yes, after 7 s | Should succeed; −0.010084 QIE for the sender |
 | QIE Bridge (`bridge.qie.digital/bridge`) | Bridge 1 QIE from QIE Mainnet to BSC | Yes, after 8 s | Should succeed; −1.000072 QIE for the sender |
 
-Each preview also carried an information note that the QIE Oracle price was last updated 35 h earlier.
+Each preview also carried an information note that the QIE Oracle price was last updated 35 h earlier; the stake and
+wrap previews noted that the contract receiving the QIE (the staking contract, WQIE) has no verified source on the explorer.
 
 Screenshots: [`guard/guard-dex-stake.webp`](guard/guard-dex-stake.webp),
 [`guard/guard-dex-swap.webp`](guard/guard-dex-swap.webp), [`guard/guard-bridge.webp`](guard/guard-bridge.webp).

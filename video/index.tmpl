@@ -124,9 +124,9 @@
         'token': {height: 1322, report: {x: 272, y: 89, w: 736, h: 1052}, attested: {x: 272, y: 432, w: 736, h: 50}},
         'home-use': {height: 7142, use: {x: 128, y: 5436, w: 1024, h: 531}},
         'judge': {height: 8426, main: {x: 256, y: 57, w: 768, h: 8235}},
-        // Kawal Guard on a dApp page with no Kawal code (scripts/capture-guard.ts prints this box).
+        // Kawal Guard on the official QIE Dex stake page, stand-in wallet (scripts/capture-guard.ts prints this box).
         'guard-dapp-before': {height: 778},
-        'guard-dapp': {height: 778, dialog: {x: 420, y: 139, w: 440, h: 500}},
+        'guard-dapp': {height: 778, dialog: {x: 420, y: 172, w: 440, h: 435}},
         // Explorer rows: measured by hand on the shown image (third-party page, no selector of ours).
         'explorer-swap': {height: 927, delivered: {x: 305, y: 745, w: 615, h: 56}},
         'explorer-refused': {height: 927, status: {x: 52, y: 370, w: 385, h: 44}}
@@ -248,8 +248,8 @@
       const gK = kiri(S('guard'), X.guard_k, X.guard_h);
       const guB = el('div', 'bukti', {opacity: 0}, esc(X.guard_bukti), gK.kk.parentNode);
       const pGu = skrinPelayar(S('guard'), [
-        {f: 'guard-dapp-before', url: 'https://dapp.example/', dari: 0, tatal: [[0, 0]]},
-        {f: 'guard-dapp', url: 'https://dapp.example/', dari: T.guardBuka, tatal: [[0, 0]]}]);
+        {f: 'guard-dapp-before', url: 'https://www.dex.qie.digital/#/stake', dari: 0, tatal: [[0, 0]]},
+        {f: 'guard-dapp', url: 'https://www.dex.qie.digital/#/stake', dari: T.guardBuka, tatal: [[0, 0]]}]);
 
       // 7 JUDGE: three measured numbers (docs/MEASURED.md)
       const jK = kiri(S('judge'), X.judge_k, X.judge_h);
@@ -307,7 +307,7 @@
         mOut.innerHTML = X.mcp_jawab.slice(0, nm).map(l => /"(R0\d|danger)"|"title"/.test(l) ? `<span class="er">${esc(l)}</span>`
           : /"success": true/.test(l) ? `<span class="ok">${esc(l)}</span>` : esc(l)).join('\n');
         kwUrl.innerHTML = `<span style="font-family:var(--fon-mono)">${t >= T.mcp ? 'bash' : 'examples/preview-before-sign.ts'}</span>`;
-        // guard: the dApp alone, then the preview dialog opens before any wallet
+        // guard: the QIE Dex stake page, then the preview dialog opens before any wallet
         adegan(t, B.guard, gK, pGu.dev.w); pGu.seek(t); guB.style.opacity = eo(pr(t, T.guard + .4, T.guard + .9));
         if (t >= T.guardBuka) cincinDi(pGu.cin, t, T.guard, B.guard[1], box('guard-dapp', 'dialog'), 0); else pGu.cin.style.opacity = 0;
         // judge: one tile per number, as it is said
