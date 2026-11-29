@@ -2,6 +2,14 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — /pitch shows its slide pictures on the live site
+
+- The image build copied the deck's text but not `deck/img`, so `/pitch` on the live site showed no slide pictures.
+  `.dockerignore` and the `Dockerfile` now carry `deck/img`; a live check found 4 pictures loaded on `/pitch` and no
+  broken image on `/`, `/judge`, `/docs`, `/tokens`, `/stats` or `/swap`.
+- Slide 4 ("What works today") shows Kawal Guard over the Qiedex stake page (test wallet, nothing sent).
+- The README quotes QIE's own QIE Wallet MCP listing, which calls `.qie` names "QIE ID".
+
 ## 2026-11-30 — Planned prices, red-team fixes, the use slide measured again
 
 - Planned prices for the paid API live in `config/pricing.json` (Builder 25 QUSDC and Wallet 250 QUSDC a month, free for
