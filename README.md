@@ -107,6 +107,7 @@ Run them:
 pnpm install
 pnpm gate                # lint, types, offline tests, contract tests, translation keys
 pnpm e2e                 # browser tests
+pnpm e2e:guard           # the Kawal Guard extension, loaded into Chromium
 bash scripts/fork-tests.sh   # contract tests on a fork of QIE mainnet (needs network)
 ```
 
