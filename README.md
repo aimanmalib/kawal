@@ -63,7 +63,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | QIE Wallet MCP | Kawal's MCP server is meant to run next to it: the wallet MCP reads balances and names, Kawal previews | `mcp.qie.digital` |
 | QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
 
-The judging page gives bonus points for "QIE Wallet, QIE, QIE ID, QIEDEX, Oracles"; Kawal uses all five. QIE ID is QIE's
+The judging page gives bonus points for five QIE components (QIE Wallet, QIE, QIE ID, Qiedex and the oracles); Kawal uses all five. QIE ID is QIE's
 name service ([id.qie.digital](https://id.qie.digital/)): its own app pays into
 `0x15a98EC8E602EA40B186A51755EAb362D0AE7b51`, whose `zoneAddress()` returns the zone contract above, so a name minted
 there is the name Kawal reads.
@@ -273,7 +273,7 @@ Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripa
 Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
 Ia menggunakan kelima-lima komponen QIE dalam bonus penjurian: QIE Wallet (disenarai dahulu bila menyambung), QIE
-mainnet, QIE ID (nama `.qie`), QIEDEX dan QIE Oracle, serta QIELend.
+mainnet, QIE ID (nama `.qie`), Qiedex dan QIE Oracle, serta QIELend.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
 
