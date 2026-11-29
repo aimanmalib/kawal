@@ -60,5 +60,7 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0054](decisions/0054-phone-menu-mark-section-tags.md) | A phone menu, one mark everywhere, and section tags that name an interface | accepted | 2026-11-26 |
 | [0055](decisions/0055-measure-again-26-nov.md) | Measure again on 26 Nov and keep the 25 Nov reading of outside use | accepted | 2026-11-26 |
 | [0056](decisions/0056-leave-out-review-token-checks-26-nov.md) | Leave out the 16 token checks of 26 Nov and require the internal header on every live check | accepted | 2026-11-27 |
+| [0057](decisions/0057-qie-wallet-first-and-qie-id.md) | List QIE Wallet first and name `.qie` names as QIE ID | accepted | 2026-11-29 |
+| [0058](decisions/0058-kawal-guard-extension.md) | Kawal Guard: a browser extension that wraps the page's wallets with wrapProvider | accepted | 2026-11-29 |
 
 A new decision adds a file in `decisions/` and a row here.

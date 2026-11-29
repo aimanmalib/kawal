@@ -63,8 +63,12 @@
   "names": {
     "registry": "0x9aab56e7727af53A3131985BFB16d845319b7bdc",
     "tld": "qie",
-    "displayOnly": true
+    "displayOnly": true,
+    "product": "QIE ID",
+    "app": "https://id.qie.digital/",
+    "paymentContract": "0x15a98EC8E602EA40B186A51755EAb362D0AE7b51"
   },
+  "qieWallet": { "name": "QIE Wallet", "rdns": "me.qiewallet", "url": "https://www.qiewallet.me/" },
   "walletMcp": { "name": "QIE Wallet MCP", "url": "https://mcp.qie.digital/mcp" },
   "absentCanonical": {
     "multicall3": "0xcA11bde05977b3631167028862bE2a173976CA11",

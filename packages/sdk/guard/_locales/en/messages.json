@@ -1,0 +1,5 @@
+{
+  "name": { "message": "Kawal Guard" },
+  "description": { "message": "See what a QIE transaction will do before your wallet opens, on any dApp. Kawal runs it on a fresh copy of QIE mainnet." },
+  "title": { "message": "Kawal Guard: QIE transactions are previewed before your wallet opens" }
+}

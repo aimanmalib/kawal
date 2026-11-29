@@ -57,8 +57,15 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | Qiedex router and factory | Token board, trial buy and sell, guarded swaps | `0x08cd2e72e156D8563B4351eb4065C262A9f553Ef` (router) |
 | QIE Oracle feeds | Fair value for the price check in `KawalRouter` and USD values in previews | `config/mainnet.json` `oracle` |
 | QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
-| `.qie` names | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `config/mainnet.json` `names` |
+| QIE ID (`.qie` names) | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `0x9aab56e7727af53A3131985BFB16d845319b7bdc` (zone contract) |
+| QIE Wallet | Found by its EIP-6963 id `me.qiewallet` and listed first when you connect; signs guarded swaps on `/swap` | `config/mainnet.json` `qieWallet` |
+| QIE Wallet MCP | Kawal's MCP server is meant to run next to it: the wallet MCP reads balances and names, Kawal previews | `mcp.qie.digital` |
 | QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
+
+The judging page gives bonus points for "QIE Wallet, QIE, QIE ID, QIEDEX, Oracles"; Kawal uses all five. QIE ID is QIE's
+name service ([id.qie.digital](https://id.qie.digital/)): its own app pays into
+`0x15a98EC8E602EA40B186A51755EAb362D0AE7b51`, whose `zoneAddress()` returns the zone contract above, so a name minted
+there is the name Kawal reads.
 
 Every address lives in [config/mainnet.json](config/mainnet.json); the code reads it, nothing is hard-coded.
 
@@ -119,6 +126,29 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   [/docs](https://kawal.sasateguh.com/docs) and [/openapi.json](https://kawal.sasateguh.com/openapi.json).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents five read-only tools, so an agent can preview a
   transaction or check a token before it asks anyone to sign.
+
+## Kawal Guard: the preview on every dApp, with no change to the dApp
+
+![Kawal Guard stops a transaction on a dApp that has never heard of Kawal](docs/hantar/img/guard-preview.png)
+
+Kawal Guard is a browser extension built from the same `wrapProvider`. Its page script runs before the page's own
+code and wraps every wallet the page can find: `window.ethereum`, `window.qie` (QIE Wallet sets both) and each wallet
+that announces itself through EIP-6963. A transaction sent on QIE mainnet opens Kawal's preview first. "Cancel" gives
+the dApp the usual user-rejected error (4001) and the wallet is never asked; "Continue to wallet" sends the same
+request on. Other methods and other chains pass straight through, and if Kawal does not answer in 15 s the
+transaction goes on with a notice.
+
+- **Install:** download [`kawal-guard-0.1.0.zip`](https://kawal.sasateguh.com/guard/kawal-guard-0.1.0.zip), unzip
+  it, open `chrome://extensions`, switch on Developer mode and press "Load unpacked" (Chrome, Brave, Edge). The same
+  steps in English and Malay: [/docs](https://kawal.sasateguh.com/docs#guard).
+- **Source:** [`packages/sdk/src/guard.ts`](packages/sdk/src/guard.ts) (the wrapping) and
+  [`packages/sdk/guard/`](packages/sdk/guard) (manifest, icons, English and Malay texts); built by
+  `pnpm --filter kawal-sdk run pack:guard <dir>`, the same zip every time for the same source.
+- **Tests:** unit tests in [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
+  [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives a
+  dApp page that contains no Kawal code (`pnpm e2e:guard`).
+- **Not done yet:** it is not in the Chrome Web Store, and it does not wrap the old `send`/`sendAsync` methods some
+  older dApps still call.
 
 ## Fixtures we deployed
 
@@ -240,6 +270,8 @@ Ia menyemak token Qiedex dengan membeli, memindah dan menjual sedikit pada salin
 Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripada pratonton.
 Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
+Ia menggunakan kelima-lima komponen QIE dalam bonus penjurian: QIE Wallet (disenarai dahulu bila menyambung), QIE
+mainnet, QIE ID (nama `.qie`), QIEDEX dan QIE Oracle, serta QIELend.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
 

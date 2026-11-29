@@ -8,6 +8,10 @@ export const chain = {
   explorer: mainnet.explorer.url,
   native: mainnet.nativeCurrency,
   tld: mainnet.names.tld,
+  /** QIE ID is QIE's name service: `.qie` names live in the zone contract `names.registry`. */
+  qieId: { product: mainnet.names.product, app: mainnet.names.app },
+  /** QIE's own wallet, found by its EIP-6963 id and listed first. */
+  qieWallet: mainnet.qieWallet,
   tokens: mainnet.tokens,
   blockTimeSeconds: mainnet.blockTimeSeconds,
 };

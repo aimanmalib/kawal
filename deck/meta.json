@@ -28,7 +28,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any Qiedex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health of a wallet\nWatch a wallet and get alerts\nPreview of an unlimited approval, live site",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any Qiedex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp, before the wallet opens\nPreview of an unlimited approval, live site",
   "links": []
  },
  {
@@ -36,11 +36,11 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter: 33 went through, 2 refused\n20\ntokens, attested daily since 25 Nov: the board's verdicts on chain\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter: 33 went through, 2 refused\n20\ntokens, attested daily since 25 Nov: the board's verdicts on chain\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), QIEDEX and QIE Oracle, plus QIELend.",
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nUser Experience\nUser Experience\nOne box: paste a transaction, a token or a .qie name\nPlain words, in English and Bahasa Melayu\nMedian answer 3.9 s over 50 mainnet transactions (p95 9.1 s)\nNo wallet or account needed to check\niPhone 13, live site",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nUser Experience\nUser Experience\nOne box: paste a transaction, a token or a QIE ID (.qie name)\nPlain words, in English and Bahasa Melayu\nMedian answer 3.9 s over 50 mainnet transactions (p95 9.1 s)\nNo wallet or account needed to check\niPhone 13, live site",
   "links": []
  },
  {
@@ -64,7 +64,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nRoadmap\nNext 90 days\nOffer the preview to QIE Wallet and to dApps on QIE through kawal-sdk\nKeep the token verdicts on KawalAttest current every day, so wallets can read them without calling Kawal\nReplay failed transactions and explain why they failed\n\nCheck every claim: https://kawal.sasateguh.com/judge\n\nDemo video: https://kawal.sasateguh.com/demo.mp4",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nRoadmap\nNext 90 days\nPut Kawal Guard in the Chrome Web Store; offer the preview to QIE Wallet and to dApps through kawal-sdk\nKeep the token verdicts on KawalAttest current every day, so wallets can read them without calling Kawal\nReplay failed transactions and explain why they failed\n\nCheck every claim: https://kawal.sasateguh.com/judge\n\nDemo video: https://kawal.sasateguh.com/demo.mp4",
   "links": [
    {
     "href": "https://kawal.sasateguh.com/judge",

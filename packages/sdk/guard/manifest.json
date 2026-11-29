@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "short_name": "Kawal Guard",
+  "description": "__MSG_description__",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "homepage_url": "https://kawal.sasateguh.com/docs",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "__MSG_title__", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["guard.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ]
+}

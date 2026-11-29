@@ -69,8 +69,8 @@
         "Semak mana-mana token Qiedex dengan belian dan jualan cubaan",
         "Tukaran terkawal melalui KawalRouter",
         "Senarai dan batalkan kelulusan",
-        "Kesihatan QIELend sesebuah dompet",
-        "Pantau dompet dan terima amaran"
+        "Kesihatan QIELend dan amaran dompet",
+        "Sambungan Kawal Guard: pratonton di mana-mana dApp, sebelum dompet dibuka"
       ],
       "gambar": "img/preview.png",
       "kapsyen": "Pratonton kelulusan tanpa had, laman hidup"
@@ -118,7 +118,8 @@
         }
       ],
       "kaki": [
-        "Setiap pratonton ialah salinan QIE mainnet pada blok terkini. Router membaca 3 suapan QIE Oracle. Semua transaksi yang dikira milik projek sendiri, bukan pengguna."
+        "Setiap pratonton ialah salinan QIE mainnet pada blok terkini. Router membaca 3 suapan QIE Oracle. Semua transaksi yang dikira milik projek sendiri, bukan pengguna.",
+        "Menggunakan kesemua 5 komponen QIE dalam bonus penjurian: QIE Wallet, QIE mainnet, QIE ID (nama .qie), QIEDEX dan QIE Oracle, serta QIELend."
       ]
     },
     {
@@ -127,7 +128,7 @@
       "tajuk": "Pengalaman Pengguna",
       "kriteria": "User Experience",
       "poin": [
-        "Satu kotak: tampal transaksi, token atau nama .qie",
+        "Satu kotak: tampal transaksi, token atau QIE ID (nama .qie)",
         "Bahasa mudah, dalam Bahasa Melayu dan Inggeris",
         "Median jawapan 3.9 s bagi 50 transaksi mainnet (p95 9.1 s)",
         "Tiada dompet atau akaun diperlukan untuk menyemak"
@@ -178,7 +179,7 @@
       "tajuk": "90 hari seterusnya",
       "kriteria": "Pelan",
       "poin": [
-        "Tawarkan pratonton kepada QIE Wallet dan dApp di QIE melalui kawal-sdk",
+        "Letak Kawal Guard di Chrome Web Store; tawarkan pratonton kepada QIE Wallet dan dApp melalui kawal-sdk",
         "Kekalkan verdict token di KawalAttest terkini setiap hari, supaya dompet boleh membacanya tanpa memanggil Kawal",
         "Ulang tayang transaksi gagal dan terangkan kenapa ia gagal"
       ],

@@ -167,6 +167,8 @@
       "connecting": "Connecting…",
       "wrongChain": "Switch to QIE",
       "choose": "Choose a wallet",
+      "qie": "QIE's own wallet",
+      "get": "Get {wallet}",
       "none": "No wallet found in this browser. Every check here works without one.",
       "error": "The wallet did not connect. You can still preview any address without it."
     },
@@ -749,6 +751,7 @@
         "lendReads": "Lending health reads",
         "subscriptions": "Watch subscriptions made",
         "sdkDownloads": "SDK downloads",
+        "guardDownloads": "Kawal Guard downloads",
         "txLookups": "Sent transactions read"
       },
       "uniqueTokens": "Different tokens checked",
@@ -772,6 +775,16 @@
       "title": "Developer docs",
       "lede": "Everything Kawal does on this site is also an API and a small TypeScript package. Nothing needs an account or a key.",
       "toc": "On this page",
+      "guard": "Kawal Guard for your browser",
+      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on every dApp, with no change to the dApp. Before QIE Wallet, MetaMask or any other wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on.",
+      "guardDownload": "Download Kawal Guard {version} (.zip)",
+      "guardSteps": {
+        "download": "Download the file and unzip it.",
+        "developer": "Open chrome://extensions (brave://extensions or edge://extensions in those browsers) and switch on Developer mode.",
+        "load": "Press \"Load unpacked\" and choose the unzipped folder.",
+        "use": "Open any QIE dApp, such as QIEDEX. The next transaction you send shows Kawal’s preview before your wallet opens."
+      },
+      "guardNote": "It runs on https pages and localhost, previews only transactions sent on QIE mainnet (chain 1990) and passes everything else straight to the wallet. If Kawal does not answer within 15 seconds, the transaction goes on with a notice. It is not in the Chrome Web Store yet.",
       "sdk": "SDK",
       "sdkLede": "kawal-sdk is served from this site, not from npm. It works in Node 18+ and in the browser, with viem as a peer dependency.",
       "install": "Install",
@@ -797,7 +810,7 @@
       "qiedexRouter": "QIEDEX router",
       "qiedexFactory": "QIEDEX factory",
       "comptroller": "QIELend comptroller",
-      "names": ".qie name registry",
+      "names": "QIE ID zone contract (.qie names)",
       "limits": "Limits",
       "limitTimeout": "A preview stops after {seconds} s.",
       "limitData": "Calldata up to {kb} KB.",
@@ -913,7 +926,7 @@
           },
           "ux": {
             "name": "User experience",
-            "how": "One box takes an address, token, transaction or .qie name; English and Malay; made for phones first."
+            "how": "One box takes an address, token, transaction or QIE ID (.qie name); English and Malay; made for phones first."
           },
           "mainnet": {
             "name": "Mainnet integration",

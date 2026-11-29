@@ -3,6 +3,7 @@
 // the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
 import { useEffect, type ReactNode } from 'react';
 import sdkPackage from '../../../../packages/sdk/package.json';
+import guardManifest from '../../../../packages/sdk/guard/manifest.json';
 import { addresses } from '../../../../packages/sdk/src/registry/generated';
 import example from '../../../../examples/preview-before-sign.ts?raw';
 import judge from '../../../../config/judge.json';
@@ -13,7 +14,8 @@ import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Outbound } from '../components/Link';
 
-const SECTIONS = ['sdk', 'api', 'mcp', 'contracts', 'limits', 'limitations'] as const;
+const SECTIONS = ['guard', 'sdk', 'api', 'mcp', 'contracts', 'limits', 'limitations'] as const;
+const GUARD_STEPS = ['download', 'developer', 'load', 'use'] as const;
 const METHODS = ['get', 'post', 'delete'] as const;
 
 function Section({ id, children }: { id: (typeof SECTIONS)[number]; children: ReactNode }) {
@@ -116,6 +118,7 @@ export function Docs() {
   }, []);
   const origin = window.location.origin;
   const tarball = `${origin}/sdk/${sdkPackage.name}-${sdkPackage.version}.tgz`;
+  const guardZip = `/guard/kawal-guard-${guardManifest.version}.zip`;
   const fromSpec = (render: (s: ApiOpenApi) => ReactNode) =>
     spec.kind === 'done' ? render(spec.data) : <p className={spec.kind === 'error' ? 'docs-note' : 'muted'}>{t(spec.kind === 'error' ? 'web.docs.error' : 'web.docs.loading')}</p>;
 
@@ -130,6 +133,21 @@ export function Docs() {
           </a>
         ))}
       </nav>
+
+      <Section id="guard">
+        <p>{t('web.docs.guardLede')}</p>
+        <p>
+          <a className="btn btn-accent" href={guardZip} download data-testid="docs-guard-download">
+            {t('web.docs.guardDownload', { version: guardManifest.version })}
+          </a>
+        </p>
+        <ol className="docs-steps" data-testid="docs-guard-steps">
+          {GUARD_STEPS.map((k) => (
+            <li key={k}>{t('web.docs.guardSteps.' + k)}</li>
+          ))}
+        </ol>
+        <p className="muted small">{t('web.docs.guardNote')}</p>
+      </Section>
 
       <Section id="sdk">
         <p>{t('web.docs.sdkLede')}</p>

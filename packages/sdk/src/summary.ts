@@ -34,16 +34,22 @@ export function summarize(p: Preview, t: T): Summary {
   const failed = !p.success;
   const headline = failed ? t('willFail', { block: p.block, reason: p.revertReason ?? t('unknownReason') }) : t('willSucceed', { block: p.block });
   const me = p.from.toLowerCase();
+  // The API names the addresses it knows (listed tokens, QIEDEX, Kawal's contracts); others stay shortened.
+  const names = (typeof p.names === 'object' && p.names !== null ? p.names : {}) as Record<string, unknown>;
+  const label = (address: string) => {
+    const name = names[address.toLowerCase()];
+    return typeof name === 'string' && name ? name : short(address);
+  };
   const changes: SummaryLine[] = [];
   for (const n of p.native) {
     if (n.address.toLowerCase() === me && BigInt(n.delta) !== 0n) changes.push(signed(n.delta, 18, 'QIE'));
   }
   for (const tk of p.tokens) {
-    if (BigInt(tk.delta) !== 0n) changes.push(signed(tk.delta, tk.decimals, tk.symbol ?? short(tk.token)));
+    if (BigInt(tk.delta) !== 0n) changes.push(signed(tk.delta, tk.decimals, tk.symbol ?? label(tk.token)));
   }
   for (const a of p.approvals) {
     const key: MessageKey = !a.approved ? 'approvalRemoved' : a.unlimited ? 'approvalUnlimited' : 'approvalSet';
-    changes.push({ text: t(key, { token: short(a.token), spender: short(a.spender) }), tone: a.approved ? 'out' : 'neutral', amount: false });
+    changes.push({ text: t(key, { token: label(a.token), spender: label(a.spender) }), tone: a.approved ? 'out' : 'neutral', amount: false });
   }
   const warnings = p.warnings.map((w) => ({ level: w.level, label: t(`level.${w.level}`), title: w.title, detail: w.detail }));
   return { headline, failed, limited: p.mode === 'limited', changes, warnings };

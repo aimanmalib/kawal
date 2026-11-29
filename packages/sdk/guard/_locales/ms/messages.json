@@ -1,0 +1,5 @@
+{
+  "name": { "message": "Kawal Guard" },
+  "description": { "message": "Lihat apa transaksi QIE akan buat sebelum dompet anda dibuka, di mana-mana dApp. Kawal menjalankannya pada salinan baharu QIE mainnet." },
+  "title": { "message": "Kawal Guard: transaksi QIE dipratonton sebelum dompet anda dibuka" }
+}

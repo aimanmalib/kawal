@@ -2,6 +2,25 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-29 — Kawal Guard, QIE Wallet listed first, `.qie` names named as QIE ID
+
+- **Kawal Guard** (`packages/sdk/src/guard.ts`, extension shell in `packages/sdk/guard/`, decision
+  [0058](decisions/0058-kawal-guard-extension.md)): a Manifest V3 browser extension that wraps every wallet a page can
+  reach (`window.ethereum`, `window.qie`, EIP-6963 announcements) with `wrapProvider`, so a transaction on QIE opens
+  Kawal's preview on any dApp before the wallet does. `scripts/build-guard.mjs` writes the same zip for the same
+  source; the image build serves it at `/guard/kawal-guard-0.1.0.zip`, and `/stats` counts its downloads like SDK
+  downloads. `/docs` has a new first section with the download and four install steps in English and Malay.
+- The SDK's dialog now names tokens and spenders from the answer's `names` map ("Unlimited approval of QUSDC to …")
+  instead of shortened addresses.
+- **QIE Wallet** is found by its EIP-6963 id `me.qiewallet` (read from QIE Wallet 4.2.5's page script) and listed
+  first with a "QIE's own wallet" tag; with no wallet the note links to it. **QIE ID**: the event page's "QIE ID" card
+  now links to id.qie.digital, QIE's name service; its app pays into `0x15a98EC8…`, whose `zoneAddress()` is the zone
+  contract Kawal already reads `.qie` names from (`apps/api/test/live/qie-id.live.test.ts`). README, Description, deck
+  and `/docs` now list the five bonus components (decision [0057](decisions/0057-qie-wallet-first-and-qie-id.md)).
+- Checks on this tree: `pnpm gate` passed (SDK 26, web 71 and API 374 vitest tests, forge contract tests, i18n 824
+  keys); `e2e-guard/guard.spec.ts` loads the unpacked extension into Chromium and drives a dApp page with no Kawal
+  code (5 tests, previews recorded from the live API with the internal header); the live QIE ID test passed.
+
 ## 2026-11-29 — The builder is named as a student, the QIE parts are listed, a security policy is added
 
 - The one AI disclosure (README, `AI_USAGE.md`, `docs/hantar/POLISI-AI.md`, `/judge`, `/pitch` and the deck's team

@@ -195,7 +195,8 @@
       "GET /v1/lend/:owner": "lendReads",
       "GET /v1/tx/:hash": "txLookups",
       "POST /v1/watch": "subscriptions",
-      "GET /sdk/*": "sdkDownloads"
+      "GET /sdk/*": "sdkDownloads",
+      "GET /guard/*": "guardDownloads"
     },
     "internalRanges": ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "::1/128", "fc00::/7"],
     "internalHeader": "x-kawal-internal",

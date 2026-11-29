@@ -167,6 +167,8 @@
       "connecting": "Menyambung…",
       "wrongChain": "Tukar ke QIE",
       "choose": "Pilih dompet",
+      "qie": "Dompet rasmi QIE",
+      "get": "Dapatkan {wallet}",
       "none": "Tiada dompet dalam pelayar ini. Setiap semakan di sini berfungsi tanpanya.",
       "error": "Dompet tidak bersambung. Anda masih boleh pratonton mana-mana alamat tanpanya."
     },
@@ -749,6 +751,7 @@
         "lendReads": "Bacaan kesihatan pinjaman",
         "subscriptions": "Langganan pantau dibuat",
         "sdkDownloads": "Muat turun SDK",
+        "guardDownloads": "Muat turun Kawal Guard",
         "txLookups": "Transaksi terhantar dibaca"
       },
       "uniqueTokens": "Token berbeza disemak",
@@ -772,6 +775,16 @@
       "title": "Dokumentasi pembangun",
       "lede": "Semua yang Kawal buat di laman ini juga tersedia sebagai API dan pakej TypeScript kecil. Tiada akaun atau kunci diperlukan.",
       "toc": "Dalam halaman ini",
+      "guard": "Kawal Guard untuk pelayar anda",
+      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di setiap dApp, tanpa sebarang perubahan pada dApp itu. Sebelum QIE Wallet, MetaMask atau dompet lain dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya.",
+      "guardDownload": "Muat turun Kawal Guard {version} (.zip)",
+      "guardSteps": {
+        "download": "Muat turun fail itu dan nyahzip.",
+        "developer": "Buka chrome://extensions (brave://extensions atau edge://extensions dalam pelayar itu) dan hidupkan Developer mode.",
+        "load": "Tekan \"Load unpacked\" dan pilih folder yang dinyahzip.",
+        "use": "Buka mana-mana dApp QIE, contohnya QIEDEX. Transaksi seterusnya yang anda hantar memaparkan pratonton Kawal sebelum dompet anda dibuka."
+      },
+      "guardNote": "Ia berjalan di laman https dan localhost, hanya mempratonton transaksi yang dihantar di QIE mainnet (rantaian 1990) dan menghantar yang lain terus ke dompet. Jika Kawal tidak menjawab dalam 15 saat, transaksi diteruskan dengan notis. Ia belum ada di Chrome Web Store.",
       "sdk": "SDK",
       "sdkLede": "kawal-sdk dimuat turun dari laman ini, bukan dari npm. Ia berjalan dalam Node 18+ dan dalam pelayar, dengan viem sebagai kebergantungan rakan.",
       "install": "Pasang",
@@ -797,7 +810,7 @@
       "qiedexRouter": "Router QIEDEX",
       "qiedexFactory": "Kilang QIEDEX",
       "comptroller": "Comptroller QIELend",
-      "names": "Daftar nama .qie",
+      "names": "Kontrak zon QIE ID (nama .qie)",
       "limits": "Had",
       "limitTimeout": "Pratonton berhenti selepas {seconds} s.",
       "limitData": "Calldata sehingga {kb} KB.",
@@ -913,7 +926,7 @@
           },
           "ux": {
             "name": "Pengalaman pengguna",
-            "how": "Satu kotak menerima alamat, token, transaksi atau nama .qie; Inggeris dan Melayu; dibina untuk telefon dahulu."
+            "how": "Satu kotak menerima alamat, token, transaksi atau QIE ID (nama .qie); Inggeris dan Melayu; dibina untuk telefon dahulu."
           },
           "mainnet": {
             "name": "Integrasi mainnet",

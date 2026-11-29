@@ -7,6 +7,8 @@ import { useT } from '../lib/locale';
 import { shortAddress } from '../lib/format';
 import { useSwapConfig } from '../lib/useSwapConfig';
 import { useWallet } from '../lib/useWallet';
+import { isQieWallet } from '../lib/wallet';
+import { chain } from '../lib/chain';
 import { Icon } from './Icon';
 import { Mark } from './Mark';
 import judge from '../../../../config/judge.json';
@@ -36,6 +38,7 @@ function WalletButton() {
             <button key={x.uuid} type="button" className="btn btn-quiet" onClick={() => void w.choose(x)}>
               {x.icon && <img src={x.icon} alt="" width={18} height={18} />}
               <span>{x.name}</span>
+              {isQieWallet(x) && <span className="wallet-tag">{t('web.wallet.qie')}</span>}
             </button>
           ))}
           <button type="button" className="btn btn-text" onClick={w.cancel}>
@@ -46,6 +49,12 @@ function WalletButton() {
       {(w.status === 'none' || w.status === 'error') && (
         <p className="wallet-note" role="status">
           {t(w.status === 'none' ? 'web.wallet.none' : 'web.wallet.error')}
+          {w.status === 'none' && (
+            <>
+              {' '}
+              <Outbound href={chain.qieWallet.url}>{t('web.wallet.get', { wallet: chain.qieWallet.name })}</Outbound>
+            </>
+          )}
         </p>
       )}
     </div>

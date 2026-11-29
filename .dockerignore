@@ -18,7 +18,9 @@
 !packages/sdk/README.md
 !packages/sdk/tsconfig*.json
 !packages/sdk/scripts/build.mjs
+!packages/sdk/scripts/build-guard.mjs
 !packages/sdk/src/**
+!packages/sdk/guard/**
 !examples/preview-before-sign.ts
 !docs/MEASURED.md
 !docs/deck.pdf

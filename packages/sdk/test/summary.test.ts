@@ -29,6 +29,22 @@ describe('summarize', () => {
     expect(s.changes).toEqual([{ text: '−7 0x0000…00d4', tone: 'out', amount: true }]);
   });
 
+  it('names the token and the spender from the answer’s names map, and shortens the rest', () => {
+    const s = summarize(
+      preview({
+        native: [],
+        tokens: [],
+        approvals: [
+          { token: '0x00000000000000000000000000000000000000B2', spender: '0x00000000000000000000000000000000000000c3', unlimited: true, approved: true },
+          { token: '0x00000000000000000000000000000000000000d4', spender: '0x00000000000000000000000000000000000000e5', unlimited: false, approved: true },
+        ],
+        names: { '0x00000000000000000000000000000000000000b2': 'QUSDC', '0x00000000000000000000000000000000000000c3': 'QIEDEX router', '0x00000000000000000000000000000000000000e5': 42 },
+      }),
+      translator('en'),
+    );
+    expect(s.changes.map((c) => c.text)).toEqual(['Unlimited approval of QUSDC to QIEDEX router', 'Approval of 0x0000…00d4 to 0x0000…00e5']);
+  });
+
   it('has the same message keys in English and Malay', () => {
     expect(Object.keys(ms).sort()).toEqual(Object.keys(en).sort());
   });

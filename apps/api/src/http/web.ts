@@ -52,6 +52,7 @@ const TYPES: Record<string, string> = {
   '.webmanifest': 'application/manifest+json',
   '.woff2': 'font/woff2',
   '.tgz': 'application/gzip',
+  '.zip': 'application/zip',
   '.mp4': 'video/mp4',
   '.srt': 'text/plain; charset=utf-8',
   '.pdf': 'application/pdf',
@@ -111,8 +112,9 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       continue;
     }
     const immutable = path.startsWith('/assets/');
-    // SDK tarballs are never cached by the CDN, so every download reaches /v1/stats (K16).
-    const cache = path.startsWith('/sdk/') ? 'no-store' : immutable ? `public, max-age=${opts.assetMaxAgeSeconds}, immutable` : `public, max-age=${opts.fileMaxAgeSeconds}`;
+    // The SDK tarball and the Kawal Guard zip are never cached by the CDN, so every download reaches /v1/stats (K16).
+    const counted = path.startsWith('/sdk/') || path.startsWith('/guard/');
+    const cache = counted ? 'no-store' : immutable ? `public, max-age=${opts.assetMaxAgeSeconds}, immutable` : `public, max-age=${opts.fileMaxAgeSeconds}`;
     const body = readFileSync(full);
     const type = TYPES[extname(path)] ?? 'application/octet-stream';
     if (opts.versionedFiles.includes(path)) {

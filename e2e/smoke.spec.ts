@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fakeWalletScript, mockApi } from './mock-api';
 
@@ -126,4 +127,38 @@ test('no page scrolls sideways at 320 px, header included', async ({ page }) => 
   const box = await note.boundingBox();
   expect(box && box.x >= 0 && box.x + box.width <= 320).toBe(true);
   await noSideScroll(page, 'wallet note');
+});
+
+test('QIE Wallet is listed first with its tag, and the no-wallet note links to it', async ({ page }) => {
+  const en = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'config/i18n/en.json'), 'utf8')) as { web: { wallet: Record<string, string> } };
+  const mainnet = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'config/mainnet.json'), 'utf8')) as { qieWallet: { name: string; rdns: string; url: string } };
+  await page.addInitScript((qie) => {
+    const provider = { request: async () => null };
+    const announce = (name: string, rdns: string) =>
+      window.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail: Object.freeze({ info: { uuid: name, name, icon: '', rdns }, provider }) }));
+    window.addEventListener('eip6963:requestProvider', () => {
+      announce('Other Wallet', 'other.wallet');
+      announce(qie.name, qie.rdns);
+    });
+  }, mainnet.qieWallet);
+  await page.goto('/tx');
+  const menu = page.getByRole('button', { name: 'Menu' });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByTestId('wallet').click();
+  const options = page.locator('.wallet-pick button.btn-quiet');
+  await expect(options).toHaveCount(2);
+  await expect(options.first()).toContainText(mainnet.qieWallet.name);
+  await expect(options.first().locator('.wallet-tag')).toHaveText(en.web.wallet.qie!);
+  await expect(options.nth(1)).toContainText('Other Wallet');
+  await expect(options.nth(1).locator('.wallet-tag')).toHaveCount(0);
+
+  const bare = await page.context().newPage();
+  await mockApi(bare);
+  await bare.goto('/tx');
+  const bareMenu = bare.getByRole('button', { name: 'Menu' });
+  if (await bareMenu.isVisible()) await bareMenu.click();
+  await bare.getByTestId('wallet').click();
+  const get = bare.locator('.wallet-note a');
+  await expect(get).toHaveText(en.web.wallet.get!.replace('{wallet}', mainnet.qieWallet.name));
+  await expect(get).toHaveAttribute('href', mainnet.qieWallet.url);
 });

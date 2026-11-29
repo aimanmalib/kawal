@@ -37,6 +37,8 @@ COPY contracts/src/KawalRouter.sol contracts/src/
 RUN pnpm --filter @kawal/web build && pnpm --filter @kawal/api build
 # The SDK tarball the site serves at /sdk/kawal-sdk-<version>.tgz.
 RUN pnpm --filter kawal-sdk run pack:site /src/apps/web/dist/sdk
+# The Kawal Guard browser extension the site serves at /guard/kawal-guard-<version>.zip.
+RUN pnpm --filter kawal-sdk run pack:guard /src/apps/web/dist/guard
 # Runtime dependencies of the API only.
 RUN rm -rf node_modules apps/*/node_modules \
   && pnpm install --frozen-lockfile --ignore-scripts --prod --filter @kawal/api...

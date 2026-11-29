@@ -33,7 +33,9 @@
     "gen": "node scripts/gen-registry.mjs",
     "build": "node scripts/build.mjs",
     "pack:site": "node scripts/build.mjs --pack",
-    "lint": "eslint src test scripts",
+    "build:guard": "node scripts/build-guard.mjs",
+    "pack:guard": "node scripts/build-guard.mjs --zip",
+    "lint": "eslint src test scripts guard",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --reporter=dot"
   },

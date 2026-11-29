@@ -40,7 +40,8 @@ export const mainnetSchema = z.object({
     comptroller: address,
     markets: z.record(z.string(), z.object({ market: address, underlying: z.string() })),
   }),
-  names: z.object({ registry: address, tld: z.string(), displayOnly: z.literal(true) }),
+  names: z.object({ registry: address, tld: z.string(), displayOnly: z.literal(true), product: z.string().min(1), app: httpsUrl, paymentContract: address }),
+  qieWallet: z.object({ name: z.string().min(1), rdns: z.string().min(3), url: httpsUrl }),
   /** QIE's own read-only MCP server; /docs shows how to install Kawal's next to it. */
   walletMcp: z.object({ name: z.string().min(1), url: z.url({ protocol: /^https$/ }) }),
   absentCanonical: z.record(z.string(), address),

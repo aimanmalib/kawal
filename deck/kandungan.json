@@ -69,8 +69,8 @@
         "Check any Qiedex token with a trial buy and sell",
         "Guarded swaps through KawalRouter",
         "List and revoke approvals",
-        "QIELend health of a wallet",
-        "Watch a wallet and get alerts"
+        "QIELend health and wallet alerts",
+        "Kawal Guard extension: the preview on any dApp, before the wallet opens"
       ],
       "gambar": "img/preview.png",
       "kapsyen": "Preview of an unlimited approval, live site"
@@ -118,7 +118,8 @@
         }
       ],
       "kaki": [
-        "Every preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users."
+        "Every preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.",
+        "Uses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), QIEDEX and QIE Oracle, plus QIELend."
       ]
     },
     {
@@ -127,7 +128,7 @@
       "tajuk": "User Experience",
       "kriteria": "User Experience",
       "poin": [
-        "One box: paste a transaction, a token or a .qie name",
+        "One box: paste a transaction, a token or a QIE ID (.qie name)",
         "Plain words, in English and Bahasa Melayu",
         "Median answer 3.9 s over 50 mainnet transactions (p95 9.1 s)",
         "No wallet or account needed to check"
@@ -178,7 +179,7 @@
       "tajuk": "Next 90 days",
       "kriteria": "Roadmap",
       "poin": [
-        "Offer the preview to QIE Wallet and to dApps on QIE through kawal-sdk",
+        "Put Kawal Guard in the Chrome Web Store; offer the preview to QIE Wallet and to dApps through kawal-sdk",
         "Keep the token verdicts on KawalAttest current every day, so wallets can read them without calling Kawal",
         "Replay failed transactions and explain why they failed"
       ],

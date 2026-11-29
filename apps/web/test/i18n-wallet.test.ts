@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { catalogs, lookup, pickLocale, translate } from '../src/lib/i18n';
-import { addChainParams, ensureChain, safeIcon, type Eip1193 } from '../src/lib/wallet';
+import { addChainParams, discoverWallets, ensureChain, isQieWallet, safeIcon, type Eip1193 } from '../src/lib/wallet';
+import mainnet from '../../../config/mainnet.json';
 
 function sources(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? sources(join(dir, d.name)) : /\.tsx?$/.test(d.name) ? [join(dir, d.name)] : []));
@@ -89,5 +90,29 @@ describe('wallet', () => {
     expect(safeIcon('https://example.com/i.png')).toBe('');
     expect(safeIcon('javascript:alert(1)')).toBe('');
     expect(safeIcon(42)).toBe('');
+  });
+
+  it('lists QIE Wallet first, found by its EIP-6963 id, whatever order the wallets announce in', async () => {
+    const win = new EventTarget();
+    const provider: Eip1193 = { request: async () => null };
+    const announce = (name: string, rdns: string) =>
+      win.dispatchEvent(new CustomEvent('eip6963:announceProvider', { detail: { info: { uuid: name, name, icon: '', rdns }, provider } }));
+    win.addEventListener('eip6963:requestProvider', () => {
+      announce('MetaMask', 'io.metamask');
+      announce('QIE Wallet', mainnet.qieWallet.rdns);
+      announce('Rabby', 'io.rabby');
+    });
+    const found = await discoverWallets(win as unknown as Window, 0);
+    expect(found.map((w) => w.name)).toEqual(['QIE Wallet', 'MetaMask', 'Rabby']);
+    expect(found.map(isQieWallet)).toEqual([true, false, false]);
+  });
+
+  it('falls back to window.qie, then window.ethereum, when no wallet announces itself', async () => {
+    const provider: Eip1193 = { request: async () => null };
+    const qie = Object.assign(new EventTarget(), { qie: provider, ethereum: provider });
+    expect(await discoverWallets(qie as unknown as Window, 0)).toMatchObject([{ name: mainnet.qieWallet.name, rdns: mainnet.qieWallet.rdns }]);
+    const other = Object.assign(new EventTarget(), { ethereum: provider });
+    expect(await discoverWallets(other as unknown as Window, 0)).toMatchObject([{ name: 'Browser wallet', rdns: '' }]);
+    expect(await discoverWallets(new EventTarget() as unknown as Window, 0)).toEqual([]);
   });
 });
