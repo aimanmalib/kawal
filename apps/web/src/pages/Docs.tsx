@@ -147,6 +147,7 @@ export function Docs() {
           ))}
         </ol>
         <p className="muted small">{t('web.docs.guardNote')}</p>
+        <p className="muted small" data-testid="guard-tried">{t('web.docs.guardTried')}</p>
       </Section>
 
       <Section id="sdk">

@@ -175,7 +175,7 @@ Every transaction counted here was sent by the project's own wallets and is inte
 - `KawalRouter.buy` transactions: 4; went through: 2 (1 with the trial sale); refused by the router and mined as reverts: 2
 - All calls to `KawalRouter` (buys above and guarded swaps from the demo wallet): 35; went through: 33; refused: 2
 - Refused buys: `0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4`, `0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65`
-- Qiedex token verdicts attested to `KawalAttest` (`0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`): 17, in 17 batches, report blocks 11970264 to 11970341, on 2026-11-17 11:53 UTC
+- QIE Dex token verdicts attested to `KawalAttest` (`0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`): 17, in 17 batches, report blocks 11970264 to 11970341, on 2026-11-17 11:53 UTC
 <!-- measure-mainnet:end -->
 
 <!-- measure-milestones:start -->

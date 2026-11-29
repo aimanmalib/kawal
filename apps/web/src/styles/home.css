@@ -135,21 +135,8 @@
 }
 
 .who-row {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: var(--space-3);
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--line);
-}
-
-.who-icon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-s);
-  background: var(--surface-2);
-  color: var(--accent);
 }
 
 .who-text {

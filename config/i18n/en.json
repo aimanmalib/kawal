@@ -174,7 +174,7 @@
     },
     "home": {
       "lede": "Paste a transaction or a token address. Kawal tries it on a fresh copy of QIE mainnet and tells you, in plain words, what you would send, what you would get and what you would allow.",
-      "for": "For anyone who swaps on Qiedex, and for the wallets and dApps that ask them to sign.",
+      "for": "For anyone who swaps on QIEDEX, and for the wallets and dApps that ask them to sign.",
       "label": "Address, transaction data or name",
       "placeholder": "0x… address, calldata or name.{tld}",
       "go": "Check",
@@ -813,6 +813,7 @@
         "use": "Open any QIE dApp, such as QIEDEX. The next transaction you send shows Kawal’s preview before your wallet opens."
       },
       "guardNote": "It runs on https pages and localhost, previews only transactions sent on QIE mainnet (chain 1990) and passes everything else straight to the wallet. If Kawal does not answer within 15 seconds, the transaction goes on with a notice. It is not in the Chrome Web Store yet.",
+      "guardTried": "Tried on 30 Nov 2026 on official QIE dApps with a test wallet that cannot sign (nothing was sent): staking on the QIE Dex stake page, wrapping QIE on the QIE Dex swap page and bridging QIE on QIE Bridge each opened Kawal's preview before the wallet.",
       "sdk": "SDK",
       "sdkLede": "kawal-sdk is served from this site, not from npm. It works in Node 18+ and in the browser, with viem as a peer dependency.",
       "install": "Install",

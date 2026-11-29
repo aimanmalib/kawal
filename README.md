@@ -53,11 +53,11 @@ it is too late.
 
 Kawal does four things:
 
-- **Check:** for any token with a Qiedex pair, buy a small amount, send it to a second wallet and sell it, on a fresh
+- **Check:** for any token with a QIE Dex pair, buy a small amount, send it to a second wallet and sell it, on a fresh
   copy of the chain. Report the tax of each step, the facts read from the contract and the block it ran at.
 - **Preview:** run any transaction on a fresh copy of QIE mainnet and say in plain words what leaves the wallet, what
   comes in, who gets permission to spend, and which of 16 rules it trips.
-- **Enforce:** `KawalRouter` wraps a Qiedex swap and reverts it on chain if the result is worse than the preview, if
+- **Enforce:** `KawalRouter` wraps a QIE Dex swap and reverts it on chain if the result is worse than the preview, if
   the token takes more tax than allowed, if the price is too far from the QIE Oracle, or if a small trial sale of the
   token fails in the same transaction.
 - **Watch:** follow a wallet or a QIELend position without an account, and get alerts by web feed or signed webhook.
@@ -69,16 +69,16 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | Component | Role in Kawal | Address |
 |---|---|---|
 | QIE mainnet RPC (chain 1990) | Source of every fork; rotated over five endpoints | `rpc1mainnet.qie.digital` to `rpc5mainnet` |
-| Qiedex router and factory | Token board, trial buy and sell, guarded swaps | `0x08cd2e72e156D8563B4351eb4065C262A9f553Ef` (router) |
+| QIE Dex router and factory | Token board, trial buy and sell, guarded swaps | `0x08cd2e72e156D8563B4351eb4065C262A9f553Ef` (router) |
 | QIE Oracle feeds | Fair value for the price check in `KawalRouter` and USD values in previews | `config/mainnet.json` `oracle` |
 | QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
-| QUSDC (QIE stable coin) | `KawalRouter` values it at one dollar in the oracle check; guarded swaps buy it and the token board checks it | `0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5` |
+| QUSDC (QIE Stable Coin) | `KawalRouter` values it at one dollar in the oracle check; guarded swaps buy it; it is the home page's first token to check, and the daily job attests its verdict on chain | `0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5` |
 | QIE ID (`.qie` names) | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `0x9aab56e7727af53A3131985BFB16d845319b7bdc` (zone contract) |
 | QIE Wallet | Found by its EIP-6963 id `me.qiewallet` (as QIE Wallet 4.2.5 announces itself) and listed first when you connect | `config/mainnet.json` `qieWallet` |
 | QIE Wallet MCP | Kawal's MCP server is meant to run next to it: the wallet MCP reads balances and names, Kawal previews | `mcp.qie.digital` |
 | QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
 
-The judging page gives bonus points for five QIE components (QIE Wallet, QIE, QIE ID, Qiedex and the oracles); Kawal uses all five. QIE ID is QIE's
+The judging page gives bonus points for five QIE components (QIE Wallet, QIE, QIE ID, QIE Dex and the oracles); Kawal uses all five. QIE ID is QIE's
 name service ([id.qie.digital](https://id.qie.digital/)): its own app pays into
 `0x15a98EC8E602EA40B186A51755EAb362D0AE7b51`, whose `zoneAddress()` returns the zone contract above, so a name minted
 there is the name Kawal reads. QIE's own QIE Wallet MCP uses the same words: its `qie_resolve_name` tool turns
@@ -98,7 +98,7 @@ taken 35 calls: 33 went through and 2 were refused.
   `SellProbeFailed` on the "Trap" fixture
   ([`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)).
 - The same "Trap" token bought without the trial sale, then a plain sale that fails: what the router prevents.
-- Qiedex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report: once
+- QIE Dex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report: once
   on 17 Nov and daily since 25 Nov ([counted](docs/MEASURED.md#token-verdicts-attested-on-chain)); each token page
   links its latest attestation. First daily run: [evidence/attestations-2026-11-25.md](evidence/attestations-2026-11-25.md).
 - 20 guarded swaps from the demo wallet, each sent exactly as the live site quoted it: all 20 delivered the amount
@@ -147,10 +147,22 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 
 ## Kawal Guard: the preview on every dApp, with no change to the dApp
 
-![Kawal Guard opening its preview over the Qiedex stake page, before the wallet](docs/hantar/img/guard-qiedex.png)
+![Kawal Guard opening its preview over the QIE Dex stake page, before the wallet](docs/hantar/img/guard-qiedex.png)
 
-*The official Qiedex stake page, 29 Nov 2026: staking 0.01 QIE opened Kawal's preview first. Captured with a stand-in
+*The official QIE Dex stake page, 29 Nov 2026: staking 0.01 QIE opened Kawal's preview first. Captured with a stand-in
 wallet that cannot sign; nothing was sent.*
+
+**Tried on official QIE dApps** (30 Nov 2026; a stand-in wallet that cannot sign, nothing was sent; method and
+screenshots in [`evidence/guard-dapps.md`](evidence/guard-dapps.md)):
+
+| dApp | Transaction | Kawal's preview before the wallet |
+|---|---|---|
+| QIE Dex, stake page | Stake 0.01 QIE | Yes, after 6 s |
+| QIE Dex, swap page (Native Swap) | Wrap 0.01 QIE into WQIE | Yes, after 7 s |
+| QIE Bridge | Bridge 1 QIE from QIE Mainnet to BSC | Yes, after 8 s |
+
+Not reached with a stand-in wallet, so not claimed: QUSDC Stable (it needs collateral the project's wallets do not
+hold), QIE ID (a name costs more QIE than they hold) and the QIE Dex token creator (it accepts MetaMask only).
 
 Kawal Guard is a browser extension built from the same `wrapProvider`. Its page script runs before the page's own
 code and wraps every wallet the page can find: `window.ethereum`, `window.qie` (QIE Wallet sets both) and each wallet
@@ -165,12 +177,12 @@ transaction goes on with a notice.
 - **Source:** [`packages/sdk/src/guard.ts`](packages/sdk/src/guard.ts) (the wrapping) and
   [`packages/sdk/guard/`](packages/sdk/guard) (manifest, icons, English and Malay texts); built by
   `pnpm --filter kawal-sdk run pack:guard <dir>`, the same zip every time for the same source.
-- **Tests:** on the live Qiedex stake page as above (stand-in wallet, the Kawal API call marked internal), unit tests in
+- **Tests:** on three official QIE dApps as above (stand-in wallet, the Kawal API calls marked internal), unit tests in
   [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
   [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives a
   dApp page that contains no Kawal code (`pnpm e2e:guard`).
-- **Not done yet:** it is not in the Chrome Web Store, and it does not wrap the old `send`/`sendAsync` methods some
-  older dApps still call.
+- **Not done yet:** it is not in the Chrome Web Store, it does not wrap the old `send`/`sendAsync` methods some
+  older dApps still call, and it has not been recorded together with QIE Wallet itself.
 
 ## Fixtures we deployed
 
@@ -215,15 +227,20 @@ More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not prote
 Every number here comes from [`docs/MEASURED.md`](docs/MEASURED.md), section "Business: demand, integration cost
 and free limits", written by `scripts/measure-business.ts`.
 
-- **Need, from our own token board on 26 Nov 2026 (UTC):** a small buy through Qiedex could not get 9 of the 20
-  tokens with a Qiedex pair (6 pools hold almost none of the token, 3 tokens have no pool with `WQIE` or `QUSDC`).
+- **Need, from our own token board on 26 Nov 2026 (UTC):** a small buy through QIE Dex could not get 9 of the 20
+  tokens with a QIE Dex pair (6 pools hold almost none of the token, 3 tokens have no pool with `WQIE` or `QUSDC`).
   20 of 20 are marked "Check before buying"; 16 have no verified source code; 13 have one address holding more
   than 50.00% of the supply, not counting the pool.
 - **Cost to integrate:** the example that previews every signature in a dApp is 9 lines of `kawal-sdk`
   ([`examples/preview-before-sign.ts`](examples/preview-before-sign.ts)); checking a token before a buy is 8. Neither
   the examples nor the SDK send an API key or a secret, and no account is needed.
+- **How it reaches people:** Kawal Guard opens the preview on dApps that never integrated Kawal (three official QIE
+  dApps above), so reaching users does not wait for partners; the SDK is for the dApps and wallets that want the
+  preview built in.
 - **Who would pay:** wallets and dApps on QIE that want previews and token checks above the free limits, and teams
   running AI agents that call the MCP server.
+- **What we ask from QIE:** one conversation with the QIE Wallet team about showing Kawal's preview inside its signing
+  screen through `kawal-sdk` (the Wallet plan below).
 - **What is free during the beta, per IP address** (`config/limits.json`): 30 previews a minute, 1 fresh token
   check a minute (others come from a cache at most 30 minutes old), 10 swap quotes a minute, 20 approval,
   transaction and QIELend lookups a minute each, and 10 new wallet watches a day.
@@ -295,17 +312,17 @@ nothing from third-party servers.
 Kawal menunjukkan apa sesuatu transaksi akan buat sebelum anda menandatanganinya di rantaian QIE.
 RPC awam QIE tidak boleh mensimulasi transaksi, jadi dompet tidak dapat memberi pratonton.
 Kawal menjalankan transaksi anda pada salinan baharu QIE mainnet dan menerangkannya dalam bahasa biasa.
-Ia menyemak token Qiedex dengan membeli, memindah dan menjual sedikit pada salinan rantaian itu.
+Ia menyemak token QIE Dex dengan membeli, memindah dan menjual sedikit pada salinan rantaian itu.
 Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripada pratonton.
 Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
 Ia menggunakan kelima-lima komponen QIE dalam bonus penjurian: QIE Wallet (disenarai dahulu bila menyambung), QIE
-mainnet, QIE ID (nama `.qie`), Qiedex dan QIE Oracle, serta QIELend.
+mainnet, QIE ID (nama `.qie`), QIE Dex dan QIE Oracle, serta QIELend.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
 
 **Perniagaan** (angka dari `docs/MEASURED.md`, bahagian "Business"): pada 26 Nov 2026 (UTC), belian kecil melalui
-Qiedex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 20 daripada
+QIE Dex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 20 daripada
 20 ditanda "Semak sebelum membeli". Contoh dApp yang memapar pratonton bagi setiap tandatangan hanya 9 baris
 `kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan
 token baharu seminit. Harga terancang dalam QUSDC (`config/pricing.json`, tiada caj semasa beta): Builder 25 QUSDC sebulan

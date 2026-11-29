@@ -229,6 +229,11 @@ export const limitsSchema = z.object({
     minBalanceQie: z.string().regex(/^\d+(\.\d+)?$/),
     /** What the low-balance request asks the owner to send (QIE). */
     topUpQie: z.string().regex(/^\d+(\.\d+)?$/),
+    /**
+     * Keys of config/mainnet.json `tokens` the daily job attests besides the board. The board leaves out the coins it
+     * prices against (WQIE and the stables), so QUSDC, the home page's first token to check, is named here (ADR 0061).
+     */
+    alsoAttest: z.array(z.string().min(1)).default([]),
   }),
   /** GET /v1/stats (PRD 4.11, K16): real use only. */
   stats: z.object({

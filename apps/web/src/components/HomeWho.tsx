@@ -1,16 +1,16 @@
 // "Who it is for": the four kinds of user, each with the page that serves them, and one sourced real-world case
 // of what a forgotten approval cost. The text lives in config/i18n; the source link in config/gallery.json homeStory.
-import { Icon, type IconName } from './Icon';
+import { Icon } from './Icon';
 import { Link, Outbound } from './Link';
 import { useT } from '../lib/locale';
 import { SecHead } from './SecHead';
 import gallery from '../../../../config/gallery.json';
 
-const USERS: { key: string; icon: IconName; href: string }[] = [
-  { key: 'swapper', icon: 'swap', href: '/swap' },
-  { key: 'guard', icon: 'shield', href: '/docs#guard' },
-  { key: 'builder', icon: 'code', href: '/docs#sdk' },
-  { key: 'agent', icon: 'agent', href: '/docs#mcp' },
+const USERS: { key: string; href: string }[] = [
+  { key: 'swapper', href: '/swap' },
+  { key: 'guard', href: '/docs#guard' },
+  { key: 'builder', href: '/docs#sdk' },
+  { key: 'agent', href: '/docs#mcp' },
 ];
 
 export function HomeWho() {
@@ -22,9 +22,6 @@ export function HomeWho() {
       <ul className="who-list">
         {USERS.map((u) => (
           <li key={u.key} className="who-row">
-            <span className="who-icon">
-              <Icon name={u.icon} size={22} />
-            </span>
             <div className="who-text">
               <h3>{t(`web.home.who.${u.key}.title`)}</h3>
               <p>{t(`web.home.who.${u.key}.body`)}</p>

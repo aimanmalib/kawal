@@ -28,7 +28,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any Qiedex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp, before the wallet opens\nKawal Guard over the Qiedex stake page, before the wallet (test wallet, nothing sent)",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp before the wallet opens; first every time on the QIE Dex stake and swap pages and QIE Bridge\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
   "links": []
  },
  {
@@ -36,7 +36,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter: 33 went through, 2 refused\n20\ntokens, attested daily since 25 Nov: the board's verdicts on chain\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), Qiedex and QIE Oracle, plus QIELend.",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter: 33 went through, 2 refused\n20\ntokens, attested daily since 25 Nov: the board's verdicts on chain\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend.",
   "links": []
  },
  {
@@ -44,11 +44,11 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a Qiedex pair (6 pools almost empty, 3 with no pool)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nPlanned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with no pool)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlanned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own",
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTraction\nUse so far, honestly\nFrom outside the project: 0 wallets, 0 guarded swaps, 0 previews or token checks (2026-11-29)\nThe project's own, not counted as use: 35 router calls, 50 replayed previews to time answers, 20 attestations a day since 25 Nov\n90-day targets: 10 outside wallets, 10 guarded swaps, 100 previews and checks, 10 SDK downloads\n\nCounted on chain and at https://kawal.sasateguh.com/stats",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTraction\nUse so far, honestly\nFrom outside the project: 0 wallets, 0 guarded swaps, 0 previews or token checks (2026-11-29)\nThe project's own, not counted as use: 35 router calls, 50 replayed previews to time answers, token verdicts attested every day since 25 Nov\n90-day targets: 10 outside wallets, 10 guarded swaps, 100 previews and checks, 10 SDK downloads\n\nCounted on chain and at https://kawal.sasateguh.com/stats",
   "links": [
    {
     "href": "https://kawal.sasateguh.com/stats",

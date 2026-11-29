@@ -5,7 +5,8 @@
 #   KAWAL_KEYS_DIR=<folder with the attester key file> KAWAL_WORK_DIR=<persistent folder> \
 #     scripts/attest-tokens.sh --mainnet [site]
 #
-# The tokens are those of GET /v1/tokens (the project's own test tokens left out). Each report comes from
+# The tokens are those of GET /v1/tokens (the project's own test tokens left out) plus config/limits.json
+# attest.alsoAttest (keys of config/mainnet.json tokens; the board leaves out WQIE and the stables). Each report comes from
 # GET /v1/token/<address>; its reportHash is recomputed before anything is sent (scripts/lib/attest-plan.py).
 # One attestBatch per report block. Reports and finished batches stay in KAWAL_WORK_DIR, so a run that stops
 # half way resumes without sending a batch twice; a new folder attests newer reports. A token whose report is
@@ -51,6 +52,10 @@ on_chain() {
 if [ ! -e "$work/plan.tsv" ]; then
   curl -fsS -H "$header" "$site/v1/tokens" | jq -r '.tokens[] | select(.fixture | not) | .token' >"$work/tokens.txt"
   [ -s "$work/tokens.txt" ] || fail "the token board is empty"
+  # Plus the tokens named in config/limits.json attest.alsoAttest (the board leaves out WQIE and the stables).
+  jq -r --slurpfile m config/mainnet.json '(.attest.alsoAttest // [])[] | $m[0].tokens[.].address // empty' config/limits.json |
+    tr '[:upper:]' '[:lower:]' >>"$work/tokens.txt"
+  sort -u -o "$work/tokens.txt" "$work/tokens.txt"
   while read -r token; do
     [ -s "$work/reports/$token.json" ] || [ -s "$work/unchanged/$token.json" ] && continue
     for try in 1 2; do
@@ -137,7 +142,7 @@ export CALL_NAMES
   echo
   echo "- Date (UTC): $(date -u '+%Y-%m-%d %H:%M')"
   echo "- KawalAttest: \`${attest}\`; attester \`${attester}\`"
-  echo "- Reports: \`GET /v1/token/<address>\` on \`${site#https://}\` for every token on the board (test tokens left out)"
+  echo "- Reports: \`GET /v1/token/<address>\` on \`${site#https://}\` for every token on the board (test tokens left out) and the tokens in \`config/limits.json\` \`attest.alsoAttest\`"
   echo "- Tokens attested: ${count}, in ${#batches[@]} batch$([ "${#batches[@]}" = 1 ] || echo es) (one per report block)"
   echo "- Tokens left out because their report was already the latest attestation: ${unchanged}"
   echo

@@ -67,14 +67,14 @@
       "kriteria": "Produk",
       "poin": [
         "Pratonton mana-mana transaksi dalam bahasa mudah",
-        "Semak mana-mana token Qiedex dengan belian dan jualan cubaan",
+        "Semak mana-mana token QIE Dex dengan belian dan jualan cubaan",
         "Tukaran terkawal melalui KawalRouter",
         "Senarai dan batalkan kelulusan",
         "Kesihatan QIELend dan amaran dompet",
-        "Sambungan Kawal Guard: pratonton di mana-mana dApp, sebelum dompet dibuka"
+        "Sambungan Kawal Guard: pratonton di mana-mana dApp sebelum dompet dibuka; sentiasa dahulu di halaman stake dan swap QIE Dex serta QIE Bridge"
       ],
       "gambar": "img/guard-qiedex.png",
-      "kapsyen": "Kawal Guard di atas halaman Stake Qiedex, sebelum dompet (dompet ujian, tiada apa dihantar)"
+      "kapsyen": "Kawal Guard di atas halaman Stake QIE Dex, sebelum dompet (dompet ujian, tiada apa dihantar)"
     },
     {
       "id": "quality",
@@ -120,7 +120,7 @@
       ],
       "kaki": [
         "Setiap pratonton ialah salinan QIE mainnet pada blok terkini. Router membaca 3 suapan QIE Oracle. Semua transaksi yang dikira milik projek sendiri, bukan pengguna.",
-        "Menggunakan kesemua 5 komponen QIE dalam bonus penjurian: QIE Wallet, QIE mainnet, QIE ID (nama .qie), Qiedex dan QIE Oracle, serta QIELend."
+        "Menggunakan kesemua 5 komponen QIE dalam bonus penjurian: QIE Wallet, QIE mainnet, QIE ID (nama .qie), QIE Dex dan QIE Oracle, serta QIELend."
       ]
     },
     {
@@ -143,10 +143,11 @@
       "tajuk": "Potensi Perniagaan",
       "kriteria": "Business Potential",
       "poin": [
-        "Keperluan, dari papan token kami sendiri pada 26 Nov: belian kecil tidak dapat membeli 9 daripada 20 token yang berpasangan di Qiedex (6 kolam hampir kosong, 3 tiada kolam)",
+        "Keperluan, dari papan token kami sendiri pada 26 Nov: belian kecil tidak dapat membeli 9 daripada 20 token yang berpasangan di QIE Dex (6 kolam hampir kosong, 3 tiada kolam)",
         "20 daripada 20 ditanda “Semak sebelum membeli”; 16 tiada kod sumber yang disahkan; pada 13, satu alamat memegang lebih 50.00% bekalan (tidak termasuk kolam)",
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
+        "Capaian tanpa rakan kongsi: Kawal Guard berfungsi pada dApp yang tidak pernah menyepadukan Kawal. Permintaan kami kepada QIE: perbincangan dengan pasukan QIE Wallet tentang pratonton dalam skrin tandatangannya",
         "Harga terancang dalam QUSDC, tiada caj semasa beta: percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan untuk had 10× dan webhook; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri"
       ]
     },
@@ -157,7 +158,7 @@
       "kriteria": "Penggunaan",
       "poin": [
         "Dari luar projek: 0 dompet, 0 tukaran terkawal, 0 pratonton atau semakan token (2026-11-29)",
-        "Milik projek sendiri, tidak dikira sebagai penggunaan: 35 panggilan router, 50 pratonton ulang tayang untuk mengukur masa jawapan, 20 atestasi sehari sejak 25 Nov",
+        "Milik projek sendiri, tidak dikira sebagai penggunaan: 35 panggilan router, 50 pratonton ulang tayang untuk mengukur masa jawapan, verdict token diatestasi setiap hari sejak 25 Nov",
         "Sasaran 90 hari: 10 dompet luar, 10 tukaran terkawal, 100 pratonton dan semakan, 10 muat turun SDK"
       ],
       "kaki": [

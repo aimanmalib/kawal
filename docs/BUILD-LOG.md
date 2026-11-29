@@ -2,6 +2,27 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-29 (30 Nov in Malaysia) — Guard on official QIE dApps, QUSDC attested daily, phone tap targets
+
+- Kawal Guard was driven on official QIE dApps with a stand-in wallet that cannot sign (decision 0062): the QIE Dex
+  stake page, the QIE Dex Native Swap (wrap) and QIE Bridge each opened Kawal's preview before the wallet was asked,
+  after 6 to 8 s, and nothing was sent after Cancel. QUSDC Stable, QIE ID and the token creator were not reached and
+  are listed as such in `evidence/guard-dapps.md`.
+- The daily attestation job now also attests QUSDC, the home page's first token to check (`attest.alsoAttest`,
+  decision 0061); the texts say the job has attested token verdicts every day since 25 Nov, and the gate checks
+  every day from then on.
+- The Description quotes the planned prices, checked against `config/pricing.json` (decision 0063), and one ask of QIE.
+- Standalone links and buttons are at least 44 px tall on phones (`tap.css`, decision 0064): 0 under 44 px on seven
+  pages in WebKit iPhone 13, from 7 on `/`, 40 on `/judge`, 3 on `/swap` and 3 on `/tokens`. "Who it is for" has no
+  icon boxes.
+- The home page's picture of a refused buy was taken again from `/swap` (`scripts/render-home-shot.ts`): it now reads
+  "753,117.501639 KTRAP" and gives the reason in plain words, as the live page does.
+- Texts write "QIE Dex" and "QIE Stable Coin", as the organiser does. Revert strings quoted from the chain keep their
+  spelling.
+- Five merged branches left by the coding agents were deleted on GitHub before the repository opens (0 commits ahead
+  of `main`); their last commits stay in `main`: f2bdbbe, e5f5506, ee3a254, c62bd7e, fa5f495.
+- `kawal-api` gets twice the default CPU weight (`cpu_shares: 2048`, the 0.75 cap unchanged).
+
 ## 2026-11-30 — /pitch shows its slide pictures on the live site
 
 - The image build copied the deck's text but not `deck/img`, so `/pitch` on the live site showed no slide pictures.

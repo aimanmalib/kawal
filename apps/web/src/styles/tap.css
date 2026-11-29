@@ -1,0 +1,31 @@
+/* Phone tap targets: on narrow screens every standalone link and button is at least 44 px tall (the same breakpoint
+   as the phone header in base.css). Loaded last so it wins over each page's compact sizes; wide screens keep them. */
+@media (max-width: 65.99rem) {
+  .skip,
+  .hdr .mark,
+  a.stamp,
+  .btn.btn-quiet,
+  .btn.btn-text,
+  .path-links a,
+  .judge-toc a,
+  .judge-step > p > a:only-child,
+  .judge dd.mono a,
+  .oracle-src figcaption a,
+  .who-built-link a,
+  .pitch-pdf {
+    min-height: 2.75rem;
+  }
+
+  .skip,
+  a.stamp,
+  .path-links a,
+  .judge-toc a,
+  .judge-step > p > a:only-child,
+  .judge dd.mono a,
+  .oracle-src figcaption a,
+  .who-built-link a,
+  .pitch-pdf {
+    display: inline-flex;
+    align-items: center;
+  }
+}

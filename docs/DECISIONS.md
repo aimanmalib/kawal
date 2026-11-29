@@ -64,5 +64,9 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0058](decisions/0058-kawal-guard-extension.md) | Kawal Guard: a browser extension that wraps the page's wallets with wrapProvider | accepted | 2026-11-29 |
 | [0059](decisions/0059-stale-oracle-falls-back-to-a-trial-sale.md) | A stale oracle feed makes a guarded swap use a trial sale instead of refusing it | accepted | 2026-11-29 |
 | [0060](decisions/0060-planned-prices-in-config.md) | Publish planned prices for the paid API, from config/pricing.json | accepted | 2026-11-30 |
+| [0061](decisions/0061-attest-the-home-example-token-daily.md) | Attest the home page's example token every day, and date the attestation claim with "every day since" | accepted | 2026-11-30 |
+| [0062](decisions/0062-guard-evidence-on-official-qie-dapps.md) | Record Kawal Guard on official QIE dApps with a stand-in wallet, and claim only what was reached | accepted | 2026-11-30 |
+| [0063](decisions/0063-planned-prices-in-the-description.md) | Quote the planned prices in the Description, checked against config/pricing.json | accepted | 2026-11-30 |
+| [0064](decisions/0064-phone-tap-targets-44px.md) | Every standalone link and button is at least 44 px tall on phones | accepted | 2026-11-30 |
 
 A new decision adds a file in `decisions/` and a row here.

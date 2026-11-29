@@ -15,8 +15,8 @@ hides the swap page, never a fix in place.
 | Threat | Answer in the code | Checked by |
 |---|---|---|
 | Re-entrancy and token callbacks | `buy`, `sell` and `swap` are `nonReentrant` (OpenZeppelin `ReentrancyGuard`). A token that calls back during a transfer or a trial sell hits the guard and the whole call reverts. | Hostile token tests `test/unit/KawalRouterHostile.t.sol` |
-| Balance or approval left in the router | Every call measures balance differences, sends the whole output to `to`, refunds unused input to `msg.sender`, and sets each approval to Qiedex back to 0 with `forceApprove`. `receive()` only accepts QIE from WQIE and the Qiedex router. | Invariant suite `test/invariant` (no QIE, token or approval left after random buys, sells and swaps, both on success and on revert); `_assertClean` in fork tests |
-| Fake path | Path length 2 or 3, no zero address, no repeated hop, first ≠ last, `path[0]` = WQIE for `buy` and last = WQIE for `sell`, and every hop must be an existing pair of the Qiedex factory. | Unit tests of the `BadPath` cases |
+| Balance or approval left in the router | Every call measures balance differences, sends the whole output to `to`, refunds unused input to `msg.sender`, and sets each approval to QIE Dex back to 0 with `forceApprove`. `receive()` only accepts QIE from WQIE and the QIE Dex router. | Invariant suite `test/invariant` (no QIE, token or approval left after random buys, sells and swaps, both on success and on revert); `_assertClean` in fork tests |
+| Fake path | Path length 2 or 3, no zero address, no repeated hop, first ≠ last, `path[0]` = WQIE for `buy` and last = WQIE for `sell`, and every hop must be an existing pair of the QIE Dex factory. | Unit tests of the `BadPath` cases |
 | Oracle manipulation and staleness | The fair value uses the QIE oracle feeds (USD), not pool prices. A feed older than `maxOracleAge` reverts `OracleStale`; a non-positive answer or a token without a feed reverts `NoOracle`. Stables count as exactly USD 1.00. | Unit tests with mock feeds; fork tests against the live feeds |
 | Gaming the trial sell | The trial sell is a real sell of up to 5% of the bought amount, inside the same transaction, through the reversed path; if it fails the whole buy reverts `SellProbeFailed`. See the limits below. | Fixture token "Trap" on a fork and in `evidence/dry-run.md` |
 | `to` is a contract | Output is measured at `to` (balance difference), so a token that taxes or redirects the final transfer is caught by `minOut`. A `to` that rejects QIE makes the call revert (`NativeTransferFailed`); funds stay with the caller. | Unit tests `MinOut` and `NativeTransferFailed` (a recipient without `receive`) |
@@ -100,6 +100,6 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
   when the real transaction is mined.
 - **Wallets, keys and phishing.** Kawal never holds user keys and cannot stop a user from signing elsewhere.
 - **A swap that does not use the router.** Only swaps sent through KawalRouter are enforced on chain. A swap sent
-  straight to Qiedex is only previewed.
+  straight to QIE Dex is only previewed.
 - **Kawal being down.** The SDK fails open after 15 seconds: a wallet that wraps its provider with `kawal-sdk` keeps
   working without a preview when Kawal does not answer. The contracts do not depend on the web service.

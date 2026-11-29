@@ -8,10 +8,10 @@ Ready to post: yes (25 Nov 2026, after the second hand check below; the text gai
 Check the board again on the day of posting: a new red verdict on a token listed by someone else is checked by hand
 before the post goes out.
 
-## The invitation (84 words)
+## The invitation (85 words)
 
 ```text
-I made a free tool for QIE. Paste any Qiedex token address and it test-buys and test-sells a small amount on a fork of mainnet, then shows the tax at each step and whether you can sell it back. No wallet and no sign-up: kawal.sasateguh.com/tokens
+I made a free tool for QIE. Paste any QIE Dex token address and it test-buys and test-sells a small amount on a fork of mainnet, then shows the tax at each step and whether you can sell it back. No wallet and no sign-up: kawal.sasateguh.com/tokens
 
 New: Kawal Guard, a browser extension that shows what a transaction will do before your wallet opens, on any QIE dApp: kawal.sasateguh.com/docs
 

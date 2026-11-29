@@ -183,7 +183,8 @@
   "attest": {
     "refreshSeconds": 600,
     "minBalanceQie": "0.5",
-    "topUpQie": "1"
+    "topUpQie": "1",
+    "alsoAttest": ["qusdc"]
   },
   "stats": {
     "cacheSeconds": 300,

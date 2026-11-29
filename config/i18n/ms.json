@@ -174,7 +174,7 @@
     },
     "home": {
       "lede": "Tampal transaksi atau alamat token. Kawal mencubanya pada salinan baharu QIE mainnet dan memberitahu, dalam bahasa mudah, apa yang anda hantar, apa yang anda dapat dan apa yang anda benarkan.",
-      "for": "Untuk sesiapa yang menukar token di Qiedex, dan untuk dompet serta dApp yang meminta mereka menandatangani.",
+      "for": "Untuk sesiapa yang menukar token di QIEDEX, dan untuk dompet serta dApp yang meminta mereka menandatangani.",
       "label": "Alamat, data transaksi atau nama",
       "placeholder": "Alamat 0x…, calldata atau nama.{tld}",
       "go": "Semak",
@@ -813,6 +813,7 @@
         "use": "Buka mana-mana dApp QIE, contohnya QIEDEX. Transaksi seterusnya yang anda hantar memaparkan pratonton Kawal sebelum dompet anda dibuka."
       },
       "guardNote": "Ia berjalan di laman https dan localhost, hanya mempratonton transaksi yang dihantar di QIE mainnet (rantaian 1990) dan menghantar yang lain terus ke dompet. Jika Kawal tidak menjawab dalam 15 saat, transaksi diteruskan dengan notis. Ia belum ada di Chrome Web Store.",
+      "guardTried": "Diuji pada 30 Nov 2026 di dApp rasmi QIE dengan dompet ujian yang tidak boleh menandatangan (tiada apa dihantar): stake di halaman stake QIE Dex, membalut QIE di halaman swap QIE Dex dan bridge QIE di QIE Bridge, setiap satunya membuka pratonton Kawal sebelum dompet.",
       "sdk": "SDK",
       "sdkLede": "kawal-sdk dimuat turun dari laman ini, bukan dari npm. Ia berjalan dalam Node 18+ dan dalam pelayar, dengan viem sebagai kebergantungan rakan.",
       "install": "Pasang",
