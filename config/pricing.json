@@ -1,0 +1,10 @@
+{
+  "_note": "Planned prices of the paid API (decision 0060). Nothing is charged during the beta and no payment code exists yet. The README, the deck's business slide and /pitch quote these values; deck/kandungan.json lists this file as a number source.",
+  "currency": "QUSDC",
+  "period": "month",
+  "plans": [
+    { "id": "free", "price": 0, "limitsTimes": 1, "for": "people and small dApps" },
+    { "id": "builder", "price": 25, "limitsTimes": 10, "for": "dApps, bots and AI agents", "adds": "an API key and signed webhooks" },
+    { "id": "wallet", "price": 250, "limitsTimes": 50, "for": "wallets, launchpads and DEX front ends", "adds": "a fork node of its own and the preview inside the signing screen" }
+  ]
+}

@@ -44,7 +44,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a Qiedex pair (6 pools almost empty, 3 with no pool)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nFree per IP during the beta: 30 previews and 1 fresh token check a minute. A paid API for wallets and dApps raises these limits; pricing after the beta",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 26 Nov: a small buy could not get 9 of the 20 tokens with a Qiedex pair (6 pools almost empty, 3 with no pool)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nPlanned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own",
   "links": []
  },
  {

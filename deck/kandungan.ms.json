@@ -7,7 +7,8 @@
     "docs/MEASURED.md",
     "README.md",
     "docs/hantar/PRESENTATION.md",
-    "config/mainnet.json"
+    "config/mainnet.json",
+    "config/pricing.json"
   ],
   "tema": [
     "apps/web/src/styles/tokens.css",
@@ -146,7 +147,7 @@
         "20 daripada 20 ditanda “Semak sebelum membeli”; 16 tiada kod sumber yang disahkan; pada 13, satu alamat memegang lebih 50.00% bekalan (tidak termasuk kolam)",
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
-        "Percuma bagi setiap IP semasa beta: 30 pratonton dan 1 semakan token baharu seminit. API berbayar untuk dompet dan dApp menaikkan had ini; harga selepas beta"
+        "Harga terancang dalam QUSDC, tiada caj semasa beta: percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan untuk had 10× dan webhook; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri"
       ]
     },
     {

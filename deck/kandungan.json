@@ -7,7 +7,8 @@
     "docs/MEASURED.md",
     "README.md",
     "docs/hantar/PRESENTATION.md",
-    "config/mainnet.json"
+    "config/mainnet.json",
+    "config/pricing.json"
   ],
   "tema": [
     "apps/web/src/styles/tokens.css",
@@ -146,7 +147,7 @@
         "20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)",
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
-        "Free per IP during the beta: 30 previews and 1 fresh token check a minute. A paid API for wallets and dApps raises these limits; pricing after the beta"
+        "Planned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own"
       ]
     },
     {

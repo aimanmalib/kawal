@@ -62,7 +62,7 @@ Kawal shows what a transaction will do on QIE before you sign it.
 Check every claim in five minutes, no wallet needed: https://kawal.sasateguh.com/judge
 Live app: https://kawal.sasateguh.com · Pitch deck and team: https://kawal.sasateguh.com/pitch · Docs, SDK and API: https://kawal.sasateguh.com/docs · Code (MIT): https://github.com/aimanmalib/kawal
 
-I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview a transaction. All five public RPC endpoints answer eth_simulateV1 with error -32601, and debug_traceCall and trace_call get the same answer. GoPlus and honeypot.is do not support chain 1990. So people approve and swap without seeing the result.
+I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview a transaction. All five public RPC endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601. GoPlus and honeypot.is do not support chain 1990. So people approve and swap without seeing the result.
 
 What Kawal does on mainnet today:
 - Preview. Paste a transaction. Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 mainnet transactions.
@@ -82,7 +82,7 @@ The router has taken 35 calls: 33 went through and 2 were refused, one for tax (
 
 Tests: 567 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 476 cover the API, the web app and the SDK.
 
-Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic. My 90-day targets are in the repo.
+Where it stands, honestly: every transaction above came from my own three wallets. No outside wallet has used the guarded swap yet. The public /stats page counts real use without my own traffic. My 90-day targets and planned prices are in the repo.
 
 Built with AI coding agents (Claude Code), which the FAQ encourages: they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and I pay for the server. I answer for every claim here.
 

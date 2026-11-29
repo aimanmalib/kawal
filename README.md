@@ -225,8 +225,15 @@ and free limits", written by `scripts/measure-business.ts`.
   running AI agents that call the MCP server.
 - **What is free during the beta, per IP address** (`config/limits.json`): 30 previews a minute, 1 fresh token
   check a minute (others come from a cache at most 30 minutes old), 10 swap quotes a minute, 20 approval,
-  transaction and QIELend lookups a minute each, and 10 new wallet watches a day. A paid API would raise these
-  limits for wallets and dApps. Pricing comes after the beta and is not set yet.
+  transaction and QIELend lookups a minute each, and 10 new wallet watches a day.
+- **Planned prices** ([`config/pricing.json`](config/pricing.json); paid in QUSDC, nothing is charged during the beta and
+  no payment code exists yet):
+
+  | Plan | For | Price | What it adds |
+  |---|---|---|---|
+  | Free | People and small dApps | 0 | Everything on the site; the API without a key at the limits above |
+  | Builder | dApps, bots and AI agents | 25 QUSDC a month | 10× the free limits, an API key and signed webhooks |
+  | Wallet | Wallets, launchpads and DEX front ends | 250 QUSDC a month | 50× the free limits, a fork node of its own and the preview inside the signing screen |
 - **Running cost:** the site, the API and the token board run on one small server.
 
 ## Milestones we commit to for the next 90 days
@@ -300,4 +307,5 @@ Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
 Qiedex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong, 3 tiada kolam); 20 daripada
 20 ditanda "Semak sebelum membeli". Contoh dApp yang memapar pratonton bagi setiap tandatangan hanya 9 baris
 `kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan
-token baharu seminit. API berbayar untuk dompet dan dApp akan menaikkan had ini; harga ditetapkan selepas beta.
+token baharu seminit. Harga terancang dalam QUSDC (`config/pricing.json`, tiada caj semasa beta): Builder 25 QUSDC sebulan
+untuk had 10×, kunci API dan webhook; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri.

@@ -1,6 +1,6 @@
 // The pure parts of scripts/measure-business.ts: demand counted on the token board, the size of the integration
 // examples, and the free limits per IP address, as the lines of the "measure-business" section of docs/MEASURED.md.
-// No prices: the paid API has none yet (pricing after the beta).
+// No prices here: this section is measured. The planned prices live in config/pricing.json (decision 0060).
 
 export interface BoardToken {
   token: string;

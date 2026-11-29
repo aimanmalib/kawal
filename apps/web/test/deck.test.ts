@@ -59,17 +59,21 @@ describe("deck source", () => {
     }
   });
 
-  it("takes every number on the business slide from the measure-business section of docs/MEASURED.md, and names no price", () => {
+  it("takes every number on the business slide from measure-business (docs/MEASURED.md) or the planned prices (config/pricing.json)", () => {
     const measured = readFileSync(join(deckDir, "..", "docs", "MEASURED.md"), "utf8");
     const section = /<!-- measure-business:start -->([\s\S]*?)<!-- measure-business:end -->/.exec(measured)?.[1];
     expect(section).toBeDefined();
-    const source = new Set(section!.match(/\d[\d,.]*\d|\d/g));
+    const pricing = JSON.parse(readFileSync(join(deckDir, "..", "config", "pricing.json"), "utf8")) as { currency: string; plans: { price: number; limitsTimes: number }[] };
+    const planned = pricing.plans.flatMap((p) => [String(p.price), String(p.limitsTimes)]);
+    const source = new Set([...(section!.match(/\d[\d,.]*\d|\d/g) ?? []), ...planned]);
     for (const deck of [en as Deck, ms as Deck]) {
       const business = deck.slaid.find((s) => s.id === "business")!;
       const shown = numbers(business);
       expect(shown.length).toBeGreaterThan(0);
       for (const n of shown) expect(source.has(n), `${n} on the business slide`).toBe(true);
-      expect(JSON.stringify(business)).not.toMatch(/\$ ?\d|\bUSD ?\d|\bRM ?\d|per month|\/month|a month\b|sebulan/i);
+      // A price is only ever the planned one, in its own currency, never dollars or ringgit.
+      expect(JSON.stringify(business)).not.toMatch(/\$ ?\d|\bUSD ?\d|\bRM ?\d/i);
+      for (const p of pricing.plans.filter((x) => x.price > 0)) expect(JSON.stringify(business)).toContain(`${p.price} ${pricing.currency}`);
     }
   });
 
