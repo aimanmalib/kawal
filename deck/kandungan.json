@@ -119,7 +119,7 @@
       ],
       "kaki": [
         "Every preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.",
-        "Uses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), QIEDEX and QIE Oracle, plus QIELend."
+        "Uses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), Qiedex and QIE Oracle, plus QIELend."
       ]
     },
     {
