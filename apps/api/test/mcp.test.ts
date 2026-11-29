@@ -134,6 +134,13 @@ describe('POST /mcp', () => {
     expect(lend.content[0]!.text).toMatch(/^404 /);
   });
 
+  it('sends a browser that opens /mcp to the setup steps on /docs', async () => {
+    const { app } = setup();
+    const res = await app.inject({ method: 'GET', url: '/mcp', headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
+    expect(res.statusCode).toBe(302);
+    expect(res.headers.location).toBe('/docs#mcp');
+  });
+
   it('refuses GET and DELETE with 405 and answers the CORS preflight', async () => {
     const { app } = setup();
     for (const method of ['GET', 'DELETE'] as const) {

@@ -72,6 +72,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | Qiedex router and factory | Token board, trial buy and sell, guarded swaps | `0x08cd2e72e156D8563B4351eb4065C262A9f553Ef` (router) |
 | QIE Oracle feeds | Fair value for the price check in `KawalRouter` and USD values in previews | `config/mainnet.json` `oracle` |
 | QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
+| QUSDC (QIE stable coin) | `KawalRouter` values it at one dollar in the oracle check; guarded swaps buy it and the token board checks it | `0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5` |
 | QIE ID (`.qie` names) | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `0x9aab56e7727af53A3131985BFB16d845319b7bdc` (zone contract) |
 | QIE Wallet | Found by its EIP-6963 id `me.qiewallet` (as QIE Wallet 4.2.5 announces itself) and listed first when you connect | `config/mainnet.json` `qieWallet` |
 | QIE Wallet MCP | Kawal's MCP server is meant to run next to it: the wallet MCP reads balances and names, Kawal previews | `mcp.qie.digital` |

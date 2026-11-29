@@ -82,5 +82,12 @@
 .ftr-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: 0 var(--space-4);
+}
+
+/* Each footer link is a whole 44 px tap target on a phone. */
+.ftr-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }

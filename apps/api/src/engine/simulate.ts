@@ -92,7 +92,7 @@ export async function simulateOnFork(lease: ForkLease, req: SimulateRequest, o: 
   } catch (err) {
     // Rejected before execution (for example insufficient funds for gas + value): report it as it is.
     if (!(err instanceof RpcError)) throw err;
-    const rejected = { ...base, success: false, revertReason: err.message.replace(/^eth_sendTransaction:\s*/, ''), gasUsed: '0' };
+    const rejected = { ...base, success: false, revertReason: rejectReason(err.message, req.assumeFunded), gasUsed: '0' };
     return { ...rejected, warnings: evaluate(rejected, emptyFacts(now, req.value), o.rules, o.mainnet.qiedex.router) };
   }
 
@@ -142,6 +142,13 @@ export async function simulateOnFork(lease: ForkLease, req: SimulateRequest, o: 
   const checks = o.sellChecks?.(tokens.map((t) => t.token));
   if (checks?.length) facts.sellChecks = checks;
   return { ...preview, warnings: evaluate(preview, facts, o.rules, o.mainnet.qiedex.router) };
+}
+
+/** The node's refusal to take the transaction; a sender with no QIE for gas gets a reason that says how to look anyway. */
+export function rejectReason(message: string, assumeFunded: boolean): string {
+  const reason = message.replace(/^eth_sendTransaction:\s*/, '');
+  if (assumeFunded || !/insufficient funds/i.test(reason)) return reason;
+  return `${reason}: the sender has no QIE to pay for gas, so it fails as sent. Preview again with assumeFunded to see what it would do once funded`;
 }
 
 export function emptyPreview(mainnet: Mainnet, block: bigint, from: string, to: string | null, assumeFunded: boolean): Preview {

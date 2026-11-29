@@ -72,7 +72,7 @@ What Kawal does on mainnet today:
 - Approvals, QIELend health and wallet alerts, without an account.
 - For builders: an SDK that opens the preview before the wallet does, a REST API, and an MCP server with five read-only tools for AI agents.
 
-QIE parts it uses, all five that the judging bonus names: QIE Wallet (found by its wallet id me.qiewallet and listed first when you connect), QIE mainnet (all five RPC endpoints), QIE ID (.qie names, read from the same zone contract the QIE ID app uses), Qiedex (router, factory and pairs) and QIE Oracle price feeds. It also reads QIELend markets. Its MCP server is meant to sit next to the official QIE Wallet MCP: that one reads balances and names, Kawal previews the transaction.
+QIE parts it uses, all five that the judging bonus names: QIE Wallet (found by its wallet id me.qiewallet and listed first when you connect), QIE mainnet (all five RPC endpoints), QIE ID (.qie names, read from the same zone contract the QIE ID app uses), Qiedex (router, factory and pairs) and QIE Oracle price feeds. It also covers QUSDC and QIELend. Its MCP server is meant to sit next to the official QIE Wallet MCP: that one reads balances and names, Kawal previews the transaction.
 
 On chain, source verified on the explorer:
 KawalRouter 0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A

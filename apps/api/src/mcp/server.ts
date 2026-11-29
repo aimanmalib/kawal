@@ -135,16 +135,22 @@ export function registerMcp(app: FastifyInstance, config: Config, version: strin
       .send(),
   );
 
-  // Stateless: no session to resume or stream to open, so GET and DELETE are refused as the spec allows.
+  // Stateless: no session to resume or stream to open, so GET and DELETE are refused as the spec allows. A person who
+  // opens the address in a browser (it asks for HTML, an MCP client does not) is sent to the setup steps instead.
   app.route({
     method: ['GET', 'DELETE'],
     url: '/mcp',
-    handler: async (req, reply) =>
-      reply
+    handler: async (req, reply) => {
+      const accept = String(req.headers.accept ?? '');
+      if (req.method === 'GET' && accept.includes('text/html') && !accept.includes('text/event-stream')) {
+        return reply.code(302).header('cache-control', 'no-store').header('location', '/docs#mcp').send();
+      }
+      return reply
         .headers(cors)
         .header('allow', 'POST, OPTIONS')
         .code(405)
-        .send({ jsonrpc: '2.0', error: { code: -32000, message: req.t('api.mcp.methodNotAllowed') }, id: null }),
+        .send({ jsonrpc: '2.0', error: { code: -32000, message: req.t('api.mcp.methodNotAllowed') }, id: null });
+    },
   });
 
   app.post('/mcp', async (req, reply) => {
