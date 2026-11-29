@@ -109,7 +109,7 @@
       "3": "Jualan nampak disekat atau dikenakan cukai tinggi"
     },
     "reasons": {
-      "noPool": "Tiada kolam QIEDEX dengan WQIE atau QUSDC ditemui, jadi beli dan jual tidak dapat dicuba.",
+      "noPool": "Tiada kolam QIEDEX dengan WQIE atau QUSDC yang cukup isi untuk belian cubaan kecil, jadi beli dan jual tidak dapat dicuba.",
       "buyFailed": "Belian gagal dalam semakan, jadi jualan tidak dapat dicuba: {reason}",
       "emptyPool": "Kolam QIEDEX hampir tidak memegang token ini, jadi belian kecil disebut harga 0 token. Beli dan jual tidak dapat dicuba.",
       "sellFailed": "Jualan gagal dalam semakan: {reason}",
@@ -270,7 +270,7 @@
       "proof": {
         "title": "Ditolak di mainnet, bukan sekadar diberi amaran",
         "lede": "Untuk tukaran, KawalRouter menyemak semula had pratonton di rantaian dan berbalik (revert) bila had itu gagal. Dua pembelian token ujian Kawal sendiri telah ditolak dan dilombong sebagai revert:",
-        "oracle": "Setiap pembelian berkawal juga membandingkan harga dengan suapan QIE Oracle bagi token itu, dan berbalik bila harganya terlalu jauh di bawah nilai saksama.",
+        "oracle": "Setiap pembelian berkawal juga membandingkan harga dengan suapan QIE Oracle bagi token itu, dan berbalik bila harganya terlalu jauh di bawah nilai saksama. Bila suapan itu lebih sehari lama, sebut harga memaklumkannya dan jualan cubaan pula yang mengawal pembelian.",
         "shotAlt": "Halaman tukaran Kawal menyatakan KawalRouter akan menolak tukaran ini dengan SellProbeFailed, di atas had yang dikuatkuasakan router",
         "shotCaption": "Halaman tukaran dengan token ujian yang tidak boleh dijual: penolakan dipaparkan sebelum apa-apa ditandatangani.",
         "oracleLink": "Lihat semakan itu dalam kod sumber penghala",
@@ -561,8 +561,8 @@
             "other": "{n} token yang kod sumbernya tidak disahkan di penjelajah QIE"
           },
           "noPool": {
-            "one": "{n} token tanpa kolam QIEDEX dengan WQIE atau QUSDC",
-            "other": "{n} token tanpa kolam QIEDEX dengan WQIE atau QUSDC"
+            "one": "{n} token tanpa kolam QIEDEX dengan WQIE atau QUSDC yang cukup isi untuk belian cubaan",
+            "other": "{n} token tanpa kolam QIEDEX dengan WQIE atau QUSDC yang cukup isi untuk belian cubaan"
           }
         }
       }
@@ -804,7 +804,7 @@
       "lede": "Semua yang Kawal buat di laman ini juga tersedia sebagai API dan pakej TypeScript kecil. Tiada akaun atau kunci diperlukan.",
       "toc": "Dalam halaman ini",
       "guard": "Kawal Guard untuk pelayar anda",
-      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di setiap dApp, tanpa sebarang perubahan pada dApp itu. Sebelum QIE Wallet, MetaMask atau dompet lain dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya. Ia berjalan dalam Chrome, Brave dan Edge di komputer.",
+      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di setiap dApp, tanpa sebarang perubahan pada dApp itu. Sebelum dompet anda dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya. Ia berjalan dalam Chrome, Brave dan Edge di komputer.",
       "guardDownload": "Muat turun Kawal Guard {version} (.zip)",
       "guardSteps": {
         "download": "Muat turun fail itu dan nyahzip.",
@@ -813,7 +813,7 @@
         "use": "Buka mana-mana dApp QIE, contohnya QIEDEX. Transaksi seterusnya yang anda hantar memaparkan pratonton Kawal sebelum dompet anda dibuka."
       },
       "guardNote": "Ia berjalan di laman https dan localhost, hanya mempratonton transaksi yang dihantar di QIE mainnet (rantaian 1990) dan menghantar yang lain terus ke dompet. Jika Kawal tidak menjawab dalam 15 saat, transaksi diteruskan dengan notis. Ia belum ada di Chrome Web Store.",
-      "guardTried": "Diuji pada 30 Nov 2026 di dApp rasmi QIE dengan dompet ujian yang tidak boleh menandatangan (tiada apa dihantar): stake di halaman stake QIE Dex, membalut QIE di halaman swap QIE Dex dan bridge QIE di QIE Bridge, setiap satunya membuka pratonton Kawal sebelum dompet.",
+      "guardTried": "Diuji sekali setiap satu pada 29 Nov 2026 (UTC) di dApp rasmi QIE dengan dompet ujian yang tidak boleh menandatangan (tiada apa dihantar): stake di halaman stake QIE Dex, membalut QIE di halaman swap QIE Dex dan bridge QIE di QIE Bridge, setiap satunya membuka pratonton Kawal sebelum dompet.",
       "sdk": "SDK",
       "sdkLede": "kawal-sdk dimuat turun dari laman ini, bukan dari npm. Ia berjalan dalam Node 18+ dan dalam pelayar, dengan viem sebagai kebergantungan rakan.",
       "install": "Pasang",

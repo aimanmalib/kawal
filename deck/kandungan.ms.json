@@ -38,7 +38,7 @@
         "Token yang tidak boleh dijual semula kelihatan sama seperti token lain sehingga terlambat."
       ],
       "kaki": [
-        "Diukur pada 2026-11-17 terhadap 5 daripada 5 endpoint"
+        "Diukur pada 2026-11-29 terhadap 5 daripada 5 endpoint"
       ],
       "lead": "Dompet memapar pratonton transaksi dengan meminta rantaian menyimulasikannya. RPC awam QIE tidak boleh."
     },
@@ -71,7 +71,7 @@
         "Tukaran terkawal melalui KawalRouter",
         "Senarai dan batalkan kelulusan",
         "Kesihatan QIELend dan amaran dompet",
-        "Sambungan Kawal Guard: pratonton di mana-mana dApp sebelum dompet dibuka; sentiasa dahulu di halaman stake dan swap QIE Dex serta QIE Bridge"
+        "Sambungan Kawal Guard: pratonton di mana-mana dApp sebelum dompet dibuka; dahulu di halaman stake QIE Dex, balutan di halaman swapnya dan QIE Bridge (sekali setiap satu)"
       ],
       "gambar": "img/guard-qiedex.png",
       "kapsyen": "Kawal Guard di atas halaman Stake QIE Dex, sebelum dompet (dompet ujian, tiada apa dihantar)"
@@ -143,7 +143,7 @@
       "tajuk": "Potensi Perniagaan",
       "kriteria": "Business Potential",
       "poin": [
-        "Keperluan, dari papan token kami sendiri pada 29 Nov: belian kecil tidak dapat membeli 9 daripada 20 token yang berpasangan di QIE Dex (6 kolam hampir kosong, 3 tiada kolam)",
+        "Keperluan, dari papan token kami sendiri pada 29 Nov: belian kecil tidak dapat membeli 9 daripada 20 token yang berpasangan di QIE Dex (6 kolam hampir kosong, 3 terlalu sedikit WQIE atau QUSDC untuk dicuba)",
         "20 daripada 20 ditanda “Semak sebelum membeli”; 16 tiada kod sumber yang disahkan; pada 13, satu alamat memegang lebih 50.00% bekalan (tidak termasuk kolam)",
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",

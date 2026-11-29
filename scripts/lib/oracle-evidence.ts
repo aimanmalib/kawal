@@ -98,7 +98,7 @@ export function oracleLines(f: OracleFacts): string[] {
   return [
     ...f.feeds.map(
       (x) =>
-        `- \`feedOf(${x.symbol})\` on \`KawalRouter\` at block ${f.block}: \`${x.feed}\`, the QIE Oracle ${x.feedName}/USD feed (${x.matchesConfig ? 'the address in config/mainnet.json' : 'NOT the address in config/mainnet.json'})`,
+        `- \`feedOf(${x.symbol})\` on \`KawalRouter\` at block ${f.block}: \`${x.feed}\`, the QIE Oracle price feed for ${x.feedName} (${x.matchesConfig ? 'the address in config/mainnet.json' : 'NOT the address in config/mainnet.json'})`,
     ),
     `- Stable tokens priced at USD 1.00 (\`isStable\` true at block ${f.block}): ${f.stables.filter((s) => s.stable).length} of ${f.stables.length} (${f.stables.map((s) => s.symbol + (s.stable ? '' : ' (false)')).join(', ')})`,
     `- Guarded buy \`${f.tx.hash}\` (block ${f.tx.block}), QIE to ${f.tx.tokenOutSymbol}: signed with an oracle limit of ${guard.maxOracleDevBps} bps (${pct(guard.maxOracleDevBps)}) and a feed age limit of ${guard.maxOracleAge} s; oracle check ${ran ? 'on' : 'off'}`,

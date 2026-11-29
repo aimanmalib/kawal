@@ -38,7 +38,7 @@
         "A token that cannot be sold again looks like any other token until it is too late."
       ],
       "kaki": [
-        "Measured on 2026-11-17 against 5 of 5 endpoints"
+        "Measured on 2026-11-29 against 5 of 5 endpoints"
       ],
       "lead": "Wallets preview a transaction by asking the chain to simulate it. QIE's public RPC cannot."
     },
@@ -71,7 +71,7 @@
         "Guarded swaps through KawalRouter",
         "List and revoke approvals",
         "QIELend health and wallet alerts",
-        "Kawal Guard extension: the preview on any dApp before the wallet opens; first every time on the QIE Dex stake and swap pages and QIE Bridge"
+        "Kawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each)"
       ],
       "gambar": "img/guard-qiedex.png",
       "kapsyen": "Kawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)"
@@ -143,7 +143,7 @@
       "tajuk": "Business Potential",
       "kriteria": "Business Potential",
       "poin": [
-        "Need, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with no pool)",
+        "Need, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with too little WQIE or QUSDC to try)",
         "20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)",
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",

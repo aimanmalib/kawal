@@ -1,8 +1,10 @@
 // Token verdicts the project's attester wallet published to KawalAttest on QIE mainnet, read from the chain's
 // Attested events (the chain is the record, not the site). Logs are read in `chunkBlocks` spans from the
 // KawalAttest deploy block, then only the new blocks; the latest attestation per token is kept in memory.
-// Readers never wait for the chain: they get what was read so far, and a read older than `refreshMs` starts
-// a new one in the background. An unreachable RPC only means the page shows no attestation yet.
+// Readers never wait for the chain. Nothing is shown until the first read has reached the chain head, so a read that
+// stops half way (an RPC error after a restart) never shows an older verdict as the latest one. After that, a read
+// older than `refreshMs` starts a new one in the background; after a failed read the next try comes `retryMs` later.
+// An unreachable RPC only means the page shows no attestation yet.
 import { decodeEventLog, encodeEventTopics, parseAbi, type Hex } from 'viem';
 import type { Chain } from '../engine/chain.js';
 
@@ -38,6 +40,8 @@ export interface AttestationIndexOptions {
   fromBlock: number | null;
   chunkBlocks: number;
   refreshMs: number;
+  /** Wait after a failed read before the next try (config/limits.json attest.retrySeconds). */
+  retryMs: number;
   now?: () => number;
 }
 
@@ -54,6 +58,9 @@ export class AttestationIndex {
   private toBlock = 0;
   private count = 0;
   private readAt = -Infinity;
+  private failed = false;
+  /** True once one read has reached the chain head: before that, the logs read so far may miss newer attestations. */
+  private complete = false;
   private reading: Promise<void> | null = null;
   private readonly txs = new Set<string>();
   private readonly byToken = new Map<string, Attestation>();
@@ -69,16 +76,17 @@ export class AttestationIndex {
     return !!this.o.attest && !!this.o.attester && this.o.fromBlock !== null;
   }
 
-  /** The latest attestation of one token, as read so far (null = none yet); a stale read starts a new one. */
+  /** The latest attestation of one token (null = none, or the first full read has not finished); a stale read starts a new one. */
   latest(token: string): Attestation | null {
     this.refreshIfStale();
+    if (!this.complete) return null;
     return this.byToken.get(token.toLowerCase()) ?? null;
   }
 
-  /** Totals as read so far; null before the first read finished or when attestation is not configured. */
+  /** Totals; null before the first full read finished or when attestation is not configured. */
   summary(): AttestationSummary | null {
     this.refreshIfStale();
-    if (!this.enabled || this.toBlock === 0) return null;
+    if (!this.enabled || !this.complete) return null;
     return { count: this.count, batches: this.txs.size, tokens: this.byToken.size, last: this.last, toBlock: this.toBlock };
   }
 
@@ -90,14 +98,17 @@ export class AttestationIndex {
   }
 
   private refreshIfStale(): void {
-    if (!this.enabled || this.reading || this.now() - this.readAt < this.o.refreshMs) return;
+    const wait = this.failed ? this.o.retryMs : this.o.refreshMs;
+    if (!this.enabled || this.reading || this.now() - this.readAt < wait) return;
     this.refresh().catch(() => {
-      // Fail soft: the next request after `refreshMs` tries again.
+      // Fail soft: the next request after `retryMs` tries again, from the block where this read stopped.
     });
   }
 
   private async read(): Promise<void> {
     this.readAt = this.now();
+    this.failed = true; // until this read reaches the head
+
     const head = Number(BigInt(await this.o.chain.call<string>('eth_blockNumber', [])));
     let from = this.next ?? this.o.fromBlock!;
     while (from <= head) {
@@ -111,6 +122,8 @@ export class AttestationIndex {
       this.next = from;
       this.toBlock = to;
     }
+    this.failed = false;
+    this.complete = true;
   }
 
   private add(l: RawLog): void {

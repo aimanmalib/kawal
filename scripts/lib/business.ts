@@ -90,7 +90,7 @@ export function businessLines(i: BusinessInput): string[] {
     'Demand is counted on the token board: the project\'s own test tokens are left out, and a token counts once per reason however many pairs it has. The board is rebuilt from the chain, so these counts change from day to day.',
     '',
     `- Tokens with a QIEDEX pair on the board: ${d.tokens}`,
-    `- Tokens a small buy through QIEDEX could not get on ${i.at.slice(0, 10)}: ${d.notBuyable} of ${d.tokens} (pool holds almost none of the token, so a buy is quoted at 0: ${d.emptyPool}; no QIEDEX pool with WQIE or QUSDC: ${d.noPool}; buy reverted: ${d.buyFailed})`,
+    `- Tokens a small buy through QIEDEX could not get on ${i.at.slice(0, 10)}: ${d.notBuyable} of ${d.tokens} (pool holds almost none of the token, so a buy is quoted at 0: ${d.emptyPool}; no QIEDEX pool with WQIE or QUSDC holds enough for a trial buy: ${d.noPool}; buy reverted: ${d.buyFailed})`,
     `- Tokens where one address holds more than ${pct(l.tokenCheck.verdict.topHolderBps)}% of the supply, not counting the pool and the burn addresses (\`tokenCheck.verdict.topHolderBps\`): ${d.topHolder} of ${d.tokens}`,
     `- Tokens whose source code is not verified on the explorer: ${d.unverified} of ${d.tokens}`,
     `- Tokens the board marks "Check before buying" or worse: ${d.flagged} of ${d.tokens}`,

@@ -121,9 +121,10 @@ const attestations = new AttestationIndex({
   fromBlock: config.mainnet.kawal.attestBlock,
   chunkBlocks: config.limits.stats.logChunkBlocks,
   refreshMs: config.limits.attest.refreshSeconds * 1000,
+  retryMs: config.limits.attest.retrySeconds * 1000,
 });
 attestations.refresh().catch(() => {
-  // Fail soft: the first page request after refreshSeconds reads again.
+  // Fail soft: the first page request after retrySeconds reads again, from where this read stopped.
 });
 
 // Subscriptions live in the file the kawal-watch process reads; without a data dir they stay in memory.

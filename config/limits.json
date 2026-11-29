@@ -77,9 +77,7 @@
     "tokens": [
       "qusdc",
       "wusdcEth",
-      "wusdtEth",
-      "weth",
-      "wbnb"
+      "wusdtEth"
     ]
   },
   "approvals": {
@@ -182,6 +180,7 @@
   },
   "attest": {
     "refreshSeconds": 600,
+    "retrySeconds": 15,
     "minBalanceQie": "0.5",
     "topUpQie": "1",
     "alsoAttest": ["qusdc"]

@@ -65,6 +65,7 @@ const index = (chain: ReturnType<typeof fakeChain>['chain'], o: { now?: () => nu
     fromBlock: o.fromBlock === undefined ? 100 : o.fromBlock,
     chunkBlocks: 50,
     refreshMs: 60_000,
+    retryMs: 15_000,
     now: o.now,
   });
 
@@ -132,6 +133,27 @@ describe('AttestationIndex', () => {
     t = 61_000;
     expect(ix.latest(TOKEN_A)?.block).toBe(230);
     await new Promise((r) => setTimeout(r, 0));
+    expect(ix.summary()?.count).toBe(3);
+  });
+
+  it('shows nothing until the first read reaches the head, so a read that stops half way never shows an older verdict', async () => {
+    let t = 0;
+    let calls = 0;
+    // The fourth call fails: the spans with blocks 120 to 160 were read, the one with block 230 was not.
+    const { chain } = fakeChain(events, { n: 240 }, { fail: () => ++calls === 4 });
+    const ix = index(chain, { now: () => t });
+    await expect(ix.refresh()).rejects.toThrow('HTTP 429');
+    expect(ix.latest(TOKEN_A)).toBeNull(); // the verdict of block 120 is not shown as the latest
+    expect(ix.summary()).toBeNull();
+    t = 10_000;
+    ix.latest(TOKEN_A);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(ix.latest(TOKEN_A)).toBeNull(); // before retryMs: no new read
+    t = 16_000; // after a failure the next try waits retryMs, not refreshMs, and goes on from where it stopped
+    ix.latest(TOKEN_A);
+    await new Promise((r) => setTimeout(r, 0));
+    await ix.refresh();
+    expect(ix.latest(TOKEN_A)).toEqual({ verdict: 2, reportBlock: 228, reportHash: hash(228), block: 230, tx: txOf(4) });
     expect(ix.summary()?.count).toBe(3);
   });
 

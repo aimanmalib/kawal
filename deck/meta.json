@@ -12,7 +12,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nWhy it matters\nThe problem: on QIE you sign blind\n\nWallets preview a transaction by asking the chain to simulate it. QIE's public RPC cannot.\n\nAll 5 public endpoints answer eth_simulateV1 with error -32601.\nThe usual safety tools do not support chain 1990, so approvals and swaps are signed without knowing what they do.\nA token that cannot be sold again looks like any other token until it is too late.\n\nMeasured on 2026-11-17 against 5 of 5 endpoints",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nWhy it matters\nThe problem: on QIE you sign blind\n\nWallets preview a transaction by asking the chain to simulate it. QIE's public RPC cannot.\n\nAll 5 public endpoints answer eth_simulateV1 with error -32601.\nThe usual safety tools do not support chain 1990, so approvals and swaps are signed without knowing what they do.\nA token that cannot be sold again looks like any other token until it is too late.\n\nMeasured on 2026-11-29 against 5 of 5 endpoints",
   "links": []
  },
  {
@@ -28,7 +28,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp before the wallet opens; first every time on the QIE Dex stake and swap pages and QIE Bridge\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each)\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
   "links": []
  },
  {
@@ -44,7 +44,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with no pool)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlanned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with too little WQIE or QUSDC to try)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlanned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own",
   "links": []
  },
  {

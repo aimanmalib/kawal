@@ -225,6 +225,8 @@ export const limitsSchema = z.object({
   /** On-chain attestations (J7): how often the API reads new Attested events, and the attester balance the daily run needs. */
   attest: z.object({
     refreshSeconds: positiveInt,
+    /** After a failed read of the Attested events, the next try comes this much later (not refreshSeconds). */
+    retrySeconds: positiveInt,
     /** Below this balance (QIE) the daily attestation run stops before sending and asks for funds. */
     minBalanceQie: z.string().regex(/^\d+(\.\d+)?$/),
     /** What the low-balance request asks the owner to send (QIE). */

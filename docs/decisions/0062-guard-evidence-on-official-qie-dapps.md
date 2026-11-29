@@ -16,7 +16,8 @@ asked for one table across the official QIE dApps, with the failures written dow
   every request to send. The script sets up one transaction with the dApp's own controls, presses its button, waits
   for the preview, then presses Cancel. "Before the wallet" means the preview was on screen while no send had been
   requested, and none was requested after Cancel.
-- The results are in `evidence/guard-dapps.md` with screenshots in `evidence/guard/`: QIE Dex stake, QIE Dex Native
+- `scripts/guard-on-dapps.ts` runs the three dApps and prints the table; the results are in `evidence/guard-dapps.md`
+  with screenshots in `evidence/guard/`: QIE Dex stake, QIE Dex Native
   Swap (wrap) and QIE Bridge reached, each with the preview first. QUSDC Stable, QIE ID and the QIE Dex token creator
   were not reached and are listed as such. Nothing is claimed about QIE Wallet itself.
 - The README, `/docs#guard`, slide 4 and the Description quote only the reached dApps.

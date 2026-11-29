@@ -21,7 +21,7 @@ function main(): void {
     `- \`KawalRouter.buy\` transactions: ${swaps.buys}; went through: ${swaps.through} (${swaps.guarded} with the trial sale); refused by the router and mined as reverts: ${swaps.refused}`,
     `- All calls to \`KawalRouter\` (buys above and guarded swaps from the demo wallet): ${swaps.buys + guarded.sent}; went through: ${swaps.through + guarded.through}; refused: ${swaps.buys - swaps.through + guarded.sent - guarded.through}`,
     `- Refused buys: ${swaps.refusedTx.map((t) => `\`${t}\``).join(', ')}`,
-    `- QIE Dex token verdicts attested to \`KawalAttest\` (\`${att.attest}\`): ${att.tokens}, in ${att.batches} batches, report blocks ${att.firstBlock} to ${att.lastBlock}, on ${att.date} UTC`,
+    `- First attestation run to \`KawalAttest\` (\`${att.attest}\`), as recorded in \`evidence/attestations.md\`: ${att.tokens} QIE Dex token verdicts in ${att.batches} batches, report blocks ${att.firstBlock} to ${att.lastBlock}, on ${att.date} UTC. The daily runs since are counted in the section "Token verdicts attested on chain"`,
   ]);
   process.stdout.write(`mainnet: ${swaps.refused} refused buys, ${att.tokens} tokens attested -> docs/MEASURED.md\n`);
 }

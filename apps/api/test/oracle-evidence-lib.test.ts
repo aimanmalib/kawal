@@ -55,7 +55,7 @@ describe('oracle evidence', () => {
 
   it('says what was measured, and says so when the chain disagrees with config', () => {
     const lines = facts(true, 1000);
-    expect(lines[0]).toContain('the QIE Oracle QIE/USD feed (the address in config/mainnet.json)');
+    expect(lines[0]).toContain('the QIE Oracle price feed for QIE (the address in config/mainnet.json)');
     expect(lines[1]).toContain('1 of 2 (A, B (false))');
     expect(lines[2]).toContain('oracle limit of 1000 bps (10.00%)');
     expect(lines[2]).toMatch(/oracle check on$/);

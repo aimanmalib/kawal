@@ -109,7 +109,7 @@
       "3": "Selling looks blocked or heavily taxed"
     },
     "reasons": {
-      "noPool": "No QIEDEX pool with WQIE or QUSDC was found, so buying and selling could not be tried.",
+      "noPool": "No QIEDEX pool with WQIE or QUSDC holds enough for a small trial buy, so buying and selling could not be tried.",
       "buyFailed": "Buying failed in the check, so selling could not be tried: {reason}",
       "emptyPool": "The QIEDEX pool holds almost none of this token, so a small buy is quoted at 0 tokens. Buying and selling could not be tried.",
       "sellFailed": "Selling failed in the check: {reason}",
@@ -270,7 +270,7 @@
       "proof": {
         "title": "Refused on mainnet, not only warned",
         "lede": "For swaps, KawalRouter checks the preview's limits again on chain and reverts when they fail. Two buys of Kawal's own test tokens were refused and mined as reverts:",
-        "oracle": "Each guarded buy also compares the price with the QIE Oracle feed for the token, and reverts when it is too far below fair value.",
+        "oracle": "Each guarded buy also compares the price with the QIE Oracle feed for the token, and reverts when it is too far below fair value. When the feed is more than a day old, the quote says so and the trial sale guards the buy instead.",
         "shotAlt": "Kawal's swap page saying KawalRouter will refuse this swap with SellProbeFailed, above the limits the router enforces",
         "shotCaption": "The swap page with the test token that cannot be sold: the refusal shows before anything is signed.",
         "oracleLink": "See the check in the router's source",
@@ -561,8 +561,8 @@
             "other": "{n} tokens whose source code is not verified on the QIE explorer"
           },
           "noPool": {
-            "one": "{n} token with no QIEDEX pool against WQIE or QUSDC",
-            "other": "{n} tokens with no QIEDEX pool against WQIE or QUSDC"
+            "one": "{n} token with no QIEDEX pool against WQIE or QUSDC that holds enough for a trial buy",
+            "other": "{n} tokens with no QIEDEX pool against WQIE or QUSDC that holds enough for a trial buy"
           }
         }
       }
@@ -804,7 +804,7 @@
       "lede": "Everything Kawal does on this site is also an API and a small TypeScript package. Nothing needs an account or a key.",
       "toc": "On this page",
       "guard": "Kawal Guard for your browser",
-      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on every dApp, with no change to the dApp. Before QIE Wallet, MetaMask or any other wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on. It runs in Chrome, Brave and Edge on a computer.",
+      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on every dApp, with no change to the dApp. Before your wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on. It runs in Chrome, Brave and Edge on a computer.",
       "guardDownload": "Download Kawal Guard {version} (.zip)",
       "guardSteps": {
         "download": "Download the file and unzip it.",
@@ -813,7 +813,7 @@
         "use": "Open any QIE dApp, such as QIEDEX. The next transaction you send shows Kawal’s preview before your wallet opens."
       },
       "guardNote": "It runs on https pages and localhost, previews only transactions sent on QIE mainnet (chain 1990) and passes everything else straight to the wallet. If Kawal does not answer within 15 seconds, the transaction goes on with a notice. It is not in the Chrome Web Store yet.",
-      "guardTried": "Tried on 30 Nov 2026 on official QIE dApps with a test wallet that cannot sign (nothing was sent): staking on the QIE Dex stake page, wrapping QIE on the QIE Dex swap page and bridging QIE on QIE Bridge each opened Kawal's preview before the wallet.",
+      "guardTried": "Tried once each on 29 Nov 2026 (UTC) on official QIE dApps with a test wallet that cannot sign (nothing was sent): staking on the QIE Dex stake page, wrapping QIE on the QIE Dex swap page and bridging QIE on QIE Bridge each opened Kawal's preview before the wallet.",
       "sdk": "SDK",
       "sdkLede": "kawal-sdk is served from this site, not from npm. It works in Node 18+ and in the browser, with viem as a peer dependency.",
       "install": "Install",

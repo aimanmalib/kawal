@@ -79,7 +79,7 @@ describe('MEASURED lines', () => {
 
   it('writes the dated demand, the example size and the limits from config', () => {
     expect(lines[0]).toBe('## Business: demand, integration cost and free limits');
-    expect(text).toContain('could not get on 2026-11-26: 2 of 2 (pool holds almost none of the token, so a buy is quoted at 0: 1; no QIEDEX pool with WQIE or QUSDC: 1; buy reverted: 0)');
+    expect(text).toContain('could not get on 2026-11-26: 2 of 2 (pool holds almost none of the token, so a buy is quoted at 0: 1; no QIEDEX pool with WQIE or QUSDC holds enough for a trial buy: 1; buy reverted: 0)');
     expect(text).toContain('more than 50.00% of the supply');
     expect(text).toContain('`examples/a.ts` 8');
     expect(text).toContain('a client secret: 0');

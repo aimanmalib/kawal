@@ -2,11 +2,28 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-29 (30 Nov in Malaysia) — Fixes from an independent review of the submission claims
+
+- The attestation reader showed nothing true while it caught up: after a restart it published each span as it read it,
+  so an RPC error half way left token pages on the 17 Nov verdicts for up to 10 minutes. It now shows no attestation
+  until one read has reached the chain head, and retries 15 s after a failed read (`attest.retrySeconds`), from where it
+  stopped.
+- Texts now say only what was shown: the Guard runs were once each, on the QIE Dex stake page, a QIE-to-WQIE wrap on
+  the QIE Dex swap page and QIE Bridge, with a stand-in wallet; `/docs` no longer names wallets it was not recorded
+  with; frames are listed as not covered. The guarded swap reverts below the quoted minimum (the preview less the
+  allowed slippage), as the deck already said.
+- "No pool with WQIE or QUSDC" was wrong for 3 tokens: their pools exist but hold too little for a trial buy. The token
+  page, the board legend, `measure-business` and the README and deck now say so.
+- The home page says the oracle comparison gives way to the trial sale when the feed is more than a day old (the QIE
+  feed was 36 h old today); WETH and WBNB left the swap menu because QIE Dex has no pool from QIE to them.
+- The first attestation run in `measure-mainnet` is labelled as the 17 Nov run, not read as the total.
+- The Guard table is written by a tracked script, `scripts/guard-on-dapps.ts` (one run: 11 s, 7 s and 9 s).
+
 ## 2026-11-29 (30 Nov in Malaysia) — Guard on official QIE dApps, QUSDC attested daily, phone tap targets
 
 - Kawal Guard was driven on official QIE dApps with a stand-in wallet that cannot sign (decision 0062): the QIE Dex
   stake page, the QIE Dex Native Swap (wrap) and QIE Bridge each opened Kawal's preview before the wallet was asked,
-  after 6 to 8 s, and nothing was sent after Cancel. QUSDC Stable, QIE ID and the token creator were not reached and
+  after 7 to 11 s, and nothing was sent after Cancel (`scripts/guard-on-dapps.ts`). QUSDC Stable, QIE ID and the token creator were not reached and
   are listed as such in `evidence/guard-dapps.md`.
 - The daily attestation job now also attests QUSDC, the home page's first token to check (`attest.alsoAttest`,
   decision 0061); the texts say the job has attested token verdicts every day since 25 Nov, and the gate checks
