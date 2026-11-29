@@ -31,6 +31,8 @@ COPY examples/preview-before-sign.ts examples/
 COPY docs/MEASURED.md docs/deck.pdf docs/
 # The pitch deck source and the screenshots its slides show (/pitch renders the same slides as docs/deck.pdf).
 COPY deck/kandungan.json deck/kandungan.ms.json deck/
+# Slide pictures /pitch shows (apps/web/src/lib/deck.ts bundles deck/img/*.png).
+COPY deck/img deck/img
 COPY docs/hantar/img/0*.png docs/hantar/img/
 COPY docs/guide docs/guide
 COPY contracts/src/KawalRouter.sol contracts/src/

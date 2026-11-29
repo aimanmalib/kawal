@@ -26,6 +26,7 @@
 !docs/deck.pdf
 !deck/kandungan.json
 !deck/kandungan.ms.json
+!deck/img/*.png
 !docs/hantar/img/0*.png
 !docs/guide/*.webp
 !contracts/src/KawalRouter.sol

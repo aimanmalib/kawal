@@ -73,8 +73,8 @@
         "QIELend health and wallet alerts",
         "Kawal Guard extension: the preview on any dApp, before the wallet opens"
       ],
-      "gambar": "img/preview.png",
-      "kapsyen": "Preview of an unlimited approval, live site"
+      "gambar": "img/guard-qiedex.png",
+      "kapsyen": "Kawal Guard over the Qiedex stake page, before the wallet (test wallet, nothing sent)"
     },
     {
       "id": "quality",
