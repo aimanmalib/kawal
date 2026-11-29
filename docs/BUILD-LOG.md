@@ -2,6 +2,19 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Planned prices, red-team fixes, the use slide measured again
+
+- Planned prices for the paid API live in `config/pricing.json` (Builder 25 QUSDC and Wallet 250 QUSDC a month, free for
+  people, nothing charged during the beta) and are quoted by the README and the deck's business slide
+  ([0060](decisions/0060-planned-prices-in-config.md)).
+- Red-team fixes: a preview from a sender with no QIE for gas says how to see what the transaction would do
+  (`assumeFunded`); `GET /mcp` from a browser goes to `/docs#mcp`; the README lists QUSDC (`isStable` on the router);
+  on phones the standalone links and the header controls are 44 px tap targets (26 small targets on the home page
+  became 6).
+- `measure-milestones` ran again on 29 Nov at 16:48 UTC (no outside use yet; targets unchanged) and the use slide
+  carries that date.
+- Checks: `pnpm gate` (API 379); browser tests for the header, home, accessibility, pitch and docs; live checks.
+
 ## 2026-11-29 — Fixes from an independent review: stale oracle feed, wallets on the token page, plain refusals
 
 - QIE's QIE/USD oracle feed went 27 hours without an update, so every guarded buy was refused with `OracleStale`.
