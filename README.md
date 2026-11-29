@@ -6,7 +6,7 @@ Know what a transaction will do before you sign it on QIE.
 
 [![CI](https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg)](https://github.com/aimanmalib/kawal/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-c4ef6a)](LICENSE) [![Chain: QIE mainnet 1990](https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a)](https://mainnet.qie.digital)
 
-A project by Aiman Malib, built for QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling).
+A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling).
 [Bahasa Melayu](#bahasa-melayu)
 
 - **Live app:** https://kawal.sasateguh.com
@@ -210,7 +210,7 @@ Settings (addresses, rules, limits, translations) are files in [config](config).
 
 ## AI disclosure
 
-I'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server.
+I'm Aiman Malib, a diploma student in Malaysia and the only person behind Kawal. I build with AI coding agents (Claude Code) that run on my own server.
 The hackathon FAQ encourages AI-assisted development. For Kawal, AI planning sessions wrote the specification under
 rules I set, and separate AI review sessions challenged the design before and during the build. The agents wrote the
 code from that specification, with its tests and documentation. I registered for the event and paid for the mainnet

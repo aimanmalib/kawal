@@ -129,10 +129,10 @@
       "no": "Tidak",
       "offline": "Kawal tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
       "loadingPage": "Membuka halaman…",
-      "aiDisclosure": "Saya Aiman Malib, pengasas solo di Malaysia. Saya membina dengan ejen pengekodan AI (Claude Code) yang berjalan di pelayan saya sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI. Untuk Kawal, sesi perancangan AI menulis spesifikasi di bawah peraturan yang saya tetapkan, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum dan semasa binaan. Ejen menulis kod daripada spesifikasi itu, berserta ujian dan dokumentasinya. Saya mendaftar untuk acara ini dan membayar deployment mainnet. Saya membayar pelayan tempat Kawal berjalan, dan saya bertanggungjawab atas projek ini. Setiap dakwaan di sini boleh disemak di mainnet QIE melalui /judge. Narasi dalam video demo ialah klon AI suara saya sendiri.",
+      "aiDisclosure": "Saya Aiman Malib, pelajar diploma di Malaysia dan satu-satunya orang di sebalik Kawal. Saya membina dengan ejen pengekodan AI (Claude Code) yang berjalan di pelayan saya sendiri. FAQ hackathon menggalakkan pembangunan dibantu AI. Untuk Kawal, sesi perancangan AI menulis spesifikasi di bawah peraturan yang saya tetapkan, dan sesi semakan AI yang berasingan mencabar reka bentuk sebelum dan semasa binaan. Ejen menulis kod daripada spesifikasi itu, berserta ujian dan dokumentasinya. Saya mendaftar untuk acara ini dan membayar deployment mainnet. Saya membayar pelayan tempat Kawal berjalan, dan saya bertanggungjawab atas projek ini. Setiap dakwaan di sini boleh disemak di mainnet QIE melalui /judge. Narasi dalam video demo ialah klon AI suara saya sendiri.",
       "whoBuilt": {
         "title": "Siapa membina ini",
-        "role": "Pengasas solo di Malaysia. Membina dan mengendalikan Kawal.",
+        "role": "Pelajar diploma di Malaysia. Membina dan mengendalikan Kawal.",
         "links": "Profil awam",
         "linkedin": "LinkedIn",
         "x": "X",
@@ -336,7 +336,7 @@
       },
       "built": {
         "title": "Siapa membinanya, dan hadnya",
-        "who": "Kawal dibina dan dikendalikan oleh seorang: Aiman Malib, pengasas solo di Malaysia, untuk QIE Mainnet Hackathon 3.0.",
+        "who": "Kawal dibina dan dikendalikan oleh seorang: Aiman Malib, pelajar diploma di Malaysia, untuk QIE Mainnet Hackathon 3.0.",
         "ai": "Ejen pengekodan AI merancang dan menulis Kawal di bawah peraturan yang ditetapkan pengasas. Pengasas membayar deployment mainnet, membayar pelayan dan bertanggungjawab atas projek ini.",
         "aiLink": "Cara AI digunakan",
         "judge": "Semak setiap dakwaan di halaman juri",

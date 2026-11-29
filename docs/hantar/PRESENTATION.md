@@ -2,7 +2,7 @@
 
 ## Who
 
-Kawal has one person behind it. I'm Aiman Malib, a solo founder in Malaysia. I pay for the server and the mainnet
+Kawal has one person behind it. I'm Aiman Malib, a diploma student in Malaysia. I pay for the server and the mainnet
 deployment, and I keep the service running after the event. I answer for every claim made about it. You can reach me on
 LinkedIn (linkedin.com/in/aimanmalib) or on X (@aimanmalib_).
 

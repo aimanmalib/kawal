@@ -7,8 +7,8 @@ so short, focused changes are the easiest to review.
 
 - Bugs and ideas: open an issue with the templates in this repository. For a bug, include the page or API call,
   the transaction or token address, and the block number if you have one.
-- Security problems: do not open a public issue. Use GitHub's "Report a vulnerability" (private advisory) on this
-  repository. What Kawal checks and what it does not is written down in [`docs/SECURITY.md`](docs/SECURITY.md).
+- Security problems: do not open a public issue. How to report one privately is in [`SECURITY.md`](SECURITY.md).
+  What Kawal checks and what it does not is written down in [`docs/SECURITY.md`](docs/SECURITY.md).
 - Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Set up

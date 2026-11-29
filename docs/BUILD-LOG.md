@@ -2,6 +2,20 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-29 — The builder is named as a student, the QIE parts are listed, a security policy is added
+
+- The one AI disclosure (README, `AI_USAGE.md`, `docs/hantar/POLISI-AI.md`, `/judge`, `/pitch` and the deck's team
+  slide, in English and Malay) and the team role now say the builder is a diploma student in Malaysia and the only
+  person behind Kawal, instead of "solo founder". The README header line says the same. The deck was rebuilt from
+  `deck/kandungan.json` (`docs/deck.pdf`, same 11 slides).
+- The Description in `docs/hantar/HANTAR.md` now names the QIE parts Kawal uses (QIEDEX, QIE Oracle feeds, QIELend,
+  `.qie` names, the five mainnet RPC endpoints) and says the MCP server sits next to the official QIE Wallet MCP.
+  Team Name: "Kawal (solo student)".
+- `SECURITY.md` says how to report a security problem privately and what it covers; `CONTRIBUTING.md` points to it.
+  The pull request template moved to `.github/PULL_REQUEST_TEMPLATE.md`.
+- Checks on this tree: `pnpm gate` passed (SDK 19, web 69 and API 374 vitest tests, forge contract tests); browser
+  tests `who-built`, `pitch` and `home-story` on an iPhone 13 (WebKit) and desktop Chromium.
+
 ## 2026-11-28 — One line under the home heading says who Kawal is for
 
 - The home page now says, right under its heading, who it is for: people who swap on Qiedex, and the wallets and dApps

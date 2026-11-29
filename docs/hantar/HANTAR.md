@@ -8,7 +8,7 @@
 
 - [ ] Official rules read again on the day (close time, video limits, tracks).
 - [ ] `POLISI-AI.md` matches the official text.
-- [ ] YouTube video is Public and marked "No, it's not made for kids".
+- [ ] YouTube video is Public or Unlisted and marked "No, it's not made for kids".
 - [ ] Live app opened from a private window and from a phone.
 - [ ] Repository is public; README names the event, explains how to run it and carries the AI disclosure.
 - [ ] Contract addresses in the Description match `config/mainnet.json` and `/judge`.
@@ -17,7 +17,7 @@
 ---
 
 ## Team Name
-Kawal
+Kawal (solo student)
 
 ## Project Name
 Kawal
@@ -35,7 +35,7 @@ https://github.com/aimanmalib/kawal
 The YouTube link, pasted by the participant after the upload.
 
 File to upload: `docs/hantar/video/kawal-demo.mp4` (88.5 s, 1920×1080, subtitles in `kawal-demo.srt`). Visibility
-Public; audience "No, it's not made for kids".
+Public or Unlisted; audience "No, it's not made for kids".
 
 YouTube title:
 
@@ -50,7 +50,7 @@ YouTube description:
 > Check every claim in five minutes: kawal.sasateguh.com/judge
 > Code (MIT): github.com/aimanmalib/kawal
 >
-> Built for QIE Mainnet Hackathon 3.0, Developer Infrastructure and Tooling, by Aiman Malib in Malaysia.
+> Built for QIE Mainnet Hackathon 3.0, Developer Infrastructure and Tooling, by Aiman Malib, a diploma student in Malaysia.
 > The narration is an AI clone of my own voice. Every screen is real: the live app, a public QIE RPC answer, the SDK
 > example and a live MCP answer.
 
@@ -61,7 +61,7 @@ Kawal shows what a transaction will do on QIE before you sign it.
 Check every claim in five minutes, no wallet needed: https://kawal.sasateguh.com/judge
 Live app: https://kawal.sasateguh.com · Pitch deck and team: https://kawal.sasateguh.com/pitch · Docs, SDK and API: https://kawal.sasateguh.com/docs · Code (MIT): https://github.com/aimanmalib/kawal
 
-I'm Aiman, a solo founder in Malaysia. On QIE a wallet cannot preview a transaction. All five public RPC endpoints answer eth_simulateV1 with error -32601, and debug_traceCall and trace_call get the same answer. GoPlus and honeypot.is do not support chain 1990. So people approve and swap without seeing the result.
+I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview a transaction. All five public RPC endpoints answer eth_simulateV1 with error -32601, and debug_traceCall and trace_call get the same answer. GoPlus and honeypot.is do not support chain 1990. So people approve and swap without seeing the result.
 
 What Kawal does on mainnet today:
 - Preview. Paste a transaction. Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 real mainnet transactions.
@@ -69,6 +69,8 @@ What Kawal does on mainnet today:
 - Guarded swap. KawalRouter wraps a Qiedex swap and reverts it on chain if you would get less than the preview showed, if the token takes more tax than you allowed, if the price is too far from the QIE Oracle, or if a small trial sale fails in the same transaction.
 - Approvals, QIELend health and wallet alerts, all without an account.
 - For builders: an SDK that opens the preview before the wallet does, a REST API, and an MCP server with five read-only tools, so an AI agent can check a transaction before it asks anyone to sign.
+
+QIE parts it uses: QIEDEX (router, factory and pairs), QIE Oracle price feeds, QIELend markets, .qie names and all five mainnet RPC endpoints. Its MCP server is meant to sit next to the official QIE Wallet MCP in an agent's settings: the wallet MCP reads balances and names, Kawal previews the transaction.
 
 On chain, source verified on the explorer:
 KawalRouter 0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A

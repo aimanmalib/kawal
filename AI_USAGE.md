@@ -6,7 +6,7 @@ The hackathon FAQ encourages AI-assisted development; the full policy note is
 
 ## Disclosure
 
-I'm Aiman Malib, a solo founder in Malaysia. I build with AI coding agents (Claude Code) that run on my own server.
+I'm Aiman Malib, a diploma student in Malaysia and the only person behind Kawal. I build with AI coding agents (Claude Code) that run on my own server.
 The hackathon FAQ encourages AI-assisted development. For Kawal, AI planning sessions wrote the specification under
 rules I set, and separate AI review sessions challenged the design before and during the build. The agents wrote the
 code from that specification, with its tests and documentation. I registered for the event and paid for the mainnet
