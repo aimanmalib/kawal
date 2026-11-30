@@ -243,7 +243,7 @@ export function renderPage(template: string, path: string, t: Translate, card: P
   return template
     .replace(/<html[^>]*>/, () => `<html lang="${escapeHtml(lang)}">`)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(text.title)}</title>`)
-    .replace(/\s*<meta name="description"[^>]*>/, () => '')
+    .replace(/<meta name="description"[^>]*>/, () => '')
     .replace('</head>', () => `    <meta name="description" content="${escapeHtml(text.description)}" />\n    ${tags}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${summary}</div>`);
 }
