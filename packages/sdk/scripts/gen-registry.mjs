@@ -30,7 +30,7 @@ const addresses = {
   oracle: { decimals: m.oracle.decimals, feeds: m.oracle.feeds, tokenFeeds: m.oracle.tokenFeeds },
   lend: { comptroller: m.lend.comptroller, markets: mapValues(m.lend.markets, (x) => x.market) },
   names: { registry: m.names.registry, tld: m.names.tld },
-  kawal: { router: m.kawal.router, attest: m.kawal.attest, lens: m.kawal.lens, fixtures: m.kawal.fixtures, attester: m.attesters.kawal },
+  kawal: { router: m.kawal.router, attest: m.kawal.attest, lens: m.kawal.lens, plans: m.kawal.plans, fixtures: m.kawal.fixtures, attester: m.attesters.kawal },
 };
 
 const lines = [

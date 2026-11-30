@@ -20,6 +20,7 @@ targets=(
   ".kawal.lens KawalLens"
   ".kawal.attest KawalAttest"
   ".kawal.router KawalRouter"
+  ".kawal.plans KawalPlans"
   ".kawal.fixtures.tax KawalFixtureToken"
   ".kawal.fixtures.trap KawalFixtureToken"
 )
