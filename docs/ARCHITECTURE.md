@@ -21,17 +21,18 @@ mainnet (an `anvil` process that copies chain state on demand) and reporting wha
 | Part | Where | What it does | Decision |
 |---|---|---|---|
 | Web app | `apps/web` (Vite + React, static) | Pages `/`, `/tx`, `/tx/<hash>`, `/token`, `/tokens`, `/approvals`, `/lend`, `/swap`, `/watch`, `/status`, `/stats`, `/docs`. Every read page works without a wallet. | [0007](decisions/0007-web-app.md) |
-| API | `apps/api` (Node 22, Fastify, viem) | Serves the web app, `/v1/*`, `/openapi.json` and `/mcp` from one process. | [0003](decisions/0003-api-skeleton-and-anvil-pool.md) |
+| API | `apps/api` (Node 22, Fastify, viem) | Serves the web app, `/v1/*`, `/badge/*`, `/openapi.json` and `/mcp` from one process. | [0003](decisions/0003-api-skeleton-and-anvil-pool.md) |
 | Preview engine | `apps/api/src/engine` | Resets a fork to the latest block, sends the transaction as the sender, traces the calls, diffs balances and applies the warning rules. | [0004](decisions/0004-preview-engine.md), [0005](decisions/0005-warning-rules.md) |
 | anvil pool | inside the API container | Two fork processes on a local socket; `anvil_*` methods are never reachable from outside. | [0003](decisions/0003-api-skeleton-and-anvil-pool.md) |
 | Token check | `apps/api/src/token` | Buys, transfers and sells a small amount on a fork at block `N`, adds static facts and gives a verdict 1–3 with the numbers behind it. | [0006](decisions/0006-token-check.md) |
+| Verdict badge | `apps/api/src/routes/badge.ts`, `apps/api/src/badge` | `GET /badge/token/<address>.svg` for other sites: the report Kawal already holds, grey when there is none or it is old. Never starts a check. | [0070](decisions/0070-agent-tools-badge-and-cli.md) |
 | Approvals | `apps/api/src/approvals` | Finds approvals from explorer logs, reads current allowances, flags risky ones; revoke is a transaction the user's wallet signs after a preview. | [0014](decisions/0014-approvals-list-and-revoke.md) |
 | QIELend health | `apps/api/src/lend` | Reads a QIELend account (supply, borrow, health factor, liquidation price). Read only. | [0016](decisions/0016-qielend-health-and-a3.md) |
 | Guarded swap quote | `apps/api/src/swap` | Simulates a `KawalRouter` call and returns the preview plus a ready-to-sign transaction whose limits come from that preview. | [0013](decisions/0013-guarded-swap-quote-and-page.md) |
 | Status and stats | `apps/api/src/status`, `apps/api/src/stats` | RPC heights and latency, oracle feed age, QIEDEX vs oracle price; real usage counts with internal traffic excluded. | [0017](decisions/0017-a4-status-and-stats.md) |
 | Watcher | `apps/api/src/watch` (`kawal-watch` container) | Polls new blocks for followed addresses and market checks; writes a web feed and signed webhooks. | [0015](decisions/0015-watch-subscriptions-and-alerts.md) |
-| SDK | `packages/sdk` (`kawal-sdk`) | `createKawal`, `wrapProvider` (preview dialog before `eth_sendTransaction`) and a typed registry of QIE addresses and ABIs. | [0018](decisions/0018-sdk-packaging-and-provider-wrapper.md) |
-| MCP | `apps/api/src/mcp` | Stateless Streamable HTTP endpoint with five read-only tools that call the REST routes in process. | [0020](decisions/0020-mcp-endpoint.md) |
+| SDK | `packages/sdk` (`kawal-sdk`) | `createKawal`, `wrapProvider` (preview dialog before `eth_sendTransaction`), a typed registry of QIE addresses and ABIs, and the `kawal` command (`check`, `preview`) that `npx` runs from the tarball. | [0018](decisions/0018-sdk-packaging-and-provider-wrapper.md), [0070](decisions/0070-agent-tools-badge-and-cli.md) |
+| MCP | `apps/api/src/mcp` | Stateless Streamable HTTP endpoint with nine read-only tools that never sign; each calls its REST route in process. A guarded swap quote and approval revokes come back as unsigned transactions. | [0020](decisions/0020-mcp-endpoint.md), [0070](decisions/0070-agent-tools-badge-and-cli.md) |
 | Contracts | `contracts/src` | `KawalRouter`, `KawalAttest`, `KawalLens`, `KawalFixtureToken`. | [0009](decisions/0009-attest-and-lens-contracts.md), [0010](decisions/0010-guarded-router.md), [0011](decisions/0011-fixture-token-and-contract-test-layers.md) |
 | Deploy | `deploy/`, `Dockerfile` | One image built from a clean archive of a commit; two containers behind the host proxy. | [0008](decisions/0008-deploy.md) |
 

@@ -817,13 +817,15 @@
       "sdk": "SDK",
       "sdkLede": "kawal-sdk dimuat turun dari laman ini, bukan dari npm. Ia berjalan dalam Node 18+ dan dalam pelayar, dengan viem sebagai kebergantungan rakan.",
       "install": "Pasang",
+      "cli": "Baris arahan",
+      "cliLede": "Pakej yang sama juga satu arahan, kawal: semak token atau pratonton transaksi dari terminal, dalam Bahasa Inggeris atau Bahasa Melayu (--lang ms). npx mengambilnya dari laman ini tanpa perlu memasang apa-apa dahulu. Ia tidak pernah meminta kunci dan tidak pernah menandatangani.",
       "example": "Pratonton setiap transaksi yang dApp anda minta dompet tandatangani:",
       "exampleNote": "Jika Kawal tidak menjawab dalam 15 saat, permintaan diteruskan ke dompet. Beri failClosed: true untuk menghentikannya.",
       "api": "API REST",
       "apiLede": "URL asas {base}. Huraian penuh:",
       "rate": "Had",
       "mcp": "MCP untuk ejen AI",
-      "mcpLede": "Ejen boleh memanggil Kawal melalui Model Context Protocol sebelum meminta sesiapa menandatangani. Pelayan di {url} tanpa keadaan, baca sahaja dan tidak memerlukan kunci.",
+      "mcpLede": "Ejen boleh memanggil Kawal melalui Model Context Protocol sebelum meminta sesiapa menandatangani. Pelayan di {url} tanpa keadaan dan tidak memerlukan kunci. Alatnya hanya membaca dan tidak pernah menandatangani: sebut harga tukaran terkawal atau tarik balik kelulusan dipulangkan sebagai transaksi yang belum ditandatangani untuk dompet pengguna sendiri.",
       "mcpTools": "Alat",
       "mcpConfig": "Tambahkan dalam klien MCP di sebelah {companion}, yang membaca baki dan nama tetapi tidak mempratonton transaksi:",
       "mcpNote": "Panggilan alat melalui laluan REST di atas dan berkongsi hadnya.",
@@ -1057,9 +1059,19 @@
     }
   },
   "api": {
+    "badge": {
+      "verdict": {
+        "1": "Tiada masalah ditemui",
+        "2": "Semak sebelum membeli",
+        "3": "Jualan disekat atau cukai tinggi"
+      },
+      "none": "belum disemak",
+      "stale": "tidak disemak baru-baru ini",
+      "checked": "{label}: {verdict}. Disemak pada blok {block}, {date} (UTC)."
+    },
     "openapi": {
       "title": "API Kawal",
-      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman dan sebut harga tukaran terkawal. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman, sebut harga tukaran terkawal dan paparkan keputusan token sebagai lencana. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
       "limitPerMinute": "Paling banyak {n} permintaan seminit bagi setiap IP pelanggan.",
       "limitPerDay": "Paling banyak {n} sehari bagi setiap IP pelanggan.",
       "deleteToken": "Token padam yang dipulangkan sekali semasa langganan dicipta.",
@@ -1107,6 +1119,14 @@
           "summary": "Semak token",
           "description": "Membeli, memindah dan menjual jumlah kecil atas fork, lalu melaporkan cukai yang diukur, fakta pemegang dan keputusan, bersama blok ukuran."
         },
+        "tokenAttestation": {
+          "summary": "Keputusan token di rantaian",
+          "description": "Keputusan terkini yang diterbitkan dompet pengesah Kawal bagi token ini dalam KawalAttest, dibaca daripada peristiwa Attested di rantaian, atau null. Tiada semakan dijalankan. readToBlock bernilai null sehingga peristiwa itu dibaca hingga ke kepala rantaian."
+        },
+        "tokenBadge": {
+          "summary": "Lencana keputusan token",
+          "description": "Lencana SVG dengan keputusan Kawal bagi sesebuah token, untuk README atau laman token itu sendiri: hijau, kuning atau merah bagi keputusan 1 hingga 3, kelabu jika Kawal tiada laporan dari {hours} jam terakhir. Ia menunjukkan laporan yang sudah ada pada Kawal dan tidak pernah memulakan semakan; halaman token yang dipautnya memaparkan laporan penuh. Disimpan {seconds} saat oleh pelayar dan cache. Markdown: [![Keputusan Kawal]({origin}/badge/token/{address}.svg)]({origin}/token/{address}) HTML: <a href=\"{origin}/token/{address}\"><img src=\"{origin}/badge/token/{address}.svg\" alt=\"Keputusan Kawal\" height=\"20\"></a>"
+        },
         "listTokens": {
           "summary": "Senarai token disemak",
           "description": "Papan token: setiap token yang ada pasangan QIEDEX dan keputusan terkininya bersama sebabnya, yang paling teruk dahulu. reasonCounts mengira setiap sebab bagi token yang disenaraikan orang lain (token ujian Kawal tidak dikira)."
@@ -1153,7 +1173,11 @@
         },
         "mcp": {
           "summary": "Pelayan MCP untuk ejen AI",
-          "description": "Model Context Protocol melalui Streamable HTTP, tanpa keadaan: hantar mesej JSON-RPC 2.0 (initialize, tools/list, tools/call) dengan Accept: application/json, text/event-stream. Lima alat baca sahaja memanggil laluan di atas, dengan had yang sama. Tiada kunci diperlukan."
+          "description": "Model Context Protocol melalui Streamable HTTP, tanpa keadaan: hantar mesej JSON-RPC 2.0 (initialize, tools/list, tools/call) dengan Accept: application/json, text/event-stream. Ada {tools} alat baca sahaja yang tidak pernah menandatangani: ia memanggil laluan di atas dengan had yang sama, dan sebut harga tukaran terkawal atau tarik balik kelulusan dipulangkan sebagai transaksi yang belum ditandatangani untuk dompet pengguna sendiri. Tiada kunci diperlukan."
+        },
+        "plans": {
+          "summary": "Pelan dan harga",
+          "description": "Pelan API dari config/pricing.json (harga, mata wang, tempoh, had sebagai gandaan had pelan percuma, untuk siapa setiap pelan) dan alamat kontrak yang menerima bayaran, null sehingga ia dilancar."
         },
         "messages": {
           "summary": "Teks antara muka",
@@ -1166,7 +1190,7 @@
       }
     },
     "mcp": {
-      "instructions": "Kawal mempratonton transaksi QIE Mainnet (rantaian 1990) pada salinan peribadi blok terkini. Panggil kawal_simulate_transaction sebelum meminta pengguna menandatangani apa-apa, dan tunjukkan perubahan baki, kelulusan dan amaran yang dipulangkannya. Setiap alat hanya membaca; tiada apa-apa dihantar ke rantaian.",
+      "instructions": "Kawal mempratonton transaksi QIE Mainnet (rantaian 1990) pada salinan peribadi blok terkini. Panggil kawal_simulate_transaction sebelum meminta pengguna menandatangani apa-apa, dan tunjukkan perubahan baki, kelulusan dan amaran yang dipulangkannya. Setiap alat hanya membaca dan tiada yang menandatangani; tiada apa-apa dihantar ke rantaian. kawal_guarded_swap_quote dan kawal_revoke_approvals memulangkan transaksi yang belum ditandatangani untuk ditandatangani oleh dompet pengguna sendiri.",
       "methodNotAllowed": "Kaedah tidak dibenarkan: pelayan MCP ini tanpa keadaan, hantar mesej JSON-RPC dengan POST.",
       "args": {
         "from": "Dompet yang akan menandatangani (0x + 40 aksara heks).",
@@ -1177,7 +1201,10 @@
         "assumeFunded": "Beri penghantar QIE yang cukup untuk gas dalam pratonton, bagi dompet yang kosong hari ini.",
         "token": "Alamat kontrak token (0x + 40 aksara heks).",
         "fresh": "Jalankan semakan baharu, bukan yang dicache (terhad kadar).",
-        "owner": "Alamat dompet atau nama.{tld} yang berdaftar."
+        "owner": "Alamat dompet atau nama.{tld} yang berdaftar.",
+        "tokenOut": "Token yang dibeli dengan QIE (0x + 40 aksara heks).",
+        "amountInWei": "QIE yang dibelanjakan, dalam wei, sebagai rentetan perpuluhan (1 QIE = 1000000000000000000).",
+        "lang": "Bahasa teks dalam jawapan, en atau ms; bahasa sambungan jika ditinggalkan."
       },
       "tools": {
         "simulate": {
@@ -1199,6 +1226,22 @@
         "status": {
           "title": "Status rangkaian QIE",
           "description": "Blok terkini, titik hujung RPC, usia suapan QIE Oracle dan harga QIEDEX berbanding oracle."
+        },
+        "swapQuote": {
+          "title": "Sebut harga tukaran terkawal",
+          "description": "Memberi sebut harga tukaran QIE ke token melalui KawalRouter: mempratontonnya pada salinan peribadi blok QIE Mainnet terkini dan memulangkan pratonton, had yang dikuatkuasakan router di rantaian (jumlah minimum, cukai, harga oracle, jualan cubaan) dan transaksi yang belum ditandatangani untuk ditandatangani oleh dompet pengguna sendiri. Kawal tidak pernah menandatangani atau menghantarnya."
+        },
+        "revoke": {
+          "title": "Tarik balik kelulusan",
+          "description": "Kelulusan token yang diberi sesebuah dompet, dengan fakta pembelanja dan amaran, setiap satu dengan transaksi belum ditandatangani yang menarik baliknya (approve kepada 0 bagi ERC-20, setApprovalForAll false bagi koleksi NFT) untuk ditandatangani oleh dompet pemilik sendiri. Pratonton dahulu dengan kawal_simulate_transaction. Kawal tidak pernah menandatangani atau menghantarnya."
+        },
+        "attestation": {
+          "title": "Keputusan token di rantaian",
+          "description": "Keputusan terkini yang diterbitkan dompet pengesah Kawal bagi sesebuah token di QIE Mainnet dalam KawalAttest (keputusan, hash laporan, blok laporan dan transaksi), atau null jika tiada. Hanya membaca rekod rantaian; ia tidak menjalankan semakan baharu."
+        },
+        "plans": {
+          "title": "Pelan dan harga",
+          "description": "Pelan API Kawal: harga, mata wang, tempoh, had sebagai gandaan had pelan percuma dan untuk siapa setiap pelan, serta kontrak yang menerima bayaran sebaik sahaja ia dilancar (null sehingga itu)."
         }
       }
     }

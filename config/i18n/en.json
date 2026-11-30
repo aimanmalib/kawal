@@ -817,13 +817,15 @@
       "sdk": "SDK",
       "sdkLede": "kawal-sdk is served from this site, not from npm. It works in Node 18+ and in the browser, with viem as a peer dependency.",
       "install": "Install",
+      "cli": "Command line",
+      "cliLede": "The same package is a command, kawal: check a token or preview a transaction from a terminal, in English or Malay (--lang ms). npx fetches it from this site, with nothing to install first. It never asks for a key and never signs.",
       "example": "Preview every transaction your dApp asks a wallet to sign:",
       "exampleNote": "If Kawal does not answer within 15 seconds the request goes on to the wallet. Pass failClosed: true to stop it instead.",
       "api": "REST API",
       "apiLede": "Base URL {base}. Full description:",
       "rate": "Limit",
       "mcp": "MCP for AI agents",
-      "mcpLede": "Agents can call Kawal through the Model Context Protocol before they ask anyone to sign. The server at {url} is stateless, read-only and needs no key.",
+      "mcpLede": "Agents can call Kawal through the Model Context Protocol before they ask anyone to sign. The server at {url} is stateless and needs no key. Its tools only read and never sign: a guarded swap quote or an approval revoke comes back as an unsigned transaction for the user's own wallet.",
       "mcpTools": "Tools",
       "mcpConfig": "Add it to an MCP client next to {companion}, which reads balances and names but does not preview transactions:",
       "mcpNote": "Tool calls go through the REST routes above and share their limits.",
@@ -1057,9 +1059,19 @@
     }
   },
   "api": {
+    "badge": {
+      "verdict": {
+        "1": "No problems found",
+        "2": "Check before buying",
+        "3": "Sell blocked or high tax"
+      },
+      "none": "not checked yet",
+      "stale": "not checked recently",
+      "checked": "{label}: {verdict}. Checked at block {block} on {date} (UTC)."
+    },
     "openapi": {
       "title": "Kawal API",
-      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health and quote a guarded swap. No account or key is needed. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health, quote a guarded swap and show a token's verdict as a badge. No account or key is needed. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
       "limitPerMinute": "At most {n} requests a minute per client IP.",
       "limitPerDay": "At most {n} a day per client IP.",
       "deleteToken": "The delete token returned once when the subscription was created.",
@@ -1107,6 +1119,14 @@
           "summary": "Check a token",
           "description": "Buys, transfers and sells a small amount on a fork and reports measured taxes, holder facts and a verdict, with the block it was measured at."
         },
+        "tokenAttestation": {
+          "summary": "Token verdict on chain",
+          "description": "The latest verdict Kawal's attester wallet published for this token in KawalAttest, read from the chain's Attested events, or null. Runs no check. readToBlock is null until the events have been read to the chain head."
+        },
+        "tokenBadge": {
+          "summary": "Token verdict badge",
+          "description": "An SVG badge with Kawal's verdict on a token, for a README or the token's own site: green, amber or red for verdicts 1 to 3, grey when Kawal holds no report from the last {hours} h. It shows the report Kawal already has and never starts a check; the token page it links to has the full report. Kept {seconds} s by browsers and caches. Markdown: [![Kawal verdict]({origin}/badge/token/{address}.svg)]({origin}/token/{address}) HTML: <a href=\"{origin}/token/{address}\"><img src=\"{origin}/badge/token/{address}.svg\" alt=\"Kawal verdict\" height=\"20\"></a>"
+        },
         "listTokens": {
           "summary": "List checked tokens",
           "description": "The token board: every token with a QIEDEX pair and its latest verdict with its reasons, most severe first. reasonCounts counts each reason over the tokens other people listed (Kawal's test tokens are left out)."
@@ -1153,7 +1173,11 @@
         },
         "mcp": {
           "summary": "MCP server for AI agents",
-          "description": "Model Context Protocol over Streamable HTTP, stateless: send JSON-RPC 2.0 messages (initialize, tools/list, tools/call) with Accept: application/json, text/event-stream. Five read-only tools call the routes above, with the same limits. No key is needed."
+          "description": "Model Context Protocol over Streamable HTTP, stateless: send JSON-RPC 2.0 messages (initialize, tools/list, tools/call) with Accept: application/json, text/event-stream. There are {tools} read-only tools that never sign: they call the routes above, with the same limits, and a guarded swap quote or an approval revoke comes back as an unsigned transaction for the user's own wallet. No key is needed."
+        },
+        "plans": {
+          "summary": "Plans and prices",
+          "description": "The API's plans from config/pricing.json (price, currency, period, limits as a multiple of the free plan's, who each is for) and the address of the contract that takes payment, null until it is deployed."
         },
         "messages": {
           "summary": "Interface text",
@@ -1166,7 +1190,7 @@
       }
     },
     "mcp": {
-      "instructions": "Kawal previews QIE Mainnet (chain 1990) transactions on a private copy of the latest block. Call kawal_simulate_transaction before asking a user to sign anything, and show them the balance changes, approvals and warnings it returns. Every tool only reads; nothing is ever sent to the chain.",
+      "instructions": "Kawal previews QIE Mainnet (chain 1990) transactions on a private copy of the latest block. Call kawal_simulate_transaction before asking a user to sign anything, and show them the balance changes, approvals and warnings it returns. Every tool only reads and none signs; nothing is ever sent to the chain. kawal_guarded_swap_quote and kawal_revoke_approvals return unsigned transactions for the user's own wallet to sign.",
       "methodNotAllowed": "Method not allowed: this MCP server is stateless, send JSON-RPC messages with POST.",
       "args": {
         "from": "Wallet that would sign (0x + 40 hex characters).",
@@ -1177,7 +1201,10 @@
         "assumeFunded": "Give the sender enough QIE for gas in the preview, for wallets that are empty today.",
         "token": "Token contract address (0x + 40 hex characters).",
         "fresh": "Run a new check instead of the cached one (rate limited).",
-        "owner": "Wallet address or a registered name.{tld}."
+        "owner": "Wallet address or a registered name.{tld}.",
+        "tokenOut": "Token to buy with QIE (0x + 40 hex characters).",
+        "amountInWei": "QIE to spend, in wei, as a decimal string (1 QIE = 1000000000000000000).",
+        "lang": "Language of the text in the answer, en or ms; the connection's language when omitted."
       },
       "tools": {
         "simulate": {
@@ -1199,6 +1226,22 @@
         "status": {
           "title": "QIE network status",
           "description": "Latest block, RPC endpoints, QIE Oracle feed ages and QIEDEX against oracle prices."
+        },
+        "swapQuote": {
+          "title": "Quote a guarded swap",
+          "description": "Quotes a QIE to token swap through KawalRouter: previews it on a private copy of the latest QIE Mainnet block and returns the preview, the limits the router enforces on chain (minimum out, tax, oracle price, trial sale) and the unsigned transaction for the user's own wallet to sign. Kawal never signs or sends it."
+        },
+        "revoke": {
+          "title": "Revoke approvals",
+          "description": "Token approvals a wallet has given, with spender facts and warnings, each with the unsigned transaction that revokes it (approve to 0 for an ERC-20, setApprovalForAll false for an NFT collection) for the owner's own wallet to sign. Preview it with kawal_simulate_transaction first. Kawal never signs or sends it."
+        },
+        "attestation": {
+          "title": "On-chain token verdict",
+          "description": "The latest verdict Kawal's attester wallet published for a token on QIE Mainnet in KawalAttest (verdict, report hash, report block and transaction), or null when there is none. Reads the chain's record only; it runs no new check."
+        },
+        "plans": {
+          "title": "Plans and prices",
+          "description": "Kawal API's plans: price, currency, period, limits as a multiple of the free plan's and who each plan is for, and the contract that takes payment once it is deployed (null until then)."
         }
       }
     }

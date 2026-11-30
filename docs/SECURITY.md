@@ -40,8 +40,12 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
   dodge the limit.
 - **The fork stays inside.** `anvil` processes listen on the container's loopback only; `anvil_*` methods are never
   reachable from outside. Each preview resets the fork. The container runs read-only with a CPU cap.
-- **Read-only tools for agents.** The MCP endpoint (`/mcp`) has five read-only tools that go through the same
-  validation and limits as the REST routes. Nothing in Kawal signs or sends a transaction for a user.
+- **Read-only tools for agents.** The MCP endpoint (`/mcp`) has nine read-only tools that never sign; they go through
+  the same validation and limits as the REST routes. Two of them build a transaction (a guarded swap, an approval
+  revoke) and return it unsigned for the user's own wallet. Nothing in Kawal signs or sends a transaction for a user.
+- **Badges cannot load the fork pool.** `/badge/token/<address>.svg` is fetched on every view of the pages that show
+  it, so it only reads the report Kawal already holds and never starts a check; its language comes from `?lang=`
+  alone, so a cached badge is the same for every viewer.
 - **Third-party text is data.** Token names and symbols read from the chain are shown as escaped text, never as HTML.
 - **No secrets** in the image, the logs or the repository. Keys are files outside the repository, read from the
   environment at run time by the deploy scripts; the image build uses a strict `.dockerignore`.

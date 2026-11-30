@@ -1,4 +1,4 @@
-// /docs (PRD 4.11): SDK, REST API, MCP, contract addresses, security and trust (decision 0065), limits and limitations. The API list and the limits
+// /docs (PRD 4.11): SDK and its command line (decision 0070), REST API, MCP, contract addresses, security and trust (decision 0065), limits and limitations. The API list and the limits
 // come from /openapi.json (which the server builds from its own routes and limits.json), the addresses from
 // the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
 import { useEffect, type ReactNode } from 'react';
@@ -162,6 +162,11 @@ export function Docs() {
         <h3>{t('web.docs.install')}</h3>
         <pre className="docs-code" data-testid="docs-install" tabIndex={0}>
           <code>npm install {tarball} viem</code>
+        </pre>
+        <h3>{t('web.docs.cli')}</h3>
+        <p>{t('web.docs.cliLede')}</p>
+        <pre className="docs-code" data-testid="docs-cli" tabIndex={0}>
+          <code>{`npx ${tarball} check ${addresses.tokens.qusdc.address}\nnpx ${tarball} help`}</code>
         </pre>
         <p>{t('web.docs.example')}</p>
         <pre className="docs-code" tabIndex={0}>

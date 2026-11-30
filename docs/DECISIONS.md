@@ -71,5 +71,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0065](decisions/0065-security-and-trust-on-docs.md) | The docs page says what the contracts enforce, what depends on the server and what Kawal keeps | accepted | 2026-11-30 |
 | [0066](decisions/0066-run-kawal-with-qie-wallet-itself.md) | Run Kawal with QIE Wallet itself, with a throwaway wallet counted as the project's own | accepted | 2026-11-30 |
 | [0067](decisions/0067-telegram-bot-for-token-checks.md) | A Telegram bot answers token checks through the public API | accepted | 2026-11-30 |
+| [0070](decisions/0070-agent-tools-badge-and-cli.md) | Agent tools that return unsigned transactions, an embeddable verdict badge and a command line | accepted | 2026-11-30 |
 
 A new decision adds a file in `decisions/` and a row here.

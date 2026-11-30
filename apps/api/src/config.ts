@@ -59,6 +59,8 @@ export const mainnetSchema = z.object({
     evidence: z.object({ guarded: nullableTxHash, rejected: nullableTxHash }).default({ guarded: null, rejected: null }),
     /** The project's own wallets (deployer, attester, demo): their swaps are counted apart as internal (K16). */
     internalWallets: z.array(address).default([]),
+    /** The contract that takes payment for the plans in config/pricing.json; absent or null until it is deployed. */
+    plans: nullableAddress.default(null),
   }),
 });
 
@@ -109,6 +111,13 @@ export const limitsSchema = z.object({
     boardBackoffMaxMs: positiveInt,
     /** Most severe first: sorts the board, each board row's reasons and `reasonCounts` (decision 0049). */
     reasonOrder: z.array(z.enum(['buyFailed', 'sellFailed', 'severeTax', 'tax', 'ownerPowers', 'topHolder', 'emptyPool', 'unverified', 'noPool'])).min(1),
+  }),
+  /** GET /badge/token/<address>.svg (decision 0070): shows a report Kawal already holds, never a new check. */
+  badge: z.object({
+    /** How long browsers and caches keep a badge. */
+    cacheSeconds: positiveInt,
+    /** A report older than this shows grey, like a token not checked yet. */
+    maxReportAgeHours: positiveInt,
   }),
   // PRD 4.10 defaults for POST /v1/swap/quote; `enabled: false` closes /swap without a code change (PRD 7 R1).
   swap: z.object({
@@ -282,6 +291,26 @@ export const shareSchema = z.object({
   }),
 });
 
+/**
+ * config/pricing.json: the paid API's plans (decision 0060), served by GET /v1/plans and the MCP tool kawal_plans.
+ * A plan may carry more fields than these; they are served as they are.
+ */
+export const pricingSchema = z.object({
+  currency: z.string().min(1),
+  period: z.string().min(1),
+  plans: z
+    .array(
+      z.looseObject({
+        id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+        price: z.number().nonnegative(),
+        limitsTimes: z.number().positive(),
+        for: z.string().min(1),
+        adds: z.string().min(1).optional(),
+      }),
+    )
+    .min(1),
+});
+
 const steps = z.array(z.object({ minBps: positiveInt, level })).default([]);
 const plain = z.object({ level });
 const decimalString = z.string().regex(/^[0-9]+$/, 'expected a decimal integer string');
@@ -316,6 +345,7 @@ export type RuleId = keyof Rules;
 export type Level = z.infer<typeof level>;
 export type Limits = z.infer<typeof limitsSchema>;
 export type Share = z.infer<typeof shareSchema>;
+export type Pricing = z.infer<typeof pricingSchema>;
 export interface Messages {
   [key: string]: string | Messages;
 }
@@ -329,6 +359,7 @@ export interface Config {
   share: Share;
   rules: Rules;
   i18n: Record<string, Messages>;
+  pricing: Pricing;
 }
 
 export class ConfigError extends Error {
@@ -393,5 +424,6 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
       }
     }
   }
-  return { mainnet, limits, share, rules, i18n };
+  const pricing = readJson(join(dir, 'pricing.json'), pricingSchema);
+  return { mainnet, limits, share, rules, i18n, pricing };
 }

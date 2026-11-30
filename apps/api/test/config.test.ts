@@ -92,6 +92,18 @@ describe('loadConfig', () => {
     expect(Object.keys(c.share.image.paths).sort()).toEqual(Object.keys(c.i18n).sort());
   });
 
+  it('loads the planned prices and takes the payment contract as optional', () => {
+    const c = loadConfig(repoConfig);
+    const file = JSON.parse(readFileSync(join(repoConfig, 'pricing.json'), 'utf8')) as { plans: { id: string }[] };
+    expect(c.pricing.plans.map((p) => p.id)).toEqual(file.plans.map((p) => p.id));
+    const kawal = (d: string, change: (k: Record<string, unknown>) => void) => editJson(join(d, 'mainnet.json'), (m) => change(m.kawal as Record<string, unknown>));
+    expect(loadConfig(copyConfig((d) => kawal(d, (k) => delete k.plans))).mainnet.kawal.plans).toBeNull();
+    const contract = '0x' + 'ab'.repeat(20);
+    expect(loadConfig(copyConfig((d) => kawal(d, (k) => (k.plans = contract)))).mainnet.kawal.plans).toBe(contract);
+    expect(() => loadConfig(copyConfig((d) => kawal(d, (k) => (k.plans = '0x12'))))).toThrow(/kawal\.plans/);
+    expect(() => loadConfig(copyConfig((d) => editJson(join(d, 'pricing.json'), (p) => (p.plans = []))))).toThrow(/pricing\.json: plans/);
+  });
+
   it('rejects invalid JSON and empty messages', () => {
     const broken = copyConfig((d) => writeFileSync(join(d, 'limits.json'), '{'));
     expect(() => loadConfig(broken)).toThrow(/limits\.json/);

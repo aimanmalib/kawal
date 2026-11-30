@@ -33,7 +33,7 @@ function walk(dir: string): string[] {
 function sourceRoutes(): string[] {
   const out = new Set<string>();
   for (const f of walk(src)) {
-    for (const m of readFileSync(f, 'utf8').matchAll(/app\.(get|post|delete)\('(\/(?:v1\/|openapi|mcp)[^']*)'/g)) out.add(`${m[1]!.toUpperCase()} ${m[2]}`);
+    for (const m of readFileSync(f, 'utf8').matchAll(/app\.(get|post|delete)\('(\/(?:v1\/|openapi|mcp|badge\/)[^']*)'/g)) out.add(`${m[1]!.toUpperCase()} ${m[2]}`);
   }
   return [...out];
 }
@@ -99,6 +99,18 @@ describe('GET /openapi.json', () => {
     expect(quote.required).toEqual(expect.arrayContaining(['from', 'tokenOut', 'amountIn']));
     expect(doc.paths['/v1/watch']!.post!['x-rate-limit']).toEqual({ perDay: config.limits.watch.subscriptionsPerIpPerDay });
     expect(doc['x-kawal'].limits.swapMaxAmountWei).toBe(config.limits.swap.maxAmountWei);
+  });
+
+  it('documents the badge as SVG with Markdown and HTML embed snippets that link the token page', async () => {
+    const origin = config.share.origin;
+    for (const lang of ['en', 'ms']) {
+      const op = (await get(lang)).doc.paths['/badge/token/{address}.svg']!.get!;
+      expect(Object.keys((op.responses['200'] as { content: Record<string, unknown> }).content)).toEqual(['image/svg+xml']);
+      expect(op.description).toMatch(new RegExp(`\\[!\\[[^\\]]+\\]\\(${origin}/badge/token/\\{address\\}\\.svg\\)\\]\\(${origin}/token/\\{address\\}\\)`));
+      expect(op.description).toContain(`<a href="${origin}/token/{address}"><img src="${origin}/badge/token/{address}.svg"`);
+      expect(op.description).toContain(`${config.limits.badge.cacheSeconds} `);
+      expect(op['x-rate-limit']).toBeUndefined();
+    }
   });
 
   it('matches the e2e fixtures the /docs page is tested with', () => {

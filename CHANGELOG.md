@@ -15,11 +15,14 @@ First version, built for QIE Mainnet Hackathon 3.0. It is tagged when the reposi
   Addresses: [`config/mainnet.json`](config/mainnet.json).
 - API (`apps/api`): transaction preview on a fresh fork of QIE mainnet, token check (buy, transfer, sell),
   guarded swap quotes, approvals, QIELend positions, Watch with web feed and signed webhooks, `/v1/stats`,
-  OpenAPI description and a read-only MCP endpoint for AI agents.
+  `/v1/plans`, OpenAPI description, an MCP endpoint for AI agents whose tools never sign (a swap quote and approval
+  revokes come back unsigned), and an SVG verdict badge other sites can embed
+  ([decision 0070](docs/decisions/0070-agent-tools-badge-and-cli.md)).
 - Web app (`apps/web`) in English and Malay: `/tx`, `/token`, `/tokens`, `/swap`, `/approvals`, `/lend`, `/watch`,
   `/judge`, `/pitch`, `/stats`, `/status` and `/docs`.
 - SDK `kawal-sdk` 0.1.0 (`packages/sdk`): API client, an EIP-1193 provider wrapper that fails open after 15 s,
-  and a typed QIE mainnet registry. Served as a tarball from the live site; no npm package.
+  a typed QIE mainnet registry and the `kawal` command (`kawal check`, `kawal preview`), which `npx` runs from the
+  tarball. Served as a tarball from the live site; no npm package.
 - Daily on-chain attestation of the token board.
 - Pitch deck from one source, `deck/kandungan.json` (Malay copy `deck/kandungan.ms.json`): `/pitch` renders it and
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).

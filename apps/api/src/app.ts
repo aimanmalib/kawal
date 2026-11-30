@@ -13,6 +13,8 @@ import { registerTxLookup } from './routes/receipt.js';
 import type { TxLookupService } from './receipt/service.js';
 import type { QuoteService } from './swap/quote.js';
 import { registerStatus, type StatusDeps } from './routes/status.js';
+import { registerPlans } from './routes/plans.js';
+import { registerBadge } from './routes/badge.js';
 import { registerUsageCounter } from './stats/count.js';
 import type { UsageStore } from './stats/usage.js';
 import { clientIpResolver } from './http/client-ip.js';
@@ -115,12 +117,14 @@ export function buildApp({ config, pool, service, tokens, attestations, quotes, 
 
   if (service) registerSimulate(app, service, config.limits);
   if (tokens) registerToken(app, tokens, config.limits, attestations);
+  registerBadge(app, tokens, config);
   registerSwap(app, quotes, config);
   if (approvals) registerApprovals(app, approvals, config);
   if (watch) registerWatch(app, watch, config);
   if (lend) registerLend(app, lend, config);
   if (txLookup) registerTxLookup(app, txLookup, config);
   if (status) registerStatus(app, status, config);
+  registerPlans(app, config);
   registerOpenApi(app, config, version);
   registerMcp(app, config, version);
   if (web) registerWeb(app, { ...web, ...config.limits.web, share: config.share, defaultLocale: i18n.defaultLocale });

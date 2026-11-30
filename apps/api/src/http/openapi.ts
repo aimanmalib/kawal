@@ -1,4 +1,4 @@
-// GET /openapi.json (and /v1/openapi.json): an OpenAPI 3.1 description of every /v1 route (PRD 4.10).
+// GET /openapi.json (and /v1/openapi.json): an OpenAPI 3.1 description of every /v1 route, the badge and /mcp (PRD 4.10).
 // Request body schemas come from the same Zod schemas the routes validate with, rate limits from
 // limits.json, and every summary from config/i18n (`?lang=ms` gives the Malay text). The /docs page
 // renders this document, so what the page lists is what the server answers.
@@ -77,6 +77,8 @@ export function operations(config: Config): Operation[] {
     { method: 'post', path: '/v1/simulate', id: 'simulateTransaction', tag: 'preview', body: bodySchema(simulateBody(l.simulate.maxDataBytes)), limit: { perMinute: l.rateLimit.simulatePerMinutePerIp }, responses: ['ok', 'bad', 'limited', 'busy', 'unavailable', 'timeout'] },
     { method: 'get', path: '/v1/tx/{hash}', id: 'readTransaction', tag: 'preview', params: ['hash'], limit: { perMinute: l.txLookup.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
     { method: 'get', path: '/v1/token/{address}', id: 'checkToken', tag: 'tokens', params: ['address', 'fresh'], limit: { perMinute: l.tokenCheck.freshPerMinutePerIp }, responses: ['ok', 'bad', 'limited', 'unavailable', 'timeout'] },
+    { method: 'get', path: '/v1/token/{address}/attestation', id: 'tokenAttestation', tag: 'tokens', params: ['address'], responses: ['ok', 'bad'] },
+    { method: 'get', path: '/badge/token/{address}.svg', id: 'tokenBadge', tag: 'tokens', params: ['address'], responses: ['ok', 'bad'] },
     { method: 'get', path: '/v1/tokens', id: 'listTokens', tag: 'tokens', responses: ['ok', 'unavailable'] },
     { method: 'get', path: '/v1/swap/config', id: 'swapConfig', tag: 'swap', responses: ['ok', 'closed'] },
     { method: 'post', path: '/v1/swap/quote', id: 'quoteGuardedSwap', tag: 'swap', body: bodySchema(swapQuoteBody(config)), limit: { perMinute: l.swap.quotePerMinutePerIp }, responses: ['ok', 'bad', 'closed', 'limited', 'unavailable', 'timeout'] },
@@ -89,19 +91,24 @@ export function operations(config: Config): Operation[] {
     { method: 'get', path: '/v1/status', id: 'networkStatus', tag: 'network', responses: ['ok', 'unavailable'] },
     { method: 'get', path: '/v1/stats', id: 'usageStats', tag: 'network', responses: ['ok', 'unavailable'] },
     { method: 'post', path: '/mcp', id: 'mcp', tag: 'agents', body: rpcBody, responses: ['ok', 'bad'] },
+    { method: 'get', path: '/v1/plans', id: 'plans', tag: 'meta', responses: ['ok'] },
     { method: 'get', path: '/v1/i18n/{locale}', id: 'messages', tag: 'meta', params: ['locale'], responses: ['ok', 'notFound'] },
     { method: 'get', path: '/openapi.json', id: 'openApi', tag: 'meta', responses: ['ok'] },
   ];
 }
 
 const ERROR_REF = { $ref: '#/components/schemas/Error' };
+/** Successful answers that are not JSON. */
+const OK_TYPE: Record<string, string> = { watchFeedAtom: 'application/atom+xml', tokenBadge: 'image/svg+xml' };
 
 export function buildOpenApi(config: Config, t: Translate, version: string): Record<string, unknown> {
   const ops = operations(config);
   const paths: Record<string, Record<string, unknown>> = {};
+  // Values some descriptions quote: the badge's embed snippet (site origin, cache, report age) and the MCP tool count.
+  const vars = { origin: config.share.origin, seconds: config.limits.badge.cacheSeconds, hours: config.limits.badge.maxReportAgeHours, tools: TOOLS.length };
   for (const op of ops) {
     const limitText = op.limit && ('perMinute' in op.limit ? t('api.openapi.limitPerMinute', { n: op.limit.perMinute }) : t('api.openapi.limitPerDay', { n: op.limit.perDay }));
-    const description = [t(`api.openapi.ops.${op.id}.description`), limitText].filter(Boolean).join(' ');
+    const description = [t(`api.openapi.ops.${op.id}.description`, vars), limitText].filter(Boolean).join(' ');
     const parameters = [...(op.params ?? []), 'lang' as const].map((p) =>
       p === 'lang'
         ? { name: 'lang', in: 'query', required: false, description: t('api.openapi.params.lang'), schema: { type: 'string', enum: Object.keys(config.i18n) } }
@@ -117,7 +124,7 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
         continue;
       }
       const ok = r === 'ok' || r === 'created';
-      const type = op.id === 'watchFeedAtom' && ok ? 'application/atom+xml' : 'application/json';
+      const type = (ok && OK_TYPE[op.id]) || 'application/json';
       responses[code] = r === 'deleted' ? { description: text } : { description: text, content: { [type]: { schema: ok ? { type: type === 'application/json' ? 'object' : 'string' } : ERROR_REF } } };
     }
     paths[op.path] ??= {};

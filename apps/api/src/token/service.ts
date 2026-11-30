@@ -123,6 +123,11 @@ export class TokenService {
     return hit && this.now() - hit.checkedAt < this.ttlMs ? hit : null;
   }
 
+  /** The last report held for a token, however old: the cache, then the board store. Never starts a check (the badge reads it). */
+  lastReport(token: string): Omit<CheckedReport, 'cached'> | null {
+    return this.cached(token) ?? this.store.report(token);
+  }
+
   /** R12 facts for the tokens a preview touched, from cached reports. */
   sellChecks(tokens: string[]): { token: string; sellable: boolean; reason: string | null }[] {
     return tokens.flatMap((t) => {

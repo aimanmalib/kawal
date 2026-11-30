@@ -76,6 +76,11 @@ export class AttestationIndex {
     return !!this.o.attest && !!this.o.attester && this.o.fromBlock !== null;
   }
 
+  /** The KawalAttest contract and the attester wallet whose verdicts are read, so a reader can check them on chain. */
+  get source(): { attest: string | null; attester: string | null } {
+    return { attest: this.o.attest, attester: this.o.attester };
+  }
+
   /** The latest attestation of one token (null = none, or the first full read has not finished); a stale read starts a new one. */
   latest(token: string): Attestation | null {
     this.refreshIfStale();
