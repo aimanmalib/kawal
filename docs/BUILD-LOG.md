@@ -2,6 +2,17 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — kawal-sdk 0.1.0 on npm
+
+- Published at 15:11 from the author's npm account; the owner approved the login and the 2FA prompt from a phone
+  (decision 0072). npm answered 202 ("being processed") and showed a placeholder version, `0.0.0-stage`, until it
+  pointed `latest` at 0.1.0 about two minutes later.
+- Checked from an empty folder: `npm install kawal-sdk viem` installed 0.1.0, `kawal-sdk` and `kawal-sdk/registry`
+  imported, the registry named KawalPlans, `LICENSE` was in the package, and `npx kawal-sdk help` ran.
+- The docs page, README, SDK README, examples, `llms.txt` and the Description install from npm now; the site still
+  serves the same package as a tarball. Deployed `002858c` at 15:17; `/docs` shows `npm install kawal-sdk viem`.
+- Release `v0.2.0` on GitHub lists what came after the submission.
+
 ## 2026-11-30 — After an independent review: page titles, the measured gap, refusals anyone can replay
 
 - An independent review of the repository and the live site (14:00–14:17) scored the entry and listed what still cost
