@@ -83,7 +83,7 @@ By 29 Nov the router had taken 35 calls: 33 went through and 2 were refused, one
 
 Tests: 745 pass on a clean checkout. 138 are contract tests with 100% line coverage and 100% branch coverage. The other 607 cover the API, the web app and the SDK.
 
-Business: wallets pay for this layer elsewhere (Consensys bought Wallet Guard for MetaMask in July 2024; Phantom bought Blowfish in November 2024), and Guard reaches users on dApps that never integrated Kawal. Plans can be bought in QIE Stable Coin on chain through KawalPlans, live since 30 Nov with none bought yet: free for people; 25 a month for dApps and AI agents; 250 a month for wallets. A wallet with an active plan signs one message and gets an API key with 10× or 50× the free limits. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
+Business: wallets pay for this layer elsewhere (Consensys bought Wallet Guard for MetaMask; Phantom bought Blowfish), and Guard reaches users on dApps that never integrated Kawal. Plans can be bought in QIE Stable Coin on chain through KawalPlans, live since 30 Nov with none bought yet: free for people; 25 a month for dApps and AI agents; 250 a month for wallets. A wallet with an active plan signs one message and gets an API key with 10× or 50× the free limits. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
 
 Honestly: no outside wallet has used Kawal's contracts yet; every transaction above is my own. /stats shows real use only; my 90-day targets are in the repo.
 
