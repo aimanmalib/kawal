@@ -2,6 +2,30 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — After an independent review: page titles, the measured gap, refusals anyone can replay
+
+- An independent review of the repository and the live site (14:00–14:17) scored the entry and listed what still cost
+  points. Fixed the same evening:
+  - Every page answered with the title "Kawal" and an empty `#root`, so readers without JavaScript, AI tools among
+    them, saw nothing. Each page now has its own title, description and `<html lang>`, and the server writes a short
+    summary into `#root` with links and the contracts (decision 0071).
+  - The Description said a wallet "cannot simulate" on QIE, though `eth_call` works; it now says what is missing.
+    `scripts/measure-gap.ts` asks all five endpoints for `eth_simulateV1`, `debug_traceCall` and `trace_call`, with a
+    plain `eth_call` as the control: at 14:42, 5 of 5 answered -32601 to each of the three, and 5 of 5 answered
+    `eth_call`.
+  - The explorer shows only "Error" for the two refused buys. Replayed with `eth_call` at the block before each, they
+    return `TaxTooHigh(1500, 500)` and `SellProbeFailed()`; the README now has the command.
+  - "Plans are paid on chain" read as if plans had been bought; none has. The Description, README, presentation and
+    `/judge` say they can be bought, and that none has been yet.
+  - `evidence/plans.md`: the KawalPlans deployment and its settings, read back from the chain (no events: no plan
+    bought).
+- CodeQL scans the TypeScript and the workflows on every push, next to CI.
+- Deployed `759b50e` at 14:29: `/llms.txt` answers, and `/judge` lists all four contracts (checked in WebKit on an
+  iPhone 13 screen, with no console errors on 14 pages).
+- Before the next deploy: the full browser suite on the new tree, 165 passed and 2 failed; the home page quotes the
+  first endpoint's whole answer to `eth_simulateV1`, which the new gap table had shortened. With the whole answer kept
+  in every cell, the home, judges, titles and accessibility suites passed (25 of 25) and `pnpm gate` passed.
+
 ## 2026-11-30 — KawalPlans on mainnet, agent tools, badge and command line; the submission
 
 - `KawalPlans` deployed at block 12282245 and source verified on the explorer:
