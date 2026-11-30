@@ -28,7 +28,8 @@
 
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
-- **Telegram bot:** [@KawalQIEBot](https://t.me/KawalQIEBot): send a token address, get the same report as the site.
+- **Telegram bot:** [@KawalQIEBot](https://t.me/KawalQIEBot): send a token address, get the same report as the site;
+  send `/watch 0x…` (or a `.qie` name) and that wallet's Kawal Watch alerts come to the chat.
 - **Kawal Guard** (browser extension): Kawal's preview before the wallet on any dApp, run with QIE Wallet 4.2.5 itself
   ([evidence](evidence/qie-wallet.md)).
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
@@ -61,7 +62,8 @@
 4. **On any dApp:** load [Kawal Guard](https://kawal.sasateguh.com/docs#guard) in Chrome, Brave or Edge and send a
    transaction on QIE from any dApp: Kawal's preview opens before the wallet does, QIE Wallet included
    ([evidence](evidence/qie-wallet.md)).
-5. **On Telegram:** send any QIE token address to [@KawalQIEBot](https://t.me/KawalQIEBot).
+5. **On Telegram:** send any QIE token address to [@KawalQIEBot](https://t.me/KawalQIEBot), or `/watch` a wallet to get
+   its alerts in the chat.
 
 ## Judging criteria and where to check them
 
@@ -105,7 +107,8 @@ Kawal does four things:
 - **Enforce:** `KawalRouter` wraps a QIE Dex swap and reverts it on chain if the result is below the quoted minimum, if
   the token takes more tax than allowed, if the price is too far from the QIE Oracle, or if a small trial sale of the
   token fails in the same transaction.
-- **Watch:** follow a wallet or a QIELend position without an account, and get alerts by web feed or signed webhook.
+- **Watch:** follow a wallet or a QIELend position without an account, and get alerts by web feed, signed webhook or
+  Telegram.
 
 More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
@@ -212,7 +215,10 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 - **API:** `POST /v1/simulate`, `GET /v1/token/:address`, `POST /v1/swap/quote` and more, described at
   [/docs](https://kawal.sasateguh.com/docs) and [/openapi.json](https://kawal.sasateguh.com/openapi.json).
 - **Telegram:** send a token address to [@KawalQIEBot](https://t.me/KawalQIEBot) and it answers with the same report as
-  the site, in English or Malay ([`apps/api/src/bot/telegram.ts`](apps/api/src/bot/telegram.ts)).
+  the site, in English or Malay ([`apps/api/src/bot/telegram.ts`](apps/api/src/bot/telegram.ts)). `/watch <address or
+  name.qie>` sends that address's Watch alerts (a new approval, tokens or QIE sent out, a low QIELend health) to the
+  chat with a link to the transaction; `/watches` lists them and `/unwatch` stops them
+  ([`apps/api/src/bot/watches.ts`](apps/api/src/bot/watches.ts), [decision 0074](docs/decisions/0074-telegram-watch-alerts.md)).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents nine tools that never sign: they preview a transaction,
   check a token, read its on-chain attestation, list approvals and plans, and return unsigned transactions (a guarded
   swap quote, approval revokes) for the user's own wallet to sign.
@@ -307,8 +313,11 @@ No code from these projects is used; Kawal is written new in this repository.
   limit and billed 401150 gas each, about twice what they ran. Quotes now ask for the preview's gas plus 50%: the 5
   swaps sent that way were billed 182177 each ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)). A
   swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
-- Alerts go by web feed and webhook. The Telegram bot [@KawalQIEBot](https://t.me/KawalQIEBot) checks tokens but does not
-  send alerts.
+- Telegram alerts come from the bot reading each Watch feed every 15 s (`watch.pollSeconds` in
+  [`config/telegram.json`](config/telegram.json)), so they reach the chat up to 15 s after the web feed. A chat watches
+  at most 5 addresses and gets at most 3 alerts per round, the rest as one line per address. Every bot subscription
+  comes from the bot's network, so all chats share the API's daily subscriptions per network; when they run out the
+  bot says so and points to the Watch page.
 - The SDK waits 15 s for an answer (`timeoutMs`), above the 9.1 s p95 preview time measured on mainnet. A slower
   answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
@@ -402,8 +411,9 @@ Tools and how to check each claim: [`AI_USAGE.md`](AI_USAGE.md); policy note:
 
 Kawal has no accounts and keeps no user transactions. It counts use per day and per kind (a token check also keeps
 the token address) for `/stats`; it does not store IP addresses or request bodies. The app has no analytics and loads
-nothing from third-party servers. The Telegram bot keeps no chat ids or messages: it counts each chat's checks in
-memory for one minute to limit them.
+nothing from third-party servers. The Telegram bot keeps no messages. For token checks it
+counts each chat's checks in memory for one minute to limit them. For `/watch` it keeps what the alerts need: the chat
+id, the address, the Watch subscription and the chat's language, until `/unwatch` or until the chat blocks the bot.
 
 ## License
 

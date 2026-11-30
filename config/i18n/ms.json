@@ -1267,7 +1267,7 @@
         },
         "listPlans": {
           "summary": "Pelan dan harga",
-          "description": "Pelan Kawal: setiap harga dalam QUSDC dan dalam unit asas, tempoh, token bayarannya, perbendaharaan dan kontrak KawalPlans (null sehingga ia dilancarkan)."
+          "description": "Pelan Kawal: setiap harga dalam QUSDC dan dalam unit asas, tempoh, token bayarannya, perbendaharaan dan kontrak KawalPlans (null pada pelayan yang tiada kontrak itu)."
         },
         "accountPlans": {
           "summary": "Pelan yang dibayar oleh akaun",

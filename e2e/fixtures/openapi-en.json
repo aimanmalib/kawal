@@ -939,7 +939,7 @@
           "plans"
         ],
         "summary": "Plans and prices",
-        "description": "Kawal's plans: each price in QUSDC and in base units, the period, the token they are paid in, the treasury and the KawalPlans contract (null until it is deployed).",
+        "description": "Kawal's plans: each price in QUSDC and in base units, the period, the token they are paid in, the treasury and the KawalPlans contract (null on a server that has none).",
         "parameters": [
           {
             "name": "lang",

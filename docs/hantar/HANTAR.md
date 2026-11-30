@@ -71,7 +71,7 @@ What Kawal does on mainnet today:
 - Token check. Kawal buys, transfers and sells a little of any QIE Dex token on the fork and reports the tax at each step, or where it fails. Also on Telegram: @KawalQIEBot.
 - Guarded swap. KawalRouter wraps a QIE Dex swap and reverts it on chain if you would get less than the quoted minimum, the token takes more tax than allowed, the price strays too far from the QIE Oracle, or a small trial sale fails in the same transaction. With a stale oracle feed, the trial sale guards instead.
 - Kawal Guard, a browser extension. On any dApp, unchanged, a transaction on QIE opens Kawal's preview before the wallet does. It did on the QIE Dex stake and wrap pages and QIE Bridge (one run each, stand-in wallet, nothing sent), and with QIE Wallet itself, which also signed a guarded swap.
-- Approvals, QIELend health and wallet alerts, without an account.
+- Approvals, QIELend health and wallet alerts, without an account, by web feed, webhook or Telegram (/watch in @KawalQIEBot).
 - For builders: an SDK on npm with a command line, a REST API, an embeddable verdict badge and an MCP server whose nine tools for AI agents never sign.
 
 QIE parts it uses, all five that the judging bonus names: QIE Wallet (found by its id me.qiewallet, listed first), QIE mainnet (all five RPC endpoints), QIE ID (.qie names, from its zone contract), QIE Dex (router, factory and pairs) and QIE Oracle price feeds, plus QIE Stable Coin and QIELend.
