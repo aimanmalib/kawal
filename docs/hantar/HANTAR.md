@@ -67,10 +67,10 @@ I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QI
 What Kawal does on mainnet today:
 - Preview. Kawal runs a pasted transaction on a fresh fork of QIE mainnet and says what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 mainnet transactions.
 - Token check. Kawal buys, transfers and sells a little of any QIE Dex token on the fork and reports the tax at each step, or where it fails. Also on Telegram: @KawalQIEBot.
-- Guarded swap. KawalRouter wraps a QIE Dex swap and reverts it on chain if you would get less than the quoted minimum, the token takes more tax than allowed, the price strays too far from the QIE Oracle, or a small trial sale fails in the same transaction. With a stale oracle feed, the quote says so and relies on the trial sale.
-- Kawal Guard, a browser extension. On any dApp, unchanged, a transaction on QIE opens Kawal's preview before the wallet does. It did on the QIE Dex stake page, a QIE-to-WQIE wrap on the QIE Dex swap page and QIE Bridge (one run each, stand-in wallet, nothing sent), and with QIE Wallet itself, which also signed a guarded swap.
+- Guarded swap. KawalRouter wraps a QIE Dex swap and reverts it on chain if you would get less than the quoted minimum, the token takes more tax than allowed, the price strays too far from the QIE Oracle, or a small trial sale fails in the same transaction. With a stale oracle feed, the trial sale guards instead.
+- Kawal Guard, a browser extension. On any dApp, unchanged, a transaction on QIE opens Kawal's preview before the wallet does. It did on the QIE Dex stake and wrap pages and QIE Bridge (one run each, stand-in wallet, nothing sent), and with QIE Wallet itself, which also signed a guarded swap.
 - Approvals, QIELend health and wallet alerts, without an account.
-- For builders: an SDK, a REST API and an MCP server with five read-only tools for AI agents.
+- For builders: an SDK with a command line, a REST API, an embeddable verdict badge and an MCP server whose nine tools for AI agents never sign.
 
 QIE parts it uses, all five that the judging bonus names: QIE Wallet (found by its id me.qiewallet, listed first), QIE mainnet (all five RPC endpoints), QIE ID (.qie names, from its zone contract), QIE Dex (router, factory and pairs) and QIE Oracle price feeds, plus QIE Stable Coin and QIELend.
 
@@ -78,13 +78,14 @@ On chain, source verified on the explorer:
 KawalRouter 0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A
 KawalAttest 0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7
 KawalLens 0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9
+KawalPlans 0x52897ccd297F936386023dEE270b5EA0a3EC03C8
 By 29 Nov the router had taken 35 calls: 33 went through and 2 were refused, one for tax (0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4) and one because the trial sale failed (0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65). 20 swaps sent exactly as the site quoted them delivered the previewed amount to the unit. A daily job has written token verdicts to KawalAttest every day since 25 Nov, readable by any wallet or contract.
 
 Tests: 582 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 491 cover the API, the web app and the SDK.
 
-Business: Guard reaches users on dApps that never integrated Kawal. Planned prices in QIE Stable Coin: free for people; 25 a month for dApps and AI agents; 250 a month for wallets; nothing charged in the beta. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
+Business: Guard reaches users on dApps that never integrated Kawal. Plans are paid in QIE Stable Coin on chain through KawalPlans: free for people; 25 a month for dApps and AI agents; 250 a month for wallets; their higher limits come next. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
 
-Honestly: every transaction above came from my own wallets, and no outside wallet has used the guarded swap yet. /stats shows real use only; my 90-day targets are in the repo.
+Honestly: no outside wallet has used Kawal's contracts yet; every transaction above is my own. /stats shows real use only; my 90-day targets are in the repo.
 
 Built with AI coding agents (Claude Code): they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and the server. I answer for every claim here.
 

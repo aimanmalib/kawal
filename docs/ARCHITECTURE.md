@@ -33,7 +33,7 @@ mainnet (an `anvil` process that copies chain state on demand) and reporting wha
 | Watcher | `apps/api/src/watch` (`kawal-watch` container) | Polls new blocks for followed addresses and market checks; writes a web feed and signed webhooks. | [0015](decisions/0015-watch-subscriptions-and-alerts.md) |
 | SDK | `packages/sdk` (`kawal-sdk`) | `createKawal`, `wrapProvider` (preview dialog before `eth_sendTransaction`), a typed registry of QIE addresses and ABIs, and the `kawal` command (`check`, `preview`) that `npx` runs from the tarball. | [0018](decisions/0018-sdk-packaging-and-provider-wrapper.md), [0070](decisions/0070-agent-tools-badge-and-cli.md) |
 | MCP | `apps/api/src/mcp` | Stateless Streamable HTTP endpoint with nine read-only tools that never sign; each calls its REST route in process. A guarded swap quote and approval revokes come back as unsigned transactions. | [0020](decisions/0020-mcp-endpoint.md), [0070](decisions/0070-agent-tools-badge-and-cli.md) |
-| Contracts | `contracts/src` | `KawalRouter`, `KawalAttest`, `KawalLens`, `KawalFixtureToken`. | [0009](decisions/0009-attest-and-lens-contracts.md), [0010](decisions/0010-guarded-router.md), [0011](decisions/0011-fixture-token-and-contract-test-layers.md) |
+| Contracts | `contracts/src` | `KawalRouter`, `KawalAttest`, `KawalLens`, `KawalPlans`, `KawalFixtureToken`. | [0009](decisions/0009-attest-and-lens-contracts.md), [0010](decisions/0010-guarded-router.md), [0011](decisions/0011-fixture-token-and-contract-test-layers.md) |
 | Deploy | `deploy/`, `Dockerfile` | One image built from a clean archive of a commit; two containers behind the host proxy. | [0008](decisions/0008-deploy.md) |
 
 ## The four verbs

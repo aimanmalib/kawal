@@ -62,6 +62,13 @@ describe('planned prices in the Description', () => {
     expect(problems(text, measured)).toContain('the Description quotes 250, which docs/MEASURED.md does not hold');
   });
 
+  it('reads the prices of plans paid on chain too', () => {
+    const text = priced('Plans are paid in QIE Stable Coin on chain through KawalPlans: free for people; 25 a month for dApps; 250 a month for wallets.');
+    expect(problems(text, measured, plans)).toEqual([]);
+    const wrong = priced('Plans are paid in QIE Stable Coin on chain through KawalPlans: free for people; 250 a month for dApps; 25 a month for wallets.');
+    expect(problems(wrong, measured, plans)).toContain('planned prices: the Description says 250 / 25, config/pricing.json says 25 / 250');
+  });
+
   it('refuses prices that differ from the config', () => {
     const text = priced('Planned prices in QIE Stable Coin: free for people; 250 a month for dApps; 25 for wallets.');
     expect(problems(text, measured, plans)).toContain('planned prices: the Description says 250 / 25, config/pricing.json says 25 / 250');

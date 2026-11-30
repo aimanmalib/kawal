@@ -106,7 +106,7 @@
       "kriteria": "Mainnet Integration",
       "angka": [
         {
-          "nilai": "3",
+          "nilai": "4",
           "label": "kontrak di QIE mainnet, kod sumber disahkan di penjelajah"
         },
         {
@@ -148,7 +148,7 @@
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
         "Capaian tanpa rakan kongsi: Kawal Guard berfungsi pada dApp yang tidak pernah menyepadukan Kawal. Permintaan kami kepada QIE: perbincangan dengan pasukan QIE Wallet tentang pratonton dalam skrin tandatangannya",
-        "Harga terancang dalam QUSDC, tiada caj semasa beta: percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan untuk had 10× dan webhook; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri"
+        "Pelan dibayar dalam QUSDC di rantaian melalui KawalPlans (disahkan, dari 30 Nov): percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan; Wallet 250 QUSDC sebulan. Had 10× dan 50× yang dibukanya dibina seterusnya"
       ]
     },
     {

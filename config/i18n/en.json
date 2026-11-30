@@ -841,6 +841,7 @@
       "router": "KawalRouter (guarded swaps)",
       "attest": "KawalAttest (token verdicts)",
       "lens": "KawalLens (batched reads)",
+      "plansContract": "KawalPlans (plans paid in QUSDC)",
       "attester": "Kawal's attester wallet (writes the daily token verdicts)",
       "qiedexRouter": "QIEDEX router",
       "qiedexFactory": "QIEDEX factory",
@@ -995,7 +996,7 @@
           },
           "business": {
             "name": "Business potential",
-            "how": "Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; planned prices in QIE Stable Coin, free during the beta."
+            "how": "Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; plans paid in QIE Stable Coin on chain through KawalPlans, free during the beta."
           }
         },
         "platform": {

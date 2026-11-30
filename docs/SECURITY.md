@@ -9,8 +9,9 @@ local fork (`apps/api`). Both are covered below, then the limits.
 ## Contracts
 
 All contracts: Solidity 0.8.28, `evm_version = "shanghai"`, no owner, no proxy, no admin function, no
-`selfdestruct`, no fee. Nothing can be changed after deployment; a bug means a new contract and a config switch that
-hides the swap page, never a fix in place.
+`selfdestruct`. The swap router takes no fee; the only contract that takes money is `KawalPlans`, for the paid plans.
+Nothing can be changed after deployment; a bug means a new contract and a config switch that hides the page that uses
+it, never a fix in place.
 
 | Threat | Answer in the code | Checked by |
 |---|---|---|
@@ -21,6 +22,7 @@ hides the swap page, never a fix in place.
 | Gaming the trial sell | The trial sell is a real sell of up to 5% of the bought amount, inside the same transaction, through the reversed path; if it fails the whole buy reverts `SellProbeFailed`. See the limits below. | Fixture token "Trap" on a fork and in `evidence/dry-run.md` |
 | `to` is a contract | Output is measured at `to` (balance difference), so a token that taxes or redirects the final transfer is caught by `minOut`. A `to` that rejects QIE makes the call revert (`NativeTransferFailed`); funds stay with the caller. | Unit tests `MinOut` and `NativeTransferFailed` (a recipient without `receive`) |
 | Rounding | Tax and deviation shortfalls round up (`Math.mulDiv` with `Rounding.Ceil`), so a limit is never passed by rounding. A trial sell that rounds to 0 tokens is refused, not skipped. | Unit tests at the tax and deviation limits; fuzz tests of the `minOut` floor and of nothing left behind |
+| Plan payments (`KawalPlans`) | QUSDC goes from the payer straight to the treasury fixed at deployment; the contract holds nothing and has no way to move tokens. Prices, period and treasury are immutable. The treasury must receive exactly the amount, or the call reverts (`ShortTransfer`), which also refuses fee-on-transfer tokens; `maxAmount` caps what a payer can be charged. The paid-until date only grows. | `test/unit/KawalPlans.t.sol` (unit and fuzz), `test/invariant/KawalPlansInvariant.t.sol` (the contract never holds tokens) |
 | Fixture tokens bought by outsiders | Both fixture tokens only let KawalRouter, the demo wallet and the deployer receive them; only the deployer can sell into the pool. The lists are set in the constructor and cannot change. | `test/unit/KawalFixtureToken.t.sol`, fork tests |
 
 `KawalAttest` is permissionless: anyone can attest, and readers choose which attester they trust (Kawal's attester

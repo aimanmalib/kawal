@@ -196,6 +196,7 @@ export function Docs() {
           <Address label={t('web.docs.router')} value={addresses.kawal.router} />
           <Address label={t('web.docs.attest')} value={addresses.kawal.attest} />
           <Address label={t('web.docs.lens')} value={addresses.kawal.lens} />
+          <Address label={t('web.docs.plansContract')} value={addresses.kawal.plans} />
         </dl>
         <h3>{t('web.docs.groupQie')}</h3>
         <dl className="docs-addr">

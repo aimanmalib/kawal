@@ -49,8 +49,8 @@ test('docs lists the SDK, every API route, contract addresses, limits and limita
   expect(Object.values(config.mcpServers).map((s) => s.url)).toEqual([new URL('/mcp', page.url()).href, mcp.companion.url]);
 
   const kawal = page.getByTestId('docs-kawal').locator('dd');
-  await expect(kawal).toHaveCount(3);
-  for (let i = 0; i < 3; i++) {
+  await expect(kawal).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
     const dd = kawal.nth(i);
     const deployed = await dd.locator('a').count();
     if (deployed) await expect(dd.locator('a')).toHaveAttribute('href', /\/address\/0x[0-9a-fA-F]{40}$/);
@@ -78,7 +78,7 @@ test('docs keeps the SDK, addresses and limitations when the API description can
   await page.goto('/docs');
   await expect(page.getByText(text.en.docs.error).first()).toBeVisible();
   await expect(page.getByTestId('docs-install')).toBeVisible();
-  await expect(page.getByTestId('docs-kawal').locator('dd')).toHaveCount(3);
+  await expect(page.getByTestId('docs-kawal').locator('dd')).toHaveCount(4);
 });
 
 test('docs says what the contracts enforce, what depends on the server and what Kawal keeps', async ({ page }) => {

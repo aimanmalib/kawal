@@ -12,7 +12,7 @@
   <a href="https://mainnet.qie.digital"><img src="https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a" alt="Chain: QIE mainnet 1990"></a>
   <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-582%20passing-c4ef6a" alt="Tests: 582 passing"></a>
   <a href="docs/MEASURED.md#contract-tests-and-coverage"><img src="https://img.shields.io/badge/contract%20line%20coverage-100%25-c4ef6a" alt="Contract line coverage: 100%"></a>
-  <a href="https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A"><img src="https://img.shields.io/badge/mainnet%20contracts-3%20verified-c4ef6a" alt="Mainnet contracts: 3 verified"></a>
+  <a href="https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A"><img src="https://img.shields.io/badge/mainnet%20contracts-4%20verified-c4ef6a" alt="Mainnet contracts: 4 verified"></a>
   <a href="https://t.me/KawalQIEBot"><img src="https://img.shields.io/badge/Telegram-%40KawalQIEBot-c4ef6a" alt="Telegram: @KawalQIEBot"></a>
 </p>
 
@@ -38,7 +38,9 @@
 - **Contracts on QIE mainnet** (source verified on the explorer):
   [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
   [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,
-  [`KawalLens`](https://mainnet.qie.digital/address/0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9) `0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9`.
+  [`KawalLens`](https://mainnet.qie.digital/address/0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9) `0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9`,
+  [`KawalPlans`](https://mainnet.qie.digital/address/0x52897ccd297F936386023dEE270b5EA0a3EC03C8) `0x52897ccd297F936386023dEE270b5EA0a3EC03C8`
+  (plans paid in QUSDC, from 30 Nov 2026).
   The same addresses are in [`config/mainnet.json`](config/mainnet.json) and on `/judge`.
 
 ![Preview of an unlimited approval with two warnings](docs/hantar/img/02-preview.png)
@@ -165,8 +167,13 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   [/docs](https://kawal.sasateguh.com/docs) and [/openapi.json](https://kawal.sasateguh.com/openapi.json).
 - **Telegram:** send a token address to [@KawalQIEBot](https://t.me/KawalQIEBot) and it answers with the same report as
   the site, in English or Malay ([`apps/api/src/bot/telegram.ts`](apps/api/src/bot/telegram.ts)).
-- **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents five read-only tools, so an agent can preview a
-  transaction or check a token before it asks anyone to sign.
+- **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents nine tools that never sign: they preview a transaction,
+  check a token, read its on-chain attestation, list approvals and plans, and return unsigned transactions (a guarded
+  swap quote, approval revokes) for the user's own wallet to sign.
+- **Badge:** `https://kawal.sasateguh.com/badge/token/<address>.svg` shows a token's verdict on any page, from the
+  report Kawal already has; it never starts a check of its own.
+- **Command line:** `npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz check <token address>` prints the report;
+  `preview --from … --to … --data …` previews a transaction ([`packages/sdk/src/cli.ts`](packages/sdk/src/cli.ts)).
 
 ## Kawal Guard: the preview on every dApp, with no change to the dApp
 
@@ -286,8 +293,11 @@ and free limits", written by `scripts/measure-business.ts`.
 - **What is free during the beta, per IP address** (`config/limits.json`): 30 previews a minute, 1 fresh token
   check a minute (others come from a cache at most 30 minutes old), 10 swap quotes a minute, 20 approval,
   transaction and QIELend lookups a minute each, and 10 new wallet watches a day.
-- **Planned prices** ([`config/pricing.json`](config/pricing.json); paid in QUSDC, nothing is charged during the beta and
-  no payment code exists yet):
+- **Prices** ([`config/pricing.json`](config/pricing.json)), paid in QUSDC on chain through
+  [`KawalPlans`](https://mainnet.qie.digital/address/0x52897ccd297F936386023dEE270b5EA0a3EC03C8) on
+  [/plans](https://kawal.sasateguh.com/plans) since 30 Nov 2026: the payment goes straight to the project's treasury and
+  the contract records the date a plan is paid until. During the beta the free limits apply to everyone; the API key
+  and the higher limits that will read a paid plan are not built yet.
 
   | Plan | For | Price | What it adds |
   |---|---|---|---|

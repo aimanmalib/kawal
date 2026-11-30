@@ -841,6 +841,7 @@
       "router": "KawalRouter (tukaran terkawal)",
       "attest": "KawalAttest (keputusan token)",
       "lens": "KawalLens (bacaan berkelompok)",
+      "plansContract": "KawalPlans (pelan dibayar dalam QUSDC)",
       "attester": "Dompet attester Kawal (menulis keputusan token harian)",
       "qiedexRouter": "Router QIEDEX",
       "qiedexFactory": "Kilang QIEDEX",
@@ -995,7 +996,7 @@
           },
           "business": {
             "name": "Potensi perniagaan",
-            "how": "Guard sampai kepada pengguna di dApp yang tidak pernah menyepadukan Kawal; SDK, REST API dan pelayan MCP untuk dompet, dApp dan ejen AI; harga dirancang dalam QIE Stable Coin, percuma semasa beta."
+            "how": "Guard sampai kepada pengguna di dApp yang tidak pernah menyepadukan Kawal; SDK, REST API dan pelayan MCP untuk dompet, dApp dan ejen AI; pelan dibayar dalam QIE Stable Coin di rantaian melalui KawalPlans, percuma semasa beta."
           }
         },
         "platform": {

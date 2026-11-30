@@ -106,7 +106,7 @@
       "kriteria": "Mainnet Integration",
       "angka": [
         {
-          "nilai": "3",
+          "nilai": "4",
           "label": "contracts on QIE mainnet, source verified on the explorer"
         },
         {
@@ -148,7 +148,7 @@
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
         "Reach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen",
-        "Planned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own"
+        "Plans paid in QUSDC on chain through KawalPlans (verified, from 30 Nov): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they unlock are built next"
       ]
     },
     {
