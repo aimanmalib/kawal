@@ -2,6 +2,26 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Pay per call in QIE Stable Coin; one-command claim check; README diagram and roadmap
+
+- Decision 0075: a request over the free limits passes them once when `x-kawal-payment` carries the hash of a recent,
+  successful transfer of 0.01 QUSDC to the plans treasury; the hash is stored so a transfer pays for one call only. Kawal
+  signs nothing. Five tests: each refusal reason, the single use, the 429 payment terms and the switch.
+- Live proof (`scripts/pay-per-call-proof.ts`, `evidence/pay-per-call.md`): the project's demo wallet paid the treasury
+  on QIE mainnet; the first call carrying the hash passed with `x-kawal-paid`, the second answered 402 `used`. The first
+  transfer, sent with viem's gas estimate (21584 from QIE's `eth_estimateGas`), ran out of gas and reverted; the resend
+  with a 100000 limit used 52162. The proof script now sets its own limit.
+- `scripts/check-claims.mjs`: from a clone, with Node 20 or later and nothing installed, it reads the addresses, hashes
+  and expected numbers from `config/mainnet.json`, the README and `docs/MEASURED.md` and checks them on QIE mainnet. A
+  run at `c3ba89c` passed 15 of 15 in 48 s (`evidence/check-claims.md`); an earlier run printed ✗ for the four
+  verified-source checks while the explorer answered 502, which is why the evidence says to run it again later. Its
+  requests to the site carry the internal header, so a judge running it is not counted as use. Four offline tests
+  cover its parsing helpers.
+- README: a sequence diagram of the guarded swap, a short roadmap, and a "Checked and attacked" summary. The file passed
+  500 lines, the build rules' limit, so the fixture tokens moved into Mainnet evidence and repeated lines went (498).
+- Tests measured again at `207fe03`: 755 (138 forge, 617 vitest), nine more than before (the five pay-per-call tests
+  and the four claim-check tests). The README, the Description and the deck quote 755; the deck was reprinted.
+
 ## 2026-11-30 — AI disclosure names the author's part
 
 - An independent review read the old disclosure ("AI planning sessions wrote the specification … the agents wrote the
