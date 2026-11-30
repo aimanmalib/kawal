@@ -10,6 +10,9 @@
   <a href="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-c4ef6a" alt="License: MIT"></a>
   <a href="https://mainnet.qie.digital"><img src="https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a" alt="Chain: QIE mainnet 1990"></a>
+  <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-582%20passing-c4ef6a" alt="Tests: 582 passing"></a>
+  <a href="docs/MEASURED.md#contract-tests-and-coverage"><img src="https://img.shields.io/badge/contract%20line%20coverage-100%25-c4ef6a" alt="Contract line coverage: 100%"></a>
+  <a href="https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A"><img src="https://img.shields.io/badge/mainnet%20contracts-3%20verified-c4ef6a" alt="Mainnet contracts: 3 verified"></a>
   <a href="https://t.me/KawalQIEBot"><img src="https://img.shields.io/badge/Telegram-%40KawalQIEBot-c4ef6a" alt="Telegram: @KawalQIEBot"></a>
 </p>
 
