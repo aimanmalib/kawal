@@ -1,13 +1,26 @@
 <p align="center"><img src="docs/hantar/img/logo.png" alt="Kawal logo" width="96" height="96"></p>
 
-# Kawal
+<h1 align="center">Kawal</h1>
 
-Know what a transaction will do before you sign it on QIE.
+<p align="center"><strong>Know what a transaction will do before you sign it on QIE.</strong></p>
 
-[![CI](https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg)](https://github.com/aimanmalib/kawal/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-c4ef6a)](LICENSE) [![Chain: QIE mainnet 1990](https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a)](https://mainnet.qie.digital)
+<p align="center">A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet Hackathon 3.0<br>(Developer Infrastructure &amp; Tooling).</p>
 
-A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling).
-[Bahasa Melayu](#bahasa-melayu)
+<p align="center">
+  <a href="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-c4ef6a" alt="License: MIT"></a>
+  <a href="https://mainnet.qie.digital"><img src="https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a" alt="Chain: QIE mainnet 1990"></a>
+  <a href="https://t.me/KawalQIEBot"><img src="https://img.shields.io/badge/Telegram-%40KawalQIEBot-c4ef6a" alt="Telegram: @KawalQIEBot"></a>
+</p>
+
+<p align="center">
+  <a href="https://kawal.sasateguh.com">Live app</a> ·
+  <a href="https://kawal.sasateguh.com/judge">For judges</a> ·
+  <a href="https://kawal.sasateguh.com/docs">Docs</a> ·
+  <a href="https://kawal.sasateguh.com/pitch">Pitch</a> ·
+  <a href="https://t.me/KawalQIEBot">Telegram bot</a> ·
+  <a href="#bahasa-melayu">Bahasa Melayu</a>
+</p>
 
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
