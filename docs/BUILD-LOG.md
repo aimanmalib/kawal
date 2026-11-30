@@ -10,6 +10,12 @@ Short, dated notes on what was built and verified. Times are UTC.
   can explain the architecture. It replaced the one disclosure in all its places in both languages; the tests that hold
   them equal (`apps/web/test/deck.test.ts`, `e2e/who-built.spec.ts`) passed, and the live /judge, home page and /pitch
   show it in English and Malay.
+- `/v1/stats` hung for over a minute after the deploys tonight, and the home page showed 41 guarded swaps by the project.
+  After a restart the counter rescans the router's events from its deploy block: 64 reads, since the public RPC allows
+  at most 10000 blocks a read and answers 5000 in about 10 s. Each request that arrived during that scan started another
+  from the same block, so ranges were counted twice. Now one scan runs at a time and starts at boot. Read straight from
+  the chain (64 reads, 673 s): 35 `GuardedSwap` events, all from the project's own wallets. A cold scan still takes
+  minutes after a restart; keeping its progress on disk is the next step.
 
 ## 2026-11-30 — Lessons kit applied: README header, Guard wording, thumbnail, independent review, stats correction
 

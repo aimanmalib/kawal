@@ -13,6 +13,12 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   is in the policy note, README, `AI_USAGE.md`, /judge and the deck, in English and Malay; the Description and the home
   page carry the short form. Deck reprinted.
 
+### Fixed
+
+- `/v1/stats` no longer counts a guarded swap twice after a restart: one scan of the router's events runs at a time,
+  callers share it, and it starts when the server boots. Read straight from the chain, the router has 35 guarded swaps,
+  all from the project's own wallets; after several restarts the live counter had shown more.
+
 ## [0.3.2] - 2026-11-30
 
 ### Changed
