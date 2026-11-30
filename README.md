@@ -58,6 +58,15 @@
 
 ## Judges in 2 minutes (no wallet)
 
+**Check every claim in one command.** From a clone, with Node 20 or later and nothing to install (no account, no key),
+run `node scripts/check-claims.mjs`. It reads the addresses, transaction hashes and expected numbers from
+`config/mainnet.json`, this README and `docs/MEASURED.md`, then checks on QIE mainnet that the four Kawal contracts have
+code and verified source on the explorer, that the two refused buys were mined as reverts and the guarded buy went
+through, and that `KawalRouter` holds at least as many `GuardedSwap` events as this README says went through. It also
+checks that the live site and its MCP server (nine tools) answer, and that the test badge matches `docs/MEASURED.md`.
+It prints one line per check with ✓ or ✗, then a total, and exits 1 if any check fails; reading the router's events
+takes about a minute and a half. A recorded run: [evidence/check-claims.md](evidence/check-claims.md).
+
 1. **The gap:** open [/judge](https://kawal.sasateguh.com/judge). It asks a public QIE RPC endpoint for `eth_simulateV1`
    while you watch and shows the error -32601 it gets back.
 2. **The preview:** the [home page](https://kawal.sasateguh.com) opens on a real preview of an unlimited approval with two
@@ -462,6 +471,8 @@ Ia menggunakan kelima-lima komponen QIE dalam bonus penjurian: QIE Wallet (disen
 mainnet, QIE ID (nama `.qie`), QIE Dex dan QIE Oracle, serta QIELend.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).
 Panduan pengguna baharu: [Kawal dalam lima langkah](docs/GUIDE.ms.md).
+Semak dakwaan mainnet utama dengan satu arahan, dari klon, dengan Node 20 ke atas dan tanpa memasang apa-apa:
+`node scripts/check-claims.mjs` (contoh larian: [evidence/check-claims.md](evidence/check-claims.md)).
 
 **Perniagaan** (angka dari `docs/MEASURED.md`, bahagian "Business"): pada 29 Nov 2026 (UTC), belian kecil melalui
 QIE Dex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam hampir kosong; bagi 3 lagi, tiada kolam dengan WQIE atau QUSDC yang cukup isi untuk belian cubaan); 20 daripada
