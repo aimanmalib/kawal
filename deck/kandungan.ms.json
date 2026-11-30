@@ -83,12 +83,12 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "659",
-          "label": "ujian lulus pada salinan bersih (123 forge, 536 vitest)"
+          "nilai": "730",
+          "label": "ujian lulus pada salinan bersih (138 forge, 592 vitest)"
         },
         {
           "nilai": "100.00%",
-          "label": "liputan baris kontrak (332/332)"
+          "label": "liputan baris dan cabang kontrak (332/332 baris, 98/98 cabang)"
         },
         {
           "nilai": "2560",
@@ -152,7 +152,7 @@
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
         "Capaian tanpa rakan kongsi: Kawal Guard berfungsi pada dApp yang tidak pernah menyepadukan Kawal. Permintaan kami kepada QIE: perbincangan dengan pasukan QIE Wallet tentang pratonton dalam skrin tandatangannya",
-        "Pelan dibeli dengan QUSDC di rantaian melalui KawalPlans (disahkan, dari 30 Nov; belum ada belian): percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan; Wallet 250 QUSDC sebulan. Had 10× dan 50× yang dibukanya dibina seterusnya"
+        "Pelan dibeli dengan QUSDC di rantaian melalui KawalPlans (disahkan, dari 30 Nov; belum ada belian): percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan; Wallet 250 QUSDC sebulan. Dompet dengan pelan aktif menandatangani satu mesej dan menerima kunci API dengan had 10× atau 50×"
       ]
     },
     {

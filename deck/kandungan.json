@@ -83,12 +83,12 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "659",
-          "label": "tests pass on a clean checkout (123 forge, 536 vitest)"
+          "nilai": "730",
+          "label": "tests pass on a clean checkout (138 forge, 592 vitest)"
         },
         {
           "nilai": "100.00%",
-          "label": "line coverage of the contracts (332/332)"
+          "label": "line and branch coverage of the contracts (332/332 lines, 98/98 branches)"
         },
         {
           "nilai": "2560",
@@ -152,7 +152,7 @@
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
         "Reach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen",
-        "Plans bought in QUSDC on chain through KawalPlans (verified, from 30 Nov; none bought yet): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they pay for are built next"
+        "Plans bought in QUSDC on chain through KawalPlans (verified, from 30 Nov; none bought yet): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. A wallet with an active plan signs one message and gets an API key with the 10× or 50× limits"
       ]
     },
     {

@@ -10,8 +10,8 @@
   <a href="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-c4ef6a" alt="License: MIT"></a>
   <a href="https://mainnet.qie.digital"><img src="https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a" alt="Chain: QIE mainnet 1990"></a>
-  <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-659%20passing-c4ef6a" alt="Tests: 659 passing"></a>
-  <a href="docs/MEASURED.md#contract-tests-and-coverage"><img src="https://img.shields.io/badge/contract%20line%20coverage-100%25-c4ef6a" alt="Contract line coverage: 100%"></a>
+  <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-730%20passing-c4ef6a" alt="Tests: 730 passing"></a>
+  <a href="docs/MEASURED.md#contract-tests-and-coverage"><img src="https://img.shields.io/badge/contract%20coverage-100%25%20lines%20%2B%20branches-c4ef6a" alt="Contract coverage: 100% of lines and branches"></a>
   <a href="https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A"><img src="https://img.shields.io/badge/mainnet%20contracts-4%20verified-c4ef6a" alt="Mainnet contracts: 4 verified"></a>
   <a href="https://www.npmjs.com/package/kawal-sdk"><img src="https://img.shields.io/npm/v/kawal-sdk?label=npm%20kawal-sdk&color=c4ef6a" alt="npm: kawal-sdk"></a>
   <a href="https://t.me/KawalQIEBot"><img src="https://img.shields.io/badge/Telegram-%40KawalQIEBot-c4ef6a" alt="Telegram: @KawalQIEBot"></a>
@@ -71,7 +71,7 @@ evidence, in this repository or live. [`/judge`](https://kawal.sasateguh.com/jud
 | Criterion | What Kawal shows | Check it |
 |---|---|---|
 | Innovation (30%) | A preview QIE's public RPC cannot give: all five endpoints answer `eth_simulateV1` with -32601, so Kawal runs the transaction on a fresh fork of QIE mainnet. Checks are also enforced on chain, inside the swap. | [/judge](https://kawal.sasateguh.com/judge), [How it works](#how-it-works), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Previews matched the 50 most recent swaps by other wallets to the unit. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
+| Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line and branch coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Previews matched the 50 most recent swaps by other wallets to the unit. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
 | User experience (15%) | One box takes an address, a token, a transaction or a `.qie` name; English and Malay; phone first. Guard shows the preview before the wallet on any dApp. | [Live app](https://kawal.sasateguh.com), [`docs/GUIDE.md`](docs/GUIDE.md), [`docs/DESIGN.md`](docs/DESIGN.md) |
 | Mainnet integration (15%) | Four verified contracts, two buys refused on chain, token attestations every day, a plan contract that takes QUSDC, and a guarded swap signed in QIE Wallet itself. | [Mainnet evidence](#mainnet-evidence), [`evidence/qie-wallet.md`](evidence/qie-wallet.md), [`config/mainnet.json`](config/mainnet.json) |
 | Business potential (15%) | Guard reaches people on dApps that never integrated Kawal; an SDK on npm, a REST API and an MCP server for wallets, dApps and AI agents; plans bought on chain through `KawalPlans` (live since 30 Nov, none bought yet). | [Business](#business), [/plans](https://kawal.sasateguh.com/plans), [90-day milestones](#milestones-we-commit-to-for-the-next-90-days) |
@@ -179,8 +179,8 @@ local fork: [evidence/dry-run.md](evidence/dry-run.md).
 
 ## Tests
 
-- 659 tests pass on a clean checkout: 123 contract tests (unit, fuzz and invariant) with 100% line coverage of
-  `contracts/src`, and 536 for the API, web app and SDK. The invariant "the router holds no QIE, token or approval
+- 730 tests pass on a clean checkout: 138 contract tests (unit, fuzz and invariant) with 100% line and branch
+  coverage of `contracts/src` (332/332 lines, 98/98 branches), and 592 for the API, web app and SDK. The invariant "the router holds no QIE, token or approval
   after any call" has 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
 - The API, SDK and web app have offline test suites (recorded fixtures, no network), and browser tests run on
   WebKit (iPhone 13) and Chromium.
@@ -342,8 +342,11 @@ and free limits", written by `scripts/measure-business.ts`.
 - **Prices** ([`config/pricing.json`](config/pricing.json)), paid in QUSDC on chain through
   [`KawalPlans`](https://mainnet.qie.digital/address/0x52897ccd297F936386023dEE270b5EA0a3EC03C8) on
   [/plans](https://kawal.sasateguh.com/plans) since 30 Nov 2026: the payment goes straight to the project's treasury and
-  the contract records the date a plan is paid until. During the beta the free limits apply to everyone; the API key
-  and the higher limits that will read a paid plan are not built yet.
+  the contract records the date a plan is paid until. During the beta the free limits apply to every request without a
+  key. A wallet whose plan is active signs one message on /plans and gets an API key, shown once; requests that send it in
+  the `x-kawal-key` header get every per-IP limit multiplied by the plan's figure (10× Builder, 50× Wallet) until the
+  plan's paid time ends. Kawal stores only the key's SHA-256 hash
+  ([decision 0073](docs/decisions/0073-api-keys-for-paid-plans.md)).
 
   | Plan | For | Price | What it adds |
   |---|---|---|---|
@@ -429,5 +432,5 @@ QIE Dex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam ham
 20 ditanda "Semak sebelum membeli". Contoh dApp yang memapar pratonton bagi setiap tandatangan hanya 9 baris
 `kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan
 token baharu seminit. Harga dalam QUSDC (`config/pricing.json`), dibayar di rantaian melalui `KawalPlans` di `/plans` sejak
-30 Nov 2026 (belum ada belian); had lebih tinggi yang membaca pelan berbayar belum dibina: Builder 25 QUSDC sebulan untuk
+30 Nov 2026 (belum ada belian); dompet dengan pelan aktif menandatangani satu mesej di `/plans` dan menerima kunci API: Builder 25 QUSDC sebulan untuk
 had 10×, kunci API dan webhook; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri.
