@@ -111,7 +111,7 @@ export function undatedCounts(file: string, text: string): string[] {
 
 /** Paid plans of config/pricing.json (decision 0060), in file order. */
 export type PricePlan = { id: string; price: number };
-const PRICES = /(?:Planned prices|Plans are paid)[^.]*?(\d+) a month[^.]*?(\d+) (?:a month )?for /;
+const PRICES = /(?:Planned prices|Plans are paid|Plans can be bought)[^.]*?(\d+) a month[^.]*?(\d+) (?:a month )?for /;
 
 export function problems(hantar: string, measured: string, plans: PricePlan[] = []): string[] {
   const out: string[] = [];

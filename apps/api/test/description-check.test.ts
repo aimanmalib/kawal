@@ -67,6 +67,8 @@ describe('planned prices in the Description', () => {
     expect(problems(text, measured, plans)).toEqual([]);
     const wrong = priced('Plans are paid in QIE Stable Coin on chain through KawalPlans: free for people; 250 a month for dApps; 25 a month for wallets.');
     expect(problems(wrong, measured, plans)).toContain('planned prices: the Description says 250 / 25, config/pricing.json says 25 / 250');
+    const live = priced('Plans can be bought in QIE Stable Coin on chain through KawalPlans, live since 30 Nov with none bought yet: free for people; 250 a month for dApps; 25 a month for wallets.');
+    expect(problems(live, measured, plans)).toContain('planned prices: the Description says 250 / 25, config/pricing.json says 25 / 250');
   });
 
   it('refuses prices that differ from the config', () => {

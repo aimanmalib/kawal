@@ -4,15 +4,16 @@
 > participant. Who writes each field follows `POLISI-AI.md`. Numbers come from `docs/MEASURED.md`. The Description
 > is checked by a machine before submitting; the participant presses Submit by hand.
 
-## Manual checklist (a machine cannot check these)
+## Manual checklist (a machine cannot check these), done on 30 Nov 2026
 
-- [ ] Official rules read again on the day (close time, video limits, tracks).
-- [ ] `POLISI-AI.md` matches the official text.
-- [ ] The video link opens without signing in (Google Drive: "Anyone with the link" can view).
-- [ ] Live app opened from a private window and from a phone.
-- [ ] Repository is public; README names the event, explains how to run it and carries the AI disclosure.
-- [ ] Contract addresses in the Description match `config/mainnet.json` and `/judge`.
-- [ ] Every claim is true and can be checked; what was not tested is under Limitations in the README.
+- [x] Official rules read again on the day (close time, video limits, tracks).
+- [x] `POLISI-AI.md` matches the official text.
+- [x] The video link opens without signing in (Google Drive: "Anyone with the link" can view), checked signed out.
+- [x] Live app opened without cookies and in WebKit on an iPhone 13 screen.
+- [x] Repository is public; README names the event, explains how to run it and carries the AI disclosure.
+- [x] Contract addresses in the Description match `config/mainnet.json` and `/judge`.
+- [x] Every claim is true and can be checked; what was not tested is under Limitations in the README. An independent
+  review on the last evening found wording that overstated two claims; both were corrected the same evening.
 
 ---
 
@@ -62,7 +63,7 @@ Kawal shows what a transaction will do on QIE before you sign it.
 Check every claim, no wallet needed: https://kawal.sasateguh.com/judge
 Live app: https://kawal.sasateguh.com · Deck: https://kawal.sasateguh.com/pitch · Docs and API: https://kawal.sasateguh.com/docs · Code (MIT): https://github.com/aimanmalib/kawal
 
-I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot simulate a transaction through the public RPC. All five public RPC endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601. GoPlus and honeypot.is do not support chain 1990. People approve and swap without seeing the result.
+I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview what a transaction will do through the public RPC: eth_call gives only the return value, and all five public RPC endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601. GoPlus and honeypot.is do not support chain 1990. People approve and swap without seeing the result.
 
 What Kawal does on mainnet today:
 - Preview. Kawal runs a pasted transaction on a fresh fork of QIE mainnet and says what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 mainnet transactions.
@@ -83,7 +84,7 @@ By 29 Nov the router had taken 35 calls: 33 went through and 2 were refused, one
 
 Tests: 659 pass on a clean checkout. 123 are contract tests with 100% line coverage. The other 536 cover the API, the web app and the SDK.
 
-Business: Guard reaches users on dApps that never integrated Kawal. Plans are paid in QIE Stable Coin on chain through KawalPlans: free for people; 25 a month for dApps and AI agents; 250 a month for wallets; their higher limits come next. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
+Business: Guard reaches users on dApps that never integrated Kawal. Plans can be bought in QIE Stable Coin on chain through KawalPlans, live since 30 Nov with none bought yet: free for people; 25 a month for dApps and AI agents; 250 a month for wallets; the higher limits they pay for come next. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
 
 Honestly: no outside wallet has used Kawal's contracts yet; every transaction above is my own. /stats shows real use only; my 90-day targets are in the repo.
 
