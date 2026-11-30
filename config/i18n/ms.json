@@ -326,7 +326,7 @@
         },
         "ownChecks": "tidak dikira",
         "ownNote": "Dari luar, dompet dikira sebaik ia menukar melalui KawalRouter. Lajur milik Kawal menyenaraikan setiap dompet projek, semuanya diasingkan daripada kiraan. Permintaan Kawal sendiri tidak pernah dikira, jadi pratonton dan semakan token tiada nombor dalaman.",
-        "zero": "Belum ada sesiapa dari luar projek menggunakan Kawal. Semak satu token dan anda yang pertama dalam jadual ini.",
+        "zero": "Belum ada sesiapa dari luar projek membuat pratonton transaksi, menyemak token atau membuat tukaran terkawal. Semak satu token dan anda yang pertama dalam jadual ini.",
         "try": "Semak token",
         "loading": "Membaca kiraan…",
         "unread": "Kiraan tidak dapat dibaca sekarang. Halaman penggunaan memaparnya.",

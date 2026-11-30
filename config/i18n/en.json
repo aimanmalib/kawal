@@ -326,7 +326,7 @@
         },
         "ownChecks": "not counted",
         "ownNote": "From outside, a wallet counts once it swaps through KawalRouter. Kawal's own column lists every wallet the project holds, all kept out of the counts. Kawal's own requests are never counted, so previews and token checks have no internal number.",
-        "zero": "Nobody outside the project has used Kawal yet. Check a token and you are the first in this table.",
+        "zero": "Nobody outside the project has previewed a transaction, checked a token or made a guarded swap yet. Check a token and you are the first in this table.",
         "try": "Check a token",
         "loading": "Reading the counters…",
         "unread": "The counters could not be read just now. The usage page has them.",
