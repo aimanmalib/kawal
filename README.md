@@ -173,6 +173,10 @@ then opened QIE Wallet's own signing screen for the same call. A guarded swap of
 Wallet ([`0x6d711b…3bba`](https://mainnet.qie.digital/tx/0x6d711b1bbf96a78e5e61df25d874a7672d281676d5e7a6ec7a9c8dd294c63bba)):
 0.001682 QUSDC previewed, 0.001682 delivered.
 
+| Kawal's preview first, with QIE Wallet connected | Then QIE Wallet's own signing screen, after "Continue to wallet" |
+|---|---|
+| ![Kawal Guard's preview over the QIE Dex stake page with QIE Wallet connected](evidence/qie-wallet/qie-wallet-guard-dex-stake.webp) | ![QIE Wallet's Sign Transaction screen for the same 0.01 QIE stake](evidence/qie-wallet/qie-wallet-after-continue.webp) |
+
 Kawal Guard is a browser extension built from the same `wrapProvider`. Its page script runs before the page's own
 code and wraps every wallet the page can find: `window.ethereum`, `window.qie` (QIE Wallet sets both) and each wallet
 that announces itself through EIP-6963. A transaction sent on QIE mainnet opens Kawal's preview first. "Cancel" gives

@@ -191,7 +191,7 @@
         },
         "guard": {
           "title": "Sesiapa yang memakai dApp QIE",
-          "body": "Muat Kawal Guard dalam Chrome, Brave atau Edge: setiap transaksi yang anda hantar di QIE memaparkan pratonton Kawal sebelum dompet anda dibuka, di mana-mana dApp, tanpa perubahan pada dApp itu.",
+          "body": "Muat Kawal Guard dalam Chrome, Brave atau Edge: setiap transaksi yang anda hantar di QIE memaparkan pratonton Kawal sebelum dompet anda dibuka, termasuk QIE Wallet, di mana-mana dApp, tanpa perubahan pada dApp itu.",
           "link": "Dapatkan Kawal Guard"
         },
         "builder": {

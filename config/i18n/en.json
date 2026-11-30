@@ -191,7 +191,7 @@
         },
         "guard": {
           "title": "Anyone on a QIE dApp",
-          "body": "Load Kawal Guard in Chrome, Brave or Edge: every transaction you send on QIE shows Kawal's preview before your wallet opens, on any dApp, with no change to the dApp.",
+          "body": "Load Kawal Guard in Chrome, Brave or Edge: every transaction you send on QIE shows Kawal's preview before your wallet opens, QIE Wallet included, on any dApp, with no change to the dApp.",
           "link": "Get Kawal Guard"
         },
         "builder": {
