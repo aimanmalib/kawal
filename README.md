@@ -33,8 +33,7 @@
 - **For builders:** the transaction preview that QIE's public RPC lacks, as developer infrastructure: a REST API
   ([/docs](https://kawal.sasateguh.com/docs)), an npm SDK with a command line (`npm install kawal-sdk viem`), an MCP
   server for AI agents and the Kawal Guard extension; `KawalRouter` then enforces the preview's limits on chain.
-- **Live app:** https://kawal.sasateguh.com
-- **Verify it in five minutes:** https://kawal.sasateguh.com/judge
+- **Live app:** https://kawal.sasateguh.com · **verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **Telegram bot:** [@KawalQIEBot](https://t.me/KawalQIEBot): send a token address, get the same report as the site;
   send `/watch 0x…` (or a `.qie` name) and that wallet's Kawal Watch alerts come to the chat.
 - **Kawal Guard** (browser extension): Kawal's preview before the wallet on dApps that never integrated Kawal, run with QIE Wallet 4.2.5 itself
@@ -58,14 +57,10 @@
 
 ## Judges in 2 minutes (no wallet)
 
-**Check every claim in one command.** From a clone, with Node 20 or later and nothing to install (no account, no key),
-run `node scripts/check-claims.mjs`. It reads the addresses, transaction hashes and expected numbers from
-`config/mainnet.json`, this README and `docs/MEASURED.md`, then checks on QIE mainnet that the four Kawal contracts have
-code and verified source on the explorer, that the two refused buys were mined as reverts and the guarded buy went
-through, and that `KawalRouter` holds at least as many `GuardedSwap` events as this README says went through. It also
-checks that the live site and its MCP server (nine tools) answer, and that the test badge matches `docs/MEASURED.md`.
-It prints one line per check with ✓ or ✗, then a total, and exits 1 if any check fails; reading the router's events
-takes one to two minutes. A recorded run: [evidence/check-claims.md](evidence/check-claims.md).
+**Check every claim in one command:** from a clone, with Node 20 or later and nothing installed (no account, no key),
+run `node scripts/check-claims.mjs` (one to two minutes). It checks on QIE mainnet the four contracts' code and verified
+source, the refused and guarded buys and the `GuardedSwap` count, then the live site, the MCP server and the test badge,
+against this README, `config/mainnet.json` and `docs/MEASURED.md`: one ✓ or ✗ line each, exit 1 on any ✗ ([a recorded run](evidence/check-claims.md)).
 
 1. **The gap:** open [/judge](https://kawal.sasateguh.com/judge). It asks a public QIE RPC endpoint for `eth_simulateV1`
    while you watch and shows the error -32601 it gets back.
@@ -183,6 +178,9 @@ taken 35 calls: 33 went through and 2 were refused. On 30 Nov QIE Wallet signed 
   `SellProbeFailed` on the "Trap" fixture
   ([`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)).
 - The same "Trap" token bought without the trial sale, then a plain sale that fails: what the router prevents.
+- The "Tax" and "Trap" fixtures are test tokens deployed with Kawal ("Kawal Fixture Tax (test, do not buy)" takes a fixed
+  transfer tax; "Kawal Fixture Trap (test, do not buy)" cannot be sold by anyone but the deployer). Only Kawal's own wallets
+  and `KawalRouter` can hold them, the token board tags them "Kawal test token", and every transaction with them is internal.
 - QIE Dex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report: once
   on 17 Nov and daily since 25 Nov ([counted](docs/MEASURED.md#token-verdicts-attested-on-chain)); each token page
   links its latest attestation. First daily run: [evidence/attestations-2026-11-25.md](evidence/attestations-2026-11-25.md).
@@ -324,30 +322,16 @@ transaction goes on with a notice.
 - **Source:** [`packages/sdk/src/guard.ts`](packages/sdk/src/guard.ts) (the wrapping) and
   [`packages/sdk/guard/`](packages/sdk/guard) (manifest, icons, English and Malay texts); built by
   `pnpm --filter kawal-sdk run pack:guard <dir>`, the same zip every time for the same source.
-- **Tests:** on four official QIE dApps as above, the preview opening on QIE Dex, QIE Bridge and QUSDC Stable (stand-in
-  wallet, the Kawal API calls marked internal), with QIE
-  Wallet 4.2.5 ([`scripts/qie-wallet-test.ts`](scripts/qie-wallet-test.ts)), unit tests in
-  [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
-  [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives a
-  dApp page that contains no Kawal code (`pnpm e2e:guard`).
+- **Tests:** the dApp and QIE Wallet runs above, unit tests in [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts),
+  and [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives
+  a dApp page that contains no Kawal code (`pnpm e2e:guard`).
 - **Not done yet:** it is not in the Chrome Web Store, it does not wrap the old `send`/`sendAsync` methods some
   older dApps still call, it does not run inside frames (a dApp shown in an iframe), and it has not been tried with
   QIE Wallet's phone app.
-- **Where it cannot help:** wallets the page reaches outside the browser (WalletConnect, phone wallets), and dApps
-  whose Content-Security-Policy blocks calls to the Kawal API, such as QIELend: there Guard says the preview is
-  unavailable and the transaction goes on to the wallet.
-
-## Fixtures we deployed
-
-Two test tokens are part of the deployment, so the router can be shown working on mainnet: "Kawal Fixture Tax (test,
-do not buy)" takes a fixed transfer tax, and "Kawal Fixture Trap (test, do not buy)" cannot be sold by anyone but the
-deployer. Only Kawal's own wallets and `KawalRouter` can hold them. They are labelled as tests everywhere; if one shows
-on the token board it carries a "Kawal test token" tag; and every transaction with them is marked internal.
 
 ## Related work
 
-- [revoke.cash](https://revoke.cash) lists and revokes approvals; it does not support chain 1990. Kawal's
-  `/approvals` does the same job on QIE.
+- [revoke.cash](https://revoke.cash) lists and revokes approvals; it does not support chain 1990. Kawal's `/approvals` does the same job on QIE.
 - honeypot.is tests whether a token can be sold, on other chains (it answers "Invalid chain" for 1990), as a closed
   service. Kawal runs its test in the open and enforces it on chain inside the swap. GoPlus answers "The main chain is
   not supported" for 1990 ([evidence](evidence/other-tools-chain-1990.md)).
@@ -372,9 +356,7 @@ No code from these projects is used; Kawal is written new in this repository.
   swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
 - Telegram alerts come from the bot reading each Watch feed every 15 s (`watch.pollSeconds` in
   [`config/telegram.json`](config/telegram.json)), so they reach the chat up to 15 s after the web feed. A chat watches
-  at most 5 addresses and gets at most 3 alerts per round, the rest as one line per address. Every bot subscription
-  comes from the bot's network, so all chats share the API's daily subscriptions per network; when they run out the
-  bot says so and points to the Watch page.
+  at most 5 addresses, and all chats share the bot's daily watch subscriptions; when they run out the bot says so.
 - Kawal Guard previews only what a browser wallet sends: not WalletConnect or phone wallets, and not on a dApp whose
   Content-Security-Policy blocks calls to the Kawal API (QIELend), where it says so and lets the transaction go on.
 - The SDK waits 15 s for an answer (`timeoutMs`), above the 9.1 s p95 preview time measured on mainnet. A slower
@@ -398,14 +380,12 @@ and free limits", written by `scripts/measure-business.ts`.
   ([`examples/preview-before-sign.ts`](examples/preview-before-sign.ts)); checking a token before a buy is 8. Neither
   the examples nor the SDK send an API key or a secret, and no account is needed.
 - **How it reaches people:** Kawal Guard opens the preview on dApps that never integrated Kawal (QIE Dex, QIE Bridge
-  and QUSDC Stable above), so reaching users does not wait for partners; the SDK is for the dApps and wallets that want the
-  preview built in.
+  and QUSDC Stable above), so reaching users does not wait for partners; the SDK is for the dApps and wallets that want the preview built in.
 - **Who would pay:** wallets and dApps on QIE that want previews and token checks above the free limits, and teams
-  running AI agents that call the MCP server. Wallets already
-  pay for this layer elsewhere: Consensys bought Wallet Guard for MetaMask
-  ([announcement](https://consensys.io/blog/consensys-acquires-wallet-guard-to-enhance-metamask-security)) and Phantom
-  bought Blowfish ([announcement](https://phantom.com/learn/blog/phantom-acquires-blowfish)). Kawal
-  Guard already opens before QIE Wallet does.
+  running AI agents that call the MCP server. Wallets already pay for this layer elsewhere: Consensys bought Wallet
+  Guard for MetaMask ([announcement](https://consensys.io/blog/consensys-acquires-wallet-guard-to-enhance-metamask-security))
+  and Phantom bought Blowfish ([announcement](https://phantom.com/learn/blog/phantom-acquires-blowfish)). Kawal Guard
+  already opens before QIE Wallet does.
 - **What we ask from QIE:** one conversation with the QIE Wallet team about showing Kawal's preview inside its signing
   screen through `kawal-sdk` (the Wallet plan below).
 - **What is free during the beta, per IP address** (`config/limits.json`): 30 previews a minute, 1 fresh token
@@ -413,12 +393,10 @@ and free limits", written by `scripts/measure-business.ts`.
   transaction and QIELend lookups a minute each, and 10 new wallet watches a day.
 - **Prices** ([`config/pricing.json`](config/pricing.json)), paid in QUSDC on chain through
   [`KawalPlans`](https://mainnet.qie.digital/address/0x52897ccd297F936386023dEE270b5EA0a3EC03C8) on
-  [/plans](https://kawal.sasateguh.com/plans) since 30 Nov 2026: the payment goes straight to the project's treasury and
-  the contract records the date a plan is paid until. During the beta the free limits apply to every request without a
-  key. A wallet whose plan is active signs one message on /plans and gets an API key, shown once; requests that send it in
-  the `x-kawal-key` header get every per-IP limit multiplied by the plan's figure (10× Builder, 50× Wallet) until the
-  plan's paid time ends. Kawal stores only the key's SHA-256 hash
-  ([decision 0073](docs/decisions/0073-api-keys-for-paid-plans.md)).
+  [/plans](https://kawal.sasateguh.com/plans) since 30 Nov 2026, straight to the project's treasury; the contract records
+  the date a plan is paid until. A wallet with an active plan signs one message on /plans and gets an API key, shown
+  once; requests that send it in the `x-kawal-key` header get every per-IP limit multiplied by the plan's figure
+  (10× Builder, 50× Wallet) until the plan ends. Kawal stores only the key's SHA-256 hash ([decision 0073](docs/decisions/0073-api-keys-for-paid-plans.md)).
 
   | Plan | For | Price | What it adds |
   |---|---|---|---|
@@ -429,11 +407,11 @@ and free limits", written by `scripts/measure-business.ts`.
 
 ## Milestones we commit to for the next 90 days
 
-Each one is counted on QIE mainnet (`GuardedSwap` events of `KawalRouter`) or on the public `/stats` page, and
-the project's own wallets and requests are left out. A target is five times the real use measured so far,
-rounded up to a multiple of ten; where real use is still zero, the target is a stated minimum. Measured values
-and targets: [`docs/MEASURED.md`](docs/MEASURED.md), section "Targets for the next 90 days", written by
-`scripts/measure-milestones.ts` and measured again on submission day.
+Each one is counted on QIE mainnet (`GuardedSwap` events of `KawalRouter`) or on the public `/stats` page, and the
+project's own wallets and requests are left out. A target is five times the real use measured so far, rounded up to a
+multiple of ten; where real use is still zero, the target is a stated minimum. Measured values and targets:
+[`docs/MEASURED.md`](docs/MEASURED.md), section "Targets for the next 90 days", written by `scripts/measure-milestones.ts`
+and measured again on submission day.
 
 | Milestone | Measured now | Target in 90 days |
 |---|---|---|
