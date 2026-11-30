@@ -57,7 +57,7 @@
 
 ## Judges in 2 minutes (no wallet)
 
-**Check every claim in one command:** from a clone, with Node 20 or later and nothing installed (no account, no key),
+**Check the main mainnet claims in one command:** from a clone, with Node 20 or later and nothing installed (no account, no key),
 run `node scripts/check-claims.mjs` (one to two minutes). It checks on QIE mainnet the four contracts' code and verified
 source, the refused and guarded buys and the `GuardedSwap` count, then the live site, the MCP server and the test badge,
 against this README, `config/mainnet.json` and `docs/MEASURED.md`: one pass or fail line per check, exit 1 on any failure ([a recorded run](evidence/check-claims.md)).
@@ -167,7 +167,7 @@ Every address lives in [config/mainnet.json](config/mainnet.json); the code read
 
 ## Mainnet evidence
 
-Every transaction below was sent by the project's own wallets and is marked internal. By 29 Nov, `KawalRouter` had
+Every transaction below was sent by the project's own wallets and is marked internal, except the 50 swaps by other wallets that the accuracy check replays. By 29 Nov, `KawalRouter` had
 taken 35 calls: 33 went through and 2 were refused. On 30 Nov QIE Wallet signed 2 more, so the chain now holds 35
 `GuardedSwap` events, all from the project's own wallets (the count `/stats` shows).
 
@@ -238,8 +238,8 @@ the SDK tarball. How to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 **Checked and attacked:** forge fuzz and invariant tests try to leave QIE, tokens or approvals inside the router
 ([`contracts/test`](contracts/test)); CodeQL scans every push ([`.github/workflows/codeql.yml`](.github/workflows/codeql.yml));
-independent red-team reviews of the repository, the live site, the Description and the video ran before submission and
-their findings were fixed ([`docs/BUILD-LOG.md`](docs/BUILD-LOG.md)); the preview was replayed against the 50 most recent
+separate AI red-team review sessions of the repository, the live site, the Description and the video ran before submission,
+and the fixes are logged in [`docs/BUILD-LOG.md`](docs/BUILD-LOG.md); the preview was replayed against the 50 most recent
 outside swaps ([`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets)).
 
 ## For developers: SDK, API and MCP
@@ -261,7 +261,8 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   chat with a link to the transaction; `/watches` lists them and `/unwatch` stops them
   ([`apps/api/src/bot/watches.ts`](apps/api/src/bot/watches.ts), [decision 0074](docs/decisions/0074-telegram-watch-alerts.md)).
 - **Guardrails for AI agents:** an agent previews with the MCP tools, which never sign, then swaps through `KawalRouter`,
-  which reverts on chain whatever breaks the limits it was quoted; it can pay per call from its own wallet (below).
+  which reverts on chain whatever breaks the limits it was quoted; through the REST API it can pay per call from its own wallet
+  (below; not yet through the MCP tools).
 - **Pay per call:** over the free limits, an agent or script can pay for one more call with its own wallet: send
   0.01 QUSDC to the treasury and put the transaction hash in `x-kawal-payment`. A rate-limited answer (429) says what
   to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md),
@@ -495,4 +496,4 @@ QIE Dex tidak dapat membeli 9 daripada 20 token di papan token kami (6 kolam ham
 `kawal-sdk`, tanpa kunci API dan tanpa akaun. Percuma semasa beta bagi setiap alamat IP: 30 pratonton dan 1 semakan
 token baharu seminit. Harga dalam QUSDC (`config/pricing.json`), dibayar di rantaian melalui `KawalPlans` di `/plans` sejak
 30 Nov 2026 (belum ada belian); dompet dengan pelan aktif menandatangani satu mesej di `/plans` dan menerima kunci API: Builder 25 QUSDC sebulan untuk
-had 10×, kunci API dan webhook; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri.
+had 10× melalui kunci API, termasuk langganan Watch harian; Wallet 250 QUSDC sebulan untuk had 50× dan nod fork sendiri.

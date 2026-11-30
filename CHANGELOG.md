@@ -9,6 +9,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 - README: the one-command claim check paragraph says "pass or fail" in words. The repository's GitHub social preview
   now shows the same card as the site.
+- README and the submitted Description, after an AI red-team review: the one-command check is said to check the main
+  mainnet claims, not every claim; pay per call works through the REST API, not yet through the MCP tools; the Mainnet
+  evidence intro names the 50 outside swaps the accuracy check replays; the review line says the red-team reviews were
+  AI sessions; the Malay plan line says Builder adds daily Watch subscriptions, not webhooks.
 
 ## [0.3.4] - 2026-11-30
 
