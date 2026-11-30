@@ -36,7 +36,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter by 29 Nov: 33 went through, 2 refused\n21\ntokens with verdicts on chain, from a run every day since 25 Nov\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet (Guard and a guarded swap run in it), QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend.",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n4\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter by 29 Nov: 33 went through, 2 refused\n21\ntokens with verdicts on chain, from a run every day since 25 Nov\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet (Guard and a guarded swap run in it), QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend.",
   "links": []
  },
  {
@@ -44,7 +44,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with too little WQIE or QUSDC to try)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlanned prices in QUSDC, nothing charged in the beta: free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month for 10× the limits and webhooks; Wallet 250 QUSDC a month for 50× and a fork node of its own",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with too little WQIE or QUSDC to try)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlans paid in QUSDC on chain through KawalPlans (verified, from 30 Nov): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they unlock are built next",
   "links": []
  },
  {
