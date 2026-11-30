@@ -1395,10 +1395,36 @@
     "unnamed": "a token with no name on chain",
     "description": "Check a QIE Dex token before you buy: Kawal test-buys, transfers and test-sells a little on a private copy of QIE mainnet and tells you the tax at each step, or where it fails. Free, no wallet and no sign-up.",
     "shortDescription": "Check a QIE token before you buy. Free, no wallet needed.",
+    "privacy": "Privacy: for /watch, Kawal keeps this chat's id, the addresses it watches, the chat's language, the last alert sent, and the Watch subscription's id and delete token. /unwatch deletes all of it. Token checks keep nothing.",
     "commands": {
       "check": "Check a QIE token: /check 0x…",
+      "watch": "Alert this chat about an address: /watch 0x…",
+      "watches": "List this chat's watches",
+      "unwatch": "Stop one watch (/unwatch 0x…) or all",
       "help": "How to use Kawal",
       "start": "Start"
+    },
+    "watch": {
+      "help": "/watch 0x… (or a name.qie) sends an alert to this chat when that address approves a token, sends tokens or QIE out, or its QIELend health falls too low. /watches lists this chat's watches; /unwatch stops them.",
+      "usage": "Send /watch followed by a QIE address (0x…) or a name.qie to get alerts here. /watches lists this chat's watches. /unwatch followed by an address stops one; /unwatch alone stops them all.",
+      "now": "This chat now watches {address}.",
+      "added": "Kawal sends an alert here when it approves a token, sends tokens or QIE out, or its QIELend health falls too low. New alerts are looked for every {seconds} s; /unwatch stops them.",
+      "already": "This chat already watches {address}.",
+      "full": "This chat already watches {limit} addresses, the most one chat can. Send /unwatch with an address to stop one first.",
+      "refused": "Kawal could not watch that: {message}",
+      "daily": "Kawal allows only a few new watches from one network each day, and this bot has used today's. Try again tomorrow, or start the watch on the Watch page from your own network: {url}",
+      "unavailable": "Kawal could not start this watch just now. Try again in a few minutes, or use the Watch page: {url}",
+      "removed": "This chat no longer watches {address}. What Kawal kept for it is deleted.",
+      "removedAll": "This chat no longer watches any address ({count} stopped). What Kawal kept for them is deleted.",
+      "none": "This chat watches no address. Send /watch followed by an address to start.",
+      "notWatched": "This chat does not watch {address}. /watches lists what it watches.",
+      "list": "This chat watches {count} of at most {limit} addresses:",
+      "listEnd": "/unwatch followed by an address stops one; /unwatch alone stops them all.",
+      "off": "Address alerts are switched off on this bot for now. The Watch page gives the same alerts as a web feed or webhook: {url}",
+      "alert": "Kawal Watch: {address}",
+      "tx": "Transaction: {url}",
+      "page": "Watch page: {url}",
+      "more": "{count} more alerts for {address}: {url}"
     }
   }
 }

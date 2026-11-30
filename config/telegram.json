@@ -7,5 +7,12 @@
   "pollTimeoutSeconds": 50,
   "requestTimeoutMs": 90000,
   "reasonsShown": 3,
-  "inFlight": 3
+  "inFlight": 3,
+  "watch": {
+    "$comment": "Kawal Watch alerts in a chat (decision 0074): /watch subscribes through the public Watch API like the /watch page, then the bot polls that subscription's feed every pollSeconds and sends at most alertsPerPoll alerts to a chat per poll (the rest as one summary line per address). enabled false hides the commands and answers that alerts are off.",
+    "enabled": true,
+    "maxPerChat": 5,
+    "pollSeconds": 15,
+    "alertsPerPoll": 3
+  }
 }

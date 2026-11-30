@@ -1395,10 +1395,36 @@
     "unnamed": "token tanpa nama di rantaian",
     "description": "Semak token QIE Dex sebelum membeli: Kawal cuba membeli, memindah dan menjual sedikit token pada salinan peribadi mainnet QIE dan memberitahu cukai setiap langkah, atau di mana ia gagal. Percuma, tanpa dompet dan tanpa daftar.",
     "shortDescription": "Semak token QIE sebelum membeli. Percuma, tanpa dompet.",
+    "privacy": "Privasi: untuk /watch, Kawal menyimpan id sembang ini, alamat yang dipantau, bahasa sembang, amaran terakhir yang dihantar, serta id langganan Pantau dan token padamnya. /unwatch memadam semuanya. Semakan token tidak menyimpan apa-apa.",
     "commands": {
       "check": "Semak token QIE: /check 0x…",
+      "watch": "Amaran tentang satu alamat dalam sembang ini: /watch 0x…",
+      "watches": "Senarai pemantauan sembang ini",
+      "unwatch": "Henti satu pemantauan (/unwatch 0x…) atau semua",
       "help": "Cara guna Kawal",
       "start": "Mula"
+    },
+    "watch": {
+      "help": "/watch 0x… (atau nama.qie) menghantar amaran ke sembang ini apabila alamat itu meluluskan token, menghantar token atau QIE keluar, atau kesihatan QIELendnya jatuh terlalu rendah. /watches menyenaraikan pemantauan sembang ini; /unwatch menghentikannya.",
+      "usage": "Hantar /watch diikuti alamat QIE (0x…) atau nama.qie untuk menerima amaran di sini. /watches menyenaraikan pemantauan sembang ini. /unwatch diikuti alamat menghentikan satu; /unwatch sahaja menghentikan semuanya.",
+      "now": "Sembang ini kini memantau {address}.",
+      "added": "Kawal menghantar amaran di sini apabila alamat itu meluluskan token, menghantar token atau QIE keluar, atau kesihatan QIELendnya jatuh terlalu rendah. Amaran baharu dicari setiap {seconds} s; /unwatch menghentikannya.",
+      "already": "Sembang ini sudah memantau {address}.",
+      "full": "Sembang ini sudah memantau {limit} alamat, had untuk satu sembang. Hantar /unwatch dengan alamat untuk menghentikan satu dahulu.",
+      "refused": "Kawal tidak dapat memantaunya: {message}",
+      "daily": "Kawal hanya membenarkan beberapa pemantauan baharu dari satu rangkaian setiap hari, dan bot ini sudah menggunakan kuota hari ini. Cuba lagi esok, atau mulakan pemantauan di halaman Pantau dari rangkaian anda sendiri: {url}",
+      "unavailable": "Kawal tidak dapat memulakan pemantauan ini sekarang. Cuba lagi dalam beberapa minit, atau gunakan halaman Pantau: {url}",
+      "removed": "Sembang ini tidak lagi memantau {address}. Apa yang Kawal simpan untuknya telah dipadam.",
+      "removedAll": "Sembang ini tidak lagi memantau sebarang alamat ({count} dihentikan). Apa yang Kawal simpan untuknya telah dipadam.",
+      "none": "Sembang ini tidak memantau sebarang alamat. Hantar /watch diikuti alamat untuk bermula.",
+      "notWatched": "Sembang ini tidak memantau {address}. /watches menyenaraikan apa yang dipantau.",
+      "list": "Sembang ini memantau {count} daripada maksimum {limit} alamat:",
+      "listEnd": "/unwatch diikuti alamat menghentikan satu; /unwatch sahaja menghentikan semuanya.",
+      "off": "Amaran alamat dimatikan pada bot ini buat masa ini. Halaman Pantau memberi amaran yang sama sebagai suapan web atau webhook: {url}",
+      "alert": "Kawal Pantau: {address}",
+      "tx": "Transaksi: {url}",
+      "page": "Halaman Pantau: {url}",
+      "more": "{count} amaran lagi untuk {address}: {url}"
     }
   }
 }
