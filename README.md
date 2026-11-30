@@ -88,6 +88,10 @@ safety tools do not support chain 1990 either. So a person on QIE signs an appro
 or a swap without seeing what it will do. A token that cannot be sold again looks the same as any other token until
 it is too late.
 
+QIE asked for this. On 1 Nov the QIE team wrote in its Discord: "Crypto needs better infrastructure. Who's building it?
+Wallet security. Transaction monitoring. DeFi risk tools." Kawal's preview, token check and Guard are wallet security;
+Watch is transaction monitoring; the guarded swap and the QIELend health check are DeFi risk tools.
+
 ## How it works
 
 ![Architecture](docs/architecture.png)

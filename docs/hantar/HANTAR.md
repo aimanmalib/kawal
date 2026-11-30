@@ -63,7 +63,7 @@ Kawal shows what a transaction will do on QIE before you sign it.
 Check every claim, no wallet needed: https://kawal.sasateguh.com/judge
 Live app: https://kawal.sasateguh.com · Deck: https://kawal.sasateguh.com/pitch · Docs and API: https://kawal.sasateguh.com/docs · Code (MIT): https://github.com/aimanmalib/kawal
 
-I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview what a transaction will do through the public RPC: eth_call gives only the return value, and all five public RPC endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601. GoPlus and honeypot.is do not support chain 1990. People approve and swap without seeing the result.
+I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview what a transaction will do through the public RPC: eth_call gives only the return value, and all five public RPC endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601. GoPlus and honeypot.is do not support chain 1990. People approve and swap without seeing the result. QIE's own call for builders on 1 Nov asked for wallet security, transaction monitoring and DeFi risk tools; Kawal is all three.
 
 What Kawal does on mainnet today:
 - Preview. Kawal runs a pasted transaction on a fresh fork of QIE mainnet and says what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 mainnet transactions. Replayed at the block before, previews matched 50 of the 50 most recent QIE Dex swaps by other wallets to the unit.
