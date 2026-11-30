@@ -5,7 +5,7 @@ import type { Chain } from 'viem';
 import { addresses, chainData } from './generated.js';
 
 export { addresses } from './generated.js';
-export { kawalAttestAbi, kawalLensAbi, kawalRouterAbi } from './generated.js';
+export { kawalAttestAbi, kawalLensAbi, kawalPlansAbi, kawalRouterAbi } from './generated.js';
 export * from './abis.js';
 
 /** viem chain for QIE Mainnet: `createPublicClient({ chain: qieMainnet, transport: http() })`. */

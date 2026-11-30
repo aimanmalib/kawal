@@ -6,7 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const target = fileURLToPath(new URL('../src/registry/generated.ts', import.meta.url));
-const CONTRACTS = { kawalRouterAbi: 'KawalRouter', kawalLensAbi: 'KawalLens', kawalAttestAbi: 'KawalAttest' };
+const CONTRACTS = {
+  kawalRouterAbi: 'KawalRouter',
+  kawalLensAbi: 'KawalLens',
+  kawalAttestAbi: 'KawalAttest',
+  kawalPlansAbi: 'KawalPlans',
+};
 
 const m = JSON.parse(readFileSync(root + 'config/mainnet.json', 'utf8'));
 const mapValues = (obj, fn) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, fn(v)]));
