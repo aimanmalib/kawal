@@ -65,7 +65,7 @@ code and verified source on the explorer, that the two refused buys were mined a
 through, and that `KawalRouter` holds at least as many `GuardedSwap` events as this README says went through. It also
 checks that the live site and its MCP server (nine tools) answer, and that the test badge matches `docs/MEASURED.md`.
 It prints one line per check with ✓ or ✗, then a total, and exits 1 if any check fails; reading the router's events
-takes about a minute and a half. A recorded run: [evidence/check-claims.md](evidence/check-claims.md).
+takes one to two minutes. A recorded run: [evidence/check-claims.md](evidence/check-claims.md).
 
 1. **The gap:** open [/judge](https://kawal.sasateguh.com/judge). It asks a public QIE RPC endpoint for `eth_simulateV1`
    while you watch and shows the error -32601 it gets back.
