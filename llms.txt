@@ -14,7 +14,7 @@ Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooli
 
 - [Docs](https://kawal.sasateguh.com/docs): REST API, SDK, command line, Kawal Guard, MCP server, security and trust
 - [OpenAPI](https://kawal.sasateguh.com/openapi.json): the REST API described for machines
-- [SDK](https://github.com/aimanmalib/kawal/blob/main/packages/sdk/README.md): kawal-sdk, an API client, an EIP-1193 provider wrapper, a typed QIE mainnet registry and the `kawal` command
+- [SDK](https://github.com/aimanmalib/kawal/blob/main/packages/sdk/README.md): kawal-sdk on npm (`npm install kawal-sdk viem`), an API client, an EIP-1193 provider wrapper, a typed QIE mainnet registry and the `kawal` command
 - MCP server: `https://kawal.sasateguh.com/mcp` (streamable HTTP), nine tools for AI agents; none of them signs
 
 ## Evidence

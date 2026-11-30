@@ -1,5 +1,5 @@
 // The `kawal` command (decision 0070): check a token or preview a transaction from a terminal, through the Kawal API.
-// `npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz check 0x…` runs it with nothing installed first. It only
+// `npx kawal-sdk check 0x…` runs it from npm with nothing installed first. It only
 // reads: it asks for no key and never signs or sends a transaction. Its own text is the SDK's English and Malay
 // messages; verdicts, reasons and warnings come from the API, worded in the same language. Pure apart from the
 // injected fetch and output, so the parsing and the output are tested directly; bin.ts runs it.

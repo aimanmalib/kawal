@@ -13,6 +13,7 @@
   <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-659%20passing-c4ef6a" alt="Tests: 659 passing"></a>
   <a href="docs/MEASURED.md#contract-tests-and-coverage"><img src="https://img.shields.io/badge/contract%20line%20coverage-100%25-c4ef6a" alt="Contract line coverage: 100%"></a>
   <a href="https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A"><img src="https://img.shields.io/badge/mainnet%20contracts-4%20verified-c4ef6a" alt="Mainnet contracts: 4 verified"></a>
+  <a href="https://www.npmjs.com/package/kawal-sdk"><img src="https://img.shields.io/npm/v/kawal-sdk?label=npm%20kawal-sdk&color=c4ef6a" alt="npm: kawal-sdk"></a>
   <a href="https://t.me/KawalQIEBot"><img src="https://img.shields.io/badge/Telegram-%40KawalQIEBot-c4ef6a" alt="Telegram: @KawalQIEBot"></a>
 </p>
 
@@ -72,7 +73,7 @@ evidence, in this repository or live. [`/judge`](https://kawal.sasateguh.com/jud
 | Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
 | User experience (15%) | One box takes an address, a token, a transaction or a `.qie` name; English and Malay; phone first. Guard shows the preview before the wallet on any dApp. | [Live app](https://kawal.sasateguh.com), [`docs/GUIDE.md`](docs/GUIDE.md), [`docs/DESIGN.md`](docs/DESIGN.md) |
 | Mainnet integration (15%) | Four verified contracts, two buys refused on chain, token attestations every day, a plan contract that takes QUSDC, and a guarded swap signed in QIE Wallet itself. | [Mainnet evidence](#mainnet-evidence), [`evidence/qie-wallet.md`](evidence/qie-wallet.md), [`config/mainnet.json`](config/mainnet.json) |
-| Business potential (15%) | Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; plans bought on chain through `KawalPlans` (live since 30 Nov, none bought yet). | [Business](#business), [/plans](https://kawal.sasateguh.com/plans), [90-day milestones](#milestones-we-commit-to-for-the-next-90-days) |
+| Business potential (15%) | Guard reaches people on dApps that never integrated Kawal; an SDK on npm, a REST API and an MCP server for wallets, dApps and AI agents; plans bought on chain through `KawalPlans` (live since 30 Nov, none bought yet). | [Business](#business), [/plans](https://kawal.sasateguh.com/plans), [90-day milestones](#milestones-we-commit-to-for-the-next-90-days) |
 | Impact (score sheet) | Real use counted without the project's own traffic, and limits stated plainly. | [/stats](https://kawal.sasateguh.com/stats), [Limitations](#limitations) |
 | Presentation (score sheet) | One deck source for `/pitch` and the PDF, a five-step guide with screenshots, decisions recorded. | [/pitch](https://kawal.sasateguh.com/pitch), [`docs/deck.pdf`](docs/deck.pdf), [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 
@@ -196,7 +197,8 @@ import { wrapProvider } from 'kawal-sdk';
 const provider = wrapProvider(window.ethereum, { lang: 'en' });
 ```
 
-- **SDK:** `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem` ([examples](examples)).
+- **SDK:** `npm install kawal-sdk viem` ([npm](https://www.npmjs.com/package/kawal-sdk), [examples](examples)). The site
+  serves the same package too: `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem`.
 - **API:** `POST /v1/simulate`, `GET /v1/token/:address`, `POST /v1/swap/quote` and more, described at
   [/docs](https://kawal.sasateguh.com/docs) and [/openapi.json](https://kawal.sasateguh.com/openapi.json).
 - **Telegram:** send a token address to [@KawalQIEBot](https://t.me/KawalQIEBot) and it answers with the same report as
@@ -206,7 +208,7 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   swap quote, approval revokes) for the user's own wallet to sign.
 - **Badge:** `https://kawal.sasateguh.com/badge/token/<address>.svg` shows a token's verdict on any page, from the
   report Kawal already has; it never starts a check of its own.
-- **Command line:** `npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz check <token address>` prints the report;
+- **Command line:** `npx kawal-sdk check <token address>` prints the report;
   `preview --from … --to … --data …` previews a transaction ([`packages/sdk/src/cli.ts`](packages/sdk/src/cli.ts)).
 
 ## Kawal Guard: the preview on every dApp, with no change to the dApp

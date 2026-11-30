@@ -75,5 +75,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0069](decisions/0069-plans-page-and-api.md) | Plans paid in QUSDC on chain: the plans API and the /plans page | accepted | 2026-11-30 |
 | [0070](decisions/0070-agent-tools-badge-and-cli.md) | Agent tools that return unsigned transactions, an embeddable verdict badge and a command line | accepted | 2026-11-30 |
 | [0071](decisions/0071-page-titles-and-a-summary-without-javascript.md) | Each page has its own title and a summary for readers without JavaScript | accepted | 2026-11-30 |
+| [0072](decisions/0072-publish-the-sdk-to-npm.md) | Publish kawal-sdk to npm; the site keeps serving the same tarball | accepted | 2026-11-30 |
 
 A new decision adds a file in `decisions/` and a row here.

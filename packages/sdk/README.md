@@ -6,21 +6,20 @@ dialog, and a typed registry of QIE Mainnet (chain 1990) addresses and ABIs for 
 
 ## Install
 
-The package is served from the Kawal site (it is not on npm):
-
 ```sh
-npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem
+npm install kawal-sdk viem
 ```
 
-ESM and CommonJS builds, TypeScript types included. `viem` 2.x is a peer dependency.
+ESM and CommonJS builds, TypeScript types included. `viem` 2.x is a peer dependency. The same package is
+also served from the Kawal site: `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem`.
 
 ## Command line
 
-The package is also a command, `kawal`. `npx` fetches it from the site, with nothing to install first:
+The package is also a command, `kawal`. `npx` fetches it from npm, with nothing to install first:
 
 ```sh
-npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz check 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5
-npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz preview --from 0x… --to 0x… --data 0x… --value 0
+npx kawal-sdk check 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5
+npx kawal-sdk preview --from 0x… --to 0x… --data 0x… --value 0
 ```
 
 - `kawal check <token address>` prints the token, the verdict and its reasons, the tax measured on the trial buy,

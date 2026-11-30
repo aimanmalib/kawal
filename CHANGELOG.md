@@ -23,6 +23,9 @@ Added after the submission was sent, while the form stays open for edits.
 - Each page has its own title, and the server writes a short summary into every page for readers that do not run
   JavaScript, such as crawlers and AI tools: what the page is, links, and the contracts on QIE mainnet
   ([decision 0071](docs/decisions/0071-page-titles-and-a-summary-without-javascript.md)).
+- `kawal-sdk` 0.1.0 on npm: `npm install kawal-sdk viem`, and `npx kawal-sdk check <token>` with nothing installed
+  first. The site keeps serving the same package as a tarball
+  ([decision 0072](docs/decisions/0072-publish-the-sdk-to-npm.md)).
 - Plan payments reach the owner: `deploy/plans-notify.sh` reads the `Subscribed` events every ten minutes.
 - Accessibility checks cover `/plans` (contrast in both languages, no side scroll, keyboard focus).
 

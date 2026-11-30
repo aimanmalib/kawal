@@ -14,5 +14,5 @@ Three short programs using [`kawal-sdk`](../packages/sdk):
 
 The token page on the site does the same read in the browser: "Read it on chain" under the report.
 
-Install the SDK from the site: `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem`.
+Install the SDK from npm: `npm install kawal-sdk viem` (the site serves the same package: `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem`).
 They are type-checked with the SDK (`pnpm --filter kawal-sdk run typecheck`).

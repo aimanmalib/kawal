@@ -39,7 +39,8 @@ test('docs lists the SDK, every API route, contract addresses, limits and limita
   await expect(page).toHaveURL(/\/docs$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(text.en.docs.title);
 
-  await expect(page.getByTestId('docs-install')).toContainText(`/sdk/${sdk.name}-${sdk.version}.tgz`);
+  await expect(page.getByTestId('docs-install')).toHaveText(`npm install ${sdk.name} viem`);
+  await expect(page.getByTestId('docs-install-site')).toContainText(`/sdk/${sdk.name}-${sdk.version}.tgz`);
   const documented = Object.entries(spec('en').paths).flatMap(([path, item]) => Object.values(item).map((op) => ({ path, tag: op.tags[0] })));
   for (const { path, tag } of documented) await expect(page.getByTestId(`docs-ops-${tag}`).getByText(path, { exact: true }).first()).toBeVisible();
 

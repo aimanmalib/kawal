@@ -161,12 +161,15 @@ export function Docs() {
         <p>{t('web.docs.sdkLede')}</p>
         <h3>{t('web.docs.install')}</h3>
         <pre className="docs-code" data-testid="docs-install" tabIndex={0}>
-          <code>npm install {tarball} viem</code>
+          <code>{`npm install ${sdkPackage.name} viem`}</code>
         </pre>
+        <p className="muted small" data-testid="docs-install-site">
+          {t('web.docs.installSite')} <code>{`npm install ${tarball} viem`}</code>
+        </p>
         <h3>{t('web.docs.cli')}</h3>
         <p>{t('web.docs.cliLede')}</p>
         <pre className="docs-code" data-testid="docs-cli" tabIndex={0}>
-          <code>{`npx ${tarball} check ${addresses.tokens.qusdc.address}\nnpx ${tarball} help`}</code>
+          <code>{`npx ${sdkPackage.name} check ${addresses.tokens.qusdc.address}\nnpx ${sdkPackage.name} help`}</code>
         </pre>
         <p>{t('web.docs.example')}</p>
         <pre className="docs-code" tabIndex={0}>
