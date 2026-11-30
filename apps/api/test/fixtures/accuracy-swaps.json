@@ -1,0 +1,259 @@
+{
+ "_source": "Two QIEDEX swaps sent by wallets outside the project on QIE mainnet, recorded by scripts/measure-accuracy.ts --json: the receipt logs and call trace (debug_traceTransaction, trimmed to type, from, to, value, error and calls) from the public RPC, and the preview answer on an anvil fork at the block before (sender rows only).",
+ "swaps": [
+  {
+   "name": "token to QIE (swapExactTokensForETH)",
+   "hash": "0xe2eae27227ed3b67b324fbbfe7ed5c35c5e92756d5bdaeb55188ce24c1ada542",
+   "block": 12261160,
+   "from": "0xe2d6b3473fd6225b7ac5dfb48ac9d676f2ab9c65",
+   "value": "0x0",
+   "logs": [
+    {
+     "address": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5",
+     "topics": [
+      "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "0x000000000000000000000000e2d6b3473fd6225b7ac5dfb48ac9d676f2ab9c65",
+      "0x00000000000000000000000073a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe"
+     ],
+     "data": "0x000000000000000000000000000000000000000000000000000000000000068d"
+    },
+    {
+     "address": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+     "topics": [
+      "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "0x00000000000000000000000073a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef"
+     ],
+     "data": "0x00000000000000000000000000000000000000000000000000234c666af015f6"
+    },
+    {
+     "address": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+     "topics": [
+      "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+     ],
+     "data": "0x0000000000000000000000000000000000000000000005e7aba6b5e7a06c1b630000000000000000000000000000000000000000000000000000000117b2cdf3"
+    },
+    {
+     "address": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+     "topics": [
+      "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef"
+     ],
+     "data": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000068d00000000000000000000000000000000000000000000000000234c666af015f60000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "address": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+     "topics": [
+      "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef"
+     ],
+     "data": "0x00000000000000000000000000000000000000000000000000234c666af015f6"
+    }
+   ],
+   "trace": {
+    "type": "CALL",
+    "from": "0xe2d6b3473fd6225b7ac5dfb48ac9d676f2ab9c65",
+    "to": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+    "value": "0x0",
+    "calls": [
+     {
+      "type": "STATICCALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe"
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5",
+      "value": "0x0"
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+      "value": "0x0",
+      "calls": [
+       {
+        "type": "CALL",
+        "from": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+        "to": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+        "value": "0x0"
+       },
+       {
+        "type": "STATICCALL",
+        "from": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+        "to": "0x0087904d95bee9e5f24dc8852804b547981a9139"
+       },
+       {
+        "type": "STATICCALL",
+        "from": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+        "to": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5"
+       }
+      ]
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+      "value": "0x0",
+      "calls": [
+       {
+        "type": "CALL",
+        "from": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+        "to": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+        "value": "0x234c666af015f6"
+       }
+      ]
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0xe2d6b3473fd6225b7ac5dfb48ac9d676f2ab9c65",
+      "value": "0x234c666af015f6"
+     }
+    ]
+   },
+   "preview": {
+    "success": true,
+    "tokens": [
+     {
+      "token": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5",
+      "delta": "-1677",
+      "logDelta": "-1677"
+     }
+    ],
+    "native": [
+     {
+      "address": "0xe2d6b3473fd6225b7ac5dfb48ac9d676f2ab9c65",
+      "delta": "9724776176564278",
+      "gasCost": "210850772803008"
+     }
+    ]
+   }
+  },
+  {
+   "name": "QIE to an exact amount of tokens, part of the value refunded (swapETHForExactTokens)",
+   "hash": "0xe763f56454d2e2a8cd9a869c18f1ac9104b33b3a32ec07ccfd668b0ae1fae1db",
+   "block": 12257728,
+   "from": "0xd87be887d2c788c32a8c1427bb4fac48c8d001f8",
+   "value": "0x576e189f04f60000",
+   "logs": [
+    {
+     "address": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+     "topics": [
+      "0xe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef"
+     ],
+     "data": "0x000000000000000000000000000000000000000000000000529ff1fa2e937274"
+    },
+    {
+     "address": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+     "topics": [
+      "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "0x00000000000000000000000073a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe"
+     ],
+     "data": "0x000000000000000000000000000000000000000000000000529ff1fa2e937274"
+    },
+    {
+     "address": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5",
+     "topics": [
+      "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "0x00000000000000000000000073a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+      "0x000000000000000000000000d87be887d2c788c32a8c1427bb4fac48c8d001f8"
+     ],
+     "data": "0x00000000000000000000000000000000000000000000000000000000000f4240"
+    },
+    {
+     "address": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+     "topics": [
+      "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+     ],
+     "data": "0x0000000000000000000000000000000000000000000005e6fe2d8f95ef3931590000000000000000000000000000000000000000000000000000000117d2d1c7"
+    },
+    {
+     "address": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+     "topics": [
+      "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+      "0x00000000000000000000000008cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "0x000000000000000000000000d87be887d2c788c32a8c1427bb4fac48c8d001f8"
+     ],
+     "data": "0x000000000000000000000000000000000000000000000000529ff1fa2e9372740000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f4240"
+    }
+   ],
+   "trace": {
+    "type": "CALL",
+    "from": "0xd87be887d2c788c32a8c1427bb4fac48c8d001f8",
+    "to": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+    "value": "0x576e189f04f60000",
+    "calls": [
+     {
+      "type": "STATICCALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe"
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+      "value": "0x529ff1fa2e937274"
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x0087904d95bee9e5f24dc8852804b547981a9139",
+      "value": "0x0"
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+      "value": "0x0",
+      "calls": [
+       {
+        "type": "CALL",
+        "from": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+        "to": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5",
+        "value": "0x0"
+       },
+       {
+        "type": "STATICCALL",
+        "from": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+        "to": "0x0087904d95bee9e5f24dc8852804b547981a9139"
+       },
+       {
+        "type": "STATICCALL",
+        "from": "0x73a3ccf7da7e473ed2e9994ae764f0e30f4e4dfe",
+        "to": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5"
+       }
+      ]
+     },
+     {
+      "type": "CALL",
+      "from": "0x08cd2e72e156d8563b4351eb4065c262a9f553ef",
+      "to": "0xd87be887d2c788c32a8c1427bb4fac48c8d001f8",
+      "value": "0x4ce26a4d6628d8c"
+     }
+    ]
+   },
+   "preview": {
+    "success": true,
+    "tokens": [
+     {
+      "token": "0x3f43da82ec9a4f5285f10faf1f26eca7319e5da5",
+      "delta": "1000000",
+      "logDelta": "1000000"
+     }
+    ],
+    "native": [
+     {
+      "address": "0xd87be887d2c788c32a8c1427bb4fac48c8d001f8",
+      "delta": "-5953950750482618100",
+      "gasCost": "207461250000000"
+     }
+    ]
+   }
+  }
+ ]
+}
