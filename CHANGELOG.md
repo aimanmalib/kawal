@@ -3,6 +3,39 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.3.1] - 2026-11-30
+
+### Added
+
+- @KawalQIEBot sends Kawal Watch alerts to a chat: `/watch <address or name.qie>` subscribes the chat through the public
+  Watch API, `/watches` lists its watches and `/unwatch` stops them. Each alert names the address and links the
+  explorer transaction, in English or Malay; a chat keeps up to 5 watches
+  ([decision 0074](docs/decisions/0074-telegram-watch-alerts.md)).
+- Kawal Guard tried on two more official QIE dApps: on QUSDC Stable its preview opened before the wallet; QIELend's
+  Content-Security-Policy blocks calls to the Kawal API, so there Guard said the preview was unavailable and let the
+  request go on ([`evidence/guard-dapps.md`](evidence/guard-dapps.md)). `scripts/guard-on-dapps.ts` can show a dApp a
+  real holder's public address, read only, and run its flows by id.
+- [`evidence/other-tools-chain-1990.md`](evidence/other-tools-chain-1990.md): GoPlus and honeypot.is refuse chain
+  1990, with Ethereum as a control.
+
+### Changed
+
+- The bot container mounts only its own `bot/` data folder, so it cannot read the API keys, the token board or webhook
+  watches.
+- Test counts measured again: 745 tests (138 forge, 607 vitest), quoted in the Description, README, presentation, deck
+  and the demo video's numbers scene. Deck reprinted.
+- The demo video's final cut, on YouTube at https://youtu.be/FXW3gpLDJcY: the numbers scene and its narration say 745 tests,
+  the MCP request shows the two headers the endpoint needs, the Guard line says "a dApp that never added Kawal"
+  instead of "every dApp", and the Guard scene is dated 29 Nov (UTC). Its subtitles no longer overlap.
+- The Builder plan says what its key adds: the 10× limits from any server, daily watch subscriptions included. Signed
+  webhooks were never limited to it.
+- The README's Privacy and Limitations sections say what a Telegram watch keeps, for how long, and how late its alerts
+  can arrive.
+
+### Fixed
+
+- `/docs` no longer says the KawalPlans contract is not deployed.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
@@ -13,7 +46,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   ([decision 0073](docs/decisions/0073-api-keys-for-paid-plans.md)).
 - Contract tests reach every branch of `contracts/src`: 100% branch coverage (98/98) next to 100% line coverage,
   138 forge tests; the contracts themselves did not change.
-- The demo video on YouTube (unlisted, with subtitles): https://youtu.be/NarlbLqoFt8.
+- The demo video on YouTube (unlisted, with subtitles): https://youtu.be/NarlbLqoFt8, the 29 Nov cut; 0.3.1 links the
+  final one.
 
 ### Changed
 

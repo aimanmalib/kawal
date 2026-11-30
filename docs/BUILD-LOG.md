@@ -2,6 +2,27 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Telegram watch alerts; the bot's data narrowed; 745 tests
+
+- Decision 0074: @KawalQIEBot takes `/watch`, `/watches` and `/unwatch`. The bot subscribes through `POST /v1/watch`
+  like the /watch page, reads each subscription's feed every 15 s and sends at most 3 alerts per chat per round. 15
+  tests in `apps/api/test/telegram-watch.test.ts`, one of them through the real `/v1/watch` routes.
+- The bot container mounts only `bot/` under the data folder; `deploy/deploy.sh` creates it before the containers
+  start. The rendered compose file shows `kawal-api` and `kawal-watch` on the data folder and `kawal-bot` on `bot/`.
+- Tests measured at `6ef5e66`: 745 (138 forge, 607 vitest; the API suite from 456 to 471).
+- The README said the bot sends no alerts and keeps no chat ids; both lines now describe the watch. The /docs text for
+  `GET /v1/plans` no longer says KawalPlans is not deployed.
+- Guard on more QIE dApps (`scripts/guard-on-dapps.ts stable-lock lend-borrow`, 18:04): on QUSDC Stable the preview
+  opened before the wallet 5 s after "Lock", for the dApp's first transaction (an approval of WUSDC to its vault). On
+  QIELend the page's Content-Security-Policy blocked Guard's call to the Kawal API; Guard showed its notice and passed
+  the request to the stand-in wallet, which refused it. QIE ID asks for an email sign-in before any wallet request.
+- GoPlus and honeypot.is asked about QUSDC on chain 1990 at 18:19: "The main chain is not supported" and "Invalid
+  chain"; both answered USDC on Ethereum (`evidence/other-tools-chain-1990.md`).
+- Demo video, final cut: the narration's numbers line and the Guard line regenerated in the same voice, then checked
+  by a speech-to-text pass ("… 50 of 50 swaps previewed exactly and 745 tests"); the MCP request on screen sends
+  `content-type` and `accept`, without which `/mcp` answers 415 and 406. Video and audio 97.6 s, -16.5 LUFS, peak
+  -3.0 dBTP; served as `/demo-8f8ade62e1c2.mp4`; on YouTube, unlisted with subtitles: https://youtu.be/FXW3gpLDJcY.
+
 ## 2026-11-30 — API keys for paid plans; every contract branch covered
 
 - Decision 0073: `GET /v1/keys/challenge` hands out a Sign-In with Ethereum message tagged with an HMAC and an expiry;

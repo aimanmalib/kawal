@@ -34,10 +34,10 @@
   ([evidence](evidence/qie-wallet.md)).
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
-- **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
-  and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission. Music: Sascha Ende,
-  ende.app (CC BY 4.0). The measured numbers scene was updated on 1 Dec: four verified contracts, 50 of 50 swaps
-  previewed exactly and 745 tests.
+- **Demo video:** https://youtu.be/FXW3gpLDJcY (1 min 38 s, English narration and subtitles); the same file is
+  [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) and https://kawal.sasateguh.com/demo.mp4.
+  Recorded on 29 Nov; on 30 Nov (UTC) the numbers scene and its narration were updated to four verified contracts,
+  50 of 50 swaps previewed exactly and 745 tests. Music: Sascha Ende, ende.app (CC BY 4.0).
 - **Contracts on QIE mainnet** (source verified on the explorer):
   [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
   [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,

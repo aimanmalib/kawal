@@ -8,7 +8,7 @@
 
 - [x] Official rules read again on the day (close time, video limits, tracks).
 - [x] `POLISI-AI.md` matches the official text.
-- [x] The video link opens without signing in (Google Drive: "Anyone with the link" can view), checked signed out.
+- [x] The video link (YouTube, unlisted) opens without signing in, checked signed out.
 - [x] Live app opened without cookies and in WebKit on an iPhone 13 screen.
 - [x] Repository is public; README names the event, explains how to run it and carries the AI disclosure.
 - [x] Contract addresses in the Description match `config/mainnet.json` and `/judge`.
@@ -33,11 +33,10 @@ https://kawal.sasateguh.com
 https://github.com/aimanmalib/kawal
 
 ## Video
-The Google Drive link of the file below, shared as "Anyone with the link can view" at the moment of submitting. A YouTube
-link replaces it once the final cut of 1 Dec has passed review.
+https://youtu.be/FXW3gpLDJcY (YouTube, unlisted, English subtitles): the final cut of 30 Nov (UTC), uploaded after an independent review.
 
-File: `docs/hantar/video/kawal-demo.mp4` (97.6 s, 1920×1080, subtitles in `kawal-demo.srt`), also served at
-https://kawal.sasateguh.com/demo.mp4.
+File: `docs/hantar/video/kawal-demo.mp4` (97.6 s, 1920×1080, subtitles in `kawal-demo.srt`), the same cut, also served
+at https://kawal.sasateguh.com/demo.mp4.
 
 Video title:
 
