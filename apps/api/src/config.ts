@@ -185,6 +185,18 @@ export const limitsSchema = z.object({
   }),
   /** GET /v1/plans/:owner (decision 0069), and how many blocks /plans waits for each payment receipt. */
   plans: z.object({ perMinutePerIp: positiveInt, cacheSeconds: z.number().int().min(0), maxCachedAccounts: positiveInt, waitBlocks: positiveInt }),
+  /**
+   * API keys for paid plans (decision 0073). `enabled: false` removes /v1/keys* and ignores the header. A request whose
+   * `header` carries a live key gets every per-IP limit multiplied by its plan's `limitsTimes` (config/pricing.json).
+   */
+  keys: z.object({
+    enabled: z.boolean(),
+    header: z.string().regex(/^x-[a-z0-9-]+$/),
+    /** GET /v1/keys/challenge and POST /v1/keys together, per client IP. */
+    perMinutePerIp: positiveInt,
+    /** How long a message to sign stays valid; at most ten minutes. */
+    challengeSeconds: positiveInt.max(600),
+  }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,
     fileMaxAgeSeconds: positiveInt,

@@ -15,7 +15,7 @@ export function registerTxLookup(app: FastifyInstance, service: Pick<TxLookupSer
     reply.header('access-control-allow-origin', '*');
     const { hash } = req.params as { hash: string };
     if (!TX_HASH.test(hash)) return reply.code(400).send({ error: 'invalid_request', message: req.t('errors.invalidHash') });
-    const wait = limiter.take(req.clientIp);
+    const wait = limiter.take(req.clientIp, req.limitsTimes);
     if (wait > 0) {
       return reply.code(429).header('retry-after', String(wait)).send({ error: 'rate_limited', message: req.t('errors.txLimited', { seconds: wait }) });
     }

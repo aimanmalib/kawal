@@ -8,11 +8,12 @@ import type { Config } from '../config.js';
 import type { Translate } from '../i18n.js';
 import { simulateBody } from '../routes/simulate.js';
 import { swapQuoteBody } from '../routes/swap.js';
+import { keyBody } from '../routes/keys.js';
 import { TOOLS } from '../mcp/server.js';
 
 type Method = 'get' | 'post' | 'delete';
-type Response = 'ok' | 'created' | 'deleted' | 'bad' | 'notFound' | 'closed' | 'limited' | 'busy' | 'timeout' | 'unavailable';
-type Param = 'address' | 'owner' | 'hash' | 'id' | 'locale' | 'fresh';
+type Response = 'ok' | 'created' | 'keyCreated' | 'deleted' | 'bad' | 'unauthorized' | 'forbidden' | 'notFound' | 'closed' | 'limited' | 'busy' | 'timeout' | 'unavailable';
+type Param = 'address' | 'owner' | 'hash' | 'id' | 'locale' | 'fresh' | 'account';
 type Limit = { perMinute: number } | { perDay: number };
 
 export interface Operation {
@@ -29,8 +30,11 @@ export interface Operation {
 const CODES: Record<Response, string> = {
   ok: '200',
   created: '201',
+  keyCreated: '201',
   deleted: '204',
   bad: '400',
+  unauthorized: '401',
+  forbidden: '403',
   notFound: '404',
   closed: '404',
   limited: '429',
@@ -39,7 +43,7 @@ const CODES: Record<Response, string> = {
   unavailable: '503',
 };
 
-const PARAM_IN: Record<Param, 'path' | 'query'> = { address: 'path', owner: 'path', hash: 'path', id: 'path', locale: 'path', fresh: 'query' };
+const PARAM_IN: Record<Param, 'path' | 'query'> = { address: 'path', owner: 'path', hash: 'path', id: 'path', locale: 'path', fresh: 'query', account: 'query' };
 
 const PARAM_SCHEMA: Record<Param, Record<string, unknown>> = {
   address: { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$' },
@@ -48,6 +52,7 @@ const PARAM_SCHEMA: Record<Param, Record<string, unknown>> = {
   id: { type: 'string', pattern: '^[A-Za-z0-9_-]{16}$' },
   locale: { type: 'string' },
   fresh: { type: 'string', enum: ['1'] },
+  account: { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$' },
 };
 
 function bodySchema(schema: z.ZodType): Record<string, unknown> {
@@ -86,6 +91,8 @@ export function operations(config: Config): Operation[] {
     { method: 'get', path: '/v1/lend/{owner}', id: 'lendHealth', tag: 'wallet', params: ['owner'], limit: { perMinute: l.lend.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
     { method: 'get', path: '/v1/plans', id: 'listPlans', tag: 'plans', responses: ['ok'] },
     { method: 'get', path: '/v1/plans/{owner}', id: 'accountPlans', tag: 'plans', params: ['owner'], limit: { perMinute: l.plans.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
+    { method: 'get', path: '/v1/keys/challenge', id: 'keyChallenge', tag: 'plans', params: ['account'], limit: { perMinute: l.keys.perMinutePerIp }, responses: ['ok', 'bad', 'limited'] },
+    { method: 'post', path: '/v1/keys', id: 'createKey', tag: 'plans', body: bodySchema(keyBody), limit: { perMinute: l.keys.perMinutePerIp }, responses: ['keyCreated', 'bad', 'unauthorized', 'forbidden', 'limited', 'unavailable'] },
     { method: 'post', path: '/v1/watch', id: 'createWatch', tag: 'watch', body: watchBody, limit: { perDay: l.watch.subscriptionsPerIpPerDay }, responses: ['created', 'bad', 'limited'] },
     { method: 'delete', path: '/v1/watch/{id}', id: 'deleteWatch', tag: 'watch', params: ['id'], responses: ['deleted', 'notFound'] },
     { method: 'get', path: '/v1/watch/{id}/feed', id: 'watchFeed', tag: 'watch', params: ['id'], responses: ['ok', 'notFound'] },
@@ -106,7 +113,8 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
   const ops = operations(config);
   const paths: Record<string, Record<string, unknown>> = {};
   // Values some descriptions quote: the badge's embed snippet (site origin, cache, report age) and the MCP tool count.
-  const vars = { origin: config.share.origin, seconds: config.limits.badge.cacheSeconds, hours: config.limits.badge.maxReportAgeHours, tools: TOOLS.length };
+  const keys = config.limits.keys;
+  const vars = { origin: config.share.origin, seconds: config.limits.badge.cacheSeconds, hours: config.limits.badge.maxReportAgeHours, tools: TOOLS.length, minutes: Math.ceil(keys.challengeSeconds / 60), header: keys.header };
   for (const op of ops) {
     const limitText = op.limit && ('perMinute' in op.limit ? t('api.openapi.limitPerMinute', { n: op.limit.perMinute }) : t('api.openapi.limitPerDay', { n: op.limit.perDay }));
     const description = [t(`api.openapi.ops.${op.id}.description`, vars), limitText].filter(Boolean).join(' ');
@@ -124,7 +132,7 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
         prev.description += ' / ' + text;
         continue;
       }
-      const ok = r === 'ok' || r === 'created';
+      const ok = r === 'ok' || r === 'created' || r === 'keyCreated';
       const type = (ok && OK_TYPE[op.id]) || 'application/json';
       responses[code] = r === 'deleted' ? { description: text } : { description: text, content: { [type]: { schema: ok ? { type: type === 'application/json' ? 'object' : 'string' } : ERROR_REF } } };
     }
@@ -137,6 +145,8 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
       parameters,
       ...(op.body ? { requestBody: { required: true, content: { 'application/json': { schema: op.body } } } } : {}),
       ...(op.method === 'delete' ? { security: [{ deleteToken: [] }] } : {}),
+      // A per-IP limit is multiplied by the plan of an API key sent with the request; without one it applies as listed.
+      ...(op.limit && keys.enabled ? { security: [{}, { apiKey: [] }] } : {}),
       ...(op.limit ? { 'x-rate-limit': op.limit } : {}),
       responses,
     };
@@ -144,7 +154,7 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
   const l = config.limits;
   return {
     openapi: '3.1.0',
-    info: { title: t('api.openapi.title'), version, description: t('api.openapi.description'), license: { name: 'MIT', identifier: 'MIT' } },
+    info: { title: t('api.openapi.title'), version, description: t('api.openapi.description', { header: l.keys.header }), license: { name: 'MIT', identifier: 'MIT' } },
     servers: [{ url: '/' }],
     tags: [...new Set(ops.map((o) => o.tag))].map((name) => ({ name, description: t(`api.openapi.tags.${name}`) })),
     paths,
@@ -152,7 +162,10 @@ export function buildOpenApi(config: Config, t: Translate, version: string): Rec
       schemas: {
         Error: { type: 'object', required: ['error', 'message'], properties: { error: { type: 'string' }, message: { type: 'string' } } },
       },
-      securitySchemes: { deleteToken: { type: 'http', scheme: 'bearer', description: t('api.openapi.deleteToken') } },
+      securitySchemes: {
+        deleteToken: { type: 'http', scheme: 'bearer', description: t('api.openapi.deleteToken') },
+        apiKey: { type: 'apiKey', in: 'header', name: l.keys.header, description: t('api.openapi.apiKey') },
+      },
     },
     'x-kawal': {
       chainId: config.mainnet.chainId,

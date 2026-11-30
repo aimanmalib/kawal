@@ -119,6 +119,12 @@
     "maxCachedAccounts": 1000,
     "waitBlocks": 30
   },
+  "keys": {
+    "enabled": true,
+    "header": "x-kawal-key",
+    "perMinutePerIp": 10,
+    "challengeSeconds": 600
+  },
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,

@@ -3,7 +3,7 @@
   "info": {
     "title": "Kawal API",
     "version": "test",
-    "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health, quote a guarded swap and show a token's verdict as a badge. No account or key is needed. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+    "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health, quote a guarded swap and show a token's verdict as a badge. No account or key is needed; an API key from a paid plan, sent in the x-kawal-key header, multiplies the per-IP limits. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -138,6 +138,12 @@
             }
           }
         },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 30
         },
@@ -226,6 +232,12 @@
                 "ms"
               ]
             }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
           }
         ],
         "x-rate-limit": {
@@ -328,6 +340,12 @@
                 "ms"
               ]
             }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
           }
         ],
         "x-rate-limit": {
@@ -647,6 +665,12 @@
             }
           }
         },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 10
         },
@@ -748,6 +772,12 @@
             }
           }
         ],
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 20
         },
@@ -837,6 +867,12 @@
                 "ms"
               ]
             }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
           }
         ],
         "x-rate-limit": {
@@ -967,6 +1003,12 @@
             }
           }
         ],
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 20
         },
@@ -993,6 +1035,209 @@
           },
           "404": {
             "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys/challenge": {
+      "get": {
+        "operationId": "keyChallenge",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Message to sign for an API key",
+        "description": "A Sign-In with Ethereum (EIP-4361) message for the account, with a nonce and an expiry 10 minutes away. Kawal keeps nothing until it comes back signed. At most 10 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "description": "Wallet address that will hold the key.",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 10
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys": {
+      "post": {
+        "operationId": "createKey",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Create an API key for a paid plan",
+        "description": "Checks that the message came from GET /v1/keys/challenge for this account and has not expired or been used, verifies the EIP-191 signature and reads KawalPlans. For an active paid plan it returns a new key once: Kawal keeps only its SHA-256, and the account's older key stops working. Send the key in the x-kawal-key header and every per-IP limit is multiplied by the plan's limitsTimes until the plan's paid time ends. At most 10 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "signature": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{130}$"
+                  }
+                },
+                "required": [
+                  "account",
+                  "message",
+                  "signature"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 10
+        },
+        "responses": {
+          "201": {
+            "description": "Created. The key is shown only in this answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The message or signature is not valid, has expired or was used; or the API key sent is unknown or has ended.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account has no active paid plan.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1073,6 +1318,12 @@
             }
           }
         },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perDay": 10
         },
@@ -1568,6 +1819,12 @@
         "type": "http",
         "scheme": "bearer",
         "description": "The delete token returned once when the subscription was created."
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-kawal-key",
+        "description": "An API key from POST /v1/keys. It multiplies every per-IP limit by the plan's limitsTimes; an unknown or ended key answers 401."
       }
     }
   },

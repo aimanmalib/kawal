@@ -1,12 +1,14 @@
 // /plans (decision 0069): Kawal's plans as GET /v1/plans words them, and paying for one in QUSDC on chain. The
 // connected wallet approves exactly the price to KawalPlans, then calls subscribe(planId, 1, account, price); the page
 // waits for both receipts and shows the payment and the paid-until time from its Subscribed event. Until
-// config/mainnet.json names KawalPlans the page says payments are not open and offers no button.
+// config/mainnet.json names KawalPlans the page says payments are not open and offers no button. A wallet whose paid plan
+// is active gets an API key here (decision 0073, components/PlanKey).
 import { useState } from 'react';
 import limits from '../../../../config/limits.json';
 import pricing from '../../../../config/pricing.json';
 import { Icon } from '../components/Icon';
 import { Outbound } from '../components/Link';
+import { PlanKey } from '../components/PlanKey';
 import { accountPlans, plansList, type ApiAccountPlans, type ApiPlan, type ApiPlans } from '../lib/api';
 import { chain, explorerAddress, explorerTx } from '../lib/chain';
 import { formatUnits, shortAddress } from '../lib/format';
@@ -204,6 +206,9 @@ function PlansBody({ c }: { c: ApiPlans }) {
             </div>
           </dl>
         </section>
+      )}
+      {live && current?.paid && account && wallet.provider && (
+        <PlanKey provider={wallet.provider} account={account} plan={current.name} times={current.limitsTimes} when={when} />
       )}
       <ul className="plans-grid" data-testid="plans-list">
         {c.plans.map((plan) => {

@@ -1,12 +1,13 @@
 // /plans (decision 0069) against mocked API answers (e2e/fixtures/plans-*.json, kept equal to the API by its test) and
 // a fake wallet: the three plans in English and Malay, the footer link next to Pitch, "not deployed" while config has
 // no KawalPlans address, then with a deployed contract a payment that sends approve and subscribe with the exact
-// calldata and shows both transactions and the new paid-until time; a wallet that cannot pay is told why. Every state
+// calldata and shows both transactions and the new paid-until time; a wallet that cannot pay is told why; a wallet with
+// an active plan signs one message for an API key (decision 0073) and sees the key once with a copy button. Every state
 // is checked at 320 px for sideways scroll and for tap targets under 44 px.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fakeWalletScript, mockApi, PLANS } from './mock-api';
+import { API_KEY, fakeWalletScript, keyMessage, mockApi, PLANS } from './mock-api';
 
 const root = join(import.meta.dirname, '..');
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -119,6 +120,44 @@ test.describe('KawalPlans deployed', () => {
     await expect(page.getByTestId('plans-current')).toHaveText('Builder');
     await fitsPhone(page, 'paid');
     await shot(page, 'paid', info.project.name);
+  });
+
+  test('a wallet with an active plan gets an API key: one free signature, then the key shown once with a copy button', async ({ page }, info) => {
+    // A clipboard that records what the page copies (WebKit gives Playwright no clipboard permission).
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (s: string) => ((window as unknown as { __copied: string }).__copied = s) } });
+    });
+    for (const lang of ['en', 'ms'] as const) {
+      const seen = await mockApi(page, { plans: { active: { builder: Number(UNTIL) } } });
+      await page.goto(`/plans?lang=${lang}`);
+      await page.getByTestId('plans-connect').click();
+      const t = text[lang].plans;
+      await expect(page.getByTestId('plans-current')).toHaveText(t.items.builder.name);
+      const box = page.getByTestId('plans-key');
+      await expect(box).toContainText(t.key.lede.replace('{plan}', t.items.builder.name).replace('{n}', '10'));
+      await fitsPhone(page, `key offered (${lang})`);
+      await box.getByRole('button', { name: t.key.get }).click();
+      await expect(box.getByTestId('plans-key-value')).toHaveText(API_KEY);
+      await expect(box.getByTestId('plans-key-once')).toHaveText(t.key.once);
+      await expect(box).toContainText(t.key.use.replace('{header}', 'x-kawal-key').replace(/\{date\}.*/, ''));
+      await expect(box.getByRole('button', { name: t.key.get })).toHaveCount(0);
+
+      // The wallet signed the challenge's exact text for this account, the API got it, and nothing was sent on chain.
+      const message = keyMessage(ACCOUNT, lang);
+      const signs = await page.evaluate(() =>
+        (window as unknown as { __walletCalls: { method: string; params?: unknown[] }[] }).__walletCalls.filter((c) => c.method === 'personal_sign').map((c) => c.params),
+      );
+      expect(signs).toEqual([['0x' + Buffer.from(message, 'utf8').toString('hex'), ACCOUNT]]);
+      expect(seen.keys).toEqual([{ account: ACCOUNT, message, signature: '0x' + '5e'.repeat(65) }]);
+      expect(await sentCalls(page)).toEqual([]);
+
+      await box.getByRole('button', { name: t.key.copy }).click();
+      await expect(box.getByRole('button', { name: t.key.copied })).toBeVisible();
+      expect(await page.evaluate(() => (window as unknown as { __copied?: string }).__copied)).toBe(API_KEY);
+      await fitsPhone(page, `key shown (${lang})`);
+      await shot(page, `key-${lang}`, info.project.name);
+      await page.unrouteAll({ behavior: 'ignoreErrors' });
+    }
   });
 
   test('a wallet short of QUSDC, or a contract asking another price, cannot pay from the page', async ({ page }) => {

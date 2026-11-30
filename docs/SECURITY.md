@@ -40,6 +40,11 @@ address is published in `config/mainnet.json`). `KawalLens` only reads (`staticc
   and watch subscriptions are rate limited per IP; answers are cached. The client IP is read from
   `cf-connecting-ip` only when the connection comes from a Cloudflare address, so the header cannot be forged to
   dodge the limit.
+- **API keys.** A wallet with an active paid plan gets a key (decision 0073): 32 random bytes, shown once. Kawal
+  stores only its SHA-256 and compares hashes in constant time. The message signed to get one is a Sign-In with
+  Ethereum message whose nonce carries a server HMAC; it is valid at most ten minutes and accepted once. A key
+  multiplies the per-IP limits by its plan's `limitsTimes` and stops at the plan's paid-until time; an unknown or
+  ended key answers 401. Tests: `apps/api/test/keys.test.ts`.
 - **The fork stays inside.** `anvil` processes listen on the container's loopback only; `anvil_*` methods are never
   reachable from outside. Each preview resets the fork. The container runs read-only with a CPU cap.
 - **Read-only tools for agents.** The MCP endpoint (`/mcp`) has nine read-only tools that never sign; they go through

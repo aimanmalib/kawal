@@ -10,8 +10,11 @@ export class RateLimiter {
     private readonly now: () => number = Date.now,
   ) {}
 
-  /** Returns 0 when allowed, otherwise the seconds until the client may try again. */
-  take(key: string): number {
+  /**
+   * Returns 0 when allowed, otherwise the seconds until the client may try again. `times` multiplies the limit for
+   * this request: a live API key passes its plan's `limitsTimes` (decision 0073), everyone else 1.
+   */
+  take(key: string, times = 1): number {
     const now = this.now();
     let h = this.hits.get(key);
     if (!h || now - h.start >= this.windowMs) {
@@ -19,7 +22,7 @@ export class RateLimiter {
       h = { start: now, count: 0 };
       this.hits.set(key, h);
     }
-    if (h.count >= this.limit) return Math.max(1, Math.ceil((h.start + this.windowMs - now) / 1000));
+    if (h.count >= this.limit * times) return Math.max(1, Math.ceil((h.start + this.windowMs - now) / 1000));
     h.count++;
     return 0;
   }

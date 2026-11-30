@@ -3,7 +3,7 @@
   "info": {
     "title": "API Kawal",
     "version": "test",
-    "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman, sebut harga tukaran terkawal dan paparkan keputusan token sebagai lencana. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+    "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman, sebut harga tukaran terkawal dan paparkan keputusan token sebagai lencana. Tiada akaun atau kunci diperlukan; kunci API dari pelan berbayar, dihantar dalam pengepala x-kawal-key, menggandakan had per IP. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -138,6 +138,12 @@
             }
           }
         },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 30
         },
@@ -226,6 +232,12 @@
                 "ms"
               ]
             }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
           }
         ],
         "x-rate-limit": {
@@ -328,6 +340,12 @@
                 "ms"
               ]
             }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
           }
         ],
         "x-rate-limit": {
@@ -647,6 +665,12 @@
             }
           }
         },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 10
         },
@@ -748,6 +772,12 @@
             }
           }
         ],
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 20
         },
@@ -837,6 +867,12 @@
                 "ms"
               ]
             }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
           }
         ],
         "x-rate-limit": {
@@ -967,6 +1003,12 @@
             }
           }
         ],
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perMinute": 20
         },
@@ -993,6 +1035,209 @@
           },
           "404": {
             "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys/challenge": {
+      "get": {
+        "operationId": "keyChallenge",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Mesej untuk ditandatangani bagi kunci API",
+        "description": "Mesej Sign-In with Ethereum (EIP-4361) untuk akaun itu, dengan nonce dan masa tamat 10 minit dari sekarang. Kawal tidak menyimpan apa-apa sehingga ia kembali bertandatangan. Paling banyak 10 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "description": "Alamat dompet yang akan memegang kunci.",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 10
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys": {
+      "post": {
+        "operationId": "createKey",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Cipta kunci API untuk pelan berbayar",
+        "description": "Menyemak bahawa mesej datang dari GET /v1/keys/challenge untuk akaun ini dan belum tamat atau digunakan, mengesahkan tandatangan EIP-191 dan membaca KawalPlans. Untuk pelan berbayar yang aktif ia memulangkan kunci baharu sekali sahaja: Kawal hanya menyimpan SHA-256nya, dan kunci lama akaun itu berhenti berfungsi. Hantar kunci dalam pengepala x-kawal-key dan setiap had per IP digandakan dengan limitsTimes pelan sehingga tempoh berbayar pelan tamat. Paling banyak 10 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "signature": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{130}$"
+                  }
+                },
+                "required": [
+                  "account",
+                  "message",
+                  "signature"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 10
+        },
+        "responses": {
+          "201": {
+            "description": "Dicipta. Kunci hanya dipaparkan dalam jawapan ini.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Mesej atau tandatangan tidak sah, sudah tamat atau sudah digunakan; atau kunci API yang dihantar tidak dikenali atau sudah tamat.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Akaun itu tiada pelan berbayar yang aktif.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1073,6 +1318,12 @@
             }
           }
         },
+        "security": [
+          {},
+          {
+            "apiKey": []
+          }
+        ],
         "x-rate-limit": {
           "perDay": 10
         },
@@ -1568,6 +1819,12 @@
         "type": "http",
         "scheme": "bearer",
         "description": "Token padam yang dipulangkan sekali semasa langganan dicipta."
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-kawal-key",
+        "description": "Kunci API dari POST /v1/keys. Ia menggandakan setiap had per IP dengan limitsTimes pelan; kunci yang tidak dikenali atau sudah tamat dijawab 401."
       }
     }
   },

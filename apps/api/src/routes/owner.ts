@@ -23,7 +23,7 @@ export async function ownerParam(
     await reply.code(400).send({ error: 'invalid_request', message: req.t('errors.invalidOwner', { tld: opts.tld }) });
     return null;
   }
-  const wait = opts.limiter.take(req.clientIp);
+  const wait = opts.limiter.take(req.clientIp, req.limitsTimes);
   if (wait > 0) {
     await reply.code(429).header('retry-after', String(wait)).send({ error: 'rate_limited', message: req.t(opts.limitedKey, { seconds: wait }) });
     return null;

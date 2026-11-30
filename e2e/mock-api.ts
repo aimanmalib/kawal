@@ -21,6 +21,8 @@ function t(lang: string, key: string, params: Record<string, string | number> = 
 
 export interface Seen {
   simulate: unknown[];
+  /** Bodies POSTed to /v1/keys. */
+  keys: unknown[];
 }
 
 /** The attester wallet's latest attestation in the mocks: an older check of the token page's token, mined later. */
@@ -98,7 +100,15 @@ export interface PlansMock {
   balance?: string;
   /** Plan id → what KawalPlans charges, in base units. */
   prices?: Record<string, string>;
+  /** Plan id → the paidUntil (Unix seconds) of a plan that is active now. */
+  active?: Record<string, number>;
 }
+
+/** POST /v1/keys in the mocks: the key shown once (32 bytes in base64url, like the API's). */
+export const API_KEY = 'kawalTestKey_' + 'A'.repeat(30);
+/** GET /v1/keys/challenge in the mocks: the message the wallet is asked to sign, in the page's language. */
+export const keyMessage = (account: string, lang: string) =>
+  `kawal.sasateguh.com wants you to sign in with your Ethereum account:\n${account}\n\n${t(lang, 'api.keys.statement')}\n\nURI: https://kawal.sasateguh.com\nVersion: 1\nChain ID: 1990\nNonce: ${'ab'.repeat(24)}\nIssued At: 2026-11-30T12:00:00.000Z\nExpiration Time: 2026-11-30T12:10:00.000Z`;
 
 function plansAnswer(path: string, lang: string, plans: PlansMock | undefined): unknown {
   if (path === '/v1/plans') {
@@ -109,7 +119,13 @@ function plansAnswer(path: string, lang: string, plans: PlansMock | undefined): 
   if (!plans) return { deployed: false, account: owner, name: null };
   const a = fixture('plans-account');
   const prices = plans.prices ?? {};
-  return { ...a, account: owner, balance: plans.balance ?? a.balance, plans: a.plans.map((p: { id: string; price: string }) => ({ ...p, price: prices[p.id] ?? p.price })) };
+  const active = plans.active ?? {};
+  return {
+    ...a,
+    account: owner,
+    balance: plans.balance ?? a.balance,
+    plans: a.plans.map((p: { id: string; price: string }) => ({ ...p, price: prices[p.id] ?? p.price, ...(active[p.id] ? { paidUntil: active[p.id], active: true } : {}) })),
+  };
 }
 
 /** A wallet (no contract code): the token page shows the wallet note for it instead of a token check. */
@@ -118,7 +134,7 @@ export const WALLET = '0x00000000000000000000000000000000000e0a11';
 export const CONTRACT = '0x00000000000000000000000000000000000c0de0';
 
 export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object; plans?: PlansMock } = {}): Promise<Seen> {
-  const seen: Seen = { simulate: [] };
+  const seen: Seen = { simulate: [], keys: [] };
   // The token page asks the public RPC what an address is: WALLET has no code, CONTRACT has code but is not a token,
   // every other address answers as a token.
   // A test that answers the RPC itself (chain-read) routes it again, and its route wins.
@@ -169,6 +185,20 @@ export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object
     const lendOwner = /^\/v1\/lend\/([^/]+)$/.exec(url.pathname)?.[1];
     if (lendOwner) return json(lendReport(lendOwner));
     if (url.pathname === '/v1/plans' || url.pathname.startsWith('/v1/plans/')) return json(plansAnswer(url.pathname, lang, opts.plans));
+    if (url.pathname === '/v1/keys/challenge') {
+      const account = (url.searchParams.get('account') ?? '').toLowerCase();
+      return json({ account, message: keyMessage(account, lang), nonce: 'ab'.repeat(24), issuedAt: '2026-11-30T12:00:00.000Z', expiresAt: '2026-11-30T12:10:00.000Z' });
+    }
+    if (url.pathname === '/v1/keys' && route.request().method() === 'POST') {
+      const body = route.request().postDataJSON() as { account: string };
+      seen.keys.push(body);
+      const builder = opts.plans?.active?.builder ?? 0;
+      return route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({ key: API_KEY, header: 'x-kawal-key', account: body.account.toLowerCase(), plan: 'builder', planId: 1, limitsTimes: 10, paidUntil: builder }),
+      });
+    }
     if (url.pathname === '/v1/stats') return json(opts.stats ?? fixture('stats'));
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
@@ -206,6 +236,8 @@ export const fakeWalletScript = `(() => {
       if (method === 'wallet_addEthereumChain') { known = true; chainId = params[0].chainId; return null; }
       // /swap and /plans: block height, sending and the receipt (status, delivered or logs set by the test through window).
       if (method === 'eth_blockNumber') return window.__block || '0x64';
+      // /plans: the message signed for an API key (no transaction).
+      if (method === 'personal_sign') return '0x' + '5e'.repeat(65);
       if (method === 'eth_sendTransaction') { window.__sent = params[0]; return '0x' + 'ab'.repeat(32); }
       if (method === 'eth_getTransactionReceipt') {
         const ok = window.__receiptStatus !== '0x0';

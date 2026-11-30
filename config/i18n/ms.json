@@ -31,7 +31,20 @@
     "invalidHash": "Itu bukan hash transaksi (0x diikuti 64 aksara heks).",
     "txLimited": "Terlalu banyak carian transaksi dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "txNotFound": "QIE mainnet tidak mengenali hash transaksi ini. Pastikan ia disalin penuh dan dihantar di rantaian 1990.",
-    "statusUnavailable": "Status rangkaian tidak dapat dibaca sekarang. Cuba lagi sebentar lagi."
+    "statusUnavailable": "Status rangkaian tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
+    "key": {
+      "unknown": "Kunci API dalam pengepala {header} tidak dikenali. Dapatkan kunci di /plans, atau hantar permintaan tanpa pengepala itu.",
+      "ended": "Kunci API dalam pengepala {header} tamat pada {date}, bersama pelan berbayar yang ia dibuat untuknya. Bayar pelan itu semula dan dapatkan kunci baharu di /plans.",
+      "badMessage": "Ini bukan mesej yang Kawal tulis untuk kunci API, atau ia telah diubah. Minta yang baharu di GET /v1/keys/challenge.",
+      "wrongAccount": "Mesej itu ditulis untuk akaun lain, bukan akaun dalam permintaan ini.",
+      "messageExpired": "Mesej untuk ditandatangani sudah tamat; setiap satu sah selama {minutes} minit. Minta yang baharu di GET /v1/keys/challenge.",
+      "badSignature": "Tandatangan itu tidak dibuat oleh akaun ini untuk mesej ini.",
+      "messageUsed": "Mesej bertandatangan ini sudah digunakan. Minta yang baharu di GET /v1/keys/challenge.",
+      "noPlan": "Akaun ini tiada pelan berbayar yang aktif di KawalPlans. Bayar satu di /plans, kemudian minta kunci sekali lagi.",
+      "invalidRequest": "Hantar account (alamat 0x), message (teks dari GET /v1/keys/challenge) dan signature (0x dan 130 aksara heks).",
+      "invalidAccount": "account mesti alamat dompet: 0x diikuti 40 aksara heks.",
+      "limited": "Terlalu banyak permintaan kunci API dari rangkaian anda. Cuba lagi dalam {seconds} saat."
+    }
   },
   "rules": {
     "R01": {
@@ -886,7 +899,8 @@
         "kept": {
           "data": "Tiada akaun, tiada transaksi pengguna, tiada alamat IP pengguna dan tiada badan permintaan. Penggunaan dikira mengikut hari dan jenis untuk /stats; semakan token juga menyimpan alamat token.",
           "watch": "Langganan pantauan hanya menyimpan apa yang amarannya perlukan: alamat, sasaran penghantaran dan kursor.",
-          "sign": "Kawal tidak pernah memegang kunci pengguna dan tidak pernah menandatangani atau menghantar transaksi bagi pihak pengguna."
+          "sign": "Kawal tidak pernah memegang kunci pengguna dan tidak pernah menandatangani atau menghantar transaksi bagi pihak pengguna.",
+          "keys": "Untuk kunci API, Kawal hanya menyimpan cincangan SHA-256nya, bersama dompet yang memintanya, pelannya dan masa ia tamat."
         }
       },
       "limitation": {
@@ -896,6 +910,13 @@
         "oracle": "Suapan QIE Oracle boleh berumur beberapa jam; halaman status rangkaian menunjukkan umur setiap suapan.",
         "readOnly": "Kawal hanya membaca. Ia tidak pernah memegang dana atau kunci; tukaran terkawal ditandatangani dalam dompet anda sendiri.",
         "beta": "Tukaran terkawal masih beta. Tiada apa di sini nasihat kewangan."
+      },
+      "keys": "Kunci API",
+      "keysLede": "Dompet dengan pelan berbayar yang aktif mendapat kunci API di /plans. Permintaan yang menghantarnya dalam pengepala {header} mendapat setiap had per IP digandakan mengikut pelannya: {times}.",
+      "keysStep": {
+        "challenge": "GET /v1/keys/challenge?account=<alamat> memulangkan mesej Sign-In with Ethereum, sah selama {minutes} minit.",
+        "sign": "Tandatanganinya dengan personal_sign (EIP-191), kemudian POST /v1/keys dengan account, message dan signature. Kunci hanya ada dalam jawapan itu; Kawal menyimpan SHA-256nya.",
+        "use": "Hantar kunci dari pelayan anda, bukan dari halaman web. Ia tamat bersama tempoh berbayar pelan, kunci baharu menggantikan yang lama, dan kunci yang tidak dikenali atau sudah tamat dijawab 401."
       }
     },
     "judge": {
@@ -923,7 +944,7 @@
           "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, tampal mana-mana transaksi, atau muat Kawal Guard dan guna mana-mana dApp QIE. Sambung dompet hanya jika anda mahu menandatangan.",
           "swap": "Dapatkan sebut harga tukaran",
           "tx": "Pratonton transaksi",
-        "guard": "Muat Kawal Guard pada mana-mana dApp"
+          "guard": "Muat Kawal Guard pada mana-mana dApp"
         },
         "code": {
           "name": "Baca kod",
@@ -1042,7 +1063,7 @@
       "lede": "Kawal percuma untuk orang ramai. dApp, bot, ejen AI dan dompet yang memerlukan lebih membayar dalam {symbol} di QIE mainnet: dompet membayar kontrak KawalPlans, {symbol} terus ke perbendaharaan, dan rantaian merekodkan tarikh pelan itu dibayar sehingga. Tiada akaun dan tiada kad.",
       "loading": "Membaca pelan…",
       "closed": "Bayaran dibuka sebaik kontrak KawalPlans dilancarkan di QIE mainnet. Sehingga itu tiada apa yang boleh dibayar di sini, dan harga di bawah ialah harga yang dirancang.",
-      "beta": "Semasa beta, had percuma terpakai kepada semua orang. Bayaran direkodkan di rantaian sekarang; kunci API dan had lebih tinggi yang akan membacanya belum dibina.",
+      "beta": "Semasa beta, had percuma terpakai pada setiap permintaan tanpa kunci. Bayaran direkodkan di rantaian, dan dompet yang pelan berbayarnya aktif boleh mendapatkan kunci API di halaman ini yang menggandakan had API mengikut angka pelan itu.",
       "items": {
         "free": {
           "name": "Percuma",
@@ -1098,7 +1119,22 @@
       "payment": "Bayaran",
       "approveFailed": "Kelulusan gagal di rantaian. Tiada apa yang dibayar; hanya gas digunakan.",
       "payFailed": "Bayaran gagal di rantaian. {symbol} anda kekal dalam dompet; hanya gas digunakan. Kelulusan {price} {symbol} kekal terbuka sehingga anda membayar atau membatalkannya.",
-      "noReceipt": "Belum ada resit. Semak transaksi di penjelajah sebelum membayar sekali lagi."
+      "noReceipt": "Belum ada resit. Semak transaksi di penjelajah sebelum membayar sekali lagi.",
+      "key": {
+        "title": "Kunci API",
+        "lede": "Pelan {plan} anda menggandakan setiap had API sebanyak {n} kali. Tandatangani satu mesej dalam dompet anda untuk mendapatkan kunci: menandatangani adalah percuma dan tidak menghantar sebarang transaksi.",
+        "get": "Dapatkan kunci API",
+        "asking": "Meminta mesej untuk ditandatangani daripada Kawal…",
+        "signing": "Tandatangani mesej itu dalam dompet anda…",
+        "checking": "Menyemak tandatangan dan pelan…",
+        "yours": "Kunci API anda",
+        "copy": "Salin kunci",
+        "copied": "Disalin",
+        "once": "Dipaparkan sekali sahaja: Kawal hanya menyimpan cincangannya dan tidak boleh memaparkannya lagi. Simpan sekarang. Mendapatkan kunci baharu akan mematikan kunci ini.",
+        "use": "Hantar dari pelayan anda dalam pengepala {header}. Ia berfungsi hingga {date}, apabila tempoh berbayar pelan ini tamat.",
+        "rejected": "Dompet tidak menandatangani, jadi tiada kunci dibuat.",
+        "failed": "Kunci tidak dapat dibuat sekarang. Cuba lagi."
+      }
     },
     "pitch": {
       "label": "Dek pembentangan Kawal",
@@ -1148,7 +1184,7 @@
     },
     "openapi": {
       "title": "API Kawal",
-      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman, sebut harga tukaran terkawal dan paparkan keputusan token sebagai lencana. Tiada akaun atau kunci diperlukan. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
+      "description": "API baca sahaja untuk QIE Mainnet (rantaian 1990): pratonton transaksi sebelum ditandatangani, semak token, senarai kelulusan, baca kesihatan pinjaman, sebut harga tukaran terkawal dan paparkan keputusan token sebagai lencana. Tiada akaun atau kunci diperlukan; kunci API dari pelan berbayar, dihantar dalam pengepala {header}, menggandakan had per IP. Laluan GET serta POST /v1/simulate, /v1/swap/quote dan /mcp menjawab permintaan rentas asal. Ralat ialah JSON {error, message}; tambah ?lang=ms untuk teks Bahasa Melayu.",
       "limitPerMinute": "Paling banyak {n} permintaan seminit bagi setiap IP pelanggan.",
       "limitPerDay": "Paling banyak {n} sehari bagi setiap IP pelanggan.",
       "deleteToken": "Token padam yang dipulangkan sekali semasa langganan dicipta.",
@@ -1170,7 +1206,8 @@
         "hash": "Hash transaksi.",
         "id": "Id langganan.",
         "locale": "Kod bahasa.",
-        "fresh": "1 = jalankan semakan baharu, bukan yang dicache (dihadkan)."
+        "fresh": "1 = jalankan semakan baharu, bukan yang dicache (dihadkan).",
+        "account": "Alamat dompet yang akan memegang kunci."
       },
       "responses": {
         "ok": "Berjaya.",
@@ -1182,7 +1219,10 @@
         "limited": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
         "busy": "Terlalu banyak pratonton sedang menunggu; cuba lagi dalam beberapa saat.",
         "timeout": "Pratonton mengambil masa terlalu lama.",
-        "unavailable": "RPC QIE atau penjelajah tidak menjawab."
+        "unavailable": "RPC QIE atau penjelajah tidak menjawab.",
+        "keyCreated": "Dicipta. Kunci hanya dipaparkan dalam jawapan ini.",
+        "unauthorized": "Mesej atau tandatangan tidak sah, sudah tamat atau sudah digunakan; atau kunci API yang dihantar tidak dikenali atau sudah tamat.",
+        "forbidden": "Akaun itu tiada pelan berbayar yang aktif."
       },
       "ops": {
         "simulateTransaction": {
@@ -1268,8 +1308,17 @@
         "openApi": {
           "summary": "Dokumen ini",
           "description": "Huraian OpenAPI 3.1 bagi API ini."
+        },
+        "keyChallenge": {
+          "summary": "Mesej untuk ditandatangani bagi kunci API",
+          "description": "Mesej Sign-In with Ethereum (EIP-4361) untuk akaun itu, dengan nonce dan masa tamat {minutes} minit dari sekarang. Kawal tidak menyimpan apa-apa sehingga ia kembali bertandatangan."
+        },
+        "createKey": {
+          "summary": "Cipta kunci API untuk pelan berbayar",
+          "description": "Menyemak bahawa mesej datang dari GET /v1/keys/challenge untuk akaun ini dan belum tamat atau digunakan, mengesahkan tandatangan EIP-191 dan membaca KawalPlans. Untuk pelan berbayar yang aktif ia memulangkan kunci baharu sekali sahaja: Kawal hanya menyimpan SHA-256nya, dan kunci lama akaun itu berhenti berfungsi. Hantar kunci dalam pengepala {header} dan setiap had per IP digandakan dengan limitsTimes pelan sehingga tempoh berbayar pelan tamat."
         }
-      }
+      },
+      "apiKey": "Kunci API dari POST /v1/keys. Ia menggandakan setiap had per IP dengan limitsTimes pelan; kunci yang tidak dikenali atau sudah tamat dijawab 401."
     },
     "mcp": {
       "instructions": "Kawal mempratonton transaksi QIE Mainnet (rantaian 1990) pada salinan peribadi blok terkini. Panggil kawal_simulate_transaction sebelum meminta pengguna menandatangani apa-apa, dan tunjukkan perubahan baki, kelulusan dan amaran yang dipulangkannya. Setiap alat hanya membaca dan tiada yang menandatangani; tiada apa-apa dihantar ke rantaian. kawal_guarded_swap_quote dan kawal_revoke_approvals memulangkan transaksi yang belum ditandatangani untuk ditandatangani oleh dompet pengguna sendiri.",
@@ -1326,6 +1375,9 @@
           "description": "Pelan API Kawal: harga, mata wang, tempoh, had sebagai gandaan had pelan percuma dan untuk siapa setiap pelan, serta kontrak yang menerima bayaran sebaik sahaja ia dilancar (null sehingga itu)."
         }
       }
+    },
+    "keys": {
+      "statement": "Cipta kunci API Kawal untuk akaun ini. Menandatangani adalah percuma dan tidak menghantar sebarang transaksi."
     }
   },
   "bot": {

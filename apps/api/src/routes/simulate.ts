@@ -46,7 +46,7 @@ export function registerSimulate(app: FastifyInstance, service: PreviewService, 
 
   app.post('/v1/simulate', async (req, reply) => {
     reply.header('access-control-allow-origin', '*');
-    const wait = limiter.take(req.clientIp);
+    const wait = limiter.take(req.clientIp, req.limitsTimes);
     if (wait > 0) {
       return reply.code(429).header('retry-after', String(wait)).send({ error: 'rate_limited', message: req.t('errors.rateLimited', { seconds: wait }) });
     }

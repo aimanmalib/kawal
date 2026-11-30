@@ -159,6 +159,7 @@
     "kept": [
       "data",
       "watch",
+      "keys",
       "sign"
     ]
   }

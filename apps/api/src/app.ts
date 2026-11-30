@@ -10,6 +10,7 @@ import { registerApprovals, type ApprovalsDeps } from './routes/approvals.js';
 import { registerWatch, type WatchDeps } from './routes/watch.js';
 import { registerLend, type LendDeps } from './routes/lend.js';
 import { registerPlans, type PlansDeps } from './routes/plans.js';
+import { registerKeyHeader, registerKeys, type KeysDeps } from './routes/keys.js';
 import { registerTxLookup } from './routes/receipt.js';
 import type { TxLookupService } from './receipt/service.js';
 import type { QuoteService } from './swap/quote.js';
@@ -31,6 +32,8 @@ declare module 'fastify' {
     locale: string;
     /** Client address for rate limits (the CDN's client header when the peer is the CDN). */
     clientIp: string;
+    /** What every per-IP limit is multiplied by: a live API key's plan `limitsTimes` (decision 0073), otherwise 1. */
+    limitsTimes: number;
   }
 }
 
@@ -51,6 +54,8 @@ export interface AppDeps {
   lend?: LendDeps;
   /** GET /v1/plans/:owner (decision 0069); absent = 404. GET /v1/plans, the catalog, is always served. */
   plans?: PlansDeps;
+  /** API keys for paid plans (decision 0073): the key header, and with `plans` the /v1/keys routes; absent = no keys. */
+  keys?: KeysDeps;
   /** GET /v1/tx/:hash; absent = 404. */
   txLookup?: Pick<TxLookupService, 'get'>;
   /** GET /v1/status and /v1/stats; absent = 404. */
@@ -65,13 +70,14 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, attestations, quotes, approvals, watch, lend, plans, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, attestations, quotes, approvals, watch, lend, plans, keys, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
   app.decorateRequest('t', null as unknown as Translate);
   app.decorateRequest('locale', '');
   app.decorateRequest('clientIp', '');
+  app.decorateRequest('limitsTimes', 1);
   const clientIp = clientIpResolver({ trustedRanges: config.limits.proxy.cloudflareRanges, header: config.limits.proxy.clientIpHeader });
   app.addHook('onRequest', async (req) => {
     const query = req.query as { lang?: string } | undefined;
@@ -80,6 +86,8 @@ export function buildApp({ config, pool, service, tokens, attestations, quotes, 
     req.clientIp = clientIp(req);
   });
   if (usage) registerUsageCounter(app, usage, config.limits.stats, config.mainnet.kawal.internalWallets);
+  const keysOn = keys !== undefined && config.limits.keys.enabled;
+  if (keysOn) registerKeyHeader(app, keys, config);
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     if (err instanceof PoolBusyError) {
@@ -125,6 +133,7 @@ export function buildApp({ config, pool, service, tokens, attestations, quotes, 
   if (watch) registerWatch(app, watch, config);
   if (lend) registerLend(app, lend, config);
   registerPlans(app, plans, config);
+  if (keysOn && plans) registerKeys(app, keys, plans.service, config);
   if (txLookup) registerTxLookup(app, txLookup, config);
   if (status) registerStatus(app, status, config);
   registerOpenApi(app, config, version);
