@@ -2,7 +2,7 @@
 
 <h1 align="center">Kawal</h1>
 
-<p align="center"><strong>Know what a transaction will do before you sign it on QIE.</strong></p>
+<p align="center"><strong>Know what a transaction will do before you sign it on QIE.</strong><br><em>Tahu apa sesuatu transaksi akan buat sebelum anda menandatanganinya di QIE.</em></p>
 
 <p align="center">A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet Hackathon 3.0<br>(Developer Infrastructure &amp; Tooling).</p>
 
@@ -18,19 +18,23 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/FXW3gpLDJcY"><b>▶︎ Demo video, 98 s</b></a> ·
+  <a href="#judges-in-2-minutes-no-wallet">Judges in 2 minutes</a> ·
+  <a href="docs/deck.pdf">Pitch deck (PDF)</a> ·
+  <a href="https://kawal.sasateguh.com/judge">Live checks for judges</a> ·
   <a href="https://kawal.sasateguh.com">Live app</a> ·
-  <a href="https://kawal.sasateguh.com/judge">For judges</a> ·
   <a href="https://kawal.sasateguh.com/docs">Docs</a> ·
-  <a href="https://kawal.sasateguh.com/pitch">Pitch</a> ·
   <a href="https://t.me/KawalQIEBot">Telegram bot</a> ·
   <a href="#bahasa-melayu">Bahasa Melayu</a>
 </p>
+
+<p align="center"><a href="https://youtu.be/FXW3gpLDJcY"><img src="docs/hantar/img/video-thumb.jpg" alt="Kawal demo video, 98 seconds, on YouTube" width="560"></a></p>
 
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **Telegram bot:** [@KawalQIEBot](https://t.me/KawalQIEBot): send a token address, get the same report as the site;
   send `/watch 0x…` (or a `.qie` name) and that wallet's Kawal Watch alerts come to the chat.
-- **Kawal Guard** (browser extension): Kawal's preview before the wallet on any dApp, run with QIE Wallet 4.2.5 itself
+- **Kawal Guard** (browser extension): Kawal's preview before the wallet on dApps that never integrated Kawal, run with QIE Wallet 4.2.5 itself
   ([evidence](evidence/qie-wallet.md)).
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
@@ -59,8 +63,8 @@
    (tax above the limit) and
    [`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)
    (the trial sale failed).
-4. **On any dApp:** load [Kawal Guard](https://kawal.sasateguh.com/docs#guard) in Chrome, Brave or Edge and send a
-   transaction on QIE from any dApp: Kawal's preview opens before the wallet does, QIE Wallet included
+4. **On other dApps:** load [Kawal Guard](https://kawal.sasateguh.com/docs#guard) in Chrome, Brave or Edge and send a
+   transaction on QIE from a dApp such as QIE Dex: Kawal's preview opens before the wallet does, QIE Wallet included
    ([evidence](evidence/qie-wallet.md)).
 5. **On Telegram:** send any QIE token address to [@KawalQIEBot](https://t.me/KawalQIEBot), or `/watch` a wallet to get
    its alerts in the chat.
@@ -74,7 +78,7 @@ evidence, in this repository or live. [`/judge`](https://kawal.sasateguh.com/jud
 |---|---|---|
 | Innovation (30%) | A preview QIE's public RPC cannot give: all five endpoints answer `eth_simulateV1` with -32601, so Kawal runs the transaction on a fresh fork of QIE mainnet. Checks are also enforced on chain, inside the swap. | [/judge](https://kawal.sasateguh.com/judge), [How it works](#how-it-works), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line and branch coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Previews matched the 50 most recent swaps by other wallets to the unit. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
-| User experience (15%) | One box takes an address, a token, a transaction or a `.qie` name; English and Malay; phone first. Guard shows the preview before the wallet on any dApp. | [Live app](https://kawal.sasateguh.com), [`docs/GUIDE.md`](docs/GUIDE.md), [`docs/DESIGN.md`](docs/DESIGN.md) |
+| User experience (15%) | One box takes an address, a token, a transaction or a `.qie` name; English and Malay; phone first. Guard shows the preview before the wallet on dApps that never integrated Kawal. | [Live app](https://kawal.sasateguh.com), [`docs/GUIDE.md`](docs/GUIDE.md), [`docs/DESIGN.md`](docs/DESIGN.md) |
 | Mainnet integration (15%) | Four verified contracts, two buys refused on chain, token attestations every day, a plan contract that takes QUSDC, and a guarded swap signed in QIE Wallet itself. | [Mainnet evidence](#mainnet-evidence), [`evidence/qie-wallet.md`](evidence/qie-wallet.md), [`config/mainnet.json`](config/mainnet.json) |
 | Business potential (15%) | Guard reaches people on dApps that never integrated Kawal; an SDK on npm, a REST API and an MCP server for wallets, dApps and AI agents; plans bought on chain through `KawalPlans` (live since 30 Nov, none bought yet). | [Business](#business), [/plans](https://kawal.sasateguh.com/plans), [90-day milestones](#milestones-we-commit-to-for-the-next-90-days) |
 | Impact (score sheet) | Real use counted without the project's own traffic, and limits stated plainly. | [/stats](https://kawal.sasateguh.com/stats), [Limitations](#limitations) |
@@ -228,7 +232,7 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 - **Command line:** `npx kawal-sdk check <token address>` prints the report;
   `preview --from … --to … --data …` previews a transaction ([`packages/sdk/src/cli.ts`](packages/sdk/src/cli.ts)).
 
-## Kawal Guard: the preview on every dApp, with no change to the dApp
+## Kawal Guard: the preview on other dApps, with no change to the dApp
 
 ![Kawal Guard opening its preview over the QIE Dex stake page, before the wallet](docs/hantar/img/guard-qiedex.png)
 
@@ -439,7 +443,7 @@ Ia menyemak token QIE Dex dengan membeli, memindah dan menjual sedikit pada sali
 Untuk tukaran, kontrak `KawalRouter` membatalkan tukaran yang lebih buruk daripada pratonton.
 Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau kedudukan QIELend.
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
-Sambungan pelayar Kawal Guard membuka pratonton sebelum dompet di mana-mana dApp, tanpa mengubah dApp itu; diuji sekali setiap satu di
+Sambungan pelayar Kawal Guard membuka pratonton sebelum dompet di dApp yang tidak pernah memasang Kawal, tanpa mengubah dApp itu; diuji sekali setiap satu di
 halaman stake QIE Dex, balutan QIE ke WQIE di halaman swap QIE Dex dan QIE Bridge (dompet ujian yang tidak boleh menandatangan, tiada
 apa dihantar), dan bersama QIE Wallet 4.2.5 sendiri: pratonton dibuka sebelum skrin tandatangan QIE Wallet, dan satu tukaran terkawal
 ditandatangani dalam QIE Wallet ([`evidence/qie-wallet.md`](evidence/qie-wallet.md)).

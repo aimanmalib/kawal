@@ -207,7 +207,7 @@
         },
         "guard": {
           "title": "Sesiapa yang memakai dApp QIE",
-          "body": "Muat Kawal Guard dalam Chrome, Brave atau Edge: setiap transaksi yang anda hantar di QIE memaparkan pratonton Kawal sebelum dompet anda dibuka, termasuk QIE Wallet, di mana-mana dApp, tanpa perubahan pada dApp itu.",
+          "body": "Muat Kawal Guard dalam Chrome, Brave atau Edge: setiap transaksi yang anda hantar di QIE memaparkan pratonton Kawal sebelum dompet anda dibuka, termasuk QIE Wallet, di dApp yang tidak pernah memasang Kawal, tanpa perubahan pada dApp itu.",
           "link": "Dapatkan Kawal Guard"
         },
         "builder": {
@@ -731,7 +731,7 @@
     },
     "watch": {
       "title": "Pantau",
-      "lede": "Dapatkan makluman bila sesuatu alamat memberi kelulusan baharu atau menghantar dana keluar, dan bila harga pasaran QIE lari daripada oracle. Tiada akaun: anda mendapat alamat suapan, dan webhook jika mahu.",
+      "lede": "Dapatkan makluman bila sesuatu alamat memberi kelulusan baharu atau menghantar dana keluar, dan bila harga pasaran QIE lari daripada oracle. Tiada akaun: anda mendapat alamat suapan, webhook jika mahu, atau amaran yang sama dalam Telegram dengan /watch di @KawalQIEBot.",
       "address": "Alamat untuk dipantau",
       "addressHint": "Alamat 0x… atau nama.{tld}",
       "webhook": "Webhook (pilihan)",
@@ -827,7 +827,7 @@
       "lede": "Semua yang Kawal buat di laman ini juga tersedia sebagai API dan pakej TypeScript kecil. Tiada akaun atau kunci diperlukan.",
       "toc": "Dalam halaman ini",
       "guard": "Kawal Guard untuk pelayar anda",
-      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di setiap dApp, tanpa sebarang perubahan pada dApp itu. Sebelum dompet anda dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya. Ia berjalan dalam Chrome, Brave dan Edge di komputer.",
+      "guardLede": "Kawal Guard meletakkan pratonton Kawal di hadapan dompet anda di dApp yang tidak pernah memasang Kawal, tanpa sebarang perubahan pada dApp itu. Sebelum dompet anda dibuka untuk transaksi di QIE, anda nampak apa yang akan dihantar, diterima dan dibenarkan. Batal menghentikannya; Teruskan ke dompet menghantarnya. Ia berjalan dalam Chrome, Brave dan Edge di komputer.",
       "guardDownload": "Muat turun Kawal Guard {version} (.zip)",
       "guardSteps": {
         "download": "Muat turun fail itu dan nyahzip.",
@@ -898,7 +898,7 @@
         },
         "kept": {
           "data": "Tiada akaun, tiada transaksi pengguna, tiada alamat IP pengguna dan tiada badan permintaan. Penggunaan dikira mengikut hari dan jenis untuk /stats; semakan token juga menyimpan alamat token.",
-          "watch": "Langganan pantauan hanya menyimpan apa yang amarannya perlukan: alamat, sasaran penghantaran dan kursor.",
+          "watch": "Langganan pantauan hanya menyimpan apa yang amarannya perlukan: alamat, sasaran penghantaran dan kursor. Pantauan Telegram dalam @KawalQIEBot turut menyimpan id sembang dan bahasa sembang itu, sehingga /unwatch.",
           "sign": "Kawal tidak pernah memegang kunci pengguna dan tidak pernah menandatangani atau menghantar transaksi bagi pihak pengguna.",
           "keys": "Untuk kunci API, Kawal hanya menyimpan cincangan SHA-256nya, bersama dompet yang memintanya, pelannya dan masa ia tamat."
         }
@@ -944,7 +944,7 @@
           "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, tampal mana-mana transaksi, atau muat Kawal Guard dan guna mana-mana dApp QIE. Sambung dompet hanya jika anda mahu menandatangan.",
           "swap": "Dapatkan sebut harga tukaran",
           "tx": "Pratonton transaksi",
-          "guard": "Muat Kawal Guard pada mana-mana dApp"
+          "guard": "Muat Kawal Guard pada dApp lain"
         },
         "code": {
           "name": "Baca kod",

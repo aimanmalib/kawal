@@ -37,7 +37,8 @@ Short, dated notes on what was built and verified. Times are UTC.
   passes again.
 - Tests measured at the merged commit: 730 (138 forge, 592 vitest). A first measuring run failed in the API suite
   while the host was under heavy load; the second, at the same commit, passed.
-- The demo video is on YouTube, unlisted with subtitles: https://youtu.be/NarlbLqoFt8.
+- The demo video (the 29 Nov cut) went on YouTube, unlisted with subtitles; it was made private once the final cut
+  replaced it (https://youtu.be/FXW3gpLDJcY, next entry).
 
 ## 2026-11-30 — Preview accuracy on swaps by other wallets
 

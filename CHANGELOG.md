@@ -3,6 +3,18 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.3.2] - 2026-11-30
+
+### Changed
+
+- The README starts with the demo video (98 s, with a thumbnail that links to it), the judges' two-minute path and the
+  deck PDF; the tagline is also in Malay.
+- Kawal Guard is described as working on dApps that never integrated Kawal rather than on every dApp, in the README and
+  on the site, as its limits say.
+- The Watch page names Telegram alerts (`/watch` in @KawalQIEBot), and /docs says what a Telegram watch keeps.
+- The 29 Nov cut of the demo video is private on YouTube; the changelog and build log link only the final cut.
+- `llms.txt` names the demo video, the Telegram bot's `/watch`, and the Guard and chain-1990 evidence.
+
 ## [0.3.1] - 2026-11-30
 
 ### Added
@@ -46,8 +58,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   ([decision 0073](docs/decisions/0073-api-keys-for-paid-plans.md)).
 - Contract tests reach every branch of `contracts/src`: 100% branch coverage (98/98) next to 100% line coverage,
   138 forge tests; the contracts themselves did not change.
-- The demo video on YouTube (unlisted, with subtitles): https://youtu.be/NarlbLqoFt8, the 29 Nov cut; 0.3.1 links the
-  final one.
+- The demo video on YouTube (unlisted, with subtitles): the 29 Nov cut, since made private and replaced in 0.3.1 by
+  https://youtu.be/FXW3gpLDJcY.
 
 ### Changed
 
@@ -136,6 +148,8 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.3.2]: https://github.com/aimanmalib/kawal/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/aimanmalib/kawal/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/aimanmalib/kawal/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/aimanmalib/kawal/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/aimanmalib/kawal/compare/v0.2.0...v0.2.1

@@ -207,7 +207,7 @@
         },
         "guard": {
           "title": "Anyone on a QIE dApp",
-          "body": "Load Kawal Guard in Chrome, Brave or Edge: every transaction you send on QIE shows Kawal's preview before your wallet opens, QIE Wallet included, on any dApp, with no change to the dApp.",
+          "body": "Load Kawal Guard in Chrome, Brave or Edge: every transaction you send on QIE shows Kawal's preview before your wallet opens, QIE Wallet included, on dApps that never added Kawal, with no change to the dApp.",
           "link": "Get Kawal Guard"
         },
         "builder": {
@@ -731,7 +731,7 @@
     },
     "watch": {
       "title": "Watch",
-      "lede": "Get told when an address grants a new approval or sends funds out, and when QIE's market prices drift from the oracle. No account: you get a feed address, and a webhook if you want one.",
+      "lede": "Get told when an address grants a new approval or sends funds out, and when QIE's market prices drift from the oracle. No account: you get a feed address, a webhook if you want one, or the same alerts in Telegram with /watch in @KawalQIEBot.",
       "address": "Address to watch",
       "addressHint": "0x… address or name.{tld}",
       "webhook": "Webhook (optional)",
@@ -827,7 +827,7 @@
       "lede": "Everything Kawal does on this site is also an API and a small TypeScript package. Nothing needs an account or a key.",
       "toc": "On this page",
       "guard": "Kawal Guard for your browser",
-      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on every dApp, with no change to the dApp. Before your wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on. It runs in Chrome, Brave and Edge on a computer.",
+      "guardLede": "Kawal Guard puts Kawal's preview in front of your wallet on dApps that never added Kawal, with no change to the dApp. Before your wallet opens for a transaction on QIE, you see what it will send, receive and allow. Cancel stops it; Continue to wallet sends it on. It runs in Chrome, Brave and Edge on a computer.",
       "guardDownload": "Download Kawal Guard {version} (.zip)",
       "guardSteps": {
         "download": "Download the file and unzip it.",
@@ -898,7 +898,7 @@
         },
         "kept": {
           "data": "No accounts, no user transactions, no user IP addresses and no request bodies. Use is counted per day and per kind for /stats; a token check also keeps the token address.",
-          "watch": "A watch subscription keeps only what its alerts need: the address, the delivery target and a cursor.",
+          "watch": "A watch subscription keeps only what its alerts need: the address, the delivery target and a cursor. A Telegram watch in @KawalQIEBot also keeps the chat id and the chat's language, until /unwatch.",
           "sign": "Kawal never holds user keys and never signs or sends a transaction for a user.",
           "keys": "For an API key Kawal keeps only its SHA-256 hash, with the wallet that asked for it, its plan and the time it ends."
         }
@@ -944,7 +944,7 @@
           "body": "Get a guarded swap quote as the demo wallet, paste any transaction, or load Kawal Guard and use any QIE dApp. Connect a wallet only if you want to sign.",
           "swap": "Get a swap quote",
           "tx": "Preview a transaction",
-          "guard": "Load Kawal Guard on any dApp"
+          "guard": "Load Kawal Guard on other dApps"
         },
         "code": {
           "name": "Read the code",
