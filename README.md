@@ -126,7 +126,7 @@ Every address lives in [config/mainnet.json](config/mainnet.json); the code read
 
 ## Mainnet evidence
 
-Every transaction below was sent by the project's own wallets and is marked internal. In all, `KawalRouter` has
+Every transaction below was sent by the project's own wallets and is marked internal. By 29 Nov, `KawalRouter` had
 taken 35 calls: 33 went through and 2 were refused.
 
 - A guarded buy that went through:
