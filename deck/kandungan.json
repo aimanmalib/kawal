@@ -33,7 +33,7 @@
       "tajuk": "The problem: on QIE you sign blind",
       "kriteria": "Why it matters",
       "poin": [
-        "All 5 public endpoints answer eth_simulateV1 with error -32601.",
+        "All 5 public endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601.",
         "The usual safety tools do not support chain 1990, so approvals and swaps are signed without knowing what they do.",
         "A token that cannot be sold again looks like any other token until it is too late."
       ],
@@ -88,11 +88,15 @@
         },
         {
           "nilai": "100.00%",
-          "label": "line coverage of the contracts (302/302)"
+          "label": "line coverage of the contracts (332/332)"
         },
         {
           "nilai": "2560",
           "label": "invariant calls, 0 violations: the router holds no funds after any call"
+        },
+        {
+          "nilai": "50/50",
+          "label": "recent swaps by other wallets previewed to the unit, on a fork of the block before each"
         }
       ],
       "kaki": [
@@ -148,7 +152,7 @@
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
         "Reach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen",
-        "Plans paid in QUSDC on chain through KawalPlans (verified, from 30 Nov): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they unlock are built next"
+        "Plans bought in QUSDC on chain through KawalPlans (verified, from 30 Nov; none bought yet): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they pay for are built next"
       ]
     },
     {

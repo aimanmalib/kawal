@@ -3,6 +3,21 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.2.2] - 2026-11-30
+
+### Changed
+
+- The pitch deck (`/pitch` and [`docs/deck.pdf`](docs/deck.pdf)) is reprinted from its source: plans can be bought on
+  chain, none bought yet; contract line coverage 332/332 with KawalPlans; all three simulation methods missing on
+  QIE's public RPC; and the 50 of 50 preview accuracy on other wallets' swaps.
+- The README says the demo video was recorded on 29 Nov, before KawalPlans, the npm package and the accuracy
+  measurement.
+
+### Fixed
+
+- The page renderer's description pattern no longer has the shape CodeQL flags as polynomial ReDoS (it only ever read
+  the server's own template).
+
 ## [0.2.1] - 2026-11-30
 
 ### Added
@@ -69,6 +84,7 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.2.2]: https://github.com/aimanmalib/kawal/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/aimanmalib/kawal/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/aimanmalib/kawal/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/aimanmalib/kawal/releases/tag/v0.1.0

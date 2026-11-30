@@ -33,7 +33,7 @@
       "tajuk": "Masalahnya: di QIE anda menandatangan tanpa melihat",
       "kriteria": "Kenapa penting",
       "poin": [
-        "Kesemua 5 endpoint awam menjawab eth_simulateV1 dengan ralat -32601.",
+        "Kesemua 5 endpoint awam menjawab eth_simulateV1, debug_traceCall dan trace_call dengan ralat -32601.",
         "Alat keselamatan biasa tidak menyokong rantaian 1990, jadi kelulusan dan tukaran ditandatangani tanpa tahu apa yang ia buat.",
         "Token yang tidak boleh dijual semula kelihatan sama seperti token lain sehingga terlambat."
       ],
@@ -88,11 +88,15 @@
         },
         {
           "nilai": "100.00%",
-          "label": "liputan baris kontrak (302/302)"
+          "label": "liputan baris kontrak (332/332)"
         },
         {
           "nilai": "2560",
           "label": "panggilan invarian, 0 pelanggaran: router tidak memegang dana selepas sebarang panggilan"
+        },
+        {
+          "nilai": "50/50",
+          "label": "swap terkini dompet lain dipratonton tepat hingga unit, pada fork blok sebelum setiap satu"
         }
       ],
       "kaki": [
@@ -148,7 +152,7 @@
         "Dompet dan dApp: contoh yang memapar pratonton bagi setiap tandatangan hanya 9 baris kawal-sdk, tanpa kunci API dan tanpa akaun",
         "Ejen AI: semak transaksi melalui MCP sebelum meminta sesiapa menandatangan",
         "Capaian tanpa rakan kongsi: Kawal Guard berfungsi pada dApp yang tidak pernah menyepadukan Kawal. Permintaan kami kepada QIE: perbincangan dengan pasukan QIE Wallet tentang pratonton dalam skrin tandatangannya",
-        "Pelan dibayar dalam QUSDC di rantaian melalui KawalPlans (disahkan, dari 30 Nov): percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan; Wallet 250 QUSDC sebulan. Had 10× dan 50× yang dibukanya dibina seterusnya"
+        "Pelan dibeli dengan QUSDC di rantaian melalui KawalPlans (disahkan, dari 30 Nov; belum ada belian): percuma untuk orang ramai (30 pratonton dan 1 semakan token baharu seminit bagi setiap IP); Builder 25 QUSDC sebulan; Wallet 250 QUSDC sebulan. Had 10× dan 50× yang dibukanya dibina seterusnya"
       ]
     },
     {

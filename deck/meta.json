@@ -12,7 +12,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nWhy it matters\nThe problem: on QIE you sign blind\n\nWallets preview a transaction by asking the chain to simulate it. QIE's public RPC cannot.\n\nAll 5 public endpoints answer eth_simulateV1 with error -32601.\nThe usual safety tools do not support chain 1990, so approvals and swaps are signed without knowing what they do.\nA token that cannot be sold again looks like any other token until it is too late.\n\nMeasured on 2026-11-29 against 5 of 5 endpoints",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nWhy it matters\nThe problem: on QIE you sign blind\n\nWallets preview a transaction by asking the chain to simulate it. QIE's public RPC cannot.\n\nAll 5 public endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601.\nThe usual safety tools do not support chain 1990, so approvals and swaps are signed without knowing what they do.\nA token that cannot be sold again looks like any other token until it is too late.\n\nMeasured on 2026-11-29 against 5 of 5 endpoints",
   "links": []
  },
  {
@@ -32,7 +32,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTechnical Quality\nTechnical Quality\n659\ntests pass on a clean checkout (123 forge, 536 vitest)\n100.00%\nline coverage of the contracts (302/302)\n2560\ninvariant calls, 0 violations: the router holds no funds after any call\n\nCI runs the same offline gate on every push. Every number on these slides comes from a measuring script in the repo.",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTechnical Quality\nTechnical Quality\n659\ntests pass on a clean checkout (123 forge, 536 vitest)\n100.00%\nline coverage of the contracts (332/332)\n2560\ninvariant calls, 0 violations: the router holds no funds after any call\n50/50\nrecent swaps by other wallets previewed to the unit, on a fork of the block before each\n\nCI runs the same offline gate on every push. Every number on these slides comes from a measuring script in the repo.",
   "links": []
  },
  {
@@ -44,7 +44,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with too little WQIE or QUSDC to try)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlans paid in QUSDC on chain through KawalPlans (verified, from 30 Nov): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they unlock are built next",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nBusiness Potential\nBusiness Potential\nNeed, from our own token board on 29 Nov: a small buy could not get 9 of the 20 tokens with a QIE Dex pair (6 pools almost empty, 3 with too little WQIE or QUSDC to try)\n20 of 20 are marked “Check before buying”; 16 have no verified source code; in 13, one address holds more than 50.00% of the supply (pool not counted)\nWallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account\nAI agents: check a transaction through MCP before asking anyone to sign\nReach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen\nPlans bought in QUSDC on chain through KawalPlans (verified, from 30 Nov; none bought yet): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. The 10× and 50× limits they pay for are built next",
   "links": []
  },
  {
