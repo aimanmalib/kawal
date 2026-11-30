@@ -12,6 +12,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   architecture; AI planning sessions wrote the specification and AI coding agents wrote the code and tests. The same text
   is in the policy note, README, `AI_USAGE.md`, /judge and the deck, in English and Malay; the Description and the home
   page carry the short form. Deck reprinted.
+- Test counts measured again: 746 tests (138 forge, 608 vitest), quoted in the Description, README and deck; the demo
+  video keeps the 745 of its 30 Nov cut. The 90-day milestones count 2 SDK downloads from the site.
+- /judge and /docs suggest "a QIE dApp such as QIE Dex" for Kawal Guard instead of any QIE dApp; the short disclosure
+  also names the AI specification; the README notes the 2 guarded swaps signed in QIE Wallet on 30 Nov (35 on chain).
 
 ### Fixed
 
