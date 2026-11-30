@@ -1,11 +1,13 @@
 // Kawal's Telegram bot (decision 0067): someone sends a QIE token address, the bot asks the public Kawal API for the
 // same token report the site shows and answers with the verdict, the reasons, the measured tax and a link to the full
 // report. Pure logic here (parsing, the per-chat limit, the reply text); the process that talks to Telegram is
-// bot-main.ts. Nothing is stored: the per-chat counter lives in memory for one minute.
+// bot-main.ts. A check stores nothing: the per-chat counter lives in memory for one minute. /watch, /unwatch and
+// /watches (decision 0074, bot/watches.ts) keep what a chat's alerts need, and /unwatch deletes it.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import type { Translate } from '../i18n.js';
+import { answerWatch, type WatchDeps } from './watches.js';
 
 export const botConfigSchema = z.object({
   username: z.string().min(1),
@@ -16,6 +18,12 @@ export const botConfigSchema = z.object({
   requestTimeoutMs: z.number().int().positive(),
   reasonsShown: z.number().int().positive(),
   inFlight: z.number().int().positive(),
+  watch: z.object({
+    enabled: z.boolean(),
+    maxPerChat: z.number().int().positive(),
+    pollSeconds: z.number().int().positive(),
+    alertsPerPoll: z.number().int().positive(),
+  }),
 });
 export type BotConfig = z.infer<typeof botConfigSchema>;
 
@@ -24,8 +32,19 @@ export function loadBotConfig(configDir: string): BotConfig {
 }
 
 const ADDRESS = /0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/;
+/** What /watch and /unwatch take: a 0x address or a name such as alice.qie (the API resolves and checks the name). */
+const TARGET = /^(?:0x[0-9a-f]{40}|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.[a-z]{2,16})$/;
 
-export type Asked = { kind: 'start' } | { kind: 'help' } | { kind: 'check'; address: string } | { kind: 'notAddress' } | { kind: 'ignore' };
+export type Asked =
+  | { kind: 'start' }
+  | { kind: 'help' }
+  | { kind: 'check'; address: string }
+  | { kind: 'notAddress' }
+  | { kind: 'watch'; target: string }
+  | { kind: 'unwatch'; target: string | null }
+  | { kind: 'watches' }
+  | { kind: 'watchUsage' }
+  | { kind: 'ignore' };
 
 /** What a message asks for. In a group the bot answers only commands addressed to it or to every bot. */
 export function parseMessage(text: string | undefined, username: string, privateChat: boolean): Asked {
@@ -40,6 +59,14 @@ export function parseMessage(text: string | undefined, username: string, private
     if (name === 'check') {
       const found = ADDRESS.exec(body);
       return found ? { kind: 'check', address: found[0] } : { kind: 'notAddress' };
+    }
+    if (name === 'watch' || name === 'unwatch' || name === 'watches') {
+      const words = body.slice(command[0].length).trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const target = words[0] ?? null;
+      if (words.length > 1 || (target !== null && (name === 'watches' || !TARGET.test(target)))) return { kind: 'watchUsage' };
+      if (name === 'watches') return { kind: 'watches' };
+      if (name === 'unwatch') return { kind: 'unwatch', target };
+      return target === null ? { kind: 'watchUsage' } : { kind: 'watch', target };
     }
     return privateChat ? { kind: 'help' } : { kind: 'ignore' };
   }
@@ -121,6 +148,13 @@ export interface BotDeps {
   lookup: (address: string, locale: string) => Promise<Lookup>;
   send: (chatId: number, text: string) => Promise<void>;
   typing: (chatId: number) => Promise<void>;
+  /** Kawal Watch in chats (decision 0074). Absent, or `cfg.watch.enabled` false: the watch commands say they are off. */
+  watch?: WatchDeps;
+}
+
+/** /help: what the bot does and, when watches are on, the watch commands and what a watch keeps. */
+export function helpText(t: Translate, watching: boolean): string {
+  return watching ? [t('bot.help'), t('bot.watch.help'), t('bot.privacy')].join('\n\n') : t('bot.help');
 }
 
 /** Answers one update; returns what was asked, for the process log (no chat id, no text). */
@@ -132,10 +166,16 @@ export async function handleUpdate(u: Update, d: BotDeps): Promise<Asked['kind']
   const locale = d.pick(m.from?.language_code);
   const t = d.translator(locale);
   const chat = m.chat.id;
-  if (asked.kind === 'start') await d.send(chat, t('bot.start', { site: new URL('/tokens', d.cfg.siteBase).href }) + '\n\n' + t('bot.help'));
-  else if (asked.kind === 'help') await d.send(chat, t('bot.help'));
+  const watch = d.cfg.watch.enabled ? d.watch : undefined;
+  if (asked.kind === 'start') await d.send(chat, t('bot.start', { site: new URL('/tokens', d.cfg.siteBase).href }) + '\n\n' + helpText(t, !!watch));
+  else if (asked.kind === 'help') await d.send(chat, helpText(t, !!watch));
   else if (asked.kind === 'notAddress') await d.send(chat, t('bot.notAddress'));
-  else if (!d.limiter.allow(chat)) await d.send(chat, t('bot.tooMany'));
+  else if (asked.kind === 'watch' || asked.kind === 'unwatch' || asked.kind === 'watches' || asked.kind === 'watchUsage') {
+    if (!watch) await d.send(chat, t('bot.watch.off', { url: new URL('/watch', d.cfg.siteBase).href }));
+    else if (asked.kind === 'watchUsage') await d.send(chat, t('bot.watch.usage'));
+    else if (asked.kind === 'watch' && !d.limiter.allow(chat)) await d.send(chat, t('bot.tooMany'));
+    else await d.send(chat, await answerWatch(asked, chat, locale, t, watch));
+  } else if (!d.limiter.allow(chat)) await d.send(chat, t('bot.tooMany'));
   else {
     await d.typing(chat).catch(() => undefined);
     const found = await d.lookup(asked.address, locale).catch((): Lookup => ({ ok: false, status: 0 }));

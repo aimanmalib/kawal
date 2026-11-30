@@ -59,7 +59,11 @@ services:
     command: ["node", "apps/api/dist/bot-main.js"]
     environment:
       KAWAL_TELEGRAM_TOKEN: ${KAWAL_TELEGRAM_TOKEN:-}
+      # Chats' watches (decision 0074) in /data/telegram-bot.sqlite; unset = kept in memory, lost on restart.
+      KAWAL_BOT_DATA_DIR: /data
       TZ: UTC
+    volumes:
+      - ${KAWAL_DATA_DIR:?set KAWAL_DATA_DIR in deploy/hos.env}:/data
     read_only: true
     tmpfs:
       - /tmp:size=8m

@@ -2,10 +2,14 @@
 // token address with the report from the public Kawal API, the same one the site shows. The only secret is the bot
 // token in KAWAL_TELEGRAM_TOKEN; without it the process logs once and idles, so a host without a bot runs unchanged.
 // Logs carry what was asked and how long it took, never a chat id or message text.
+// Kawal Watch in chats (decision 0074): watches live in KAWAL_BOT_DATA_DIR/telegram-bot.sqlite, or in memory (lost on
+// restart) when that variable is unset; a loop polls each watch's public feed every `watch.pollSeconds`.
 import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { defaultConfigDir, loadConfig } from './config.js';
 import { createI18n } from './i18n.js';
 import { ChatLimiter, handleUpdate, loadBotConfig, type Lookup, type Report, type Update } from './bot/telegram.js';
+import { BotWatchStore, createWatchApi, pollLoop, type PollResult, type WatchDeps } from './bot/watches.js';
 
 const log = (msg: string, extra: Record<string, unknown> = {}) => process.stdout.write(JSON.stringify({ time: new Date().toISOString(), msg, ...extra }) + '\n');
 const token = process.env.KAWAL_TELEGRAM_TOKEN?.trim();
@@ -41,14 +45,46 @@ if (!token) {
     const body = (await res.json().catch(() => ({}))) as { message?: string };
     return { ok: false, status: res.status, message: body.message };
   };
+  const send = async (chatId: number, text: string) => void (await tg('sendMessage', { chat_id: chatId, text, link_preview_options: { is_disabled: true } }));
+  const translator = (locale: string) => i18n.translator(locale);
+  let watch: WatchDeps | undefined;
+  if (cfg.watch.enabled) {
+    const dir = process.env.KAWAL_BOT_DATA_DIR?.trim();
+    let store: BotWatchStore;
+    try {
+      store = new BotWatchStore(dir ? join(dir, 'telegram-bot.sqlite') : ':memory:');
+      if (!dir) log('no KAWAL_BOT_DATA_DIR: watches are kept in memory and lost when the bot restarts');
+    } catch (err) {
+      // A data folder that cannot be written must not stop token checks: keep watches in memory and say so.
+      log('watch store not opened: watches are kept in memory and lost when the bot restarts', { error: (err as Error).message });
+      store = new BotWatchStore(':memory:');
+    }
+    watch = {
+      cfg: cfg.watch,
+      store,
+      api: createWatchApi(cfg.apiBase, own, cfg.requestTimeoutMs),
+      explorer: config.mainnet.explorer.url,
+      siteBase: cfg.siteBase,
+      now: Date.now,
+    };
+    const polled = { ...watch, translator, send };
+    let unread = 0;
+    const report = (r: PollResult | Error) => {
+      if (r instanceof Error) log('watch poll failed', { error: r.message.replace(token, '<token>') });
+      else if (r.sent || r.dropped || r.unread !== unread) log('watch poll', { ...r });
+      if (!(r instanceof Error)) unread = r.unread;
+    };
+    void pollLoop(polled, (ms) => new Promise((ok) => setTimeout(ok, ms)), report);
+  }
   const deps = {
     cfg,
     pick: (code: string | undefined) => i18n.pick(code ?? null, null),
-    translator: (locale: string) => i18n.translator(locale),
+    translator,
     limiter: new ChatLimiter(cfg.perChatPerMinute),
     lookup,
-    send: async (chatId: number, text: string) => void (await tg('sendMessage', { chat_id: chatId, text, link_preview_options: { is_disabled: true } })),
+    send,
     typing: async (chatId: number) => void (await tg('sendChatAction', { chat_id: chatId, action: 'typing' })),
+    watch,
   };
 
   // The bot's profile in every language Kawal has: commands, description and short description from config/i18n.
@@ -56,7 +92,8 @@ if (!token) {
     for (const locale of i18n.locales) {
       const t = i18n.translator(locale);
       const language_code = locale === i18n.defaultLocale ? undefined : locale;
-      const commands = ['check', 'help', 'start'].map((command) => ({ command, description: t(`bot.commands.${command}`) }));
+      const names = cfg.watch.enabled ? ['check', 'watch', 'watches', 'unwatch', 'help', 'start'] : ['check', 'help', 'start'];
+      const commands = names.map((command) => ({ command, description: t(`bot.commands.${command}`) }));
       await tg('setMyCommands', { commands, ...(language_code ? { language_code } : {}) });
       await tg('setMyDescription', { description: t('bot.description'), ...(language_code ? { language_code } : {}) });
       await tg('setMyShortDescription', { short_description: t('bot.shortDescription'), ...(language_code ? { language_code } : {}) });
