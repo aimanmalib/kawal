@@ -98,7 +98,7 @@ safety tools do not support chain 1990 either: GoPlus and honeypot.is both refus
 or a swap without seeing what it will do. A token that cannot be sold again looks the same as any other token until
 it is too late.
 
-QIE asked for this. On 1 Nov the QIE team wrote in its Discord: "Crypto needs better infrastructure. Who's building it?
+QIE asked for this. On 1 Nov the QIE team wrote in its Discord ([message](https://discord.com/channels/1037992522284281916/1037997231216803860/1566437214769127515)): "Crypto needs better infrastructure. Who's building it?
 Wallet security. Transaction monitoring. DeFi risk tools." Kawal's preview, token check and Guard are wallet security;
 Watch is transaction monitoring; the guarded swap and the QIELend health check are DeFi risk tools.
 
@@ -361,9 +361,9 @@ and free limits", written by `scripts/measure-business.ts`.
   preview built in.
 - **Who would pay:** wallets and dApps on QIE that want previews and token checks above the free limits, and teams
   running AI agents that call the MCP server. Wallets already
-  pay for this layer elsewhere: Consensys bought Wallet Guard for MetaMask in July 2024
+  pay for this layer elsewhere: Consensys bought Wallet Guard for MetaMask
   ([announcement](https://consensys.io/blog/consensys-acquires-wallet-guard-to-enhance-metamask-security)) and Phantom
-  bought Blowfish in November 2024 ([announcement](https://phantom.com/learn/blog/phantom-acquires-blowfish)). Kawal
+  bought Blowfish ([announcement](https://phantom.com/learn/blog/phantom-acquires-blowfish)). Kawal
   Guard already opens before QIE Wallet does.
 - **What we ask from QIE:** one conversation with the QIE Wallet team about showing Kawal's preview inside its signing
   screen through `kawal-sdk` (the Wallet plan below).
