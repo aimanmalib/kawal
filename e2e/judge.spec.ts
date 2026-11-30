@@ -48,9 +48,9 @@ test('judge page walks ten checks with the live gap, the contracts, measured fac
   const gapFact = /- (Endpoints without .*)/.exec(measured)![1]!.replace(/`/g, '');
   await expect(page.locator('#gap .judge-facts')).toContainText(gapFact);
 
-  const { router, attest, lens, evidence } = mainnet.kawal;
+  const { router, attest, lens, plans, evidence } = mainnet.kawal;
   for (const [testId, values, kind] of [
-    ['judge-contracts', [router, attest, lens], 'address'],
+    ['judge-contracts', [router, attest, lens, plans], 'address'],
     ['judge-evidence', [evidence.rejected, evidence.guarded], 'tx'],
   ] as const) {
     for (const v of values) {

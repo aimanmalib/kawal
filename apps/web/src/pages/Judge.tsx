@@ -158,6 +158,7 @@ export function Judge() {
           <Contract label={t('web.docs.router')} value={kawal.router} />
           <Contract label={t('web.docs.attest')} value={kawal.attest} />
           <Contract label={t('web.docs.lens')} value={kawal.lens} />
+          <Contract label={t('web.docs.plansContract')} value={kawal.plans} />
         </dl>
       </Step>
 
