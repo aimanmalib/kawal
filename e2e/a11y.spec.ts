@@ -26,6 +26,7 @@ const PAGES = [
   '/status',
   '/stats',
   '/docs',
+  '/plans',
   '/judge',
   '/pitch',
   '/nope',
