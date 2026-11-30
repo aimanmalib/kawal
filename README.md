@@ -60,7 +60,7 @@
 **Check every claim in one command:** from a clone, with Node 20 or later and nothing installed (no account, no key),
 run `node scripts/check-claims.mjs` (one to two minutes). It checks on QIE mainnet the four contracts' code and verified
 source, the refused and guarded buys and the `GuardedSwap` count, then the live site, the MCP server and the test badge,
-against this README, `config/mainnet.json` and `docs/MEASURED.md`: one ✓ or ✗ line each, exit 1 on any ✗ ([a recorded run](evidence/check-claims.md)).
+against this README, `config/mainnet.json` and `docs/MEASURED.md`: one pass or fail line per check, exit 1 on any failure ([a recorded run](evidence/check-claims.md)).
 
 1. **The gap:** open [/judge](https://kawal.sasateguh.com/judge). It asks a public QIE RPC endpoint for `eth_simulateV1`
    while you watch and shows the error -32601 it gets back.

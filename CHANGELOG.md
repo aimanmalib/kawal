@@ -3,6 +3,13 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.3.5] - 2026-11-30
+
+### Changed
+
+- README: the one-command claim check paragraph says "pass or fail" in words. The repository's GitHub social preview
+  now shows the same card as the site.
+
 ## [0.3.4] - 2026-11-30
 
 ### Added
@@ -190,6 +197,7 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.3.5]: https://github.com/aimanmalib/kawal/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/aimanmalib/kawal/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/aimanmalib/kawal/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/aimanmalib/kawal/compare/v0.3.1...v0.3.2
