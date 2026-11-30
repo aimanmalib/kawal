@@ -2,6 +2,29 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — KawalPlans on mainnet, agent tools, badge and command line; the submission
+
+- `KawalPlans` deployed at block 12282245 and source verified on the explorer:
+  `0x52897ccd297F936386023dEE270b5EA0a3EC03C8` (decision 0068). Read back from the chain: token QUSDC, treasury the
+  deployer, period 2,592,000 s (30 days), prices 0, 25 and 250 QUSDC. `GET /v1/plans` and `/plans` show it
+  (decision 0069).
+- `deploy/plans-notify.sh` reads the `Subscribed` events every ten minutes and sends one notice for each payment.
+  Tried on a fork of QIE mainnet: a test account funded with QUSDC bought a plan and the script printed one notice for it.
+- The MCP endpoint went from five tools to nine (`kawal_guarded_swap_quote`, `kawal_revoke_approvals`,
+  `kawal_token_attestation`, `kawal_plans`), none of which signs; a verdict badge at `/badge/token/<address>.svg`; the
+  `kawal` command in the SDK (decision 0070).
+- Measured at `0d4f1f5`: 659 tests (123 forge, 536 vitest); contract line coverage 100% (332/332) with KawalPlans.
+  The full browser suite on the merged tree: 165 passed.
+- Deployed `afb9b6c` at 13:47. Checked live: `/v1/plans` names the contract, QUSDC and 30 days; the QUSDC badge says
+  "No problems found"; `tools/list` on `/mcp` returns nine tools; the site's SDK tarball carries the `kawal` command
+  and `kawal help` runs.
+- The submission was sent at about 13:00 with the repository public; tag `v0.1.0` marks what was sent. At 14:02 the
+  Description on the platform was replaced with the one in `docs/hantar/HANTAR.md` (the form stays editable until the
+  deadline) and read back from the profile page.
+- README: a table from each judging criterion to its evidence. Its Tests section still quoted 91 contract tests from
+  before KawalPlans; it now gives the measured counts. `llms.txt` maps the project for AI readers and is served at
+  `/llms.txt`. CHANGELOG 0.2.0.
+
 ## 2026-11-30 — The Telegram bot @KawalQIEBot
 
 - A token address sent to [@KawalQIEBot](https://t.me/KawalQIEBot) gets the site's report back: verdict and reasons in
