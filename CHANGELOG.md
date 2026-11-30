@@ -11,6 +11,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   `x-kawal-payment` header carries the hash of a recent transfer of 0.01 QUSDC to the treasury passes every per-IP
   limit once; each transfer pays for one call, and a rate-limited answer says what to pay and where. Kawal signs
   nothing: the agent or script pays from its own wallet. Live proof on mainnet: [`evidence/pay-per-call.md`](evidence/pay-per-call.md).
+- Test counts measured again: 755 tests (138 forge, 617 vitest), quoted in the Description, README and deck.
+- `node scripts/check-claims.mjs`: from a clone, with Node 20 or later and nothing installed, it checks the main
+  mainnet claims (contract code and verified source, the refused and guarded buys, the `GuardedSwap` count, the live
+  site, the MCP server, the test badge) against the README, `config/mainnet.json` and `docs/MEASURED.md`. A recorded
+  run passed 15 of 15: [`evidence/check-claims.md`](evidence/check-claims.md).
 - README: a short "Checked and attacked" summary of the fuzz and invariant tests, CodeQL, the red-team reviews and the
   accuracy replay.
 

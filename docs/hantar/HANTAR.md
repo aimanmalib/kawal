@@ -59,7 +59,7 @@ Video description:
 
 Kawal shows what a transaction will do on QIE before you sign it. It is the preview layer that QIE's public RPC lacks, built as developer infrastructure: a REST API, an npm SDK, an MCP server for AI agents and a browser extension, with KawalRouter enforcing the limits on chain.
 
-Check every claim, no wallet needed: https://kawal.sasateguh.com/judge
+Check every claim, no wallet needed: https://kawal.sasateguh.com/judge (or from a clone: node scripts/check-claims.mjs)
 Live app: https://kawal.sasateguh.com · Deck: https://kawal.sasateguh.com/pitch · Docs and API: https://kawal.sasateguh.com/docs · Code (MIT): https://github.com/aimanmalib/kawal
 
 I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QIE a wallet cannot preview what a transaction will do through the public RPC: eth_call gives only the return value, and all five public RPC endpoints answer eth_simulateV1, debug_traceCall and trace_call with error -32601. GoPlus and honeypot.is do not support chain 1990. People approve and swap without seeing the result. QIE's own call for builders on 1 Nov asked for wallet security, transaction monitoring and DeFi risk tools (the message is linked in the README); Kawal is all three.
@@ -81,7 +81,7 @@ KawalLens 0xe4Ac4F36bF64d9D3B5Bd0F0852433992D8f9B1C9
 KawalPlans 0x52897ccd297F936386023dEE270b5EA0a3EC03C8
 By 29 Nov the router had taken 35 calls: 33 went through and 2 were refused, one for tax (0xf718d738966af3b7e8fb153e14d500e02bb1bdea99060305f3670e80e86c9ba4) and one because the trial sale failed (0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65). 20 swaps sent exactly as the site quoted them delivered the previewed amount to the unit. A daily job has written token verdicts to KawalAttest every day since 25 Nov, readable by any wallet or contract.
 
-Tests: 746 pass on a clean checkout. 138 are contract tests with 100% line coverage and 100% branch coverage. The other 608 cover the API, the web app and the SDK.
+Tests: 755 pass on a clean checkout. 138 are contract tests with 100% line coverage and 100% branch coverage. The other 617 cover the API, the web app and the SDK.
 
 Business: wallets pay for this layer elsewhere (Consensys bought Wallet Guard for MetaMask; Phantom bought Blowfish; sources in the README), and Guard reaches users on dApps that never integrated Kawal. Plans can be bought in QIE Stable Coin on chain through KawalPlans, live since 30 Nov with none bought yet: free for people; 25 a month for dApps and AI agents; 250 a month for wallets. A wallet with an active plan signs one message and gets an API key with 10× or 50× the free limits. Ask of QIE: a talk with the QIE Wallet team about showing Kawal's preview in its signing screen.
 
