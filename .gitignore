@@ -23,6 +23,7 @@ contracts/out/
 contracts/cache/
 contracts/broadcast/*/dry-run/
 contracts/lcov.info
+packages/sdk/LICENSE
 
 # Local data
 *.db

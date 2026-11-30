@@ -3,6 +3,29 @@
   "version": "0.1.0",
   "description": "Preview what a QIE transaction will do before it is signed: client for the Kawal API, an EIP-1193 provider wrapper, a typed QIE Mainnet registry and the kawal command.",
   "license": "MIT",
+  "author": "Aiman Malib",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aimanmalib/kawal.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/aimanmalib/kawal/issues"
+  },
+  "keywords": [
+    "qie",
+    "qie-blockchain",
+    "qie-mainnet",
+    "evm",
+    "transaction-preview",
+    "transaction-simulation",
+    "eip-1193",
+    "wallet-security",
+    "viem",
+    "token-scanner",
+    "honeypot",
+    "cli"
+  ],
   "type": "module",
   "homepage": "https://kawal.sasateguh.com/docs",
   "sideEffects": false,

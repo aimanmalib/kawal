@@ -1,6 +1,6 @@
 // Builds kawal-sdk: ESM and CommonJS bundles (viem stays external, it is a peer dependency), type declarations and
 // the `kawal` command (package.json "bin"). `--pack <dir>` also writes the npm tarball kawal-sdk-<version>.tgz into
-// <dir>, which is how the site serves the SDK at /sdk/ (PRD K10: no npm account).
+// <dir>, which is how the site serves the SDK at /sdk/.
 import { execFileSync } from 'node:child_process';
 import { chmodSync, copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -31,6 +31,8 @@ chmodSync('dist/bin/kawal.js', 0o755);
 execFileSync(process.execPath, [fileURLToPath(import.meta.resolve('typescript/bin/tsc')), '-p', 'tsconfig.build.json'], { stdio: 'inherit' });
 // The declarations type message keys from the JSON files, so they ship next to them.
 for (const lang of ['en', 'ms']) copyFileSync(`src/i18n/${lang}.json`, `dist/types/i18n/${lang}.json`);
+// The MIT licence asks for its notice in every copy: the repository's LICENSE goes into the package (not tracked here).
+copyFileSync('../../LICENSE', 'LICENSE');
 
 const at = process.argv.indexOf('--pack');
 if (at !== -1) {
