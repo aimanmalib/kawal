@@ -11,6 +11,9 @@ A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet H
 
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
+- **Telegram bot:** [@KawalQIEBot](https://t.me/KawalQIEBot): send a token address, get the same report as the site.
+- **Kawal Guard** (browser extension): Kawal's preview before the wallet on any dApp, run with QIE Wallet 4.2.5 itself
+  ([evidence](evidence/qie-wallet.md)).
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
 - **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
@@ -36,7 +39,9 @@ A project by Aiman Malib, a diploma student in Malaysia, built for QIE Mainnet H
    [`0x048c5edc…d83c65`](https://mainnet.qie.digital/tx/0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65)
    (the trial sale failed).
 4. **On any dApp:** load [Kawal Guard](https://kawal.sasateguh.com/docs#guard) in Chrome, Brave or Edge and send a
-   transaction on QIE from any dApp: Kawal's preview opens before the wallet does.
+   transaction on QIE from any dApp: Kawal's preview opens before the wallet does, QIE Wallet included
+   ([evidence](evidence/qie-wallet.md)).
+5. **On Telegram:** send any QIE token address to [@KawalQIEBot](https://t.me/KawalQIEBot).
 
 ## The problem
 
