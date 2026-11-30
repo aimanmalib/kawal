@@ -984,11 +984,11 @@
           },
           "mainnet": {
             "name": "Mainnet integration",
-            "how": "Contracts, attestations and transactions on QIE mainnet, linked on this page."
+            "how": "Contracts, attestations and transactions on QIE mainnet, linked on this page; Kawal also ran with QIE Wallet itself, which signed a guarded swap."
           },
           "business": {
             "name": "Business potential",
-            "how": "An SDK, a REST API and an MCP server for wallets and dApps; free during the beta."
+            "how": "Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; planned prices in QIE Stable Coin, free during the beta."
           }
         },
         "platform": {

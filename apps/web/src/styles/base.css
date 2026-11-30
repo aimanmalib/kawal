@@ -513,7 +513,7 @@ textarea.input {
     flex: none;
     white-space: nowrap;
     min-height: 2.25rem;
-    padding: 0 var(--space-3);
+    padding: 0 0.625rem;
     border-radius: 999px;
     color: var(--text-2);
     font-weight: 550;
@@ -526,9 +526,13 @@ textarea.input {
     color: var(--text);
   }
 
-  .nav a[aria-current='page'],
+  .nav a[aria-current='page'] {
+    color: var(--accent-ink);
+  }
+
   .nav-more a[aria-current='page'] {
     color: var(--accent-ink);
+    background: var(--accent);
   }
 }
 

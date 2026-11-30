@@ -14,6 +14,12 @@ Short, dated notes on what was built and verified. Times are UTC.
   and passes after it.
 - The Description, README, deck and presentation date the router count (35 calls by 29 Nov) instead of reading it as
   a running total.
+- The full end-to-end run caught two faults in the wide header from earlier the same day: the current-page "Docs" and
+  "For judges" links lost the accent background that the other places' pill has (contrast 1.11), and in Malay with a
+  wallet connected the places no longer fitted at 1280 px (483 px needed, 470 px free). The pill now has its background
+  and the header links are 10 px instead of 12 px apart at the edges; `a11y.spec`, `swap.spec` and `menu.spec` pass.
+- `/judge`: the mainnet row now names the run with QIE Wallet, and the business row says how Guard reaches people and
+  what is planned in QIE Stable Coin.
 
 ## 2026-11-30 — Security and trust on the docs page
 

@@ -984,11 +984,11 @@
           },
           "mainnet": {
             "name": "Integrasi mainnet",
-            "how": "Kontrak, atestasi dan transaksi di QIE mainnet, dipaut di halaman ini."
+            "how": "Kontrak, atestasi dan transaksi di QIE mainnet, dipaut di halaman ini; Kawal juga dijalankan bersama QIE Wallet sendiri, yang menandatangani satu tukaran terkawal."
           },
           "business": {
             "name": "Potensi perniagaan",
-            "how": "SDK, REST API dan pelayan MCP untuk dompet dan dApp; percuma semasa beta."
+            "how": "Guard sampai kepada pengguna di dApp yang tidak pernah menyepadukan Kawal; SDK, REST API dan pelayan MCP untuk dompet, dApp dan ejen AI; harga dirancang dalam QIE Stable Coin, percuma semasa beta."
           }
         },
         "platform": {
