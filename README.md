@@ -257,7 +257,8 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   which reverts on chain whatever breaks the limits it was quoted; it can pay per call from its own wallet (below).
 - **Pay per call:** over the free limits, an agent or script can pay for one more call with its own wallet: send
   0.01 QUSDC to the treasury and put the transaction hash in `x-kawal-payment`. A rate-limited answer (429) says what
-  to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md)).
+  to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md),
+  [mainnet proof](evidence/pay-per-call.md)).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents nine tools that never sign: they preview a transaction,
   check a token, read its on-chain attestation, list approvals and plans, and return unsigned transactions (a guarded
   swap quote, approval revokes) for the user's own wallet to sign.

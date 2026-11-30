@@ -10,7 +10,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 - Pay per call ([decision 0075](docs/decisions/0075-pay-per-call.md)): over the free limits, a request whose
   `x-kawal-payment` header carries the hash of a recent transfer of 0.01 QUSDC to the treasury passes every per-IP
   limit once; each transfer pays for one call, and a rate-limited answer says what to pay and where. Kawal signs
-  nothing: the agent or script pays from its own wallet.
+  nothing: the agent or script pays from its own wallet. Live proof on mainnet: [`evidence/pay-per-call.md`](evidence/pay-per-call.md).
 - README: a short "Checked and attacked" summary of the fuzz and invariant tests, CodeQL, the red-team reviews and the
   accuracy replay.
 

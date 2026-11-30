@@ -6,11 +6,16 @@
 // PAY_HASH=<hash> reuses a transfer already sent (it must still be within limits.perCall.maxAgeBlocks). The transfer
 // sets its own gas limit: QIE's eth_estimateGas returned 21584 for this QUSDC transfer, which ran out of gas at 52162.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { createPublicClient, createWalletClient, defineChain, encodeFunctionData, erc20Abi, http, type Hex } from 'viem';
-import { privateKeyToAccount } from 'viem/accounts';
+import { pathToFileURL } from 'node:url';
+import type { Hex } from 'viem';
 
 const root = join(import.meta.dirname, '..');
+// viem lives in the workspace packages, not at the root: load it the way the other scripts do.
+const fromApi = createRequire(join(root, 'apps', 'api', 'package.json'));
+const { createPublicClient, createWalletClient, defineChain, encodeFunctionData, erc20Abi, http } = (await import(pathToFileURL(fromApi.resolve('viem')).href)) as typeof import('viem');
+const { privateKeyToAccount } = (await import(pathToFileURL(fromApi.resolve('viem/accounts')).href)) as typeof import('viem/accounts');
 const read = <T>(...p: string[]) => JSON.parse(readFileSync(join(root, ...p), 'utf8')) as T;
 const mainnet = read<{ chainId: number; rpc: string[]; explorer: { url: string }; tokens: { qusdc: { address: Hex; decimals: number } }; kawal: { plansTreasury: Hex } }>('config', 'mainnet.json');
 const limits = read<{ perCall: { header: string; priceBaseUnits: string }; stats: { internalHeader: string } }>('config', 'limits.json');
