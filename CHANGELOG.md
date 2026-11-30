@@ -3,9 +3,30 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
-## [0.1.0] - unreleased
+## [0.2.0] - 2026-11-30
 
-First version, built for QIE Mainnet Hackathon 3.0. It is tagged when the repository becomes public.
+Added after the submission was sent, while the form stays open for edits.
+
+### Added
+
+- `KawalPlans` on QIE mainnet
+  ([`0x52897ccd297F936386023dEE270b5EA0a3EC03C8`](https://mainnet.qie.digital/address/0x52897ccd297F936386023dEE270b5EA0a3EC03C8),
+  source verified): plans are bought in QIE Stable Coin (QUSDC) on chain and each payment goes straight to the
+  treasury. Token, treasury, period and prices are fixed at deployment; the contract has no owner and holds no funds
+  ([decision 0068](docs/decisions/0068-plans-paid-in-qusdc-on-chain.md)).
+- `GET /v1/plans`, `GET /v1/plans/:owner` and the `/plans` page in English and Malay: prices from
+  `config/pricing.json`, the paid-until date read from the chain ([decision 0069](docs/decisions/0069-plans-page-and-api.md)).
+- MCP tools that return unsigned transactions (`kawal_guarded_swap_quote`, `kawal_revoke_approvals`), the token's
+  on-chain attestation (`kawal_token_attestation`) and the plans (`kawal_plans`): nine tools in all, none of which
+  signs. An SVG verdict badge at `/badge/token/<address>.svg`, and the `kawal` command in `kawal-sdk`
+  ([decision 0070](docs/decisions/0070-agent-tools-badge-and-cli.md)).
+- Plan payments reach the owner: `deploy/plans-notify.sh` reads the `Subscribed` events every ten minutes.
+- Accessibility checks cover `/plans` (contrast in both languages, no side scroll, keyboard focus).
+
+## [0.1.0] - 2026-11-30
+
+The version sent to QIE Mainnet Hackathon 3.0, tagged
+[`v0.1.0`](https://github.com/aimanmalib/kawal/releases/tag/v0.1.0) when the repository became public.
 
 ### Added
 
@@ -15,17 +36,22 @@ First version, built for QIE Mainnet Hackathon 3.0. It is tagged when the reposi
   Addresses: [`config/mainnet.json`](config/mainnet.json).
 - API (`apps/api`): transaction preview on a fresh fork of QIE mainnet, token check (buy, transfer, sell),
   guarded swap quotes, approvals, QIELend positions, Watch with web feed and signed webhooks, `/v1/stats`,
-  `/v1/plans`, OpenAPI description, an MCP endpoint for AI agents whose tools never sign (a swap quote and approval
-  revokes come back unsigned), and an SVG verdict badge other sites can embed
-  ([decision 0070](docs/decisions/0070-agent-tools-badge-and-cli.md)).
+  `/v1/plans` (planned prices), OpenAPI description and an MCP endpoint for AI agents whose tools never sign.
 - Web app (`apps/web`) in English and Malay: `/tx`, `/token`, `/tokens`, `/swap`, `/approvals`, `/lend`, `/watch`,
   `/judge`, `/pitch`, `/stats`, `/status` and `/docs`.
-- SDK `kawal-sdk` 0.1.0 (`packages/sdk`): API client, an EIP-1193 provider wrapper that fails open after 15 s,
-  a typed QIE mainnet registry and the `kawal` command (`kawal check`, `kawal preview`), which `npx` runs from the
-  tarball. Served as a tarball from the live site; no npm package.
+- SDK `kawal-sdk` 0.1.0 (`packages/sdk`): API client, an EIP-1193 provider wrapper that fails open after 15 s and
+  a typed QIE mainnet registry, served as a tarball from the live site.
+- Kawal Guard, a browser extension that shows Kawal's preview before the wallet on any dApp, run on official QIE
+  dApps and with QIE Wallet 4.2.5 itself ([`evidence/qie-wallet.md`](evidence/qie-wallet.md),
+  [decision 0066](docs/decisions/0066-run-kawal-with-qie-wallet-itself.md)).
+- Telegram bot [@KawalQIEBot](https://t.me/KawalQIEBot): a token address in, the site's report out
+  ([decision 0067](docs/decisions/0067-telegram-bot-for-token-checks.md)).
+- What the contracts enforce, what depends on the server and what Kawal keeps, on `/docs`
+  ([decision 0065](docs/decisions/0065-security-and-trust-on-docs.md)).
 - Daily on-chain attestation of the token board.
 - Pitch deck from one source, `deck/kandungan.json` (Malay copy `deck/kandungan.ms.json`): `/pitch` renders it and
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
-[0.1.0]: https://github.com/aimanmalib/kawal
+[0.2.0]: https://github.com/aimanmalib/kawal/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/aimanmalib/kawal/releases/tag/v0.1.0

@@ -61,6 +61,21 @@
    ([evidence](evidence/qie-wallet.md)).
 5. **On Telegram:** send any QIE token address to [@KawalQIEBot](https://t.me/KawalQIEBot).
 
+## Judging criteria and where to check them
+
+The hackathon FAQ weighs five criteria; the platform score sheet adds impact and presentation. Each row points at the
+evidence, in this repository or live. [`/judge`](https://kawal.sasateguh.com/judge) has the same map with live checks.
+
+| Criterion | What Kawal shows | Check it |
+|---|---|---|
+| Innovation (30%) | A preview QIE's public RPC cannot give: all five endpoints answer `eth_simulateV1` with -32601, so Kawal runs the transaction on a fresh fork of QIE mainnet. Checks are also enforced on chain, inside the swap. | [/judge](https://kawal.sasateguh.com/judge), [How it works](#how-it-works), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
+| User experience (15%) | One box takes an address, a token, a transaction or a `.qie` name; English and Malay; phone first. Guard shows the preview before the wallet on any dApp. | [Live app](https://kawal.sasateguh.com), [`docs/GUIDE.md`](docs/GUIDE.md), [`docs/DESIGN.md`](docs/DESIGN.md) |
+| Mainnet integration (15%) | Four verified contracts, two buys refused on chain, token attestations every day, a plan contract that takes QUSDC, and a guarded swap signed in QIE Wallet itself. | [Mainnet evidence](#mainnet-evidence), [`evidence/qie-wallet.md`](evidence/qie-wallet.md), [`config/mainnet.json`](config/mainnet.json) |
+| Business potential (15%) | Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; plans paid on chain through `KawalPlans`. | [Business](#business), [/plans](https://kawal.sasateguh.com/plans), [90-day milestones](#milestones-we-commit-to-for-the-next-90-days) |
+| Impact (score sheet) | Real use counted without the project's own traffic, and limits stated plainly. | [/stats](https://kawal.sasateguh.com/stats), [Limitations](#limitations) |
+| Presentation (score sheet) | One deck source for `/pitch` and the PDF, a five-step guide with screenshots, decisions recorded. | [/pitch](https://kawal.sasateguh.com/pitch), [`docs/deck.pdf`](docs/deck.pdf), [`docs/DECISIONS.md`](docs/DECISIONS.md) |
+
 ## The problem
 
 Wallets show a preview of a transaction by asking the chain to simulate it first. QIE's public RPC cannot do that:
@@ -135,8 +150,9 @@ local fork: [evidence/dry-run.md](evidence/dry-run.md).
 
 ## Tests
 
-- 91 contract tests (unit, fuzz and invariant), 100% line coverage of `contracts/src`, and the invariant "the router
-  holds no QIE, token or approval after any call" with 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
+- 659 tests pass on a clean checkout: 123 contract tests (unit, fuzz and invariant) with 100% line coverage of
+  `contracts/src`, and 536 for the API, web app and SDK. The invariant "the router holds no QIE, token or approval
+  after any call" has 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
 - The API, SDK and web app have offline test suites (recorded fixtures, no network), and browser tests run on
   WebKit (iPhone 13) and Chromium.
 

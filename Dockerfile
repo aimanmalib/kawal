@@ -23,7 +23,7 @@ COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
 COPY packages/sdk/package.json packages/sdk/
 RUN pnpm install --frozen-lockfile --ignore-scripts --filter @kawal/api... --filter @kawal/web... --filter kawal-sdk...
-COPY tsconfig.base.json ./
+COPY tsconfig.base.json LICENSE llms.txt ./
 COPY config config
 COPY apps apps
 COPY packages packages

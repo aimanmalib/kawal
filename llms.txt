@@ -1,0 +1,37 @@
+# Kawal
+
+> Kawal shows what a transaction will do on QIE (chain 1990) before it is signed. QIE's public RPC cannot simulate a transaction, so Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves the wallet, what comes in and who gets permission to spend. MIT licence, English and Malay.
+
+Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling) by Aiman Malib, a diploma student in Malaysia. The live app is https://kawal.sasateguh.com. Every number the repository quotes is generated into docs/MEASURED.md and checked by the test gate (`pnpm gate`). This file is a map for AI readers; the same file is served at https://kawal.sasateguh.com/llms.txt.
+
+## Start here
+
+- [README](https://github.com/aimanmalib/kawal/blob/main/README.md): what Kawal does, the judging criteria with their evidence, mainnet evidence, tests and limitations
+- [For judges](https://kawal.sasateguh.com/judge): live checks of every claim, no wallet needed
+- [Guide](https://github.com/aimanmalib/kawal/blob/main/docs/GUIDE.md): Kawal in five steps, with screenshots
+
+## Developers
+
+- [Docs](https://kawal.sasateguh.com/docs): REST API, SDK, command line, Kawal Guard, MCP server, security and trust
+- [OpenAPI](https://kawal.sasateguh.com/openapi.json): the REST API described for machines
+- [SDK](https://github.com/aimanmalib/kawal/blob/main/packages/sdk/README.md): kawal-sdk, an API client, an EIP-1193 provider wrapper, a typed QIE mainnet registry and the `kawal` command
+- MCP server: `https://kawal.sasateguh.com/mcp` (streamable HTTP), nine tools for AI agents; none of them signs
+
+## Evidence
+
+- [Measured numbers](https://github.com/aimanmalib/kawal/blob/main/docs/MEASURED.md): tests and coverage, the simulation gap on QIE RPC, preview answer time, token checks, guarded swaps, uptime, attestations
+- [Mainnet addresses](https://github.com/aimanmalib/kawal/blob/main/config/mainnet.json): Kawal's contracts and the QIE contracts it reads
+- [QIE Wallet evidence](https://github.com/aimanmalib/kawal/blob/main/evidence/qie-wallet.md): Kawal Guard run with QIE Wallet 4.2.5
+- [Security](https://github.com/aimanmalib/kawal/blob/main/docs/SECURITY.md): threat model and what each contract enforces
+
+## Design
+
+- [Architecture](https://github.com/aimanmalib/kawal/blob/main/docs/ARCHITECTURE.md)
+- [Decisions](https://github.com/aimanmalib/kawal/blob/main/docs/DECISIONS.md): one record for each decision
+- [AI usage](https://github.com/aimanmalib/kawal/blob/main/AI_USAGE.md): how AI coding agents built Kawal under rules the author set
+
+## Optional
+
+- [Changelog](https://github.com/aimanmalib/kawal/blob/main/CHANGELOG.md)
+- [Build log](https://github.com/aimanmalib/kawal/blob/main/docs/BUILD-LOG.md)
+- [Pitch deck](https://kawal.sasateguh.com/pitch)

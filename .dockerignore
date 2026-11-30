@@ -4,6 +4,8 @@
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
 !tsconfig.base.json
+!LICENSE
+!llms.txt
 !config/**
 !apps/api/package.json
 !apps/api/tsconfig*.json
