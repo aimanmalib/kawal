@@ -32,7 +32,7 @@ Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooli
 
 - [Architecture](https://github.com/aimanmalib/kawal/blob/main/docs/ARCHITECTURE.md)
 - [Decisions](https://github.com/aimanmalib/kawal/blob/main/docs/DECISIONS.md): one record for each decision
-- [AI usage](https://github.com/aimanmalib/kawal/blob/main/AI_USAGE.md): how AI coding agents built Kawal under rules the author set
+- [AI usage](https://github.com/aimanmalib/kawal/blob/main/AI_USAGE.md): how Kawal was built: the author chose the problem, set the rules and decided what to build; AI coding agents wrote the code
 
 ## Optional
 

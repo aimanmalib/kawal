@@ -87,7 +87,7 @@ Business: wallets pay for this layer elsewhere (Consensys bought Wallet Guard fo
 
 Honestly: no outside wallet has used Kawal's contracts yet; every transaction above is my own. /stats shows real use only; my 90-day targets are in the repo.
 
-Built with AI coding agents (Claude Code): they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and the server. I answer for every claim here.
+Built with AI coding agents (Claude Code) on my own server. I chose the problem, set the rules every part follows (both languages, every number measured, no invented users) and decided what to build and when; the agents wrote the code and tests. I paid for the mainnet deployment and the server, I can explain the architecture, and I answer for every claim here.
 
 ## LinkedIn
 https://www.linkedin.com/in/aimanmalib

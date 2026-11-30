@@ -144,7 +144,7 @@
       "no": "No",
       "offline": "Kawal could not be reached. Check your connection and try again.",
       "loadingPage": "Opening the page…",
-      "aiDisclosure": "I'm Aiman Malib, a diploma student in Malaysia and the only person behind Kawal. I build with AI coding agents (Claude Code) that run on my own server. The hackathon FAQ encourages AI-assisted development. For Kawal, AI planning sessions wrote the specification under rules I set, and separate AI review sessions challenged the design before and during the build. The agents wrote the code from that specification, with its tests and documentation. I registered for the event and paid for the mainnet deployment. I pay for the server Kawal runs on, and I am responsible for this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone of my own voice.",
+      "aiDisclosure": "I'm Aiman Malib, a diploma student in Malaysia and the only person behind Kawal. I build with AI coding agents (Claude Code) that run on my own server. The hackathon FAQ encourages AI-assisted development. For Kawal, I chose the problem, set the rules every part follows (both languages, every number measured, no invented users) and decided what to build and when. AI planning sessions wrote the specification under those rules, and separate AI review sessions challenged the design before and during the build. The agents wrote the code from that specification, with its tests and documentation. I registered for the event and paid for the mainnet deployment. I pay for the server Kawal runs on, I can explain the architecture, and I am responsible for this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video is an AI clone of my own voice.",
       "whoBuilt": {
         "title": "Who built this",
         "role": "Diploma student in Malaysia. Builds and runs Kawal.",
@@ -360,7 +360,7 @@
       "built": {
         "title": "Who builds it, and its limits",
         "who": "Kawal is built and run by one person: Aiman Malib, a diploma student in Malaysia, for QIE Mainnet Hackathon 3.0.",
-        "ai": "AI coding agents planned and wrote Kawal under rules the founder set. The founder paid for the mainnet deployment, pays for the server and is responsible for the project.",
+        "ai": "The founder chose the problem, set the rules every part follows and decided what to build and when; AI coding agents (Claude Code) wrote the code and tests. The founder paid for the mainnet deployment, pays for the server, can explain the architecture and is responsible for the project.",
         "aiLink": "How AI was used",
         "judge": "Check every claim on the judge page",
         "limitsTitle": "Limits",
