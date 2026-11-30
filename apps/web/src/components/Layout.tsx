@@ -187,6 +187,9 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <Link href="/pitch" aria-current={here('pitch')}>
             {t('web.nav.pitch')}
           </Link>
+          <Link href="/plans" aria-current={here('plans')}>
+            {t('web.nav.plans')}
+          </Link>
           <Outbound href={judge.docsBase + (judge.guide[locale as keyof typeof judge.guide] ?? judge.guide.en)}>{t('web.nav.guide')}</Outbound>
         </p>
         <p className="ftr-small">{t('web.footer.disclaimer')}</p>

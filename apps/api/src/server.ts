@@ -8,6 +8,7 @@ import { chainReader } from './approvals/reader.js';
 import { resolveName } from './approvals/names.js';
 import { ApprovalService } from './approvals/service.js';
 import { LendService } from './lend/service.js';
+import { PlansService } from './plans/service.js';
 import { TxLookupService } from './receipt/service.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
@@ -149,6 +150,7 @@ const app = buildApp({
   approvals,
   watch: { store: watchStore, resolve: approvals.resolve },
   lend: { service: new LendService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.lend }), resolve: approvals.resolve },
+  plans: { service: new PlansService({ chain: upstream, config }), resolve: approvals.resolve },
   txLookup: new TxLookupService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.txLookup, contracts }),
   status,
   usage,

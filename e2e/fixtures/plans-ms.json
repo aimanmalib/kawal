@@ -1,0 +1,50 @@
+{
+  "chainId": 1990,
+  "deployed": false,
+  "contract": null,
+  "treasury": "0xCda8b7C6eEf9D0AdF352d8DCc818c7F4714ddB2c",
+  "token": {
+    "address": "0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5",
+    "symbol": "QUSDC",
+    "decimals": 6
+  },
+  "period": {
+    "days": 30,
+    "seconds": 2592000
+  },
+  "plans": [
+    {
+      "planId": 0,
+      "id": "free",
+      "name": "Percuma",
+      "for": "orang ramai dan dApp kecil",
+      "adds": "semua yang ada di laman ini, dan API tanpa kunci pada had percuma",
+      "price": 0,
+      "priceBaseUnits": "0",
+      "limitsTimes": 1,
+      "paid": false
+    },
+    {
+      "planId": 1,
+      "id": "builder",
+      "name": "Builder",
+      "for": "dApp, bot dan ejen AI",
+      "adds": "kunci API dan webhook bertandatangan",
+      "price": 25,
+      "priceBaseUnits": "25000000",
+      "limitsTimes": 10,
+      "paid": true
+    },
+    {
+      "planId": 2,
+      "id": "wallet",
+      "name": "Wallet",
+      "for": "dompet, launchpad dan bahagian hadapan DEX",
+      "adds": "nod fork sendiri dan pratonton di dalam skrin tandatangan",
+      "price": 250,
+      "priceBaseUnits": "250000000",
+      "limitsTimes": 50,
+      "paid": true
+    }
+  ]
+}

@@ -13,7 +13,7 @@ import { explorerAddress } from '../lib/chain';
 import { groupInt } from '../lib/format';
 import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
-import { Outbound } from '../components/Link';
+import { Link, Outbound } from '../components/Link';
 
 const SECTIONS = ['guard', 'sdk', 'api', 'mcp', 'contracts', 'trust', 'limits', 'limitations'] as const;
 // Which of the trust items in config/judge.json each heading covers; the text is web.docs.trustItem.<group>.<key>.
@@ -232,7 +232,17 @@ export function Docs() {
         </p>
       </Section>
 
-      <Section id="limits">{fromSpec((s) => <Limits spec={s} />)}</Section>
+      <Section id="limits">
+        {fromSpec((s) => (
+          <Limits spec={s} />
+        ))}
+        <p>{t('web.docs.plansLede')}</p>
+        <p>
+          <Link href="/plans" className="btn btn-quiet" data-testid="docs-plans">
+            {t('web.docs.plansLink')}
+          </Link>
+        </p>
+      </Section>
 
       <Section id="limitations">
         <ul className="docs-list">

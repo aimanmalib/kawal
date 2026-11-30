@@ -281,6 +281,26 @@ export interface LendScenario {
 
 export const lend = (owner: string, lang: string) => request<ApiLend>('/v1/lend/' + encodeURIComponent(owner), lang);
 
+/** GET /v1/plans (decision 0069): `planId` is a plan's id on KawalPlans; `contract` is null until it is deployed. */
+export interface ApiPlans {
+  chainId: number;
+  deployed: boolean;
+  contract: string | null;
+  treasury: string;
+  token: { address: string; symbol: string; decimals: number };
+  period: { days: number; seconds: number };
+  plans: { planId: number; id: string; name: string; for: string; adds: string; price: number; priceBaseUnits: string; limitsTimes: number; paid: boolean }[];
+}
+export type ApiPlan = ApiPlans['plans'][number];
+
+/** GET /v1/plans/:owner: each paid plan read from KawalPlans at `block` (paidUntil in Unix seconds, 0 = never paid). */
+export type ApiAccountPlans =
+  | { deployed: false; account: string; name: string | null }
+  | { deployed: true; contract: string; account: string; name: string | null; block: number; current: string; balance: string; checkedAt: number; plans: { planId: number; id: string; paidUntil: number; active: boolean; price: string }[] };
+
+export const plansList = (lang: string) => request<ApiPlans>('/v1/plans', lang);
+export const accountPlans = (owner: string, lang: string) => request<ApiAccountPlans>('/v1/plans/' + encodeURIComponent(owner), lang);
+
 export interface ApiStatus {
   checkedAt: number;
   endpoints: { host: string; height: number | null; latencyMs: number | null }[];

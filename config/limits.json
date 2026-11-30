@@ -109,6 +109,12 @@
     "sliderMaxPct": 200,
     "sliderStepPct": 1
   },
+  "plans": {
+    "perMinutePerIp": 20,
+    "cacheSeconds": 10,
+    "maxCachedAccounts": 1000,
+    "waitBlocks": 30
+  },
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,

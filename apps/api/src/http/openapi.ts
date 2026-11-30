@@ -19,7 +19,7 @@ export interface Operation {
   method: Method;
   path: string;
   id: string;
-  tag: 'preview' | 'tokens' | 'swap' | 'wallet' | 'watch' | 'network' | 'agents' | 'meta';
+  tag: 'preview' | 'tokens' | 'swap' | 'wallet' | 'plans' | 'watch' | 'network' | 'agents' | 'meta';
   params?: Param[];
   body?: Record<string, unknown>;
   limit?: Limit;
@@ -82,6 +82,8 @@ export function operations(config: Config): Operation[] {
     { method: 'post', path: '/v1/swap/quote', id: 'quoteGuardedSwap', tag: 'swap', body: bodySchema(swapQuoteBody(config)), limit: { perMinute: l.swap.quotePerMinutePerIp }, responses: ['ok', 'bad', 'closed', 'limited', 'unavailable', 'timeout'] },
     { method: 'get', path: '/v1/approvals/{owner}', id: 'listApprovals', tag: 'wallet', params: ['owner'], limit: { perMinute: l.approvals.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
     { method: 'get', path: '/v1/lend/{owner}', id: 'lendHealth', tag: 'wallet', params: ['owner'], limit: { perMinute: l.lend.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
+    { method: 'get', path: '/v1/plans', id: 'listPlans', tag: 'plans', responses: ['ok'] },
+    { method: 'get', path: '/v1/plans/{owner}', id: 'accountPlans', tag: 'plans', params: ['owner'], limit: { perMinute: l.plans.perMinutePerIp }, responses: ['ok', 'bad', 'notFound', 'limited', 'unavailable'] },
     { method: 'post', path: '/v1/watch', id: 'createWatch', tag: 'watch', body: watchBody, limit: { perDay: l.watch.subscriptionsPerIpPerDay }, responses: ['created', 'bad', 'limited'] },
     { method: 'delete', path: '/v1/watch/{id}', id: 'deleteWatch', tag: 'watch', params: ['id'], responses: ['deleted', 'notFound'] },
     { method: 'get', path: '/v1/watch/{id}/feed', id: 'watchFeed', tag: 'watch', params: ['id'], responses: ['ok', 'notFound'] },

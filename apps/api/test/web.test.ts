@@ -34,7 +34,7 @@ afterAll(async () => {
 });
 
 describe('web app serving', () => {
-  it.each(['/', '/tx', '/tokens', '/swap', '/approvals', '/approvals/alice.qie', '/watch', '/judge', '/pitch', `/token/${TOKEN}`, '/tx?x=1', `/tx/0x${'ab'.repeat(32)}`])('serves the page at %s with 200, no-transform and CSP', async (url) => {
+  it.each(['/', '/tx', '/tokens', '/swap', '/approvals', '/approvals/alice.qie', '/watch', '/judge', '/pitch', '/plans', `/token/${TOKEN}`, '/tx?x=1', `/tx/0x${'ab'.repeat(32)}`])('serves the page at %s with 200, no-transform and CSP', async (url) => {
     const res = await app.inject(url);
     expect(res.statusCode).toBe(200);
     expect(res.headers['content-type']).toMatch(/^text\/html/);

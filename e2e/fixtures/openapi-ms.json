@@ -32,6 +32,10 @@
       "description": "Kesihatan dompet"
     },
     {
+      "name": "plans",
+      "description": "Pelan dan bayaran"
+    },
+    {
       "name": "watch",
       "description": "Amaran pantau"
     },
@@ -695,6 +699,134 @@
         ],
         "summary": "Kesihatan QIELend",
         "description": "Cagaran, pinjaman dan sejauh mana QIE boleh bergerak sebelum kedudukan QIELend boleh dicairkan. Paling banyak 20 permintaan seminit bagi setiap IP pelanggan.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Alamat dompet atau nama name.qie.",
+            "schema": {
+              "type": "string",
+              "maxLength": 253,
+              "description": "0x address or name.qie"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak sah.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Tidak dijumpai.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan dari IP ini; lihat retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "RPC QIE atau penjelajah tidak menjawab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plans": {
+      "get": {
+        "operationId": "listPlans",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Pelan dan harga",
+        "description": "Pelan Kawal: setiap harga dalam QUSDC dan dalam unit asas, tempoh, token bayarannya, perbendaharaan dan kontrak KawalPlans (null sehingga ia dilancarkan).",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Bahasa teks dalam jawapan.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berjaya.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plans/{owner}": {
+      "get": {
+        "operationId": "accountPlans",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Pelan yang dibayar oleh akaun",
+        "description": "Bagi setiap pelan berbayar: masa ia dibayar sehingga, sama ada ia aktif dan harganya, dibaca dari KawalPlans pada satu blok, bersama baki QUSDC akaun itu. Menyatakan deployed: false sehingga KawalPlans dilancarkan. Paling banyak 20 permintaan seminit bagi setiap IP pelanggan.",
         "parameters": [
           {
             "name": "owner",
