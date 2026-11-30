@@ -2,7 +2,7 @@
 
 > Kawal shows what a transaction will do on QIE (chain 1990) before it is signed. QIE's public RPC cannot preview a transaction (eth_call gives only the return value; eth_simulateV1, debug_traceCall and trace_call answer -32601), so Kawal runs it on a fresh fork of QIE mainnet and says in plain words what leaves the wallet, what comes in and who gets permission to spend. MIT licence, English and Malay.
 
-Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling) by Aiman Malib, a diploma student in Malaysia. The live app is https://kawal.sasateguh.com. Every number the repository quotes is generated into docs/MEASURED.md and checked by the test gate (`pnpm gate`). This file is a map for AI readers; the same file is served at https://kawal.sasateguh.com/llms.txt.
+Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooling) by Aiman Malib, a diploma student in Malaysia. The live app is https://kawal.sasateguh.com. Every number the repository quotes is generated into `docs/MEASURED.md` and checked by the test gate (`pnpm gate`). This file is a map for AI readers; the same file is served at https://kawal.sasateguh.com/llms.txt.
 
 ## Start here
 
