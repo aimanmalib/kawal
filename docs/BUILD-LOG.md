@@ -2,6 +2,19 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Kawal with QIE Wallet itself; Guard's dialog under a strict Content-Security-Policy
+
+- Kawal was run with QIE Wallet 4.2.5 (decision 0066, `scripts/qie-wallet-test.ts`, `evidence/qie-wallet.md`):
+  Kawal found QIE Wallet through EIP-6963 and connected; on the QIE Dex stake page Kawal Guard's preview opened 7 s
+  after Stake while QIE Wallet had no request, and "Continue to wallet" opened QIE Wallet's own signing screen for the
+  same call; a guarded swap of 0.01 QIE for QUSDC was signed in QIE Wallet and delivered the previewed 0.001682 QUSDC
+  (`0x6d711b…3bba`). The throwaway wallet is listed in `kawal.internalWallets`.
+- Guard's dialog lost its styles on pages whose Content-Security-Policy allows no inline styles, Kawal's own site
+  among them; it now uses a constructed stylesheet. A new test in `e2e-guard/guard.spec.ts` failed before the change
+  and passes after it.
+- The Description, README, deck and presentation date the router count (35 calls by 29 Nov) instead of reading it as
+  a running total.
+
 ## 2026-11-30 — Security and trust on the docs page
 
 - On wide screens the header row now shows "For judges" and "Docs" beside the language switch; before, they were only

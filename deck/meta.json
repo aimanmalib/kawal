@@ -28,7 +28,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each)\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts\nKawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each), then with QIE Wallet itself\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
   "links": []
  },
  {
@@ -36,7 +36,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter: 33 went through, 2 refused\n20\ntokens, attested daily since 25 Nov: the board's verdicts on chain\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend.",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nMainnet Integration\nMainnet Integration\n3\ncontracts on QIE mainnet, source verified on the explorer\n35\ncalls to KawalRouter by 29 Nov: 33 went through, 2 refused\n21\ntokens with verdicts on chain, from a run every day since 25 Nov\n\nEvery preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.\n\nUses all 5 QIE parts named in the judging bonus: QIE Wallet (Guard and a guarded swap run in it), QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend.",
   "links": []
  },
  {
@@ -48,7 +48,7 @@
   "links": []
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTraction\nUse so far, honestly\nFrom outside the project: 0 wallets, 0 guarded swaps, 0 previews or token checks (2026-11-30)\nThe project's own, not counted as use: 35 router calls, 50 replayed previews to time answers, token verdicts attested every day since 25 Nov\n90-day targets: 10 outside wallets, 10 guarded swaps, 100 previews and checks, 10 SDK downloads\n\nCounted on chain and at https://kawal.sasateguh.com/stats",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nTraction\nUse so far, honestly\nFrom outside the project: 0 wallets, 0 guarded swaps, 0 previews or token checks (2026-11-30)\nThe project's own, not counted as use: 35 router calls by 29 Nov, 50 replayed previews to time answers, token verdicts attested every day since 25 Nov\n90-day targets: 10 outside wallets, 10 guarded swaps, 100 previews and checks, 10 SDK downloads\n\nCounted on chain and at https://kawal.sasateguh.com/stats",
   "links": [
    {
     "href": "https://kawal.sasateguh.com/stats",

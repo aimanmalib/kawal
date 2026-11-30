@@ -74,7 +74,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/D
 | QIELend markets | Health factor, liquidation price and alerts on `/lend` and in Watch | `config/mainnet.json` `lend` |
 | QUSDC (QIE Stable Coin) | `KawalRouter` values it at one dollar in the oracle check; guarded swaps buy it; it is the home page's first token to check, and the daily job attests its verdict on chain | `0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5` |
 | QIE ID (`.qie` names) | Read only: type a `.qie` name instead of an address on `/approvals`, `/lend` and `/watch` | `0x9aab56e7727af53A3131985BFB16d845319b7bdc` (zone contract) |
-| QIE Wallet | Found by its EIP-6963 id `me.qiewallet` (as QIE Wallet 4.2.5 announces itself) and listed first when you connect | `config/mainnet.json` `qieWallet` |
+| QIE Wallet | Found by its EIP-6963 id `me.qiewallet` (as QIE Wallet 4.2.5 announces itself) and listed first when you connect; Guard and a guarded swap were run with QIE Wallet itself ([`evidence/qie-wallet.md`](evidence/qie-wallet.md)) | `config/mainnet.json` `qieWallet` |
 | QIE Wallet MCP | Kawal's MCP server is meant to run next to it: the wallet MCP reads balances and names, Kawal previews | `mcp.qie.digital` |
 | QIE explorer | Contract ABIs for decoding; links for every block and transaction | `mainnet.qie.digital` |
 
@@ -165,6 +165,14 @@ nothing was sent; written by [`scripts/guard-on-dapps.ts`](scripts/guard-on-dapp
 Not reached with a stand-in wallet, so not claimed: QUSDC Stable (it needs collateral the project's wallets do not
 hold), QIE ID (a name costs more QIE than they hold) and the QIE Dex token creator (it accepts MetaMask only).
 
+**With QIE Wallet itself** (QIE Wallet 4.2.5, 30 Nov 2026, one run per step, a throwaway wallet counted as the
+project's own; written by [`scripts/qie-wallet-test.ts`](scripts/qie-wallet-test.ts), method and screenshots in
+[`evidence/qie-wallet.md`](evidence/qie-wallet.md)): Kawal found QIE Wallet through EIP-6963 and connected to it. On
+the QIE Dex stake page, Kawal's preview opened 7 s after Stake while QIE Wallet had no request; "Continue to wallet"
+then opened QIE Wallet's own signing screen for the same call. A guarded swap of 0.01 QIE for QUSDC was signed in QIE
+Wallet ([`0x6d711b…3bba`](https://mainnet.qie.digital/tx/0x6d711b1bbf96a78e5e61df25d874a7672d281676d5e7a6ec7a9c8dd294c63bba)):
+0.001682 QUSDC previewed, 0.001682 delivered.
+
 Kawal Guard is a browser extension built from the same `wrapProvider`. Its page script runs before the page's own
 code and wraps every wallet the page can find: `window.ethereum`, `window.qie` (QIE Wallet sets both) and each wallet
 that announces itself through EIP-6963. A transaction sent on QIE mainnet opens Kawal's preview first. "Cancel" gives
@@ -178,13 +186,14 @@ transaction goes on with a notice.
 - **Source:** [`packages/sdk/src/guard.ts`](packages/sdk/src/guard.ts) (the wrapping) and
   [`packages/sdk/guard/`](packages/sdk/guard) (manifest, icons, English and Malay texts); built by
   `pnpm --filter kawal-sdk run pack:guard <dir>`, the same zip every time for the same source.
-- **Tests:** on three official QIE dApps as above (stand-in wallet, the Kawal API calls marked internal), unit tests in
+- **Tests:** on three official QIE dApps as above (stand-in wallet, the Kawal API calls marked internal), with QIE
+  Wallet 4.2.5 ([`scripts/qie-wallet-test.ts`](scripts/qie-wallet-test.ts)), unit tests in
   [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
   [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives a
   dApp page that contains no Kawal code (`pnpm e2e:guard`).
 - **Not done yet:** it is not in the Chrome Web Store, it does not wrap the old `send`/`sendAsync` methods some
-  older dApps still call, it does not run inside frames (a dApp shown in an iframe), and it has not been recorded
-  together with QIE Wallet itself.
+  older dApps still call, it does not run inside frames (a dApp shown in an iframe), and it has not been tried with
+  QIE Wallet's phone app.
 
 ## Fixtures we deployed
 
@@ -323,7 +332,8 @@ Ia juga menyenaraikan dan membatalkan kelulusan lama, dan memantau dompet atau k
 Pembangun boleh memakai SDK, API dan pelayan MCP untuk ejen AI.
 Sambungan pelayar Kawal Guard membuka pratonton sebelum dompet di mana-mana dApp, tanpa mengubah dApp itu; diuji sekali setiap satu di
 halaman stake QIE Dex, balutan QIE ke WQIE di halaman swap QIE Dex dan QIE Bridge (dompet ujian yang tidak boleh menandatangan, tiada
-apa dihantar).
+apa dihantar), dan bersama QIE Wallet 4.2.5 sendiri: pratonton dibuka sebelum skrin tandatangan QIE Wallet, dan satu tukaran terkawal
+ditandatangani dalam QIE Wallet ([`evidence/qie-wallet.md`](evidence/qie-wallet.md)).
 Ia menggunakan kelima-lima komponen QIE dalam bonus penjurian: QIE Wallet (disenarai dahulu bila menyambung), QIE
 mainnet, QIE ID (nama `.qie`), QIE Dex dan QIE Oracle, serta QIELend.
 Laman: https://kawal.sasateguh.com (Inggeris dan Bahasa Melayu).

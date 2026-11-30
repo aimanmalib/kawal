@@ -45,7 +45,7 @@ export function attestedEveryDay(measured: string, sinceDay: number): number[] |
 export const CLAIMS: Claim[] = [
   {
     name: 'router calls',
-    description: /router has taken (\d+) calls: (\d+) went through and (\d+) were refused/,
+    description: /router ha[sd] taken (\d+) calls: (\d+) went through and (\d+) were refused/,
     held: line(/All calls to `KawalRouter`[^:\n]*: (\d+); went through: (\d+); refused: (\d+)/),
   },
   {

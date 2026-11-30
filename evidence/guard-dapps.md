@@ -27,4 +27,5 @@ Not reached with a stand-in wallet, so not claimed:
 - QUSDC Stable (`stable.qie.digital`): "Lock Collateral" stays disabled without WUSDC, which the project's wallets do not hold.
 - QIE ID (`id.qie.digital`): a name costs about 84 dollars in QIE, more than the project's wallets hold.
 - QIE Dex token creator: the page says token creation works only through MetaMask and stopped at its own form checks.
-- QIE Wallet itself: the test wallet was a stand-in, not QIE Wallet. Kawal Guard together with QIE Wallet has not been recorded.
+- QIE Wallet itself: the test wallet here was a stand-in. Kawal Guard with QIE Wallet 4.2.5 was recorded the next day, on
+  the QIE Dex stake page and on Kawal's own swap page, in [`qie-wallet.md`](qie-wallet.md).

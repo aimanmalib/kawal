@@ -46,10 +46,24 @@ function el<K extends keyof HTMLElementTagNameMap>(doc: Document, tag: K, classN
   return node;
 }
 
+/** True when the document can give a shadow root a constructed stylesheet (Chrome 73+, Safari 16.4+, Firefox 101+). */
+function canAdopt(doc: Document, root: ShadowRoot): boolean {
+  const Sheet = doc.defaultView?.CSSStyleSheet;
+  return 'adoptedStyleSheets' in root && typeof Sheet === 'function' && typeof Sheet.prototype.replaceSync === 'function';
+}
+
 function mount(doc: Document): { host: HTMLElement; root: ShadowRoot } {
   const host = doc.createElement('kawal-preview');
   const root = host.attachShadow({ mode: 'open' });
-  root.append(el(doc, 'style', undefined, STYLE));
+  // A constructed stylesheet is not an inline <style>, so a page whose Content-Security-Policy has no 'unsafe-inline'
+  // for styles (Kawal's own site, many dApps) still styles the dialog. Older engines get the <style> element.
+  if (canAdopt(doc, root)) {
+    const sheet = new doc.defaultView!.CSSStyleSheet();
+    sheet.replaceSync(STYLE);
+    root.adoptedStyleSheets = [sheet];
+  } else {
+    root.append(el(doc, 'style', undefined, STYLE));
+  }
   doc.body.append(host);
   return { host, root };
 }

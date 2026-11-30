@@ -80,7 +80,17 @@ async function launch(locale: string): Promise<BrowserContext> {
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
     viewport: { width: 1280, height: 800 },
   });
-  await ctx.route(DAPP + '**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: dappHtml }));
+  // `?csp=strict` serves the same page with a Content-Security-Policy that allows no inline styles but lets the page reach
+  // the Kawal API, like Kawal's own site.
+  const strict = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; connect-src 'self' https://kawal.sasateguh.com";
+  await ctx.route(DAPP + '**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      headers: route.request().url().includes('csp=strict') ? { 'content-security-policy': strict } : {},
+      body: dappHtml,
+    }),
+  );
   await ctx.route('https://kawal.sasateguh.com/**', (route) => {
     kawalCalls.push(new URL(route.request().url()).pathname);
     if (route.request().method() === 'OPTIONS') {
@@ -132,6 +142,24 @@ test('a transaction on QIE opens the preview first; Cancel gives the dApp 4001 a
   await dialog.getByRole('button', { name: sdkText.en.cancel! }).click();
   await expect(page.locator('#out')).toHaveText('error 4001');
   expect(await asked(page)).not.toContain('eth_sendTransaction');
+  await page.close();
+});
+
+test('the preview keeps its look on a page whose Content-Security-Policy allows no inline styles', async () => {
+  const page = await context.newPage();
+  await page.addInitScript(walletScript('0x7c6'));
+  await page.goto(DAPP + '?csp=strict');
+  await expect(page).toHaveTitle('found Test Wallet');
+  await page.click('#send');
+  const dialog = page.locator('kawal-preview');
+  await expect(dialog.getByRole('button', { name: sdkText.en.cancel! })).toBeVisible();
+  const look = await page.evaluate(() => {
+    const root = document.querySelector('kawal-preview')!.shadowRoot!;
+    return { backdrop: getComputedStyle(root.querySelector('.backdrop')!).position, corner: getComputedStyle(root.querySelector('.box')!).borderTopLeftRadius };
+  });
+  expect(look).toEqual({ backdrop: 'fixed', corner: '12px' });
+  await dialog.getByRole('button', { name: sdkText.en.cancel! }).click();
+  await expect(page.locator('#out')).toHaveText('error 4001');
   await page.close();
 });
 

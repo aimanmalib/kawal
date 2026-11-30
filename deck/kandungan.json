@@ -71,7 +71,7 @@
         "Guarded swaps through KawalRouter",
         "List and revoke approvals",
         "QIELend health and wallet alerts",
-        "Kawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each)"
+        "Kawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each), then with QIE Wallet itself"
       ],
       "gambar": "img/guard-qiedex.png",
       "kapsyen": "Kawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)"
@@ -111,16 +111,16 @@
         },
         {
           "nilai": "35",
-          "label": "calls to KawalRouter: 33 went through, 2 refused"
+          "label": "calls to KawalRouter by 29 Nov: 33 went through, 2 refused"
         },
         {
-          "nilai": "20",
-          "label": "tokens, attested daily since 25 Nov: the board's verdicts on chain"
+          "nilai": "21",
+          "label": "tokens with verdicts on chain, from a run every day since 25 Nov"
         }
       ],
       "kaki": [
         "Every preview is a copy of QIE mainnet at the latest block. The router reads 3 QIE Oracle feeds. All counted transactions are the project's own, not users.",
-        "Uses all 5 QIE parts named in the judging bonus: QIE Wallet, QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend."
+        "Uses all 5 QIE parts named in the judging bonus: QIE Wallet (Guard and a guarded swap run in it), QIE mainnet, QIE ID (.qie names), QIE Dex and QIE Oracle, plus QIELend."
       ]
     },
     {
@@ -158,7 +158,7 @@
       "kriteria": "Traction",
       "poin": [
         "From outside the project: 0 wallets, 0 guarded swaps, 0 previews or token checks (2026-11-30)",
-        "The project's own, not counted as use: 35 router calls, 50 replayed previews to time answers, token verdicts attested every day since 25 Nov",
+        "The project's own, not counted as use: 35 router calls by 29 Nov, 50 replayed previews to time answers, token verdicts attested every day since 25 Nov",
         "90-day targets: 10 outside wallets, 10 guarded swaps, 100 previews and checks, 10 SDK downloads"
       ],
       "kaki": [
