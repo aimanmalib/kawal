@@ -3,6 +3,16 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.3.3] - 2026-11-30
+
+### Changed
+
+- The AI disclosure, approved by the author, says what he did: he chose the problem, set the rules every part follows
+  (both languages, every number measured, no invented users), decided what to build and when, and can explain the
+  architecture; AI planning sessions wrote the specification and AI coding agents wrote the code and tests. The same text
+  is in the policy note, README, `AI_USAGE.md`, /judge and the deck, in English and Malay; the Description and the home
+  page carry the short form. Deck reprinted.
+
 ## [0.3.2] - 2026-11-30
 
 ### Changed
@@ -154,6 +164,7 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.3.3]: https://github.com/aimanmalib/kawal/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/aimanmalib/kawal/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/aimanmalib/kawal/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/aimanmalib/kawal/compare/v0.2.2...v0.3.0

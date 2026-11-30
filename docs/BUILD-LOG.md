@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — AI disclosure names the author's part
+
+- An independent review read the old disclosure ("AI planning sessions wrote the specification … the agents wrote the
+  code") as close to the event's disqualification for "minimal developer contribution". The author approved a new text
+  that also says what he did: chose the problem, set the rules every part follows, decided what to build and when, and
+  can explain the architecture. It replaced the one disclosure in all its places in both languages; the tests that hold
+  them equal (`apps/web/test/deck.test.ts`, `e2e/who-built.spec.ts`) passed, and the live /judge, home page and /pitch
+  show it in English and Malay.
+
 ## 2026-11-30 — Lessons kit applied: README header, Guard wording, thumbnail, independent review, stats correction
 
 - The README header leads with the demo video (98 s), the judges' path and the deck PDF, with a thumbnail that opens the
