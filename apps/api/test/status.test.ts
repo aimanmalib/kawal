@@ -134,6 +134,23 @@ describe('SwapCounter', () => {
     await c.read();
     expect(ranges.slice(2)).toEqual(['26-27']);
   });
+
+  it('shares one scan between callers that arrive during it, so no block range is counted twice', async () => {
+    const ranges: string[] = [];
+    const rpc: RpcCall = async (_u, method, params) => {
+      if (method === 'eth_blockNumber') return '0x19';
+      const f = params[0] as { fromBlock: string; toBlock: string };
+      ranges.push(`${Number(f.fromBlock)}-${Number(f.toBlock)}`);
+      await new Promise((r) => setTimeout(r, 5));
+      return Number(f.fromBlock) === 10 ? [swapLog(USER)] : [];
+    };
+    const kawal = { ...config.mainnet.kawal, router: ROUTER, routerBlock: 10 };
+    const c = new SwapCounter(new Chain('x', rpc, 1000), kawal, 10);
+    const [a, b] = await Promise.all([c.read(), c.read()]);
+    expect(a).toEqual({ swaps: 1, wallets: 1, internalSwaps: 0, toBlock: 25 });
+    expect(b).toEqual(a);
+    expect(ranges).toEqual(['10-19', '20-25']);
+  });
 });
 
 describe('/v1/stats and request counting', () => {

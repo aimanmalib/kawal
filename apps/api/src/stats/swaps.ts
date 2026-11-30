@@ -1,6 +1,7 @@
 // Guarded swaps for /v1/stats, from KawalRouter's GuardedSwap events (the chain is the record, not the
 // site). Swaps from the project's own wallets are counted apart as internal. Logs are read in
-// `logChunkBlocks` spans from the deploy block; the totals so far are kept in memory and extended.
+// `logChunkBlocks` spans from the deploy block; the totals so far are kept in memory and extended. One scan runs at a
+// time: callers that arrive during it share it, so no block range is counted twice after a restart.
 import { decodeEventLog, encodeEventTopics, type Hex } from 'viem';
 import type { Mainnet } from '../config.js';
 import type { Chain } from '../engine/chain.js';
@@ -18,6 +19,7 @@ const hex = (n: number) => '0x' + n.toString(16);
 
 export class SwapCounter {
   private next: number | null = null;
+  private inflight: Promise<SwapCounts | null> | null = null;
   private swaps = 0;
   private internalSwaps = 0;
   private readonly users = new Set<string>();
@@ -28,7 +30,14 @@ export class SwapCounter {
   }
 
   /** null while the router is not on mainnet (no address or deploy block in config). */
-  async read(): Promise<SwapCounts | null> {
+  read(): Promise<SwapCounts | null> {
+    this.inflight ??= this.scan().finally(() => {
+      this.inflight = null;
+    });
+    return this.inflight;
+  }
+
+  private async scan(): Promise<SwapCounts | null> {
     const { router, routerBlock } = this.kawal;
     if (!router || routerBlock === null) return null;
     const latest = Number(BigInt(await this.chain.call<string>('eth_blockNumber', [])));

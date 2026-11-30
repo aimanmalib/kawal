@@ -198,3 +198,5 @@ const sweep = (): void => {
 
 pool.start().then(sweep, (err: Error) => app.log.error({ err }, 'preview pool failed to start'));
 await app.listen({ host: process.env.HOST ?? '127.0.0.1', port: Number(process.env.PORT ?? 8080) });
+// Start the guarded-swap scan now, so the first /v1/stats after a deploy does not wait for it (it shares this scan).
+void status.swaps.read().catch(() => undefined);
