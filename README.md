@@ -119,6 +119,24 @@ Kawal does four things:
 - **Watch:** follow a wallet or a QIELend position without an account, and get alerts by web feed, signed webhook or
   Telegram.
 
+A guarded swap, step by step:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant W as Wallet or dApp (kawal-sdk, Kawal Guard or MCP)
+    participant K as Kawal API
+    participant F as Fresh fork of QIE mainnet
+    participant R as KawalRouter on QIE mainnet
+    W->>K: the transaction, before anyone signs
+    K->>F: run it at the latest block
+    F-->>K: balance changes, approvals, events, call trace
+    K-->>W: plain-language preview, 16 warning rules, a quote with limits
+    W->>R: the user signs the guarded swap with those limits
+    R->>R: minimum out, tax cap, QIE Oracle bound, trial sale in the same transaction
+    Note over R: any limit broken = the whole swap reverts on chain, nothing is lost but gas
+```
+
 More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Design decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## QIE ecosystem integration
@@ -235,6 +253,8 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   name.qie>` sends that address's Watch alerts (a new approval, tokens or QIE sent out, a low QIELend health) to the
   chat with a link to the transaction; `/watches` lists them and `/unwatch` stops them
   ([`apps/api/src/bot/watches.ts`](apps/api/src/bot/watches.ts), [decision 0074](docs/decisions/0074-telegram-watch-alerts.md)).
+- **Guardrails for AI agents:** an agent previews with the MCP tools, which never sign, then swaps through `KawalRouter`,
+  which reverts on chain whatever breaks the limits it was quoted; it can pay per call from its own wallet (below).
 - **Pay per call:** over the free limits, an agent or script can pay for one more call with its own wallet: send
   0.01 QUSDC to the treasury and put the transaction hash in `x-kawal-payment`. A rate-limited answer (429) says what
   to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md)).
@@ -414,6 +434,13 @@ and targets: [`docs/MEASURED.md`](docs/MEASURED.md), section "Targets for the ne
 
 A refused swap reverts and leaves no event, so refusals are not counted here; they show in the explorer as
 failed calls to the router.
+
+## Roadmap
+
+1. Kawal Guard in the Chrome Web Store, so installing it is one click instead of developer mode.
+2. Pay per call inside `kawal-sdk` and the MCP tools, so an agent can pay for a call from its own wallet without
+   writing the transfer itself (the API side is live: [decision 0075](docs/decisions/0075-pay-per-call.md)).
+3. The preview inside QIE Wallet's signing screen, offered to the QIE Wallet team through `kawal-sdk`.
 
 ## Install and run
 

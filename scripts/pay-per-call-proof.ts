@@ -3,6 +3,8 @@
 // call with the same hash must be refused. Both wallets are the project's own; every request carries the internal
 // header, so /stats counts none of it. Writes evidence/pay-per-call.md.
 // Usage: KAWAL_DEMO_KEY_FILE=<file holding the demo wallet's key> node scripts/pay-per-call-proof.ts
+// PAY_HASH=<hash> reuses a transfer already sent (it must still be within limits.perCall.maxAgeBlocks). The transfer
+// sets its own gas limit: QIE's eth_estimateGas returned 21584 for this QUSDC transfer, which ran out of gas at 52162.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createPublicClient, createWalletClient, defineChain, encodeFunctionData, erc20Abi, http, type Hex } from 'viem';
@@ -26,7 +28,8 @@ const qusdc = mainnet.tokens.qusdc.address;
 const treasury = mainnet.kawal.plansTreasury;
 const price = BigInt(limits.perCall.priceBaseUnits);
 
-const hash = await wallet.writeContract({ address: qusdc, abi: erc20Abi, functionName: 'transfer', args: [treasury, price] });
+const hash = (process.env.PAY_HASH as Hex | undefined) ??
+  (await wallet.writeContract({ address: qusdc, abi: erc20Abi, functionName: 'transfer', args: [treasury, price], gas: 100_000n }));
 const receipt = await pub.waitForTransactionReceipt({ hash });
 const call = async () => {
   const t0 = Date.now();
