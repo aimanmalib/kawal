@@ -467,13 +467,26 @@ textarea.input {
 /* Wide: the sheet's contents join the header row; visual order mark, places, language, wallet. */
 @media (min-width: 66rem) {
   .hdr-row {
-    grid-template-columns: auto 1fr auto auto;
-    grid-template-areas: 'mark nav lang wallet';
+    grid-template-columns: auto 1fr auto auto auto;
+    grid-template-areas: 'mark nav more lang wallet';
     gap: var(--space-3);
   }
 
-  .menu-btn,
+  .menu-btn {
+    display: none;
+  }
+
+  /* "For judges" and "Docs" join the header row beside the language switch; Usage and Network status stay in the footer. */
   .nav-more {
+    grid-area: more;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    border-top: 0;
+  }
+
+  .nav-more a:nth-child(n + 3) {
     display: none;
   }
 
@@ -492,7 +505,11 @@ textarea.input {
     grid-area: wallet;
   }
 
-  .nav a {
+  .nav a,
+  .nav-more a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
     flex: none;
     white-space: nowrap;
     min-height: 2.25rem;
@@ -503,12 +520,14 @@ textarea.input {
     font-size: 0.9375rem;
   }
 
-  .nav a:hover {
+  .nav a:hover,
+  .nav-more a:hover {
     background: none;
     color: var(--text);
   }
 
-  .nav a[aria-current='page'] {
+  .nav a[aria-current='page'],
+  .nav-more a[aria-current='page'] {
     color: var(--accent-ink);
   }
 }

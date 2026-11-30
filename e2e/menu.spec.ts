@@ -1,6 +1,6 @@
 // The header on a phone: one Menu button opens the places, the judge links and the wallet as a solid sheet; the page
 // behind it does not scroll, Escape closes it and returns focus, and a new page closes it. On a wide screen the same
-// links sit in one row that never scrolls, in English and Malay.
+// links sit in one row that never scrolls, in English and Malay, with "For judges" and "Docs" beside the language switch.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,6 +9,7 @@ import { mockApi } from './mock-api';
 const text = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'config/i18n/en.json'), 'utf8')) as {
   web: { nav: Record<string, string> };
 };
+const textMs = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'config/i18n/ms.json'), 'utf8')) as typeof text;
 
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
 const places = ['preview', 'tokens', 'approvals', 'lend', 'watch', 'swap'] as const;
@@ -62,6 +63,8 @@ for (const width of [1056, 1440]) {
     await expect(nav.getByRole('link', { name: 'Swap' })).toBeVisible();
     for (const lang of ['EN', 'MS']) {
       await page.locator('.lang').getByRole('button', { name: lang, exact: true }).click();
+      const words = (lang === 'EN' ? text : textMs).web.nav;
+      for (const k of ['judge', 'docs']) await expect(page.locator('.hdr').getByRole('link', { name: words[k]!, exact: true }), `${k} in ${lang}`).toBeVisible();
       const fit = await nav.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth }));
       expect(fit.scroll, `nav row in ${lang}`).toBeLessThanOrEqual(fit.client);
       expect(await sideScroll(page), `page in ${lang}`).toBeLessThanOrEqual(0);

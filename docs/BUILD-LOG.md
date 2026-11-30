@@ -4,6 +4,10 @@ Short, dated notes on what was built and verified. Times are UTC.
 
 ## 2026-11-30 — Security and trust on the docs page
 
+- On wide screens the header row now shows "For judges" and "Docs" beside the language switch; before, they were only
+  in the phone menu and the footer, so a judge on a computer saw neither in the header. The docs link is called "Docs"
+  ("Dokumentasi" in Malay) instead of "Developers". `e2e/menu.spec.ts` checks both links at 1056 and 1440 px in both
+  languages, with the header row still fitting.
 - `/docs` has a "Security and trust" section (decision 0065): what Kawal's contracts enforce on chain whatever the
   server does, what depends on the server (previews and token checks; wallets keep working when it does not answer
   within the SDK's 15 s), and what Kawal keeps. Each sentence restates `docs/SECURITY.md` or the README, in English

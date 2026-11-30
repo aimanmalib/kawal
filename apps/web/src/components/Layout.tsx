@@ -145,10 +145,18 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
               )}
             </nav>
             <p className="nav-more">
-              <Link href="/judge">{t('web.nav.judge')}</Link>
-              <Link href="/docs">{t('web.nav.docs')}</Link>
-              <Link href="/stats">{t('web.nav.stats')}</Link>
-              <Link href="/status">{t('web.nav.status')}</Link>
+              <Link href="/judge" aria-current={here('judge')}>
+                {t('web.nav.judge')}
+              </Link>
+              <Link href="/docs" aria-current={here('docs')}>
+                {t('web.nav.docs')}
+              </Link>
+              <Link href="/stats" aria-current={here('stats')}>
+                {t('web.nav.stats')}
+              </Link>
+              <Link href="/status" aria-current={here('status')}>
+                {t('web.nav.status')}
+              </Link>
             </p>
             <WalletButton />
           </div>
