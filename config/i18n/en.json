@@ -360,7 +360,7 @@
       "built": {
         "title": "Who builds it, and its limits",
         "who": "Kawal is built and run by one person: Aiman Malib, a diploma student in Malaysia, for QIE Mainnet Hackathon 3.0.",
-        "ai": "The founder chose the problem, set the rules every part follows and decided what to build and when; AI coding agents (Claude Code) wrote the code and tests. The founder paid for the mainnet deployment, pays for the server, can explain the architecture and is responsible for the project.",
+        "ai": "The founder chose the problem, set the rules every part follows and decided what to build and when; AI planning sessions wrote the specification and AI coding agents (Claude Code) wrote the code and tests. The founder paid for the mainnet deployment, pays for the server, can explain the architecture and is responsible for the project.",
         "aiLink": "How AI was used",
         "judge": "Check every claim on the judge page",
         "limitsTitle": "Limits",
@@ -833,7 +833,7 @@
         "download": "Download the file and unzip it.",
         "developer": "Open chrome://extensions (brave://extensions or edge://extensions in those browsers) and switch on Developer mode.",
         "load": "Press \"Load unpacked\" and choose the unzipped folder.",
-        "use": "Open any QIE dApp, such as QIEDEX. The next transaction you send shows Kawal’s preview before your wallet opens."
+        "use": "Open a QIE dApp such as QIE Dex. The next transaction you send shows Kawal’s preview before your wallet opens."
       },
       "guardNote": "It runs on https pages and localhost, previews only transactions sent on QIE mainnet (chain 1990) and passes everything else straight to the wallet. If Kawal does not answer within 15 seconds, the transaction goes on with a notice. It is not in the Chrome Web Store yet.",
       "guardTried": "Tried once each on 29 Nov 2026 (UTC) on official QIE dApps with a test wallet that cannot sign (nothing was sent): staking on the QIE Dex stake page, wrapping QIE on the QIE Dex swap page and bridging QIE on QIE Bridge each opened Kawal's preview before the wallet. On 30 Nov it also ran with QIE Wallet 4.2.5 itself: the preview opened before QIE Wallet's own signing screen, and a guarded swap was signed in QIE Wallet.",
@@ -941,7 +941,7 @@
         },
         "try": {
           "name": "Try it",
-          "body": "Get a guarded swap quote as the demo wallet, paste any transaction, or load Kawal Guard and use any QIE dApp. Connect a wallet only if you want to sign.",
+          "body": "Get a guarded swap quote as the demo wallet, paste any transaction, or load Kawal Guard and use a QIE dApp such as QIE Dex. Connect a wallet only if you want to sign.",
           "swap": "Get a swap quote",
           "tx": "Preview a transaction",
           "guard": "Load Kawal Guard on other dApps"

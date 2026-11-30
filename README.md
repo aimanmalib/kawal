@@ -145,7 +145,8 @@ Every address lives in [config/mainnet.json](config/mainnet.json); the code read
 ## Mainnet evidence
 
 Every transaction below was sent by the project's own wallets and is marked internal. By 29 Nov, `KawalRouter` had
-taken 35 calls: 33 went through and 2 were refused.
+taken 35 calls: 33 went through and 2 were refused. On 30 Nov QIE Wallet signed 2 more, so the chain now holds 35
+`GuardedSwap` events, all from the project's own wallets (the count `/stats` shows).
 
 - A guarded buy that went through:
   [`0xc392bd3c…fa502c`](https://mainnet.qie.digital/tx/0xc392bd3c1aeefb362067a7f736c7741f47ee41f4666f14471d59302622fa502c).

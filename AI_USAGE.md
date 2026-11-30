@@ -15,6 +15,9 @@ and paid for the mainnet deployment. I pay for the server Kawal runs on, I can e
 responsible for this project. Every claim here can be checked on QIE mainnet at /judge. The narration in the demo video
 is an AI clone of my own voice.
 
+Where the agents ran: on the author's own server, except seven commits on 22 and 23 Nov (`d6bef0a` to `c62bd7e`, author
+"Claude"), which came from Claude Code cloud sessions working on the same repository.
+
 ## Tools
 
 | Tool | Used for | How to check |

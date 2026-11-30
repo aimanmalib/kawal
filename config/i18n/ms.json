@@ -360,7 +360,7 @@
       "built": {
         "title": "Siapa membinanya, dan hadnya",
         "who": "Kawal dibina dan dikendalikan oleh seorang: Aiman Malib, pelajar diploma di Malaysia, untuk QIE Mainnet Hackathon 3.0.",
-        "ai": "Pengasas memilih masalahnya, menetapkan peraturan yang dipatuhi setiap bahagian dan memutuskan apa yang dibina dan bila; ejen pengekodan AI (Claude Code) menulis kod dan ujiannya. Pengasas membayar deployment mainnet, membayar pelayan, boleh menerangkan seni binanya dan bertanggungjawab atas projek ini.",
+        "ai": "Pengasas memilih masalahnya, menetapkan peraturan yang dipatuhi setiap bahagian dan memutuskan apa yang dibina dan bila; sesi perancangan AI menulis spesifikasinya dan ejen pengekodan AI (Claude Code) menulis kod dan ujiannya. Pengasas membayar deployment mainnet, membayar pelayan, boleh menerangkan seni binanya dan bertanggungjawab atas projek ini.",
         "aiLink": "Cara AI digunakan",
         "judge": "Semak setiap dakwaan di halaman juri",
         "limitsTitle": "Had",
@@ -833,7 +833,7 @@
         "download": "Muat turun fail itu dan nyahzip.",
         "developer": "Buka chrome://extensions (brave://extensions atau edge://extensions dalam pelayar itu) dan hidupkan Developer mode.",
         "load": "Tekan \"Load unpacked\" dan pilih folder yang dinyahzip.",
-        "use": "Buka mana-mana dApp QIE, contohnya QIEDEX. Transaksi seterusnya yang anda hantar memaparkan pratonton Kawal sebelum dompet anda dibuka."
+        "use": "Buka dApp QIE seperti QIE Dex. Transaksi seterusnya yang anda hantar memaparkan pratonton Kawal sebelum dompet anda dibuka."
       },
       "guardNote": "Ia berjalan di laman https dan localhost, hanya mempratonton transaksi yang dihantar di QIE mainnet (rantaian 1990) dan menghantar yang lain terus ke dompet. Jika Kawal tidak menjawab dalam 15 saat, transaksi diteruskan dengan notis. Ia belum ada di Chrome Web Store.",
       "guardTried": "Diuji sekali setiap satu pada 29 Nov 2026 (UTC) di dApp rasmi QIE dengan dompet ujian yang tidak boleh menandatangan (tiada apa dihantar): stake di halaman stake QIE Dex, membalut QIE di halaman swap QIE Dex dan bridge QIE di QIE Bridge, setiap satunya membuka pratonton Kawal sebelum dompet. Pada 30 Nov ia juga diuji bersama QIE Wallet 4.2.5 sendiri: pratonton dibuka sebelum skrin tandatangan QIE Wallet, dan satu tukaran terkawal ditandatangani dalam QIE Wallet.",
@@ -941,7 +941,7 @@
         },
         "try": {
           "name": "Cuba sendiri",
-          "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, tampal mana-mana transaksi, atau muat Kawal Guard dan guna mana-mana dApp QIE. Sambung dompet hanya jika anda mahu menandatangan.",
+          "body": "Dapatkan sebut harga tukaran terkawal sebagai dompet demo, tampal mana-mana transaksi, atau muat Kawal Guard dan guna dApp QIE seperti QIE Dex. Sambung dompet hanya jika anda mahu menandatangan.",
           "swap": "Dapatkan sebut harga tukaran",
           "tx": "Pratonton transaksi",
           "guard": "Muat Kawal Guard pada dApp lain"

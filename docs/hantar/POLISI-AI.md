@@ -28,7 +28,7 @@ is an AI clone of my own voice.
 
 - AI coding agents (Claude Code) run on a server operated and paid for by the project owner.
 - The agents work from a written product specification that fixes scope, contracts, tests, deployment and deadlines.
-- Separate AI review sessions challenged that specification before the build started.
+- Separate AI review sessions challenged that specification before and during the build.
 - Every change is a small commit in this repository, made during the event period. Each commit passes an automated gate
   (scope, secrets, tests) before it is accepted.
 - All code is new in this repository. Libraries are declared dependencies in the lockfile; no code is copied from
