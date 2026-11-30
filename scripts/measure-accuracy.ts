@@ -62,12 +62,13 @@ const { AnvilPool } = await import('../apps/api/src/engine/pool.ts');
 const { PreviewService } = await import('../apps/api/src/engine/service.ts');
 const { ExplorerAbis, httpFetcher } = await import('../apps/api/src/engine/explorer.ts');
 const { httpRpc } = await import('../apps/api/src/engine/rpc.ts');
+const { engineOptions } = await import('../apps/api/src/engine/options.ts');
 const { Chain } = await import('../apps/api/src/engine/chain.ts');
 const { erc20Abi } = await import('../apps/api/src/engine/abi.ts');
 
 const config = loadConfig(join(root, 'config'));
 const { mainnet } = config;
-const { pool: p, simulate, explorer: ex } = config.limits;
+const { pool: p, explorer: ex } = config.limits;
 const router = mainnet.qiedex.router.toLowerCase();
 const own = new Set([...mainnet.kawal.internalWallets, ...Object.values(mainnet.attesters), mainnet.kawal.plansTreasury].map((a) => a.toLowerCase()));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -153,20 +154,7 @@ const service = new PreviewService({
   rpcTimeoutMs: p.rpcTimeoutMs,
   cacheMs: 0,
   maxCacheEntries: 1,
-  engine: {
-    mainnet,
-    rpc: httpRpc,
-    rpcTimeoutMs: p.rpcTimeoutMs,
-    fallbackGas: BigInt(simulate.fallbackGas),
-    assumeFundedWei: BigInt(simulate.assumeFundedWei),
-    maxExplorerLookups: ex.maxLookupsPerPreview,
-    maxNativeRows: simulate.maxNativeRows,
-    receiptPollMs: simulate.receiptPollMs,
-    receiptWaitMs: simulate.receiptWaitMs,
-    contracts,
-    rules: config.rules,
-    nowSeconds: () => target.timestamp,
-  },
+  engine: { ...engineOptions(config, httpRpc, contracts), nowSeconds: () => target.timestamp },
 });
 
 const known = new Map(Object.values(mainnet.tokens).map((t) => [t.address.toLowerCase(), { symbol: t.symbol, decimals: t.decimals }]));

@@ -18,6 +18,7 @@ import { AttestationIndex } from './token/attestations.js';
 import { TokenService } from './token/service.js';
 import { QuoteService } from './swap/quote.js';
 import { swapRouter } from './routes/swap.js';
+import { engineOptions } from './engine/options.js';
 import type { EngineOptions } from './engine/simulate.js';
 import { WatchStore } from './watch/store.js';
 import { VerdictLog } from './watch/verdicts.js';
@@ -72,20 +73,7 @@ const tokens = new TokenService({
   },
 });
 
-const engine: EngineOptions = {
-  mainnet: config.mainnet,
-  rpc: httpRpc,
-  rpcTimeoutMs: p.rpcTimeoutMs,
-  fallbackGas: BigInt(simulate.fallbackGas),
-  assumeFundedWei: BigInt(simulate.assumeFundedWei),
-  maxExplorerLookups: ex.maxLookupsPerPreview,
-  maxNativeRows: simulate.maxNativeRows,
-  receiptPollMs: simulate.receiptPollMs,
-  receiptWaitMs: simulate.receiptWaitMs,
-  contracts,
-  rules: config.rules,
-  sellChecks: (t: string[]) => tokens.sellChecks(t),
-};
+const engine: EngineOptions = { ...engineOptions(config, httpRpc, contracts), sellChecks: (t: string[]) => tokens.sellChecks(t) };
 
 const router = swapRouter(config);
 const quotes = router
