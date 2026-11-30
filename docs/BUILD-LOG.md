@@ -2,6 +2,22 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — API keys for paid plans; every contract branch covered
+
+- Decision 0073: `GET /v1/keys/challenge` hands out a Sign-In with Ethereum message tagged with an HMAC and an expiry;
+  `POST /v1/keys` checks the tag, the EIP-191 signature, a single-use nonce and the account's active plan on
+  KawalPlans, then returns a key once and keeps its SHA-256. A live key multiplies every per-IP limit by the plan's
+  `limitsTimes`; an unknown or ended key answers 401. `keys.enabled` in `config/limits.json` turns it off. Tests: 16
+  for the key routes; the plans and docs browser tests passed in English and Malay, WebKit and Chromium.
+- Branch coverage of `contracts/src` from 87.76% (86/98) to 100% (98/98), statements 501/501, 138 forge tests, with
+  `contracts/src` unchanged. Six of the twelve branches were already run: forge records only the first constructor
+  revert in a test that expects a revert, so those tests were split one check per test.
+- The accuracy script repeated the server's engine options; both now call `engineOptions()`, and the repository guard
+  passes again.
+- Tests measured at the merged commit: 730 (138 forge, 592 vitest). A first measuring run failed in the API suite
+  while the host was under heavy load; the second, at the same commit, passed.
+- The demo video is on YouTube, unlisted with subtitles: https://youtu.be/NarlbLqoFt8.
+
 ## 2026-11-30 — Preview accuracy on swaps by other wallets
 
 - `scripts/measure-accuracy.ts` took the 50 most recent successful swaps that wallets outside the project sent to the

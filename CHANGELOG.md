@@ -3,6 +3,24 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.3.0] - 2026-11-30
+
+### Added
+
+- A paid plan unlocks an API key: a wallet whose KawalPlans plan is active signs one message on `/plans` and gets a
+  key, shown once. Requests that send it in `x-kawal-key` get every per-IP limit multiplied by the plan's figure
+  (10× Builder, 50× Wallet) until the plan's paid time ends; Kawal keeps only the key's SHA-256
+  ([decision 0073](docs/decisions/0073-api-keys-for-paid-plans.md)).
+- Contract tests reach every branch of `contracts/src`: 100% branch coverage (98/98) next to 100% line coverage,
+  138 forge tests; the contracts themselves did not change.
+- The demo video on YouTube (unlisted, with subtitles): https://youtu.be/NarlbLqoFt8.
+
+### Changed
+
+- Test counts measured again: 730 tests (138 forge, 592 vitest), quoted in the Description, README, presentation and
+  deck.
+- The preview engine's options are built in one function for the server and the accuracy script.
+
 ## [0.2.2] - 2026-11-30
 
 ### Changed
@@ -84,6 +102,7 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.3.0]: https://github.com/aimanmalib/kawal/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/aimanmalib/kawal/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/aimanmalib/kawal/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/aimanmalib/kawal/compare/v0.1.0...v0.2.0
