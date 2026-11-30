@@ -14,15 +14,16 @@ export interface PlansDeps {
   resolve: (label: string) => Promise<string | null>;
 }
 
-export function registerPlans(app: FastifyInstance, deps: PlansDeps, config: Config): void {
-  const limiter = new RateLimiter(config.limits.plans.perMinutePerIp, 60_000, config.limits.rateLimit.maxTrackedIps);
-  const opts = { tld: config.mainnet.names.tld, limiter, limitedKey: 'errors.plansLimited', resolve: deps.resolve };
-  const deployed = config.mainnet.kawal.plans !== null;
-
+/** The catalog is config only, so it is always served (the MCP tool kawal_plans reads it); the account read needs `deps`. */
+export function registerPlans(app: FastifyInstance, deps: PlansDeps | undefined, config: Config): void {
   app.get('/v1/plans', async (req, reply) => {
     reply.header('access-control-allow-origin', '*');
     return plansCatalog(config, req.t);
   });
+  if (!deps) return;
+  const limiter = new RateLimiter(config.limits.plans.perMinutePerIp, 60_000, config.limits.rateLimit.maxTrackedIps);
+  const opts = { tld: config.mainnet.names.tld, limiter, limitedKey: 'errors.plansLimited', resolve: deps.resolve };
+  const deployed = config.mainnet.kawal.plans !== null;
 
   app.get('/v1/plans/:owner', async (req, reply) => {
     reply.header('access-control-allow-origin', '*');

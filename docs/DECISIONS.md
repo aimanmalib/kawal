@@ -73,5 +73,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0067](decisions/0067-telegram-bot-for-token-checks.md) | A Telegram bot answers token checks through the public API | accepted | 2026-11-30 |
 | [0068](decisions/0068-plans-paid-in-qusdc-on-chain.md) | Paid plans are bought in QUSDC on chain through KawalPlans | accepted | 2026-11-30 |
 | [0069](decisions/0069-plans-page-and-api.md) | Plans paid in QUSDC on chain: the plans API and the /plans page | accepted | 2026-11-30 |
+| [0070](decisions/0070-agent-tools-badge-and-cli.md) | Agent tools that return unsigned transactions, an embeddable verdict badge and a command line | accepted | 2026-11-30 |
 
 A new decision adds a file in `decisions/` and a row here.

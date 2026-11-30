@@ -14,6 +14,24 @@ npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem
 
 ESM and CommonJS builds, TypeScript types included. `viem` 2.x is a peer dependency.
 
+## Command line
+
+The package is also a command, `kawal`. `npx` fetches it from the site, with nothing to install first:
+
+```sh
+npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz check 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5
+npx https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz preview --from 0x… --to 0x… --data 0x… --value 0
+```
+
+- `kawal check <token address>` prints the token, the verdict and its reasons, the tax measured on the trial buy,
+  transfer and sell, and the link to the full report.
+- `kawal preview --from <address> --to <address> [--data <hex>] [--value <wei>]` prints what would leave the
+  wallet, what would come in, the approvals and the warnings.
+- `kawal help` lists the commands. `--lang ms` answers in Malay; `--base-url <url>` asks another Kawal API.
+
+It only reads: it asks for no key and never signs or sends a transaction. Exit codes: 0 answered, 1 Kawal could
+not answer, 2 the command line is wrong.
+
 ## Preview every transaction in a dApp
 
 ```ts

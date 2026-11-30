@@ -14,6 +14,7 @@ import { registerTxLookup } from './routes/receipt.js';
 import type { TxLookupService } from './receipt/service.js';
 import type { QuoteService } from './swap/quote.js';
 import { registerStatus, type StatusDeps } from './routes/status.js';
+import { registerBadge } from './routes/badge.js';
 import { registerUsageCounter } from './stats/count.js';
 import type { UsageStore } from './stats/usage.js';
 import { clientIpResolver } from './http/client-ip.js';
@@ -48,7 +49,7 @@ export interface AppDeps {
   watch?: WatchDeps;
   /** GET /v1/lend/:owner; absent = 404. */
   lend?: LendDeps;
-  /** GET /v1/plans and /v1/plans/:owner (decision 0069); absent = 404. */
+  /** GET /v1/plans/:owner (decision 0069); absent = 404. GET /v1/plans, the catalog, is always served. */
   plans?: PlansDeps;
   /** GET /v1/tx/:hash; absent = 404. */
   txLookup?: Pick<TxLookupService, 'get'>;
@@ -118,11 +119,12 @@ export function buildApp({ config, pool, service, tokens, attestations, quotes, 
 
   if (service) registerSimulate(app, service, config.limits);
   if (tokens) registerToken(app, tokens, config.limits, attestations);
+  registerBadge(app, tokens, config);
   registerSwap(app, quotes, config);
   if (approvals) registerApprovals(app, approvals, config);
   if (watch) registerWatch(app, watch, config);
   if (lend) registerLend(app, lend, config);
-  if (plans) registerPlans(app, plans, config);
+  registerPlans(app, plans, config);
   if (txLookup) registerTxLookup(app, txLookup, config);
   if (status) registerStatus(app, status, config);
   registerOpenApi(app, config, version);

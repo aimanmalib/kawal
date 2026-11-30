@@ -1,4 +1,5 @@
-// GET /v1/token/:address (PRD 4.6) and GET /v1/tokens (the board). `?fresh=1` skips the 30-minute cache
+// GET /v1/token/:address (PRD 4.6), GET /v1/token/:address/attestation (the on-chain verdict alone) and
+// GET /v1/tokens (the board). `?fresh=1` skips the 30-minute cache
 // and is limited to `tokenCheck.freshPerMinutePerIp` per IP. Verdict and reasons are worded in the
 // caller's language; the report and its hash stay language-neutral. The board carries each token's stored
 // reasons (no new check) and `reasonCounts`, the reasons counted over tokens other people listed.
@@ -38,6 +39,21 @@ export function registerToken(app: FastifyInstance, tokens: TokenService, limits
     const report = await tokens.check(address, wantFresh);
     const onChain = attestations?.enabled ? { attestation: attested(req, attestations.latest(address)) } : {};
     return { ...report, verdictLabel: req.t(`token.verdict.${report.verdict}`), reasons: words(req, report.reasons), ...onChain };
+  });
+
+  // The on-chain verdict alone, with no check run: what the MCP tool kawal_token_attestation answers. `readToBlock` is
+  // null until the Attested events have been read to the chain head once, so a null attestation then means "not read yet".
+  app.get('/v1/token/:address/attestation', async (req, reply) => {
+    reply.headers(cors);
+    const { address } = req.params as { address: string };
+    if (!ADDRESS.test(address)) return reply.code(400).send({ error: 'invalid_request', message: req.t('errors.invalidAddress') });
+    const on = attestations?.enabled ? attestations : null;
+    return {
+      token: address.toLowerCase(),
+      ...(attestations?.source ?? { attest: null, attester: null }),
+      readToBlock: on?.summary()?.toBlock ?? null,
+      attestation: on ? attested(req, on.latest(address)) : null,
+    };
   });
 
   app.get('/v1/tokens', async (req, reply) => {

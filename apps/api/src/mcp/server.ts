@@ -1,7 +1,8 @@
-// MCP endpoint /mcp (PRD 4.10): Streamable HTTP, stateless, five read-only tools for AI agents. Each tool
-// answers by calling the matching REST route inside this process (Fastify inject), with the caller's
-// address and language headers carried over. So a tool call is validated, rate limited, counted for
-// /stats and worded exactly like the REST call it stands for, and there is one implementation of each.
+// MCP endpoint /mcp (PRD 4.10, decision 0070): Streamable HTTP, stateless, read-only tools for AI agents that never
+// sign. Each tool answers by calling the matching REST route inside this process (Fastify inject), with the caller's
+// address and language headers carried over. So a tool call is validated, rate limited, counted for /stats and worded
+// exactly like the REST call it stands for, and there is one implementation of each. The two tools that build a
+// transaction (a guarded swap, an approval revoke) return it unsigned, for the user's own wallet to sign.
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -18,9 +19,24 @@ export interface McpTool {
   key: string;
   input: (t: Translate, config: Config) => Shape;
   call: (args: Record<string, unknown>) => Call;
+  /** Reshapes a successful answer; without it the tool returns the REST answer as it is. */
+  shape?: (answer: Record<string, unknown>, config: Config) => Record<string, unknown>;
 }
 
 const enc = encodeURIComponent;
+
+/**
+ * The approvals answer with each `revoke` made a whole unsigned transaction for the owner's wallet: approve(spender, 0)
+ * for an ERC-20, setApprovalForAll(operator, false) for an NFT collection (built by revokeTx in approvals/service.ts).
+ */
+export function withRevokeTransactions(answer: Record<string, unknown>, chainId: number): Record<string, unknown> {
+  const from = String(answer.owner);
+  const items = Array.isArray(answer.items) ? (answer.items as { revoke?: { to: string; data: string } }[]) : [];
+  return {
+    ...answer,
+    items: items.map((i) => (i.revoke ? { ...i, revoke: { chainId, from, to: i.revoke.to, data: i.revoke.data, value: '0x0' } } : i)),
+  };
+}
 
 /** The tools in the order clients list them; names are fixed by PRD 4.10. */
 export const TOOLS: McpTool[] = [
@@ -64,6 +80,35 @@ export const TOOLS: McpTool[] = [
     input: () => ({}),
     call: () => ({ method: 'GET', url: '/v1/status' }),
   },
+  {
+    name: 'kawal_guarded_swap_quote',
+    key: 'swapQuote',
+    input: (t) => ({
+      from: z.string().describe(t('api.mcp.args.from')),
+      tokenOut: z.string().describe(t('api.mcp.args.tokenOut')),
+      amountInWei: z.string().describe(t('api.mcp.args.amountInWei')),
+    }),
+    call: (a) => ({ method: 'POST', url: '/v1/swap/quote', body: { from: a.from, tokenOut: a.tokenOut, amountIn: a.amountInWei } }),
+  },
+  {
+    name: 'kawal_revoke_approvals',
+    key: 'revoke',
+    input: (t, c) => ({ owner: z.string().describe(t('api.mcp.args.owner', { tld: c.mainnet.names.tld })) }),
+    call: (a) => ({ method: 'GET', url: `/v1/approvals/${enc(String(a.owner))}` }),
+    shape: (answer, c) => withRevokeTransactions(answer, c.mainnet.chainId),
+  },
+  {
+    name: 'kawal_token_attestation',
+    key: 'attestation',
+    input: (t) => ({ token: z.string().describe(t('api.mcp.args.token')) }),
+    call: (a) => ({ method: 'GET', url: `/v1/token/${enc(String(a.token))}/attestation` }),
+  },
+  {
+    name: 'kawal_plans',
+    key: 'plans',
+    input: () => ({}),
+    call: () => ({ method: 'GET', url: '/v1/plans' }),
+  },
 ];
 
 /** Headers that decide the client address, the internal flag and the language of the inner call. */
@@ -80,18 +125,24 @@ function carried(req: FastifyRequest, config: Config): Record<string, string> {
 function mcpServer(app: FastifyInstance, req: FastifyRequest, config: Config, version: string): McpServer {
   const server = new McpServer({ name: 'kawal', title: req.t('api.openapi.title'), version }, { instructions: req.t('api.mcp.instructions') });
   const headers = carried(req, config);
-  const lang = (req.query as { lang?: string } | undefined)?.lang;
+  const connectionLang = (req.query as { lang?: string } | undefined)?.lang;
+  // Every tool takes `lang`, so an agent can answer one user in Malay over an English connection.
+  const langArg = z
+    .enum(Object.keys(config.i18n).sort() as [string, ...string[]])
+    .optional()
+    .describe(req.t('api.mcp.args.lang'));
   for (const tool of TOOLS) {
     server.registerTool(
       tool.name,
       {
         title: req.t(`api.mcp.tools.${tool.key}.title`),
         description: req.t(`api.mcp.tools.${tool.key}.description`),
-        inputSchema: tool.input(req.t, config),
+        inputSchema: { ...tool.input(req.t, config), lang: langArg },
         annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       },
-      async (args: Record<string, unknown>) => {
+      async ({ lang: asked, ...args }: Record<string, unknown>) => {
         const c = tool.call(args);
+        const lang = typeof asked === 'string' ? asked : connectionLang;
         const url = lang ? `${c.url}${c.url.includes('?') ? '&' : '?'}lang=${enc(lang)}` : c.url;
         const res = await app.inject({
           method: c.method,
@@ -110,9 +161,10 @@ function mcpServer(app: FastifyInstance, req: FastifyRequest, config: Config, ve
           const e = body as { error?: string; message?: string };
           return { isError: true, content: [{ type: 'text' as const, text: `${res.statusCode} ${e.error ?? 'error'}: ${e.message ?? ''}`.trim() }] };
         }
+        const answer = tool.shape ? tool.shape(body as Record<string, unknown>, config) : (body as Record<string, unknown>);
         return {
-          content: [{ type: 'text' as const, text: JSON.stringify(body) }],
-          structuredContent: body as Record<string, unknown>,
+          content: [{ type: 'text' as const, text: JSON.stringify(answer) }],
+          structuredContent: answer,
         };
       },
     );

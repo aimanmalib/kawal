@@ -58,6 +58,10 @@
     "boardBackoffMaxMs": 60000,
     "reasonOrder": ["sellFailed", "buyFailed", "severeTax", "tax", "ownerPowers", "topHolder", "emptyPool", "unverified", "noPool"]
   },
+  "badge": {
+    "cacheSeconds": 300,
+    "maxReportAgeHours": 24
+  },
   "swap": {
     "enabled": true,
     "slipBps": 100,

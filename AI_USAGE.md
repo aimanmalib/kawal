@@ -26,8 +26,8 @@ on QIE mainnet at /judge. The narration in the demo video is an AI clone of my o
 - **The running app calls no language model.** Previews, token checks, warnings and alerts are deterministic: they
   come from QIE mainnet data, an anvil fork of it, and the rules in [`config/`](config). Searching `apps/` and
   `packages/` finds no model provider client or API key.
-- **The MCP endpoint does not contain a model.** `https://kawal.sasateguh.com/mcp` exposes read-only tools that other
-  people's AI agents can call; Kawal answers each tool by calling the matching REST route in the same process
+- **The MCP endpoint does not contain a model.** `https://kawal.sasateguh.com/mcp` exposes read-only tools that never
+  sign, for other people's AI agents to call; Kawal answers each tool by calling the matching REST route in the same process
   ([`apps/api/src/mcp/server.ts`](apps/api/src/mcp/server.ts)).
 - **No screen in the demo video is generated.** Every screen is captured from the live app, or is a real answer from a
   QIE RPC endpoint or the Kawal MCP endpoint ([`scripts/capture-video.ts`](scripts/capture-video.ts)).

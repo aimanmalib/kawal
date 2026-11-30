@@ -115,6 +115,13 @@ export const limitsSchema = z.object({
     /** Most severe first: sorts the board, each board row's reasons and `reasonCounts` (decision 0049). */
     reasonOrder: z.array(z.enum(['buyFailed', 'sellFailed', 'severeTax', 'tax', 'ownerPowers', 'topHolder', 'emptyPool', 'unverified', 'noPool'])).min(1),
   }),
+  /** GET /badge/token/<address>.svg (decision 0070): shows a report Kawal already holds, never a new check. */
+  badge: z.object({
+    /** How long browsers and caches keep a badge. */
+    cacheSeconds: positiveInt,
+    /** A report older than this shows grey, like a token not checked yet. */
+    maxReportAgeHours: positiveInt,
+  }),
   // PRD 4.10 defaults for POST /v1/swap/quote; `enabled: false` closes /swap without a code change (PRD 7 R1).
   swap: z.object({
     enabled: z.boolean(),
@@ -335,8 +342,8 @@ export interface Config {
   limits: Limits;
   share: Share;
   rules: Rules;
-  pricing: Pricing;
   i18n: Record<string, Messages>;
+  pricing: Pricing;
 }
 
 export class ConfigError extends Error {
