@@ -836,6 +836,7 @@
       "router": "KawalRouter (guarded swaps)",
       "attest": "KawalAttest (token verdicts)",
       "lens": "KawalLens (batched reads)",
+      "attester": "Kawal's attester wallet (writes the daily token verdicts)",
       "qiedexRouter": "QIEDEX router",
       "qiedexFactory": "QIEDEX factory",
       "comptroller": "QIELend comptroller",
@@ -849,6 +850,29 @@
       "limitations": "Limitations",
       "loading": "Reading the API description…",
       "error": "The API description could not be read. Try again later.",
+      "trust": "Security and trust",
+      "trustLede": "What Kawal's contracts enforce on QIE mainnet whatever its server does, what depends on that server, and what Kawal keeps.",
+      "trustChain": "Enforced on chain",
+      "trustServer": "Depends on Kawal's server",
+      "trustKept": "What Kawal keeps",
+      "trustMore": "The full self-review, with the test behind each answer:",
+      "trustItem": {
+        "chain": {
+          "fixed": "Kawal's contracts have no owner, no proxy, no admin function and no fee. Nothing can be changed after deployment; a bug means a new contract.",
+          "revert": "A guarded swap through KawalRouter reverts on chain if the result is below the quoted minimum, if the token takes more tax than allowed, if the price is too far from the QIE Oracle, or if a small trial sale of the token fails in the same transaction.",
+          "leftovers": "Each swap measures what reaches the receiving address, refunds unused input and sets every approval to QIE Dex back to 0, so nothing is left in the router.",
+          "attest": "KawalAttest is open: anyone can attest, and a reader chooses which attester to trust. Kawal's attester wallet is below."
+        },
+        "server": {
+          "preview": "Previews and token checks run on Kawal's server, on a private copy of QIE mainnet at one block. The limitations at the end of this page apply.",
+          "down": "If the server is slow or down, wallets keep working: when Kawal does not answer within {seconds} s, Kawal Guard and the SDK let the transaction go on to the wallet with a notice (the SDK can be set to stop it instead). The contracts do not depend on the server."
+        },
+        "kept": {
+          "data": "No accounts, no user transactions, no user IP addresses and no request bodies. Use is counted per day and per kind for /stats; a token check also keeps the token address.",
+          "watch": "A watch subscription keeps only what its alerts need: the address, the delivery target and a cursor.",
+          "sign": "Kawal never holds user keys and never signs or sends a transaction for a user."
+        }
+      },
       "limitation": {
         "fork": "A preview runs on a private copy of the latest block. Anything that changes on chain before your transaction is included can change the result.",
         "names": "Calls are named from source verified on the QIE explorer, Kawal's built-in ABIs and its own selector table. An unverified contract shows raw function selectors.",

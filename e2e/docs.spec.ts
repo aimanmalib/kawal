@@ -6,6 +6,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { DEFAULT_TIMEOUT_MS } from '../packages/sdk/src/client';
 import { mockApi } from './mock-api';
 
 const root = join(import.meta.dirname, '..');
@@ -15,6 +16,8 @@ const text = { en: read('config/i18n/en.json').web, ms: read('config/i18n/ms.jso
 const spec = (lang: string) =>
   read(`e2e/fixtures/openapi-${lang}.json`) as { paths: Record<string, Record<string, { tags: string[] }>>; 'x-kawal': { mcp: { tools: string[]; companion: { url: string } } } };
 const shots = process.env.AUTOPILOT_BUKTI_DIR;
+const judge = read('config/judge.json') as { docsBase: string; trust: Record<string, string[]> };
+const attester = (read('config/mainnet.json') as { attesters: { kawal: string } }).attesters.kawal;
 
 async function noSideScroll(page: Page, where: string) {
   const s = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
@@ -76,4 +79,27 @@ test('docs keeps the SDK, addresses and limitations when the API description can
   await expect(page.getByText(text.en.docs.error).first()).toBeVisible();
   await expect(page.getByTestId('docs-install')).toBeVisible();
   await expect(page.getByTestId('docs-kawal').locator('dd')).toHaveCount(3);
+});
+
+test('docs says what the contracts enforce, what depends on the server and what Kawal keeps', async ({ page }) => {
+  await mockApi(page);
+  await page.route('**/openapi.json*', (r) => {
+    const lang = new URL(r.request().url()).searchParams.get('lang') ?? 'en';
+    return r.fulfill({ contentType: 'application/json', body: JSON.stringify(spec(lang)) });
+  });
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/docs');
+  await page.locator('.docs-toc a[href="#trust"]').click();
+  await expect(page).toHaveURL(/#trust$/);
+  const items = (lang: 'en' | 'ms', group: string) =>
+    judge.trust[group]!.map((k) => (text[lang].docs.trustItem[group][k] as string).replace('{seconds}', String(DEFAULT_TIMEOUT_MS / 1000)));
+  for (const lang of ['en', 'ms'] as const) {
+    if (lang === 'ms') await page.getByRole('button', { name: 'MS' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: text[lang].docs.trust })).toBeVisible();
+    for (const group of Object.keys(judge.trust)) await expect(page.getByTestId(`docs-trust-${group}`).locator('li')).toHaveText(items(lang, group));
+    await expect(page.getByTestId('docs-trust-server')).not.toContainText('{');
+    await noSideScroll(page, `docs trust section (${lang}) at 320 px`);
+  }
+  await expect(page.getByTestId('docs-attester').locator('a')).toHaveAttribute('href', new RegExp(`/address/${attester}$`, 'i'));
+  await expect(page.getByTestId('docs-security').locator('a')).toHaveAttribute('href', new URL('SECURITY.md', judge.docsBase).href);
 });

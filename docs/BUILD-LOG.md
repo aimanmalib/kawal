@@ -2,6 +2,15 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Security and trust on the docs page
+
+- `/docs` has a "Security and trust" section (decision 0065): what Kawal's contracts enforce on chain whatever the
+  server does, what depends on the server (previews and token checks; wallets keep working when it does not answer
+  within the SDK's 15 s), and what Kawal keeps. Each sentence restates `docs/SECURITY.md` or the README, in English
+  and Malay, and links to `docs/SECURITY.md`; the attester wallet is listed with an explorer link.
+- The daily attestation run of 30 Nov attested 21 tokens, QUSDC included; `docs/MEASURED.md` now counts 138
+  attestations over 21 tokens, one run every day since 25 Nov.
+
 ## 2026-11-29 (30 Nov in Malaysia) — Fixes from an independent review of the submission claims
 
 - The attestation reader showed nothing true while it caught up: after a restart it published each span as it read it,

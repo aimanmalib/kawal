@@ -836,6 +836,7 @@
       "router": "KawalRouter (tukaran terkawal)",
       "attest": "KawalAttest (keputusan token)",
       "lens": "KawalLens (bacaan berkelompok)",
+      "attester": "Dompet attester Kawal (menulis keputusan token harian)",
       "qiedexRouter": "Router QIEDEX",
       "qiedexFactory": "Kilang QIEDEX",
       "comptroller": "Comptroller QIELend",
@@ -849,6 +850,29 @@
       "limitations": "Batasan",
       "loading": "Membaca huraian API…",
       "error": "Huraian API tidak dapat dibaca. Cuba lagi kemudian.",
+      "trust": "Keselamatan dan kepercayaan",
+      "trustLede": "Apa yang dikuatkuasakan kontrak Kawal di mainnet QIE walau apa pun pelayannya lakukan, apa yang bergantung pada pelayan itu, dan apa yang Kawal simpan.",
+      "trustChain": "Dikuatkuasakan di rantaian",
+      "trustServer": "Bergantung pada pelayan Kawal",
+      "trustKept": "Apa yang Kawal simpan",
+      "trustMore": "Semakan kendiri penuh, dengan ujian di sebalik setiap jawapan:",
+      "trustItem": {
+        "chain": {
+          "fixed": "Kontrak Kawal tiada pemilik, tiada proksi, tiada fungsi pentadbir dan tiada yuran. Tiada apa boleh diubah selepas deploy; pepijat bermaksud kontrak baharu.",
+          "revert": "Tukaran terkawal melalui KawalRouter dibatalkan di rantaian jika hasilnya di bawah minimum sebut harga, jika token mengambil cukai melebihi had, jika harga terlalu jauh dari QIE Oracle, atau jika jualan cubaan kecil token itu gagal dalam transaksi yang sama.",
+          "leftovers": "Setiap tukaran mengukur apa yang sampai ke alamat penerima, memulangkan input yang tidak digunakan dan menetapkan semula setiap kebenaran kepada QIE Dex ke 0, jadi tiada apa tertinggal dalam router.",
+          "attest": "KawalAttest terbuka: sesiapa boleh membuat atestasi, dan pembaca memilih attester yang dipercayai. Dompet attester Kawal di bawah."
+        },
+        "server": {
+          "preview": "Pratonton dan semakan token berjalan di pelayan Kawal, atas salinan peribadi mainnet QIE pada satu blok. Batasan di hujung halaman ini terpakai.",
+          "down": "Jika pelayan lambat atau mati, dompet terus berfungsi: bila Kawal tidak menjawab dalam {seconds} s, Kawal Guard dan SDK membiarkan transaksi diteruskan ke dompet dengan notis (SDK boleh ditetapkan untuk menghentikannya). Kontrak tidak bergantung pada pelayan."
+        },
+        "kept": {
+          "data": "Tiada akaun, tiada transaksi pengguna, tiada alamat IP pengguna dan tiada badan permintaan. Penggunaan dikira mengikut hari dan jenis untuk /stats; semakan token juga menyimpan alamat token.",
+          "watch": "Langganan pantauan hanya menyimpan apa yang amarannya perlukan: alamat, sasaran penghantaran dan kursor.",
+          "sign": "Kawal tidak pernah memegang kunci pengguna dan tidak pernah menandatangani atau menghantar transaksi bagi pihak pengguna."
+        }
+      },
       "limitation": {
         "fork": "Pratonton berjalan atas salinan peribadi blok terkini. Apa-apa yang berubah di rantaian sebelum transaksi anda dimasukkan boleh mengubah hasilnya.",
         "names": "Panggilan dinamakan dari kod sumber yang disahkan di penjelajah QIE, ABI terbina Kawal dan jadual pemilih sendiri. Kontrak yang tidak disahkan menunjukkan pemilih fungsi mentah.",

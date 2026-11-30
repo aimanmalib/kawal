@@ -1,10 +1,11 @@
-// /docs (PRD 4.11): SDK, REST API, MCP, contract addresses, limits and limitations. The API list and the limits
+// /docs (PRD 4.11): SDK, REST API, MCP, contract addresses, security and trust (decision 0065), limits and limitations. The API list and the limits
 // come from /openapi.json (which the server builds from its own routes and limits.json), the addresses from
 // the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
 import { useEffect, type ReactNode } from 'react';
 import sdkPackage from '../../../../packages/sdk/package.json';
 import guardManifest from '../../../../packages/sdk/guard/manifest.json';
 import { addresses } from '../../../../packages/sdk/src/registry/generated';
+import { DEFAULT_TIMEOUT_MS } from '../../../../packages/sdk/src/client';
 import example from '../../../../examples/preview-before-sign.ts?raw';
 import judge from '../../../../config/judge.json';
 import { openApi, type ApiOpenApi } from '../lib/api';
@@ -14,7 +15,13 @@ import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Outbound } from '../components/Link';
 
-const SECTIONS = ['guard', 'sdk', 'api', 'mcp', 'contracts', 'limits', 'limitations'] as const;
+const SECTIONS = ['guard', 'sdk', 'api', 'mcp', 'contracts', 'trust', 'limits', 'limitations'] as const;
+// Which of the trust items in config/judge.json each heading covers; the text is web.docs.trustItem.<group>.<key>.
+const TRUST = [
+  ['chain', 'trustChain'],
+  ['server', 'trustServer'],
+  ['kept', 'trustKept'],
+] as const;
 const GUARD_STEPS = ['download', 'developer', 'load', 'use'] as const;
 const METHODS = ['get', 'post', 'delete'] as const;
 
@@ -198,6 +205,31 @@ export function Docs() {
             <Address key={tok.address} label={tok.symbol} value={tok.address} />
           ))}
         </dl>
+      </Section>
+
+      <Section id="trust">
+        <p>{t('web.docs.trustLede')}</p>
+        {TRUST.map(([group, title]) => (
+          <div key={group} className="docs-group">
+            <h3>{t('web.docs.' + title)}</h3>
+            <ul className="docs-list" data-testid={`docs-trust-${group}`}>
+              {judge.trust[group].map((k) => (
+                <li key={k}>{t(`web.docs.trustItem.${group}.${k}`, { seconds: DEFAULT_TIMEOUT_MS / 1000 })}</li>
+              ))}
+            </ul>
+            {group === 'chain' && (
+              <dl className="docs-addr" data-testid="docs-attester">
+                <Address label={t('web.docs.attester')} value={addresses.kawal.attester} />
+              </dl>
+            )}
+          </div>
+        ))}
+        <p className="muted small" data-testid="docs-security">
+          {t('web.docs.trustMore')}{' '}
+          <Outbound href={new URL('SECURITY.md', judge.docsBase).href}>
+            docs/SECURITY.md
+          </Outbound>
+        </p>
       </Section>
 
       <Section id="limits">{fromSpec((s) => <Limits spec={s} />)}</Section>

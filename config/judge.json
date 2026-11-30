@@ -144,5 +144,22 @@
     "oracle",
     "readOnly",
     "beta"
-  ]
+  ],
+  "trust": {
+    "chain": [
+      "fixed",
+      "revert",
+      "leftovers",
+      "attest"
+    ],
+    "server": [
+      "preview",
+      "down"
+    ],
+    "kept": [
+      "data",
+      "watch",
+      "sign"
+    ]
+  }
 }

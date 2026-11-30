@@ -222,7 +222,9 @@ No code from these projects is used; Kawal is written new in this repository.
 - The SDK waits 15 s for an answer (`timeoutMs`), above the 9.1 s p95 preview time measured on mainnet. A slower
   answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
-More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against".
+More: [`docs/SECURITY.md`](docs/SECURITY.md), section "What Kawal does not protect against". On the site,
+[/docs#trust](https://kawal.sasateguh.com/docs#trust) sums up what the contracts enforce, what depends on Kawal's
+server and what Kawal keeps.
 
 ## Business
 
