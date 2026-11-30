@@ -1,0 +1,11 @@
+{
+  "$comment": "Kawal's Telegram bot @KawalQIEBot (decision 0067). It asks the public Kawal API like any client, so its checks count as use on /stats. The bot token is not here: deploy/deploy.sh passes it from the host's keys folder.",
+  "username": "KawalQIEBot",
+  "apiBase": "https://kawal.sasateguh.com",
+  "siteBase": "https://kawal.sasateguh.com",
+  "perChatPerMinute": 6,
+  "pollTimeoutSeconds": 50,
+  "requestTimeoutMs": 90000,
+  "reasonsShown": 3,
+  "inFlight": 3
+}

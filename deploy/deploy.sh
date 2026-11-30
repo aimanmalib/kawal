@@ -6,7 +6,8 @@
 #
 # Host values live in deploy/hos.env (not tracked): KAWAL_DOMAIN KAWAL_NETWORK KAWAL_TRUST_PROXY
 # KAWAL_DATA_DIR PROXY_CONTAINER PROXY_DYNAMIC_DIR CERT_RESOLVER [BUILD_CMD] [MIN_FREE_GB].
-# The container holds no secrets: it only reads the chain.
+# kawal-api and kawal-watch hold no secrets: they only read the chain. kawal-bot gets one, the Telegram bot token, from
+# $KAWAL_KEYS_DIR/telegram-bot when the host has that file (decision 0067); without it the bot starts and idles.
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -r hos.env ] || { echo "deploy/hos.env missing"; exit 1; }
@@ -73,7 +74,10 @@ export KAWAL_TAG=$TAG KAWAL_COMMIT
 old_id=$(docker inspect -f '{{.Image}}' "$CTR" 2>/dev/null || true)
 
 mkdir -p "$KAWAL_DATA_DIR"
-$DC up -d --force-recreate kawal-api kawal-watch
+KAWAL_TELEGRAM_TOKEN=""
+if [ -n "${KAWAL_KEYS_DIR:-}" ] && [ -r "$KAWAL_KEYS_DIR/telegram-bot" ]; then KAWAL_TELEGRAM_TOKEN=$(tr -d '[:space:]' < "$KAWAL_KEYS_DIR/telegram-bot"); fi
+export KAWAL_TELEGRAM_TOKEN
+$DC up -d --force-recreate kawal-api kawal-watch kawal-bot
 echo "$TAG" > CURRENT_TAG
 
 route=$(mktemp)

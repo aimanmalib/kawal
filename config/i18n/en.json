@@ -1202,5 +1202,26 @@
         }
       }
     }
+  },
+  "bot": {
+    "start": "Kawal checks QIE Dex tokens before you buy. Send me a token address (0x…) and I test-buy, transfer and test-sell a little of it on a private copy of QIE mainnet, then tell you what I found. Nothing is signed and nothing is sent. The same check, with every detail, is at {site}.",
+    "help": "Send a QIE token address, or /check followed by it. Example: /check 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 (QUSDC). Kawal does not ask for your wallet, keys or phrase, and never will.",
+    "notAddress": "That is not a token address. Send 0x followed by 40 letters and numbers, or /help.",
+    "tooMany": "Too many checks from this chat in the last minute. Try again shortly.",
+    "unavailable": "Kawal could not check this token just now. Try again in a few minutes, or open {url}.",
+    "refused": "Kawal could not check that: {message}",
+    "taxes": "Measured tax: buy {buy}, transfer {transfer}, sell {sell}",
+    "notMeasured": "not measured",
+    "attested": "This verdict is also on chain in KawalAttest, from block {block}.",
+    "report": "Full report: {url}",
+    "token": "Token {symbol}",
+    "unnamed": "a token with no name on chain",
+    "description": "Check a QIE Dex token before you buy: Kawal test-buys, transfers and test-sells a little on a private copy of QIE mainnet and tells you the tax at each step, or where it fails. Free, no wallet and no sign-up.",
+    "shortDescription": "Check a QIE token before you buy. Free, no wallet needed.",
+    "commands": {
+      "check": "Check a QIE token: /check 0x…",
+      "help": "How to use Kawal",
+      "start": "Start"
+    }
   }
 }

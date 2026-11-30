@@ -1202,5 +1202,26 @@
         }
       }
     }
+  },
+  "bot": {
+    "start": "Kawal menyemak token QIE Dex sebelum anda membeli. Hantar alamat token (0x…) dan saya akan cuba membeli, memindah dan menjual sedikit token itu pada salinan peribadi mainnet QIE, kemudian memberitahu apa yang dijumpai. Tiada apa ditandatangani dan tiada apa dihantar. Semakan yang sama, dengan setiap butiran, ada di {site}.",
+    "help": "Hantar alamat token QIE, atau /check diikuti alamat itu. Contoh: /check 0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5 (QUSDC). Kawal tidak meminta dompet, kunci atau frasa anda, dan tidak akan memintanya.",
+    "notAddress": "Itu bukan alamat token. Hantar 0x diikuti 40 huruf dan nombor, atau /help.",
+    "tooMany": "Terlalu banyak semakan dari sembang ini dalam seminit lalu. Cuba lagi sebentar nanti.",
+    "unavailable": "Kawal tidak dapat menyemak token ini sekarang. Cuba lagi dalam beberapa minit, atau buka {url}.",
+    "refused": "Kawal tidak dapat menyemaknya: {message}",
+    "taxes": "Cukai diukur: beli {buy}, pindah {transfer}, jual {sell}",
+    "notMeasured": "tidak diukur",
+    "attested": "Verdict ini juga ada di rantaian dalam KawalAttest, dari blok {block}.",
+    "report": "Laporan penuh: {url}",
+    "token": "Token {symbol}",
+    "unnamed": "token tanpa nama di rantaian",
+    "description": "Semak token QIE Dex sebelum membeli: Kawal cuba membeli, memindah dan menjual sedikit token pada salinan peribadi mainnet QIE dan memberitahu cukai setiap langkah, atau di mana ia gagal. Percuma, tanpa dompet dan tanpa daftar.",
+    "shortDescription": "Semak token QIE sebelum membeli. Percuma, tanpa dompet.",
+    "commands": {
+      "check": "Semak token QIE: /check 0x…",
+      "help": "Cara guna Kawal",
+      "start": "Mula"
+    }
   }
 }

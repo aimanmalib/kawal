@@ -66,7 +66,7 @@ I'm Aiman, a diploma student in Malaysia and the only person behind Kawal. On QI
 
 What Kawal does on mainnet today:
 - Preview. Kawal runs a pasted transaction on a fresh fork of QIE mainnet and says what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 mainnet transactions.
-- Token check. Kawal buys, transfers and sells a little of any QIE Dex token on the fork and reports the tax at each step, or where it fails.
+- Token check. Kawal buys, transfers and sells a little of any QIE Dex token on the fork and reports the tax at each step, or where it fails. Also on Telegram: @KawalQIEBot.
 - Guarded swap. KawalRouter wraps a QIE Dex swap and reverts it on chain if you would get less than the quoted minimum, the token takes more tax than allowed, the price strays too far from the QIE Oracle, or a small trial sale fails in the same transaction. With a stale oracle feed, the quote says so and relies on the trial sale.
 - Kawal Guard, a browser extension. On any dApp, unchanged, a transaction on QIE opens Kawal's preview before the wallet does. It did on the QIE Dex stake page, a QIE-to-WQIE wrap on the QIE Dex swap page and QIE Bridge (one run each, stand-in wallet, nothing sent), and with QIE Wallet itself, which also signed a guarded swap.
 - Approvals, QIELend health and wallet alerts, without an account.
@@ -86,7 +86,7 @@ Business: Guard reaches users on dApps that never integrated Kawal. Planned pric
 
 Honestly: every transaction above came from my own wallets, and no outside wallet has used the guarded swap yet. /stats shows real use only; my 90-day targets are in the repo.
 
-Built with AI coding agents (Claude Code), which the FAQ encourages: they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and the server. I answer for every claim here.
+Built with AI coding agents (Claude Code): they planned and wrote Kawal under rules I set. I paid for the mainnet deployment and the server. I answer for every claim here.
 
 ## LinkedIn
 https://www.linkedin.com/in/aimanmalib

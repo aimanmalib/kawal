@@ -142,6 +142,8 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 - **SDK:** `npm install https://kawal.sasateguh.com/sdk/kawal-sdk-0.1.0.tgz viem` ([examples](examples)).
 - **API:** `POST /v1/simulate`, `GET /v1/token/:address`, `POST /v1/swap/quote` and more, described at
   [/docs](https://kawal.sasateguh.com/docs) and [/openapi.json](https://kawal.sasateguh.com/openapi.json).
+- **Telegram:** send a token address to [@KawalQIEBot](https://t.me/KawalQIEBot) and it answers with the same report as
+  the site, in English or Malay ([`apps/api/src/bot/telegram.ts`](apps/api/src/bot/telegram.ts)).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents five read-only tools, so an agent can preview a
   transaction or check a token before it asks anyone to sign.
 
@@ -231,7 +233,8 @@ No code from these projects is used; Kawal is written new in this repository.
   limit and billed 401150 gas each, about twice what they ran. Quotes now ask for the preview's gas plus 50%: the 5
   swaps sent that way were billed 182177 each ([`docs/MEASURED.md`](docs/MEASURED.md#guarded-swaps-on-mainnet)). A
   swap whose gas grows by more than that margin between quote and signing runs out of gas and is refused.
-- Alerts go by web feed and webhook; there is no Telegram bot.
+- Alerts go by web feed and webhook. The Telegram bot [@KawalQIEBot](https://t.me/KawalQIEBot) checks tokens but does not
+  send alerts.
 - The SDK waits 15 s for an answer (`timeoutMs`), above the 9.1 s p95 preview time measured on mainnet. A slower
   answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
@@ -319,7 +322,8 @@ Tools and how to check each claim: [`AI_USAGE.md`](AI_USAGE.md); policy note:
 
 Kawal has no accounts and keeps no user transactions. It counts use per day and per kind (a token check also keeps
 the token address) for `/stats`; it does not store IP addresses or request bodies. The app has no analytics and loads
-nothing from third-party servers.
+nothing from third-party servers. The Telegram bot keeps no chat ids or messages: it counts each chat's checks in
+memory for one minute to limit them.
 
 ## License
 

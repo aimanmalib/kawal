@@ -2,6 +2,16 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — The Telegram bot @KawalQIEBot
+
+- A token address sent to [@KawalQIEBot](https://t.me/KawalQIEBot) gets the site's report back: verdict and reasons in
+  English or Malay, measured tax, the attestation block and the report link (decision 0067). It runs as `kawal-bot`,
+  long-polls Telegram and asks the public API, so its checks count as use; its token comes from the host's keys
+  folder and reaches no other container.
+- Tried before deploying from the owner's Telegram account against a local run marked internal: `/start` answered in
+  443 ms, the QUSDC address with "No problems found", 0.00% tax at each step and the attestation block in 1.5 s, and
+  "hello" with how to send an address.
+
 ## 2026-11-30 — Kawal with QIE Wallet itself; Guard's dialog under a strict Content-Security-Policy
 
 - Kawal was run with QIE Wallet 4.2.5 (decision 0066, `scripts/qie-wallet-test.ts`, `evidence/qie-wallet.md`):

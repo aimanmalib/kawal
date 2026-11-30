@@ -1,5 +1,6 @@
 # Kawal on one host behind its reverse proxy: kawal-api serves the API, the web app and the preview forks.
-# No published port and no secrets: the site only reads the chain. Run through deploy/deploy.sh, which
+# No published port. kawal-api and kawal-watch hold no secrets: the site only reads the chain. kawal-bot holds one, the
+# Telegram bot token (decision 0067). Run through deploy/deploy.sh, which
 # sources deploy/hos.env (host values, not tracked) first.
 # kawal-watch reads new blocks for watch subscriptions and sends webhooks; it shares /data (watch.sqlite) with the API.
 name: kawal
@@ -47,6 +48,23 @@ services:
       retries: 3
     cpus: 0.25
     mem_limit: 256m
+    networks: [proxy]
+
+  # kawal-bot answers @KawalQIEBot on Telegram by asking the public Kawal API, like any client, so its checks count as
+  # use on /stats. deploy/deploy.sh passes the token from the host's keys folder; without one the bot starts and idles.
+  kawal-bot:
+    image: kawal:${KAWAL_TAG:?}
+    container_name: kawal-bot
+    restart: unless-stopped
+    command: ["node", "apps/api/dist/bot-main.js"]
+    environment:
+      KAWAL_TELEGRAM_TOKEN: ${KAWAL_TELEGRAM_TOKEN:-}
+      TZ: UTC
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    cpus: 0.1
+    mem_limit: 128m
     networks: [proxy]
 
 networks:

@@ -70,5 +70,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0064](decisions/0064-phone-tap-targets-44px.md) | Every standalone link and button is at least 44 px tall on phones | accepted | 2026-11-30 |
 | [0065](decisions/0065-security-and-trust-on-docs.md) | The docs page says what the contracts enforce, what depends on the server and what Kawal keeps | accepted | 2026-11-30 |
 | [0066](decisions/0066-run-kawal-with-qie-wallet-itself.md) | Run Kawal with QIE Wallet itself, with a throwaway wallet counted as the project's own | accepted | 2026-11-30 |
+| [0067](decisions/0067-telegram-bot-for-token-checks.md) | A Telegram bot answers token checks through the public API | accepted | 2026-11-30 |
 
 A new decision adds a file in `decisions/` and a row here.

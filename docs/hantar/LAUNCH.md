@@ -4,14 +4,14 @@ The owner posts this invitation; nothing here is posted by a machine. Real use i
 [/stats](https://kawal.sasateguh.com/stats) and in the "Use so far" table on the home page, where use from outside the
 project is shown apart from the project's own wallets, tests and review sessions.
 
-Ready to post: yes (25 Nov 2026, after the second hand check below; the text gained the Kawal Guard line on 29 Nov and "with QIE Wallet too" on 30 Nov, after `evidence/qie-wallet.md`).
+Ready to post: yes (25 Nov 2026, after the second hand check below; the text gained the Kawal Guard line on 29 Nov and "with QIE Wallet too" and the Telegram bot on 30 Nov).
 Check the board again on the day of posting: a new red verdict on a token listed by someone else is checked by hand
 before the post goes out.
 
-## The invitation (89 words)
+## The invitation (93 words)
 
 ```text
-I made a free tool for QIE. Paste any QIE Dex token address and it test-buys and test-sells a small amount on a fork of mainnet, then shows the tax at each step and whether you can sell it back. No wallet and no sign-up: kawal.sasateguh.com/tokens
+I made a free tool for QIE. Paste any QIE Dex token address and it test-buys and test-sells a small amount on a fork of mainnet, then shows the tax at each step and whether you can sell it back. No wallet and no sign-up: kawal.sasateguh.com/tokens or in Telegram: t.me/KawalQIEBot
 
 New: Kawal Guard, a browser extension that shows what a transaction will do before your wallet opens, on any QIE dApp, with QIE Wallet too: kawal.sasateguh.com/docs
 
