@@ -9,6 +9,7 @@ Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooli
 - [README](https://github.com/aimanmalib/kawal/blob/main/README.md): what Kawal does, the judging criteria with their evidence, mainnet evidence, tests and limitations
 - [For judges](https://kawal.sasateguh.com/judge): live checks of every claim, no wallet needed
 - [Guide](https://github.com/aimanmalib/kawal/blob/main/docs/GUIDE.md): Kawal in five steps, with screenshots
+- [Demo video](https://youtu.be/FXW3gpLDJcY): 1 min 38 s, English narration and subtitles (also https://kawal.sasateguh.com/demo.mp4)
 
 ## Developers
 
@@ -16,12 +17,15 @@ Kawal is an entry to QIE Mainnet Hackathon 3.0 (Developer Infrastructure & Tooli
 - [OpenAPI](https://kawal.sasateguh.com/openapi.json): the REST API described for machines
 - [SDK](https://github.com/aimanmalib/kawal/blob/main/packages/sdk/README.md): kawal-sdk on npm (`npm install kawal-sdk viem`), an API client, an EIP-1193 provider wrapper, a typed QIE mainnet registry and the `kawal` command
 - MCP server: `https://kawal.sasateguh.com/mcp` (streamable HTTP), nine tools for AI agents; none of them signs
+- Telegram: [@KawalQIEBot](https://t.me/KawalQIEBot) answers a token address with the same report as the site, and `/watch <address or name.qie>` sends that wallet's Kawal Watch alerts to the chat
 
 ## Evidence
 
 - [Measured numbers](https://github.com/aimanmalib/kawal/blob/main/docs/MEASURED.md): tests and coverage, the simulation gap on QIE RPC, preview answer time, token checks, guarded swaps, uptime, attestations
 - [Mainnet addresses](https://github.com/aimanmalib/kawal/blob/main/config/mainnet.json): Kawal's contracts and the QIE contracts it reads
 - [QIE Wallet evidence](https://github.com/aimanmalib/kawal/blob/main/evidence/qie-wallet.md): Kawal Guard run with QIE Wallet 4.2.5
+- [Guard on QIE dApps](https://github.com/aimanmalib/kawal/blob/main/evidence/guard-dapps.md): Kawal Guard on the QIE Dex stake and swap pages, QIE Bridge, QUSDC Stable and QIELend, with screenshots and what was not reached
+- [Other tools on chain 1990](https://github.com/aimanmalib/kawal/blob/main/evidence/other-tools-chain-1990.md): GoPlus and honeypot.is refuse QIE, with Ethereum as a control
 - [Security](https://github.com/aimanmalib/kawal/blob/main/docs/SECURITY.md): threat model and what each contract enforces
 
 ## Design
