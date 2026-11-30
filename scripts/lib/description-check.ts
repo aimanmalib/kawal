@@ -74,6 +74,11 @@ export const CLAIMS: Claim[] = [
     held: line(/- Tests: (\d+) passed, 0 failed\n- Contract tests \(forge\): (\d+) passed; [^\n]*\(vitest\): (\d+) passed/),
   },
   {
+    name: 'preview accuracy on outside swaps',
+    description: /previews matched (\d+) of the (\d+) most recent QIE Dex swaps by other wallets to the unit/,
+    held: line(/Matched to the unit on every token: (\d+) of (\d+)/),
+  },
+  {
     name: 'contract line coverage',
     description: /(\d+(?:\.\d+)?)% line coverage/,
     held: line(/Line coverage of `contracts\/src`: (\d+(?:\.\d+)?)%/),

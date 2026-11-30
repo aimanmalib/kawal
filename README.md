@@ -70,7 +70,7 @@ evidence, in this repository or live. [`/judge`](https://kawal.sasateguh.com/jud
 | Criterion | What Kawal shows | Check it |
 |---|---|---|
 | Innovation (30%) | A preview QIE's public RPC cannot give: all five endpoints answer `eth_simulateV1` with -32601, so Kawal runs the transaction on a fresh fork of QIE mainnet. Checks are also enforced on chain, inside the swap. | [/judge](https://kawal.sasateguh.com/judge), [How it works](#how-it-works), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
+| Technical quality (25%) | Contracts with unit, fuzz and invariant tests and 100% line coverage, offline API and SDK suites, browser tests on WebKit iPhone 13 and Chromium. Previews matched the 50 most recent swaps by other wallets to the unit. Every number is generated, not typed. | [Tests](#tests), [`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets), [`contracts/test`](contracts/test), [CI](.github/workflows/ci.yml) |
 | User experience (15%) | One box takes an address, a token, a transaction or a `.qie` name; English and Malay; phone first. Guard shows the preview before the wallet on any dApp. | [Live app](https://kawal.sasateguh.com), [`docs/GUIDE.md`](docs/GUIDE.md), [`docs/DESIGN.md`](docs/DESIGN.md) |
 | Mainnet integration (15%) | Four verified contracts, two buys refused on chain, token attestations every day, a plan contract that takes QUSDC, and a guarded swap signed in QIE Wallet itself. | [Mainnet evidence](#mainnet-evidence), [`evidence/qie-wallet.md`](evidence/qie-wallet.md), [`config/mainnet.json`](config/mainnet.json) |
 | Business potential (15%) | Guard reaches people on dApps that never integrated Kawal; an SDK on npm, a REST API and an MCP server for wallets, dApps and AI agents; plans bought on chain through `KawalPlans` (live since 30 Nov, none bought yet). | [Business](#business), [/plans](https://kawal.sasateguh.com/plans), [90-day milestones](#milestones-we-commit-to-for-the-next-90-days) |
@@ -141,6 +141,11 @@ taken 35 calls: 33 went through and 2 were refused.
 - QIE Dex token verdicts published to `KawalAttest` by the attester wallet, each with the hash of its report: once
   on 17 Nov and daily since 25 Nov ([counted](docs/MEASURED.md#token-verdicts-attested-on-chain)); each token page
   links its latest attestation. First daily run: [evidence/attestations-2026-11-25.md](evidence/attestations-2026-11-25.md).
+- **Preview accuracy on other people's swaps:** the 50 most recent swaps that wallets outside the project sent to the
+  QIE Dex router, each previewed by Kawal's engine on a fork of the block before it, matched what the chain did to the
+  unit, 50 of 50 (median and largest deviation 0 bps). Most of them trade QIE or wrapped QIE against QUSDC; the table
+  lists each one ([measured](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets),
+  [`scripts/measure-accuracy.ts`](scripts/measure-accuracy.ts)).
 - `KawalPlans` deployed in block 12282245 with its settings read back from the chain; no plan bought yet
   ([evidence/plans.md](evidence/plans.md)).
 - 20 guarded swaps from the demo wallet, each sent exactly as the live site quoted it: all 20 delivered the amount

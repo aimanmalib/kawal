@@ -2,6 +2,19 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Preview accuracy on swaps by other wallets
+
+- `scripts/measure-accuracy.ts` took the 50 most recent successful swaps that wallets outside the project sent to the
+  QIE Dex router (blocks 12155450 to 12281937), previewed each with Kawal's engine on a local fork of the block before
+  it, and compared the sender's predicted changes with the real receipt. 50 of 50 matched to the unit; median and
+  largest deviation 0 bps; none had an earlier transaction in its block on the same pair or sender (15:27; an earlier
+  full run gave the same). The fork's next block takes the real block's timestamp, or the router's deadline check
+  reverts; the native QIE side is read from the call trace, which all five endpoints answer.
+- Checked by hand against two receipts read with `cast`: the sender's transfers equal the table's "on chain" column.
+- The Description, README and the Description check now quote it (the check ties "matched 50 of the 50" to its line in
+  `docs/MEASURED.md`, with a test). Most swaps in the sample trade QIE or wrapped QIE against QUSDC; the table lists
+  each one.
+
 ## 2026-11-30 — kawal-sdk 0.1.0 on npm
 
 - Published at 15:11 from the author's npm account; the owner approved the login and the 2FA prompt from a phone

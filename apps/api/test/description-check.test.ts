@@ -9,6 +9,7 @@ const measured = [
   '- Delivered equal to the preview: 20 of 20',
   '- Answer time p50: 4.3 s',
   '- Answered with a preview: 50 of 50',
+  '- Matched to the unit on every token: 50 of 50',
   '- Tests: 532 passed, 0 failed',
   '- Contract tests (forge): 91 passed; offline suites (vitest): 441 passed',
   '- Line coverage of `contracts/src`: 100%',
@@ -21,7 +22,7 @@ const description = (attest: string) =>
     '## Description',
     'The router has taken 35 calls: 33 went through and 2 were refused.',
     `20 swaps sent exactly as the site quoted them delivered the previewed amount to the unit. ${attest}`,
-    'The median answer took 4.3 s over 50 real mainnet transactions.',
+    'The median answer took 4.3 s over 50 real mainnet transactions. Replayed at the block before, previews matched 50 of the 50 most recent QIE Dex swaps by other wallets to the unit.',
     'Tests: 532 pass on a clean checkout. 91 are contract tests with 100% line coverage. The other 441 cover the rest.',
     '',
     '## LinkedIn',
@@ -32,6 +33,11 @@ const DATED = "A daily job writes the token board's verdicts to KawalAttest ever
 describe('submission Description check', () => {
   it('passes a Description whose numbers and dated attestation rate match MEASURED', () => {
     expect(problems(description(DATED), measured)).toEqual([]);
+  });
+
+  it('ties the accuracy on outside swaps to its MEASURED line', () => {
+    const fewer = problems(description(DATED).replace('matched 50 of the 50', 'matched 49 of the 50'), measured);
+    expect(fewer).toContain('preview accuracy on outside swaps: the Description says 49 / 50, docs/MEASURED.md says 50 / 50');
   });
 
   it('refuses the old undated attestation total', () => {
