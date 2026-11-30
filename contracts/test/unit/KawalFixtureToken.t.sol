@@ -56,19 +56,36 @@ contract KawalFixtureTokenTest is FixtureTokens {
         assertFalse(t.canReceiveFromPair(address(0x5E11)));
     }
 
-    function test_constructorRejectsBadInput() public {
+    // One rejected constructor input per test: forge coverage records only the first expected constructor revert of
+    // a test, so a combined test would leave the later checks unmeasured.
+
+    function test_constructorTaxLimitIsFiftyPercent() public {
         address[] memory none = new address[](0);
-        address[] memory zero = new address[](1);
+        assertEq(_token(5000, none, none).TAX_BPS(), 5000);
         vm.expectRevert(abi.encodeWithSelector(KawalFixtureToken.BadTax.selector, uint16(5001)));
         _token(5001, none, none);
-        vm.expectRevert(KawalFixtureToken.ZeroAddress.selector);
-        _token(0, zero, none);
-        vm.expectRevert(KawalFixtureToken.ZeroAddress.selector);
-        _token(0, none, zero);
+    }
+
+    function test_constructorRejectsZeroFactoryOrWqie() public {
+        address[] memory none = new address[](0);
         vm.expectRevert(KawalFixtureToken.ZeroAddress.selector);
         new KawalFixtureToken("x", "x", 0, 1, address(0), address(wqie), none, none);
         vm.expectRevert(KawalFixtureToken.ZeroAddress.selector);
         new KawalFixtureToken("x", "x", 0, 1, address(factory), address(0), none, none);
+    }
+
+    function test_constructorRejectsZeroReceiver() public {
+        address[] memory receivers = new address[](2);
+        receivers[0] = DEMO; // a valid entry first: every entry is checked, not only the first
+        vm.expectRevert(KawalFixtureToken.ZeroAddress.selector);
+        _token(0, receivers, new address[](0));
+    }
+
+    function test_constructorRejectsZeroSeller() public {
+        address[] memory sellers = new address[](2);
+        sellers[0] = DEMO;
+        vm.expectRevert(KawalFixtureToken.ZeroAddress.selector);
+        _token(0, new address[](0), sellers);
     }
 
     // ----- transfer rules -----

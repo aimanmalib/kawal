@@ -4,6 +4,7 @@ pragma solidity 0.8.28;
 import {KawalRouter} from "../../src/KawalRouter.sol";
 import {RouterFixture} from "../utils/RouterFixture.sol";
 import {MockToken} from "../utils/DexMocks.sol";
+import {MockFeed} from "../utils/LensMocks.sol";
 
 /// @dev Happy paths, input checks, oracle checks and the `minOut` floor of KawalRouter on a mock DEX.
 contract KawalRouterTest is RouterFixture {
@@ -98,17 +99,41 @@ contract KawalRouterTest is RouterFixture {
         assertEq(kr.WQIE(), address(wqie));
     }
 
-    function test_constructorRejectsBadInput() public {
+    // One rejected constructor input per test: forge coverage records only the first expected constructor revert of
+    // a test, so a combined test would leave the later checks unmeasured.
+
+    function test_constructorRejectsZeroDexAddresses() public {
         address[] memory none = new address[](0);
-        address[] memory one = new address[](1);
         vm.expectRevert(KawalRouter.ZeroAddress.selector);
         new KawalRouter(address(0), address(factory), address(wqie), none, none, none);
+        vm.expectRevert(KawalRouter.ZeroAddress.selector);
+        new KawalRouter(address(dex), address(0), address(wqie), none, none, none);
+        vm.expectRevert(KawalRouter.ZeroAddress.selector);
+        new KawalRouter(address(dex), address(factory), address(0), none, none, none);
+    }
+
+    function test_constructorRejectsFeedListsOfDifferentLengths() public {
+        address[] memory none = new address[](0);
         vm.expectRevert(KawalRouter.LengthMismatch.selector);
-        new KawalRouter(address(dex), address(factory), address(wqie), one, none, none);
+        new KawalRouter(address(dex), address(factory), address(wqie), new address[](1), none, none);
+    }
+
+    function test_constructorRejectsZeroFeedTokenOrFeed() public {
+        address[] memory none = new address[](0);
+        address[] memory tokens = new address[](1);
+        address[] memory feeds = new address[](1);
+        feeds[0] = address(qieFeed); // a feed for no token
         vm.expectRevert(KawalRouter.ZeroAddress.selector);
-        new KawalRouter(address(dex), address(factory), address(wqie), one, one, none);
+        new KawalRouter(address(dex), address(factory), address(wqie), tokens, feeds, none);
+        (tokens[0], feeds[0]) = (address(wqie), address(0)); // a token without a feed
         vm.expectRevert(KawalRouter.ZeroAddress.selector);
-        new KawalRouter(address(dex), address(factory), address(wqie), none, none, one);
+        new KawalRouter(address(dex), address(factory), address(wqie), tokens, feeds, none);
+    }
+
+    function test_constructorRejectsZeroStable() public {
+        address[] memory none = new address[](0);
+        vm.expectRevert(KawalRouter.ZeroAddress.selector);
+        new KawalRouter(address(dex), address(factory), address(wqie), none, none, new address[](1));
     }
 
     // ----- input checks -----
@@ -222,6 +247,20 @@ contract KawalRouterTest is RouterFixture {
         kr.buy{value: 1e18}(_path(address(wqie), address(usdc)), _guard(0, 0, 500, 0, 3600), TO, _deadline());
     }
 
+    function test_oracleScalesFeedWithMoreThan18Decimals() public {
+        // USD 0.05 from a 24-decimal feed is the fixture's 8-decimal price, so the measured deviation must match.
+        (uint16 viaFixture, uint16 viaWide) = _devWithQieFeed(new MockFeed(5e22, T0, 24));
+        assertEq(viaWide, viaFixture);
+        assertGe(viaWide, 30);
+    }
+
+    /// Any feed precision from 2 to 36 decimals stating the same price gives the same oracle deviation.
+    function testFuzz_oracleDeviationDoesNotDependOnFeedDecimals(uint8 dec) public {
+        dec = uint8(bound(dec, 2, 36));
+        (uint16 viaFixture, uint16 viaOther) = _devWithQieFeed(new MockFeed(int256(5 * 10 ** (dec - 2)), T0, dec));
+        assertEq(viaOther, viaFixture);
+    }
+
     // ----- minOut and receive -----
 
     function test_minOutRefused() public {
@@ -230,6 +269,38 @@ contract KawalRouterTest is RouterFixture {
         vm.prank(USER);
         vm.expectRevert(abi.encodeWithSelector(KawalRouter.MinOut.selector, quote, quote + 1));
         kr.buy{value: 100e18}(path, _guard(quote + 1, 10_000, 10_000, 0, 0), TO, _deadline());
+    }
+
+    function test_sellMinOutRefused() public {
+        usdc.mint(USER, 10e6);
+        address[] memory path = _path(address(usdc), address(wqie));
+        uint256 quote = _quote(10e6, path);
+        vm.startPrank(USER);
+        usdc.approve(address(kr), 10e6);
+        vm.expectRevert(abi.encodeWithSelector(KawalRouter.MinOut.selector, quote, quote + 1));
+        kr.sell(10e6, path, _guard(quote + 1, 10_000, 10_000, 0, 0), TO, _deadline());
+        vm.stopPrank();
+        assertEq(usdc.balanceOf(USER), 10e6, "the caller keeps the tokens");
+    }
+
+    function test_sellCountsOnlyWhatTheRecipientKeeps() public {
+        address sink = address(0x5111C);
+        ForwardsQie forwarder = new ForwardsQie(payable(sink));
+        usdc.mint(USER, 20e6);
+        address[] memory path = _path(address(usdc), address(wqie));
+        vm.startPrank(USER);
+        usdc.approve(address(kr), 20e6);
+        // The QIE reaches the recipient but leaves it in the same call, so nothing counts as delivered.
+        vm.expectRevert(abi.encodeWithSelector(KawalRouter.MinOut.selector, uint256(0), uint256(1)));
+        kr.sell(10e6, path, _guard(1, 10_000, 10_000, 0, 0), address(forwarder), _deadline());
+        // Without a floor the sell goes through and reports zero delivered.
+        KawalRouter.Result memory r = kr.sell(10e6, path, _open(), address(forwarder), _deadline());
+        vm.stopPrank();
+        assertEq(r.delivered, 0);
+        assertEq(address(forwarder).balance, 0);
+        assertGt(sink.balance, 0, "the QIE went on to the sink");
+        assertEq(usdc.balanceOf(USER), 10e6, "the refused sell took nothing");
+        _assertClean(address(usdc));
     }
 
     function test_receiveOnlyFromWqieAndRouter() public {
@@ -245,7 +316,40 @@ contract KawalRouterTest is RouterFixture {
         vm.expectRevert(sel);
         kr.buy{value: 1e18}(path, _open(), TO, _deadline());
     }
+
+    /// @dev `oracleDevBps` of the same QIE → USDC buy through `kr` and through a router whose QIE feed is `feed`,
+    ///      both from the same pool state.
+    function _devWithQieFeed(MockFeed feed) internal returns (uint16 viaFixture, uint16 viaOther) {
+        address[] memory feedTokens = new address[](1);
+        address[] memory feeds = new address[](1);
+        (feedTokens[0], feeds[0]) = (address(wqie), address(feed));
+        address[] memory stables = new address[](1);
+        stables[0] = address(usdc);
+        KawalRouter other = new KawalRouter(address(dex), address(factory), address(wqie), feedTokens, feeds, stables);
+        address[] memory path = _path(address(wqie), address(usdc));
+        KawalRouter.Guard memory g = _guard(0, 0, 50, 0, 3600);
+        uint256 state = vm.snapshotState();
+        vm.prank(USER);
+        viaFixture = kr.buy{value: 100e18}(path, g, TO, _deadline()).oracleDevBps;
+        vm.revertToState(state);
+        vm.prank(USER);
+        viaOther = other.buy{value: 100e18}(path, g, TO, _deadline()).oracleDevBps;
+    }
 }
 
 /// @dev A recipient contract without `receive`: any QIE sent to it reverts.
 contract RejectsQie {}
+
+/// @dev A recipient contract that passes every QIE it receives straight on, so its own balance never grows.
+contract ForwardsQie {
+    address payable internal immutable SINK;
+
+    constructor(address payable sink) {
+        SINK = sink;
+    }
+
+    receive() external payable {
+        (bool ok,) = SINK.call{value: msg.value}("");
+        require(ok, "forward failed");
+    }
+}

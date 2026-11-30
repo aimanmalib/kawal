@@ -53,6 +53,24 @@ contract KawalRouterHostileTest is RouterFixture {
         kr.buy{value: 10e18}(path, _guard(received, 1500, 10_000, 0, 0), TO, _deadline());
     }
 
+    function test_deliveryTaxedToNothingRefusedByMinOut() public {
+        // The pool sends untaxed, so the buy measures no tax; every other transfer, the one to `to` included,
+        // burns the whole amount. Only `minOut` can see that nothing arrives.
+        tax.setExempt(factory.getPair(address(wqie), address(tax)), true);
+        tax.setTax(10_000);
+        address[] memory path = _path(address(wqie), address(tax));
+        vm.prank(USER);
+        vm.expectRevert(abi.encodeWithSelector(KawalRouter.MinOut.selector, uint256(0), uint256(1)));
+        kr.buy{value: 10e18}(path, _guard(1, 0, 10_000, 0, 0), TO, _deadline());
+
+        vm.prank(USER);
+        KawalRouter.Result memory r = kr.buy{value: 10e18}(path, _guard(0, 0, 10_000, 0, 0), TO, _deadline());
+        assertEq(r.buyTaxBps, 0);
+        assertEq(r.delivered, 0);
+        assertEq(tax.balanceOf(TO), 0);
+        _assertClean(address(tax));
+    }
+
     function test_buyProbeMeasuresSellTaxAndReturnsQie() public {
         uint256 userBefore = USER.balance;
         vm.prank(USER);

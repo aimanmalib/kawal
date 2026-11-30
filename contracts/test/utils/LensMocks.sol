@@ -80,6 +80,23 @@ contract MockPair {
     }
 }
 
+/// @notice A pair whose getReserves() returns three raw words, so a test can report values too wide for the V2 types.
+contract RawReservesPair {
+    address public constant token0 = address(1);
+    address public constant token1 = address(2);
+    uint256 private r0;
+    uint256 private r1;
+    uint256 private ts;
+
+    function set(uint256 a, uint256 b, uint256 c) external {
+        (r0, r1, ts) = (a, b, c);
+    }
+
+    function getReserves() external view returns (uint256, uint256, uint256) {
+        return (r0, r1, ts);
+    }
+}
+
 contract MockFactory {
     address[] public allPairs;
 

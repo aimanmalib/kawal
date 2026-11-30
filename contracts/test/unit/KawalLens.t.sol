@@ -11,7 +11,8 @@ import {
     ReturnBomb,
     MockPair,
     MockFactory,
-    MockFeed
+    MockFeed,
+    RawReservesPair
 } from "../utils/LensMocks.sol";
 
 /// @dev Exposes the internal string decoder for fuzzing.
@@ -33,6 +34,19 @@ contract KawalLensTest is Test {
     function _one(address a) internal pure returns (address[] memory l) {
         l = new address[](1);
         l[0] = a;
+    }
+
+    /// @dev A factory listing `n` addresses without code: enough to test paging, every entry reads as failed.
+    function _factoryWith(uint256 n) internal returns (MockFactory f) {
+        f = new MockFactory();
+        for (uint256 i; i < n; ++i) {
+            f.add(address(uint160(0x1000 + i)));
+        }
+    }
+
+    function _firstPair(MockFactory f) internal view returns (KawalLens.PairInfo memory) {
+        (, KawalLens.PairInfo[] memory page) = lens.pairs(address(f), 0, 1);
+        return page[0];
     }
 
     function test_tokensReadsPlainToken() public view {
@@ -135,6 +149,75 @@ contract KawalLensTest is Test {
         assertEq(page.length, 0);
         (, page) = lens.pairs(address(f), type(uint256).max, type(uint256).max);
         assertEq(page.length, 0);
+    }
+
+    function test_pairsReturnsAtMostCount() public {
+        MockFactory f = _factoryWith(5);
+        (uint256 total, KawalLens.PairInfo[] memory page) = lens.pairs(address(f), 1, 2);
+        assertEq(total, 5);
+        assertEq(page.length, 2);
+        assertEq(page[0].pair, f.allPairs(1));
+        assertEq(page[1].pair, f.allPairs(2));
+    }
+
+    /// A page is exactly pairs `start` .. `start + count - 1`, cut at the end of the factory's list.
+    function testFuzz_pairsPageIsTheRequestedWindow(uint8 total, uint256 start, uint256 count) public {
+        total = uint8(bound(total, 0, 12));
+        start = bound(start, 0, 16);
+        count = bound(count, 0, 16);
+        MockFactory f = _factoryWith(total);
+        (uint256 reported, KawalLens.PairInfo[] memory page) = lens.pairs(address(f), start, count);
+        uint256 left = start >= total ? 0 : total - start;
+        assertEq(reported, total);
+        assertEq(page.length, count < left ? count : left);
+        for (uint256 i; i < page.length; ++i) {
+            assertEq(page[i].pair, f.allPairs(start + i));
+        }
+    }
+
+    function test_pairRejectsReservesWiderThanV2Types() public {
+        RawReservesPair p = new RawReservesPair();
+        MockFactory f = new MockFactory();
+        f.add(address(p));
+        uint256 r = type(uint112).max;
+        uint256 t = type(uint32).max;
+        p.set(r, r, t); // at the limits: read in full
+        KawalLens.PairInfo memory info = _firstPair(f);
+        assertTrue(info.ok);
+        assertEq(info.token0, address(1));
+        assertEq(info.reserve0, r);
+        assertEq(info.reserve1, r);
+        assertEq(info.blockTimestampLast, t);
+        // One past any limit: the entry is marked failed and left empty, never truncated.
+        p.set(r + 1, r, t);
+        info = _firstPair(f);
+        assertFalse(info.ok);
+        assertEq(info.pair, address(p));
+        assertEq(info.token0, address(0));
+        assertEq(info.reserve0, 0);
+        p.set(r, r + 1, t);
+        assertFalse(_firstPair(f).ok);
+        p.set(r, r, t + 1);
+        assertFalse(_firstPair(f).ok);
+    }
+
+    /// A pair reads as ok exactly when both reserves fit uint112 and the timestamp fits uint32.
+    function testFuzz_pairOkOnlyWhenReservesFit(uint256 r0, uint256 r1, uint256 ts) public {
+        uint256 r = type(uint112).max;
+        uint256 t = type(uint32).max;
+        (r0, r1, ts) = (bound(r0, 0, 2 * r), bound(r1, 0, 2 * r), bound(ts, 0, 2 * t));
+        RawReservesPair p = new RawReservesPair();
+        p.set(r0, r1, ts);
+        MockFactory f = new MockFactory();
+        f.add(address(p));
+        KawalLens.PairInfo memory info = _firstPair(f);
+        bool fits = r0 <= r && r1 <= r && ts <= t;
+        assertEq(info.ok, fits);
+        if (fits) {
+            assertEq(info.reserve0, r0);
+            assertEq(info.reserve1, r1);
+            assertEq(info.blockTimestampLast, ts);
+        }
     }
 
     function test_feeds() public {
