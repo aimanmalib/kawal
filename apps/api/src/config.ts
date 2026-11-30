@@ -60,6 +60,8 @@ export const mainnetSchema = z.object({
     routerBlock: z.number().int().nonnegative().nullable().default(null),
     /** Block KawalAttest was deployed in; /v1/token reads Attested events from here. */
     attestBlock: z.number().int().nonnegative().nullable().default(null),
+    /** Block KawalPlans was deployed in; deploy/plans-notify.sh starts reading its payments there. */
+    plansBlock: z.number().int().nonnegative().nullable().default(null),
     /** Transactions /judge links to (PRD 4.11): a guarded swap that went through and one the router refused. */
     evidence: z.object({ guarded: nullableTxHash, rejected: nullableTxHash }).default({ guarded: null, rejected: null }),
     /** The project's own wallets (deployer, attester, demo): their swaps are counted apart as internal (K16). */

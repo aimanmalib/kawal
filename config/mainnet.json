@@ -88,6 +88,7 @@
     "fixtures": { "tax": "0x6945b4dcFBa77E97c112Eb88A6a3f991b14D59c0", "trap": "0x112211D4F62A11A62674Cb7DC4173c5dcC7Ad12f" },
     "routerBlock": 11969166,
     "attestBlock": 11969165,
+    "plansBlock": 12282245,
     "evidence": { "guarded": "0xc392bd3c1aeefb362067a7f736c7741f47ee41f4666f14471d59302622fa502c", "rejected": "0x048c5edc9c7b85338b6ea7a8c70b7f9cd7000f7ee7224ffa406e8c540bd83c65" },
     "internalWallets": [
       "0xCda8b7C6eEf9D0AdF352d8DCc818c7F4714ddB2c",
