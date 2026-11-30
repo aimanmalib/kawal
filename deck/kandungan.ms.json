@@ -83,8 +83,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "582",
-          "label": "ujian lulus pada salinan bersih (91 forge, 491 vitest)"
+          "nilai": "659",
+          "label": "ujian lulus pada salinan bersih (123 forge, 536 vitest)"
         },
         {
           "nilai": "100.00%",

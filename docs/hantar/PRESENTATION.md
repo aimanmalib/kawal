@@ -22,7 +22,7 @@ a preview with one SDK call, and an AI agent can check a transaction through MCP
 
 - A live app at https://kawal.sasateguh.com, in English and Bahasa Melayu, that previews any transaction, checks any
   QIE Dex token, lists and revokes approvals, shows QIELend health, and sends alerts.
-- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`, `KawalPlans`) on QIE mainnet and verified on the explorer, with 91
+- Contracts (`KawalRouter`, `KawalAttest`, `KawalLens`, `KawalPlans`) on QIE mainnet and verified on the explorer, with 123
   tests and 100% line coverage. By 29 Nov the router had taken 35 calls: 33 went through and 2 were refused, one for tax and
   one because the trial sale failed. A daily job has attested token verdicts on chain every day since
   25 Nov (`docs/MEASURED.md`, from `evidence/mainnet.md`, `evidence/swaps.md` and the chain).
