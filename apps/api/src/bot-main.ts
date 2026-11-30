@@ -2,15 +2,20 @@
 // token address with the report from the public Kawal API, the same one the site shows. The only secret is the bot
 // token in KAWAL_TELEGRAM_TOKEN; without it the process logs once and idles, so a host without a bot runs unchanged.
 // Logs carry what was asked and how long it took, never a chat id or message text.
+import { writeFileSync } from 'node:fs';
 import { defaultConfigDir, loadConfig } from './config.js';
 import { createI18n } from './i18n.js';
 import { ChatLimiter, handleUpdate, loadBotConfig, type Lookup, type Report, type Update } from './bot/telegram.js';
 
 const log = (msg: string, extra: Record<string, unknown> = {}) => process.stdout.write(JSON.stringify({ time: new Date().toISOString(), msg, ...extra }) + '\n');
 const token = process.env.KAWAL_TELEGRAM_TOKEN?.trim();
+// Touched after every poll (and every minute when idle); the container's health check reads its age (deploy/compose.yaml).
+const HEARTBEAT = '/tmp/kawal-bot-heartbeat';
+const beat = () => writeFileSync(HEARTBEAT, String(Date.now()));
+beat();
 if (!token) {
   log('no KAWAL_TELEGRAM_TOKEN: the Telegram bot is off');
-  setInterval(() => undefined, 1 << 30);
+  setInterval(beat, 60_000);
 } else {
   const configDir = defaultConfigDir();
   const cfg = loadBotConfig(configDir);
@@ -68,6 +73,7 @@ if (!token) {
     for (;;) {
       try {
         const updates = await tg<Update[]>('getUpdates', { offset, timeout: cfg.pollTimeoutSeconds, allowed_updates: ['message'] }, (cfg.pollTimeoutSeconds + 10) * 1000);
+        beat();
         for (const u of updates) {
           offset = u.update_id + 1;
           while (busy >= cfg.inFlight) await new Promise((ok) => setTimeout(ok, 200));
