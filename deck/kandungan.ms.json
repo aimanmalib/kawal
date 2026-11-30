@@ -71,7 +71,7 @@
         "Tukaran terkawal melalui KawalRouter",
         "Senarai dan batalkan kelulusan",
         "Kesihatan QIELend dan amaran dompet, di web, melalui webhook atau dalam Telegram (/watch)",
-        "Sambungan Kawal Guard: pratonton di mana-mana dApp sebelum dompet dibuka; dahulu di halaman stake QIE Dex, balutan di halaman swapnya dan QIE Bridge (sekali setiap satu), kemudian bersama QIE Wallet sendiri"
+        "Sambungan Kawal Guard: pratonton di dApp yang tidak pernah memasang Kawal, sebelum dompet dibuka; di halaman stake dan swap QIE Dex, QIE Bridge dan QUSDC Stable (sekali setiap satu), kemudian bersama QIE Wallet sendiri"
       ],
       "gambar": "img/guard-qiedex.png",
       "kapsyen": "Kawal Guard di atas halaman Stake QIE Dex, sebelum dompet (dompet ujian, tiada apa dihantar)"

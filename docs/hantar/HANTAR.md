@@ -46,7 +46,8 @@ Video title:
 Video description:
 
 > Kawal previews any transaction on QIE mainnet before you sign it. Its router contract reverts a swap that breaks the
-> limits you saw, and the Kawal Guard extension shows the same preview on any dApp before your wallet opens.
+> limits you saw, and the Kawal Guard extension shows the same preview on dApps that never integrated Kawal, before
+> your wallet opens.
 >
 > Live app: kawal.sasateguh.com
 > Check every claim in five minutes: kawal.sasateguh.com/judge
@@ -70,7 +71,7 @@ What Kawal does on mainnet today:
 - Preview. Kawal runs a pasted transaction on a fresh fork of QIE mainnet and says what leaves your wallet, what comes in and who gets permission to spend. 16 rules flag things like an unlimited approval. The median answer took 3.9 s over 50 mainnet transactions. Replayed at the block before, previews matched 50 of the 50 most recent QIE Dex swaps by other wallets to the unit.
 - Token check. Kawal buys, transfers and sells a little of any QIE Dex token on the fork and reports the tax at each step, or where it fails. Also on Telegram: @KawalQIEBot.
 - Guarded swap. KawalRouter wraps a QIE Dex swap and reverts it on chain if you would get less than the quoted minimum, the token takes more tax than allowed, the price strays too far from the QIE Oracle, or a small trial sale fails in the same transaction. With a stale oracle feed, the trial sale guards instead.
-- Kawal Guard, a browser extension. On any dApp, unchanged, a transaction on QIE opens Kawal's preview before the wallet does. It did on the QIE Dex stake and wrap pages and QIE Bridge (one run each, stand-in wallet, nothing sent), and with QIE Wallet itself, which also signed a guarded swap.
+- Kawal Guard, a browser extension. On a dApp that never integrated Kawal, a transaction on QIE from a browser wallet opens Kawal's preview before the wallet does. It did on the QIE Dex stake and wrap pages, QIE Bridge and QUSDC Stable (one run each, stand-in wallet, nothing sent), and with QIE Wallet itself, which also signed a guarded swap. QIELend's Content-Security-Policy blocks calls to Kawal; there Guard says so and lets the transaction go on.
 - Approvals, QIELend health and wallet alerts, without an account, by web feed, webhook or Telegram (/watch in @KawalQIEBot).
 - For builders: an SDK on npm with a command line, a REST API, an embeddable verdict badge and an MCP server whose nine tools for AI agents never sign.
 

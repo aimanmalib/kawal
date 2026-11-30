@@ -6,7 +6,7 @@
   "periodDays": 30,
   "plans": [
     { "id": "free", "price": 0, "limitsTimes": 1, "for": "people and small dApps" },
-    { "id": "builder", "price": 25, "limitsTimes": 10, "for": "dApps, bots and AI agents", "adds": "an API key and signed webhooks" },
+    { "id": "builder", "price": 25, "limitsTimes": 10, "for": "dApps, bots and AI agents", "adds": "an API key that brings these limits to any server, daily watch subscriptions included" },
     { "id": "wallet", "price": 250, "limitsTimes": 50, "for": "wallets, launchpads and DEX front ends", "adds": "a fork node of its own and the preview inside the signing screen" }
   ]
 }

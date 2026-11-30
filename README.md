@@ -86,7 +86,8 @@ Wallets show a preview of a transaction by asking the chain to simulate it first
 all five endpoints answer `eth_simulateV1`, `debug_traceCall` and `trace_call` with error -32601, "the method … does
 not exist/is not available", and a plain `eth_call` gives only a return value, with no balance changes, events or
 trace (measured in [`docs/MEASURED.md`](docs/MEASURED.md#the-gap-transaction-simulation-on-qie-rpc)). The usual
-safety tools do not support chain 1990 either. So a person on QIE signs an approval
+safety tools do not support chain 1990 either: GoPlus and honeypot.is both refuse it
+([evidence](evidence/other-tools-chain-1990.md)). So a person on QIE signs an approval
 or a swap without seeing what it will do. A token that cannot be sold again looks the same as any other token until
 it is too late.
 
@@ -234,8 +235,8 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
 *The official QIE Dex stake page, 29 Nov 2026: staking 0.01 QIE opened Kawal's preview first. Captured with a stand-in
 wallet that cannot sign; nothing was sent.*
 
-**Tried on official QIE dApps** (29 Nov 2026 UTC, 30 Nov in Malaysia; one run each; a stand-in wallet that cannot sign,
-nothing was sent; written by [`scripts/guard-on-dapps.ts`](scripts/guard-on-dapps.ts), method and screenshots in
+**Tried on official QIE dApps** (29 and 30 Nov 2026 UTC; one run each; a stand-in wallet that cannot sign, nothing
+was sent; written by [`scripts/guard-on-dapps.ts`](scripts/guard-on-dapps.ts), method and screenshots in
 [`evidence/guard-dapps.md`](evidence/guard-dapps.md)):
 
 | dApp | Transaction | Kawal's preview before the wallet |
@@ -243,9 +244,12 @@ nothing was sent; written by [`scripts/guard-on-dapps.ts`](scripts/guard-on-dapp
 | QIE Dex, stake page | Stake 0.01 QIE | Yes, after 11 s |
 | QIE Dex, swap page (Native Swap) | Wrap 0.01 QIE into WQIE | Yes, after 7 s |
 | QIE Bridge | Bridge 1 QIE from QIE Mainnet to BSC | Yes, after 9 s |
+| QUSDC Stable, mint page | Lock 1 WUSDC as collateral (its first step, an approval) | Yes, after 5 s |
+| QIELend, borrow page | Borrow 1 QUSDC | No: the page's Content-Security-Policy blocks calls to the Kawal API, so Guard said the preview was unavailable and let the request go on |
 
-Not reached with a stand-in wallet, so not claimed: QUSDC Stable (it needs collateral the project's wallets do not
-hold), QIE ID (a name costs more QIE than they hold) and the QIE Dex token creator (it accepts MetaMask only).
+For QUSDC Stable and QIELend the stand-in showed the dApp a real holder's public address, read only, so the dApp
+enabled its button; the stand-in holds no key for it. Not reached, so not claimed: QIE ID ("Buy now" asks for an
+email sign-in before any wallet request) and the QIE Dex token creator (it accepts MetaMask only).
 
 **With QIE Wallet itself** (QIE Wallet 4.2.5, 30 Nov 2026, one run per step, a throwaway wallet counted as the
 project's own; written by [`scripts/qie-wallet-test.ts`](scripts/qie-wallet-test.ts), method and screenshots in
@@ -272,7 +276,8 @@ transaction goes on with a notice.
 - **Source:** [`packages/sdk/src/guard.ts`](packages/sdk/src/guard.ts) (the wrapping) and
   [`packages/sdk/guard/`](packages/sdk/guard) (manifest, icons, English and Malay texts); built by
   `pnpm --filter kawal-sdk run pack:guard <dir>`, the same zip every time for the same source.
-- **Tests:** on three official QIE dApps as above (stand-in wallet, the Kawal API calls marked internal), with QIE
+- **Tests:** on four official QIE dApps as above, the preview opening on QIE Dex, QIE Bridge and QUSDC Stable (stand-in
+  wallet, the Kawal API calls marked internal), with QIE
   Wallet 4.2.5 ([`scripts/qie-wallet-test.ts`](scripts/qie-wallet-test.ts)), unit tests in
   [`packages/sdk/test/guard.test.ts`](packages/sdk/test/guard.test.ts), and
   [`e2e-guard/guard.spec.ts`](e2e-guard/guard.spec.ts), which loads the unpacked extension into Chromium and drives a
@@ -280,6 +285,9 @@ transaction goes on with a notice.
 - **Not done yet:** it is not in the Chrome Web Store, it does not wrap the old `send`/`sendAsync` methods some
   older dApps still call, it does not run inside frames (a dApp shown in an iframe), and it has not been tried with
   QIE Wallet's phone app.
+- **Where it cannot help:** wallets the page reaches outside the browser (WalletConnect, phone wallets), and dApps
+  whose Content-Security-Policy blocks calls to the Kawal API, such as QIELend: there Guard says the preview is
+  unavailable and the transaction goes on to the wallet.
 
 ## Fixtures we deployed
 
@@ -292,8 +300,9 @@ on the token board it carries a "Kawal test token" tag; and every transaction wi
 
 - [revoke.cash](https://revoke.cash) lists and revokes approvals; it does not support chain 1990. Kawal's
   `/approvals` does the same job on QIE.
-- honeypot.is tests whether a token can be sold, on other chains, as a closed service. Kawal runs its test in the
-  open and enforces it on chain inside the swap.
+- honeypot.is tests whether a token can be sold, on other chains (it answers "Invalid chain" for 1990), as a closed
+  service. Kawal runs its test in the open and enforces it on chain inside the swap. GoPlus answers "The main chain is
+  not supported" for 1990 ([evidence](evidence/other-tools-chain-1990.md)).
 - Tenderly and Rabby preview transactions on chains whose RPC supports simulation. Kawal brings a preview to a chain
   whose RPC does not.
 
@@ -318,6 +327,8 @@ No code from these projects is used; Kawal is written new in this repository.
   at most 5 addresses and gets at most 3 alerts per round, the rest as one line per address. Every bot subscription
   comes from the bot's network, so all chats share the API's daily subscriptions per network; when they run out the
   bot says so and points to the Watch page.
+- Kawal Guard previews only what a browser wallet sends: not WalletConnect or phone wallets, and not on a dApp whose
+  Content-Security-Policy blocks calls to the Kawal API (QIELend), where it says so and lets the transaction go on.
 - The SDK waits 15 s for an answer (`timeoutMs`), above the 9.1 s p95 preview time measured on mainnet. A slower
   answer lets the transaction go on to the wallet without a preview, unless `failClosed` is set.
 
@@ -338,8 +349,8 @@ and free limits", written by `scripts/measure-business.ts`.
 - **Cost to integrate:** the example that previews every signature in a dApp is 9 lines of `kawal-sdk`
   ([`examples/preview-before-sign.ts`](examples/preview-before-sign.ts)); checking a token before a buy is 8. Neither
   the examples nor the SDK send an API key or a secret, and no account is needed.
-- **How it reaches people:** Kawal Guard opens the preview on dApps that never integrated Kawal (three official QIE
-  dApps above), so reaching users does not wait for partners; the SDK is for the dApps and wallets that want the
+- **How it reaches people:** Kawal Guard opens the preview on dApps that never integrated Kawal (QIE Dex, QIE Bridge
+  and QUSDC Stable above), so reaching users does not wait for partners; the SDK is for the dApps and wallets that want the
   preview built in.
 - **Who would pay:** wallets and dApps on QIE that want previews and token checks above the free limits, and teams
   running AI agents that call the MCP server.
@@ -360,7 +371,7 @@ and free limits", written by `scripts/measure-business.ts`.
   | Plan | For | Price | What it adds |
   |---|---|---|---|
   | Free | People and small dApps | 0 | Everything on the site; the API without a key at the limits above |
-  | Builder | dApps, bots and AI agents | 25 QUSDC a month | 10× the free limits, an API key and signed webhooks |
+  | Builder | dApps, bots and AI agents | 25 QUSDC a month | 10× the free limits (daily watch subscriptions included), carried by an API key |
   | Wallet | Wallets, launchpads and DEX front ends | 250 QUSDC a month | 50× the free limits, a fork node of its own and the preview inside the signing screen |
 - **Running cost:** the site, the API and the token board run on one small server.
 

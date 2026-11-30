@@ -1073,7 +1073,7 @@
         "builder": {
           "name": "Builder",
           "for": "dApp, bot dan ejen AI",
-          "adds": "kunci API dan webhook bertandatangan"
+          "adds": "kunci API yang membawa had ini ke mana-mana pelayan, termasuk langganan Watch harian"
         },
         "wallet": {
           "name": "Wallet",

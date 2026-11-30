@@ -29,7 +29,7 @@
       "id": "builder",
       "name": "Builder",
       "for": "dApps, bots and AI agents",
-      "adds": "an API key and signed webhooks",
+      "adds": "an API key that brings these limits to any server, daily watch subscriptions included",
       "price": 25,
       "priceBaseUnits": "25000000",
       "limitsTimes": 10,

@@ -39,7 +39,7 @@ answered token checks.
 ## Consequences
 
 An alert reaches the chat within about one watcher tick plus one bot poll. The bot container can now read and write
-the data folder it shares with the API. `apps/api/test/telegram-watch.test.ts` covers the parsing in private chats and
+its own `bot/` subfolder of the data folder, and nothing else in it. `apps/api/test/telegram-watch.test.ts` covers the parsing in private chats and
 groups, the limits, the alert text in English and Malay, the poll loop on a fake API and clock (a new alert is sent
 once, the cursor moves, `/unwatch` stops it) and a round trip through the real Watch routes.
 

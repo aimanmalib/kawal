@@ -28,7 +28,7 @@
   ]
  },
  {
-  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts, on the web, by webhook or in Telegram (/watch)\nKawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each), then with QIE Wallet itself\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
+  "text": "Kawal · QIE Mainnet Hackathon 3.0\nProduct\nWhat works today\nPreview any transaction in plain words\nCheck any QIE Dex token with a trial buy and sell\nGuarded swaps through KawalRouter\nList and revoke approvals\nQIELend health and wallet alerts, on the web, by webhook or in Telegram (/watch)\nKawal Guard extension: the preview on dApps that never integrated Kawal, before the wallet opens; on the QIE Dex stake and swap pages, QIE Bridge and QUSDC Stable (one run each), then with QIE Wallet itself\nKawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)",
   "links": []
  },
  {

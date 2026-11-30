@@ -71,7 +71,7 @@
         "Guarded swaps through KawalRouter",
         "List and revoke approvals",
         "QIELend health and wallet alerts, on the web, by webhook or in Telegram (/watch)",
-        "Kawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each), then with QIE Wallet itself"
+        "Kawal Guard extension: the preview on dApps that never integrated Kawal, before the wallet opens; on the QIE Dex stake and swap pages, QIE Bridge and QUSDC Stable (one run each), then with QIE Wallet itself"
       ],
       "gambar": "img/guard-qiedex.png",
       "kapsyen": "Kawal Guard over the QIE Dex stake page, before the wallet (test wallet, nothing sent)"
