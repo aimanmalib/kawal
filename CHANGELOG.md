@@ -3,6 +3,16 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.2.1] - 2026-11-30
+
+### Added
+
+- Preview accuracy on swaps by other wallets: `scripts/measure-accuracy.ts` previews the most recent swaps that wallets
+  outside the project sent to the QIE Dex router, each on a fork of the block before it, and compares the sender's
+  predicted changes with the real receipt. On 30 Nov, 50 of the 50 most recent matched to the unit
+  ([`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets)). The Description check ties the
+  quoted result to that line.
+
 ## [0.2.0] - 2026-11-30
 
 Added after the submission was sent, while the form stays open for edits.
@@ -59,5 +69,6 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.2.1]: https://github.com/aimanmalib/kawal/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/aimanmalib/kawal/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/aimanmalib/kawal/releases/tag/v0.1.0
