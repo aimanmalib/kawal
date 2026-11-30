@@ -240,7 +240,7 @@
       const garisKod = X.kod.map((l, i) => el('span', 'ln', null, `<span class="no">${i + 1}</span>${warna(l)}`, kod));
       const iBalut = X.kod.findIndex(l => l.includes('wrapProvider('));
       const mw = el('div', 'term', {opacity: 0, fontSize: '20px', lineHeight: 1.45, padding: '30px 40px', background: 'var(--permukaan)'}, null, kw.view);
-      const mcmd = `curl -s ${X.mcp_url} -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",\n  "params":{"name":"kawal_simulate_transaction","arguments":{…}}}'\n\n`;
+      const mcmd = `curl -s ${X.mcp_url} -H 'content-type: application/json' \\\n  -H 'accept: application/json, text/event-stream' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",\n  "params":{"name":"kawal_simulate_transaction","arguments":{…}}}'\n\n`;
       el('span', '', null, `<span class="pr">$ </span>${esc(mcmd)}<span class="kb">// excerpt of result.content[0].text</span>\n`, mw);
       const mOut = el('span', '', null, null, mw);
 

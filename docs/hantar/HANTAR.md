@@ -45,17 +45,15 @@ Video title:
 
 Video description:
 
-> Kawal previews any transaction on QIE mainnet before you sign it. Its router contract reverts a swap that breaks the
-> limits you saw, and the Kawal Guard extension shows the same preview on dApps that never integrated Kawal, before
-> your wallet opens.
+> Kawal previews any transaction on QIE mainnet before you sign it. Its router contract reverts a swap that breaks the limits you saw, and the Kawal Guard extension shows the same preview on dApps that never integrated Kawal, before your wallet opens.
 >
-> Live app: kawal.sasateguh.com
-> Check every claim in five minutes: kawal.sasateguh.com/judge
-> Code (MIT): github.com/aimanmalib/kawal
+> Live app: https://kawal.sasateguh.com
+> Check every claim in five minutes: https://kawal.sasateguh.com/judge
+> Code (MIT): https://github.com/aimanmalib/kawal
+> Telegram bot: @KawalQIEBot
 >
-> Built for QIE Mainnet Hackathon 3.0, Developer Infrastructure and Tooling, by Aiman Malib, a diploma student in Malaysia.
-> The narration is an AI clone of my own voice. Every screen is real: the live app, a public QIE RPC answer, the SDK
-> example, a live MCP answer and the Kawal Guard extension on a dApp page that has no Kawal code.
+> Built for QIE Mainnet Hackathon 3.0, Developer Infrastructure and Tooling, by Aiman Malib, a diploma student in Malaysia. Recorded on 29 Nov 2026; the measured numbers scene and its narration were updated on 30 Nov (UTC).
+> The narration is an AI clone of my own voice. Every screen is real: the live app, a public QIE RPC answer, the SDK example, a live MCP answer and the Kawal Guard extension on a dApp page that has no Kawal code.
 > Music: Sascha Ende, ende.app (CC BY 4.0).
 
 ## Description

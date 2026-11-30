@@ -21,5 +21,8 @@ const cues = [...html.matchAll(/class="clip cap" data-start="([\d.]+)" data-dura
   .map((m) => ({ start: Number(m[1]), end: Number(m[1]) + Number(m[2]), text: unescape(m[3]!) }))
   .sort((a, b) => a.start - b.start);
 if (cues.length === 0) throw new Error('video/index.html has no subtitle clips; run the video build first');
-writeFileSync(out, cues.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n'));
+// On screen a caption may fade out under the next one; in the SRT each ends when the next starts, so players never
+// show two at once.
+const timed = cues.map((c, i) => ({ ...c, end: Math.min(c.end, cues[i + 1]?.start ?? c.end) }));
+writeFileSync(out, timed.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n'));
 process.stdout.write(`${cues.length} subtitles -> ${out}\n`);
