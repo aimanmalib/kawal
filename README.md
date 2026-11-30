@@ -248,7 +248,7 @@ was sent; written by [`scripts/guard-on-dapps.ts`](scripts/guard-on-dapps.ts), m
 | QIE Dex, stake page | Stake 0.01 QIE | Yes, after 11 s |
 | QIE Dex, swap page (Native Swap) | Wrap 0.01 QIE into WQIE | Yes, after 7 s |
 | QIE Bridge | Bridge 1 QIE from QIE Mainnet to BSC | Yes, after 9 s |
-| QUSDC Stable, mint page | Lock 1 WUSDC as collateral (its first step, an approval) | Yes, after 5 s |
+| QUSDC Stable, mint page | Lock 1 wrapped USDC as collateral (its first step, an approval) | Yes, after 5 s |
 | QIELend, borrow page | Borrow 1 QUSDC | No: the page's Content-Security-Policy blocks calls to the Kawal API, so Guard said the preview was unavailable and let the request go on |
 
 For QUSDC Stable and QIELend the stand-in showed the dApp a real holder's public address, read only, so the dApp
