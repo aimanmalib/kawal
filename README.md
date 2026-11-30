@@ -35,8 +35,8 @@
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
 - **Demo video:** https://youtu.be/NarlbLqoFt8, the same file as [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
   and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission. Music: Sascha Ende,
-  ende.app (CC BY 4.0). Recorded on 29 Nov, so it shows three contracts and the test count of that day; KawalPlans,
-  the npm package and the accuracy measurement came after it.
+  ende.app (CC BY 4.0). The measured numbers scene was updated on 1 Dec: four verified contracts, 50 of 50 swaps
+  previewed exactly and 730 tests.
 - **Contracts on QIE mainnet** (source verified on the explorer):
   [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
   [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,

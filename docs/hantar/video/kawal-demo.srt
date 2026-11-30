@@ -107,16 +107,16 @@ every dApp gets the same preview: before QIE Wallet or any other wallet opens,
 you see what you are about to sign.
 
 28
-00:01:16,300 --> 00:01:19,540
-Kawal is live on QIE mainnet: three contracts with verified source,
+00:01:16,300 --> 00:01:18,980
+Kawal is live on QIE mainnet: four verified contracts,
 
 29
-00:01:19,550 --> 00:01:22,970
-thirty-five router calls with two refused,
+00:01:18,990 --> 00:01:22,350
+fifty of fifty swaps previewed exactly,
 
 30
-00:01:22,980 --> 00:01:25,720
-and more than four hundred and seventy tests.
+00:01:22,360 --> 00:01:25,720
+and seven hundred and thirty tests.
 
 31
 00:01:25,960 --> 00:01:28,860
