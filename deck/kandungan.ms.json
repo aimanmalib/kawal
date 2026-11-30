@@ -70,7 +70,7 @@
         "Semak mana-mana token QIE Dex dengan belian dan jualan cubaan",
         "Tukaran terkawal melalui KawalRouter",
         "Senarai dan batalkan kelulusan",
-        "Kesihatan QIELend dan amaran dompet",
+        "Kesihatan QIELend dan amaran dompet, di web, melalui webhook atau dalam Telegram (/watch)",
         "Sambungan Kawal Guard: pratonton di mana-mana dApp sebelum dompet dibuka; dahulu di halaman stake QIE Dex, balutan di halaman swapnya dan QIE Bridge (sekali setiap satu), kemudian bersama QIE Wallet sendiri"
       ],
       "gambar": "img/guard-qiedex.png",
@@ -83,8 +83,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "730",
-          "label": "ujian lulus pada salinan bersih (138 forge, 592 vitest)"
+          "nilai": "745",
+          "label": "ujian lulus pada salinan bersih (138 forge, 607 vitest)"
         },
         {
           "nilai": "100.00%",

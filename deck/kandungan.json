@@ -70,7 +70,7 @@
         "Check any QIE Dex token with a trial buy and sell",
         "Guarded swaps through KawalRouter",
         "List and revoke approvals",
-        "QIELend health and wallet alerts",
+        "QIELend health and wallet alerts, on the web, by webhook or in Telegram (/watch)",
         "Kawal Guard extension: the preview on any dApp before the wallet opens; first on the QIE Dex stake page, a wrap on its swap page and QIE Bridge (one run each), then with QIE Wallet itself"
       ],
       "gambar": "img/guard-qiedex.png",
@@ -83,8 +83,8 @@
       "kriteria": "Technical Quality",
       "angka": [
         {
-          "nilai": "730",
-          "label": "tests pass on a clean checkout (138 forge, 592 vitest)"
+          "nilai": "745",
+          "label": "tests pass on a clean checkout (138 forge, 607 vitest)"
         },
         {
           "nilai": "100.00%",

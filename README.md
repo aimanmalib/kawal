@@ -10,7 +10,7 @@
   <a href="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kawal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-c4ef6a" alt="License: MIT"></a>
   <a href="https://mainnet.qie.digital"><img src="https://img.shields.io/badge/chain-QIE%20mainnet%201990-c4ef6a" alt="Chain: QIE mainnet 1990"></a>
-  <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-730%20passing-c4ef6a" alt="Tests: 730 passing"></a>
+  <a href="docs/MEASURED.md#tests"><img src="https://img.shields.io/badge/tests-745%20passing-c4ef6a" alt="Tests: 745 passing"></a>
   <a href="docs/MEASURED.md#contract-tests-and-coverage"><img src="https://img.shields.io/badge/contract%20coverage-100%25%20lines%20%2B%20branches-c4ef6a" alt="Contract coverage: 100% of lines and branches"></a>
   <a href="https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A"><img src="https://img.shields.io/badge/mainnet%20contracts-4%20verified-c4ef6a" alt="Mainnet contracts: 4 verified"></a>
   <a href="https://www.npmjs.com/package/kawal-sdk"><img src="https://img.shields.io/npm/v/kawal-sdk?label=npm%20kawal-sdk&color=c4ef6a" alt="npm: kawal-sdk"></a>
@@ -37,7 +37,7 @@
 - **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
   and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission. Music: Sascha Ende,
   ende.app (CC BY 4.0). The measured numbers scene was updated on 1 Dec: four verified contracts, 50 of 50 swaps
-  previewed exactly and 730 tests.
+  previewed exactly and 745 tests.
 - **Contracts on QIE mainnet** (source verified on the explorer):
   [`KawalRouter`](https://mainnet.qie.digital/address/0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A) `0xf1Cb8268B40Cc6cb11B5eaa1D2A2c0489600C17A`,
   [`KawalAttest`](https://mainnet.qie.digital/address/0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7) `0x8EcF03f81E14838Ba091eb99c0b535FA172FdDB7`,
@@ -182,8 +182,8 @@ local fork: [evidence/dry-run.md](evidence/dry-run.md).
 
 ## Tests
 
-- 730 tests pass on a clean checkout: 138 contract tests (unit, fuzz and invariant) with 100% line and branch
-  coverage of `contracts/src` (332/332 lines, 98/98 branches), and 592 for the API, web app and SDK. The invariant "the router holds no QIE, token or approval
+- 745 tests pass on a clean checkout: 138 contract tests (unit, fuzz and invariant) with 100% line and branch
+  coverage of `contracts/src` (332/332 lines, 98/98 branches), and 607 for the API, web app and SDK. The invariant "the router holds no QIE, token or approval
   after any call" has 0 violations. Source: [`docs/MEASURED.md`](docs/MEASURED.md).
 - The API, SDK and web app have offline test suites (recorded fixtures, no network), and browser tests run on
   WebKit (iPhone 13) and Chromium.
