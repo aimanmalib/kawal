@@ -73,7 +73,8 @@ KAWAL_COMMIT=$(commit_of "$TAG")
 export KAWAL_TAG=$TAG KAWAL_COMMIT
 old_id=$(docker inspect -f '{{.Image}}' "$CTR" 2>/dev/null || true)
 
-mkdir -p "$KAWAL_DATA_DIR"
+# The bot mounts only bot/ (decision 0074); made here so Docker does not create it as root.
+mkdir -p "$KAWAL_DATA_DIR" "$KAWAL_DATA_DIR/bot"
 KAWAL_TELEGRAM_TOKEN=""
 if [ -n "${KAWAL_KEYS_DIR:-}" ] && [ -r "$KAWAL_KEYS_DIR/telegram-bot" ]; then KAWAL_TELEGRAM_TOKEN=$(tr -d '[:space:]' < "$KAWAL_KEYS_DIR/telegram-bot"); fi
 export KAWAL_TELEGRAM_TOKEN

@@ -32,8 +32,9 @@ answered token checks.
   round, oldest first, the rest as one line per address with the explorer's page of the address. The cursor moves past
   what was sent or summed up; a failed send keeps it, so that alert is tried again next round. `/watch` also counts
   toward `perChatPerMinute`. `watch.enabled: false` takes the commands out of the menu and answers that alerts are off.
-- Deploy: `kawal-bot` gets `KAWAL_BOT_DATA_DIR: /data` and the same `${KAWAL_DATA_DIR}:/data` volume as `kawal-api`
-  and `kawal-watch`.
+- Deploy: `kawal-bot` gets `KAWAL_BOT_DATA_DIR: /data` and mounts only `${KAWAL_DATA_DIR}/bot` there, not the whole
+  data folder that `kawal-api` and `kawal-watch` share: the bot cannot read the API keys, the token board or webhook
+  watches. `deploy/deploy.sh` creates `bot/` before the containers start.
 
 ## Consequences
 
