@@ -332,6 +332,16 @@ export type RuleId = keyof Rules;
 export type Level = z.infer<typeof level>;
 export type Limits = z.infer<typeof limitsSchema>;
 export type Share = z.infer<typeof shareSchema>;
+/** config/pages.json: each page's title and description before the app runs (decision 0071). */
+export const pagesSchema = z.object({
+  pages: z.record(
+    z.string(),
+    z.object({ path: z.string().min(2).nullable(), title: z.string().min(1), whole: z.boolean().optional(), description: z.string().min(1) }),
+  ),
+  links: z.array(z.object({ href: z.string().regex(/^(\/[a-z.]*|https:\/\/\S+)$/), label: z.string().min(1) })).min(1),
+  contracts: z.array(z.object({ key: z.string().min(1), label: z.string().min(1) })),
+});
+export type Pages = z.infer<typeof pagesSchema>;
 export interface Messages {
   [key: string]: string | Messages;
 }
@@ -343,6 +353,7 @@ export interface Config {
   mainnet: Mainnet;
   limits: Limits;
   share: Share;
+  pages: Pages;
   rules: Rules;
   i18n: Record<string, Messages>;
   pricing: Pricing;
@@ -410,8 +421,34 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
       }
     }
   }
+  const pages = readJson(join(dir, 'pages.json'), pagesSchema);
+  const pageProblems = pagesProblems(pages, mainnet, i18n);
+  if (pageProblems.length) throw new ConfigError(pageProblems.join('; '));
   const pricing = readJson(join(dir, 'pricing.json'), pricingSchema);
   const priced = pricingProblems(pricing, mainnet.tokens, i18n.en);
   if (priced.length) throw new ConfigError(priced.join('; '));
-  return { mainnet, limits, share, rules, pricing, i18n };
+  return { mainnet, limits, share, pages, rules, pricing, i18n };
+}
+
+/** pages.json against the rest: one catch-all page, paths that compile, known contracts, messages in every language. */
+function pagesProblems(pages: Pages, mainnet: Mainnet, i18n: Record<string, Messages>): string[] {
+  const out: string[] = [];
+  const entries = Object.entries(pages.pages);
+  if (entries.filter(([, p]) => p.path === null).length !== 1) out.push('pages.json: exactly one page needs "path": null');
+  for (const [name, p] of entries) {
+    try {
+      if (p.path !== null) new RegExp(p.path);
+    } catch {
+      out.push(`pages.json ${name}: path is not a regular expression`);
+    }
+  }
+  for (const c of pages.contracts) if (!(c.key in mainnet.kawal)) out.push(`pages.json contracts: mainnet.json kawal has no "${c.key}"`);
+  const keys = [...entries.flatMap(([, p]) => [p.title, p.description]), ...pages.links.map((l) => l.label), ...pages.contracts.map((c) => c.label), 'web.page.title'];
+  for (const [locale, messages] of Object.entries(i18n)) {
+    for (const key of keys) {
+      const found = key.split('.').reduce<string | Messages | undefined>((node, part) => (typeof node === 'object' ? node[part] : undefined), messages);
+      if (typeof found !== 'string') out.push(`pages.json: i18n/${locale}.json has no message ${key}`);
+    }
+  }
+  return out;
 }

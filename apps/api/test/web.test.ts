@@ -145,6 +145,30 @@ describe('web app serving', () => {
     expect(body.indexOf('og:image')).toBeLessThan(body.indexOf('</head>'));
   });
 
+  it('names each page in its title, description and language, and summarises it in #root for readers without JavaScript', async () => {
+    type Web = { web: Record<string, Record<string, string>> };
+    const m = (locale: string) => (config.i18n[locale] as unknown as Web).web;
+    const named = (locale: string, page: string) => escapeHtml(m(locale).page!.title!.replace('{page}', page));
+    const judge = (await app.inject('/judge')).body;
+    expect(judge).toContain(`<title>${named('en', m('en').judge!.title!)}</title>`);
+    expect(judge).toContain('<html lang="en">');
+    expect(tag(judge, 'name', 'description')).toEqual([escapeHtml(m('en').judge!.lede!)]);
+    expect(judge).toMatch(/<div id="root"><div class="prerender"><h1>[^<]+<\/h1>/);
+    expect(judge).toContain(`<a href="${config.pages.links.at(-1)!.href}">`);
+    for (const c of config.pages.contracts) {
+      const address = (config.mainnet.kawal as unknown as Record<string, unknown>)[c.key];
+      if (typeof address === 'string') expect(judge).toContain(`${config.mainnet.explorer.url}/address/${address}`);
+    }
+    const plans = (await app.inject('/plans?lang=ms')).body;
+    expect(plans).toContain('<html lang="ms">');
+    expect(plans).toContain(`<title>${named('ms', m('ms').plans!.title!)}</title>`);
+    expect(plans).toContain(config.mainnet.tokens[config.pricing.token]!.symbol);
+    expect(plans).not.toContain('{symbol}');
+    expect((await app.inject(`/token/${TOKEN}`)).body).toContain(`<title>${escapeHtml(m('en').og!.tokenTitle!.replace('{address}', TOKEN))}</title>`);
+    expect((await app.inject('/')).body).toContain(`<title>${escapeHtml(m('en').og!.title!)}</title>`);
+    expect((await app.inject('/no-such-page')).body).toContain(`<title>${named('en', m('en').notFound!.title!)}</title>`);
+  });
+
   it('serves each card image under a content-hashed name, cached for a year, with the plain name redirecting', async () => {
     for (const [locale, path] of Object.entries(config.share.image.paths)) {
       const hashed = cardUrl(locale).slice(config.share.origin.length);

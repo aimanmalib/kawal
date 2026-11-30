@@ -11,8 +11,19 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import type { Share } from '../config.js';
+import type { Pages, Share } from '../config.js';
 import type { Translate } from '../i18n.js';
+import { compilePages, pageContracts, pageText } from './pages.js';
+
+/** What every page says before the app runs (decision 0071): titles, links and contracts for the summary in #root. */
+export interface PageSite {
+  pages: ReturnType<typeof compilePages>;
+  links: Pages['links'];
+  contracts: { label: string; address: string }[];
+  explorer: string;
+  /** Fills {symbol} in page descriptions (the token plans are paid in). */
+  symbol: string;
+}
 
 /** What a page needs to describe its link preview card. */
 export interface PageCard {
@@ -37,6 +48,8 @@ export interface WebOptions {
   tag: string;
   share: Share;
   defaultLocale: string;
+  /** config/pages.json with the facts its summaries name: the explorer, mainnet.json `kawal` and the plans token symbol. */
+  page: { pages: Pages; explorer: string; kawal: Record<string, unknown>; symbol: string };
 }
 
 const TYPES: Record<string, string> = {
@@ -133,6 +146,14 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
     images[locale] = served;
   }
 
+  const site: PageSite = {
+    pages: compilePages(opts.page.pages),
+    links: opts.page.pages.links,
+    contracts: pageContracts(opts.page.pages, opts.page.kawal),
+    explorer: opts.page.explorer,
+    symbol: opts.page.symbol,
+  };
+
   const security = (reply: FastifyReply) =>
     reply
       .header('content-security-policy', opts.contentSecurityPolicy)
@@ -146,7 +167,7 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
       .code(known ? 200 : 404)
       .header('cache-control', 'no-cache, no-transform')
       .type('text/html; charset=utf-8');
-    return reply.send(renderPage(template, path, req.t, { share: opts.share, locale: req.locale, defaultLocale: opts.defaultLocale, images }));
+    return reply.send(renderPage(template, path, req.t, { share: opts.share, locale: req.locale, defaultLocale: opts.defaultLocale, images }, site));
   };
 
   app.get('/version.json', async (_req, reply) =>
@@ -173,8 +194,11 @@ export function registerWeb(app: FastifyInstance, opts: WebOptions): void {
   });
 }
 
-/** index.html with the Open Graph and Twitter card tags for this path inserted before </head>. URLs are absolute. */
-export function renderPage(template: string, path: string, t: Translate, card: PageCard): string {
+/**
+ * index.html for this path: the page's title, description and language, the Open Graph and Twitter card tags (URLs
+ * are absolute), and the summary inside #root for readers that do not run JavaScript.
+ */
+export function renderPage(template: string, path: string, t: Translate, card: PageCard, site: PageSite): string {
   const token = TOKEN_ROUTE.exec(path)?.[1];
   const title = token ? t('web.og.tokenTitle', { address: token }) : t('web.og.title');
   const { share, locale } = card;
@@ -199,5 +223,27 @@ export function renderPage(template: string, path: string, t: Translate, card: P
     meta('og:image:alt', t('web.og.imageAlt')),
     `<meta name="twitter:card" content="${escapeHtml(share.twitterCard)}" />`,
   ].join('\n    ');
-  return template.replace('</head>', `    ${tags}\n  </head>`);
+  // The page's own title and description, and a summary for readers that do not run JavaScript. The app's stylesheet
+  // hides .prerender and React clears #root when it starts, so people see only the app (decision 0071).
+  const text = pageText(site.pages, path, t, site.symbol);
+  const a = (href: string, label: string) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const about = t('web.og.description');
+  const summary = [
+    '<div class="prerender">',
+    `<h1>${escapeHtml(text.heading)}</h1>`,
+    `<p>${escapeHtml(text.description)}</p>`,
+    text.description === about ? '' : `<p>${escapeHtml(about)}</p>`,
+    `<ul>${site.links.map((l) => `<li>${a(l.href, t(l.label))}</li>`).join('')}</ul>`,
+    site.contracts.length
+      ? `<p>${escapeHtml(t('web.page.contracts'))}</p><ul>${site.contracts.map((c) => `<li>${a(`${site.explorer}/address/${c.address}`, `${t(c.label)}: ${c.address}`)}</li>`).join('')}</ul>`
+      : '',
+    '</div>',
+  ].join('');
+  // Replacer functions, so a "$" in any text is never read as a replacement pattern.
+  return template
+    .replace(/<html[^>]*>/, () => `<html lang="${escapeHtml(lang)}">`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(text.title)}</title>`)
+    .replace(/\s*<meta name="description"[^>]*>/, () => '')
+    .replace('</head>', () => `    <meta name="description" content="${escapeHtml(text.description)}" />\n    ${tags}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${summary}</div>`);
 }

@@ -129,7 +129,10 @@ export function buildApp({ config, pool, service, tokens, attestations, quotes, 
   if (status) registerStatus(app, status, config);
   registerOpenApi(app, config, version);
   registerMcp(app, config, version);
-  if (web) registerWeb(app, { ...web, ...config.limits.web, share: config.share, defaultLocale: i18n.defaultLocale });
+  if (web) {
+    const page = { pages: config.pages, explorer: config.mainnet.explorer.url, kawal: config.mainnet.kawal, symbol: config.mainnet.tokens[config.pricing.token]?.symbol ?? '' };
+    registerWeb(app, { ...web, ...config.limits.web, share: config.share, defaultLocale: i18n.defaultLocale, page });
+  }
 
   return app;
 }

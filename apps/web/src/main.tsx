@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense } from 'react';
+import { lazy, StrictMode, Suspense, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/hanken-grotesk/index.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
@@ -21,6 +21,7 @@ import './styles/tap.css';
 import { Layout } from './components/Layout';
 import { Link } from './components/Link';
 import { LocaleProvider, useT } from './lib/locale';
+import { pageTitle } from './lib/pages';
 import { useLocation } from './lib/router';
 import { WalletProvider } from './lib/useWallet';
 import { Home } from './pages/Home';
@@ -67,6 +68,10 @@ function NotFound() {
 
 function App() {
   const { route, search } = useLocation();
+  const { t } = useT();
+  useEffect(() => {
+    document.title = pageTitle(route, t);
+  }, [route, t]);
   return (
     <Layout route={route}>
       <Suspense fallback={<Opening />}>

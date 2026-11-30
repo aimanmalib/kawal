@@ -20,6 +20,9 @@ Added after the submission was sent, while the form stays open for edits.
   on-chain attestation (`kawal_token_attestation`) and the plans (`kawal_plans`): nine tools in all, none of which
   signs. An SVG verdict badge at `/badge/token/<address>.svg`, and the `kawal` command in `kawal-sdk`
   ([decision 0070](docs/decisions/0070-agent-tools-badge-and-cli.md)).
+- Each page has its own title, and the server writes a short summary into every page for readers that do not run
+  JavaScript, such as crawlers and AI tools: what the page is, links, and the contracts on QIE mainnet
+  ([decision 0071](docs/decisions/0071-page-titles-and-a-summary-without-javascript.md)).
 - Plan payments reach the owner: `deploy/plans-notify.sh` reads the `Subscribed` events every ten minutes.
 - Accessibility checks cover `/plans` (contrast in both languages, no side scroll, keyboard focus).
 

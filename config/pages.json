@@ -1,0 +1,38 @@
+{
+  "$comment": "What each page is called and says before the app runs (decision 0071). The server writes it into <title>, the description and a summary inside #root, which readers that do not run JavaScript (crawlers, AI tools) see and the app replaces as it starts; the app sets the same title when the page changes. Keys are the web app's route names (apps/web/src/lib/router.ts); `path` is how the server recognises the page (null: the page for every path no other entry matches); `title` and `description` name messages in config/i18n; `whole` uses the title as it is, otherwise it goes into web.page.title. Every summary lists `links` and the Kawal contracts named in `contracts` (keys of config/mainnet.json kawal).",
+  "pages": {
+    "home": { "path": "^/$", "title": "web.og.title", "whole": true, "description": "web.home.lede" },
+    "tx": { "path": "^/tx/?$", "title": "web.tx.title", "description": "web.tx.lede" },
+    "txRecord": { "path": "^/tx/0x[0-9a-fA-F]{64}/?$", "title": "web.tx.title", "description": "web.tx.lede" },
+    "token": { "path": "^/token/(0x[0-9a-fA-F]{40})/?$", "title": "web.og.tokenTitle", "whole": true, "description": "web.og.description" },
+    "tokens": { "path": "^/tokens/?$", "title": "web.tokens.title", "description": "web.tokens.lede" },
+    "swap": { "path": "^/swap/?$", "title": "web.swap.title", "description": "web.swap.lede" },
+    "approvals": { "path": "^/approvals(/[0-9A-Za-z.-]{1,253})?/?$", "title": "web.approvals.title", "description": "web.approvals.lede" },
+    "lend": { "path": "^/lend(/[0-9A-Za-z.-]{1,253})?/?$", "title": "web.lend.title", "description": "web.lend.lede" },
+    "watch": { "path": "^/watch/?$", "title": "web.watch.title", "description": "web.watch.lede" },
+    "status": { "path": "^/status/?$", "title": "web.status.title", "description": "web.status.lede" },
+    "stats": { "path": "^/stats/?$", "title": "web.stats.title", "description": "web.stats.lede" },
+    "docs": { "path": "^/docs/?$", "title": "web.docs.title", "description": "web.docs.lede" },
+    "judge": { "path": "^/judge/?$", "title": "web.judge.title", "description": "web.judge.lede" },
+    "pitch": { "path": "^/pitch/?$", "title": "web.pitch.label", "description": "web.og.description" },
+    "plans": { "path": "^/plans/?$", "title": "web.plans.title", "description": "web.plans.lede" },
+    "notFound": { "path": null, "title": "web.notFound.title", "description": "web.og.description" }
+  },
+  "links": [
+    { "href": "/judge", "label": "web.nav.judge" },
+    { "href": "/docs", "label": "web.nav.docs" },
+    { "href": "/plans", "label": "web.nav.plans" },
+    { "href": "/tokens", "label": "web.nav.tokens" },
+    { "href": "/stats", "label": "web.nav.stats" },
+    { "href": "/pitch", "label": "web.nav.pitch" },
+    { "href": "/llms.txt", "label": "web.page.llms" },
+    { "href": "/openapi.json", "label": "web.page.openapi" },
+    { "href": "https://github.com/aimanmalib/kawal", "label": "web.page.code" }
+  ],
+  "contracts": [
+    { "key": "router", "label": "web.docs.router" },
+    { "key": "attest", "label": "web.docs.attest" },
+    { "key": "lens", "label": "web.docs.lens" },
+    { "key": "plans", "label": "web.docs.plansContract" }
+  ]
+}

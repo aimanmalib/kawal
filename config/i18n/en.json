@@ -574,6 +574,13 @@
       "title": "Nothing here",
       "body": "That page does not exist. Start from the home page."
     },
+    "page": {
+      "title": "{page} · Kawal",
+      "contracts": "Kawal's contracts on QIE mainnet, source verified on the explorer:",
+      "code": "Source code on GitHub (MIT)",
+      "llms": "llms.txt, a map of Kawal for AI readers",
+      "openapi": "OpenAPI description of the REST API"
+    },
     "og": {
       "title": "Kawal · see what a QIE transaction will do",
       "description": "Paste a transaction or a token address. Kawal runs it on a copy of QIE mainnet and shows what would change before you sign.",
@@ -996,7 +1003,7 @@
           },
           "business": {
             "name": "Business potential",
-            "how": "Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; plans paid in QIE Stable Coin on chain through KawalPlans, free during the beta."
+            "how": "Guard reaches people on dApps that never integrated Kawal; an SDK, a REST API and an MCP server for wallets, dApps and AI agents; plans bought in QIE Stable Coin on chain through KawalPlans, live since 30 Nov with none bought yet; free for people."
           }
         },
         "platform": {

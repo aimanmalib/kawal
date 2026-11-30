@@ -547,3 +547,9 @@ textarea.input {
     transition: none !important;
   }
 }
+
+/* The summary the server writes into #root for readers that do not run JavaScript (decision 0071). React clears #root
+   when it starts; until then the summary stays hidden, so people see only the app. */
+.prerender {
+  display: none;
+}

@@ -574,6 +574,13 @@
       "title": "Tiada apa di sini",
       "body": "Halaman itu tidak wujud. Mula dari laman utama."
     },
+    "page": {
+      "title": "{page} · Kawal",
+      "contracts": "Kontrak Kawal di QIE mainnet, kod sumber disahkan di penjelajah:",
+      "code": "Kod sumber di GitHub (MIT)",
+      "llms": "llms.txt, peta Kawal untuk pembaca AI",
+      "openapi": "Penerangan OpenAPI bagi REST API"
+    },
     "og": {
       "title": "Kawal · lihat apa transaksi QIE akan buat",
       "description": "Tampal transaksi atau alamat token. Kawal menjalankannya pada salinan mainnet QIE dan menunjukkan apa yang berubah sebelum anda menandatangan.",
@@ -996,7 +1003,7 @@
           },
           "business": {
             "name": "Potensi perniagaan",
-            "how": "Guard sampai kepada pengguna di dApp yang tidak pernah menyepadukan Kawal; SDK, REST API dan pelayan MCP untuk dompet, dApp dan ejen AI; pelan dibayar dalam QIE Stable Coin di rantaian melalui KawalPlans, percuma semasa beta."
+            "how": "Guard sampai kepada pengguna di dApp yang tidak pernah menyepadukan Kawal; SDK, REST API dan pelayan MCP untuk dompet, dApp dan ejen AI; pelan dibeli dalam QIE Stable Coin di rantaian melalui KawalPlans, hidup sejak 30 Nov dan belum ada belian; percuma untuk orang ramai."
           }
         },
         "platform": {
