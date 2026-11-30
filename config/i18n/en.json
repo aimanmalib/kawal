@@ -31,7 +31,20 @@
     "invalidHash": "That is not a transaction hash (0x followed by 64 hex characters).",
     "txLimited": "Too many transaction lookups from your network. Try again in {seconds} seconds.",
     "txNotFound": "QIE mainnet does not know this transaction hash. Check that it was copied whole and sent on chain 1990.",
-    "statusUnavailable": "Network status could not be read right now. Try again shortly."
+    "statusUnavailable": "Network status could not be read right now. Try again shortly.",
+    "key": {
+      "unknown": "The API key in the {header} header is not known. Get a key on /plans, or send the request without the header.",
+      "ended": "The API key in the {header} header ended on {date}, with the paid plan it was made for. Pay for the plan again and get a new key on /plans.",
+      "badMessage": "This is not a message Kawal wrote for an API key, or it was changed. Ask for a new one at GET /v1/keys/challenge.",
+      "wrongAccount": "The message was written for another account than the one in this request.",
+      "messageExpired": "The message to sign has expired; each one lasts {minutes} minutes. Ask for a new one at GET /v1/keys/challenge.",
+      "badSignature": "The signature was not made by this account for this message.",
+      "messageUsed": "This signed message was already used. Ask for a new one at GET /v1/keys/challenge.",
+      "noPlan": "This account has no active paid plan on KawalPlans. Pay for one on /plans, then ask for a key again.",
+      "invalidRequest": "Send account (a 0x address), message (the text from GET /v1/keys/challenge) and signature (0x and 130 hex characters).",
+      "invalidAccount": "account must be a wallet address: 0x followed by 40 hex characters.",
+      "limited": "Too many API key requests from your network. Try again in {seconds} seconds."
+    }
   },
   "rules": {
     "R01": {
@@ -886,7 +899,8 @@
         "kept": {
           "data": "No accounts, no user transactions, no user IP addresses and no request bodies. Use is counted per day and per kind for /stats; a token check also keeps the token address.",
           "watch": "A watch subscription keeps only what its alerts need: the address, the delivery target and a cursor.",
-          "sign": "Kawal never holds user keys and never signs or sends a transaction for a user."
+          "sign": "Kawal never holds user keys and never signs or sends a transaction for a user.",
+          "keys": "For an API key Kawal keeps only its SHA-256 hash, with the wallet that asked for it, its plan and the time it ends."
         }
       },
       "limitation": {
@@ -896,6 +910,13 @@
         "oracle": "QIE Oracle feeds can be hours old; the network status page shows each feed's age.",
         "readOnly": "Kawal only reads. It never holds funds or keys; a guarded swap is signed in your own wallet.",
         "beta": "Guarded swaps are beta. Nothing here is financial advice."
+      },
+      "keys": "API keys",
+      "keysLede": "A wallet with an active paid plan gets an API key on /plans. A request that sends it in the {header} header gets every per-IP limit multiplied by its plan: {times}.",
+      "keysStep": {
+        "challenge": "GET /v1/keys/challenge?account=<address> returns a Sign-In with Ethereum message, valid for {minutes} minutes.",
+        "sign": "Sign it with personal_sign (EIP-191), then POST /v1/keys with account, message and signature. The key is in that answer only; Kawal keeps its SHA-256.",
+        "use": "Send the key from your server, not from a web page. It ends when the plan's paid time does, a new key replaces the old one, and an unknown or ended key answers 401."
       }
     },
     "judge": {
@@ -923,7 +944,7 @@
           "body": "Get a guarded swap quote as the demo wallet, paste any transaction, or load Kawal Guard and use any QIE dApp. Connect a wallet only if you want to sign.",
           "swap": "Get a swap quote",
           "tx": "Preview a transaction",
-        "guard": "Load Kawal Guard on any dApp"
+          "guard": "Load Kawal Guard on any dApp"
         },
         "code": {
           "name": "Read the code",
@@ -1042,7 +1063,7 @@
       "lede": "Kawal is free for people. dApps, bots, AI agents and wallets that need more pay in {symbol} on QIE mainnet: the wallet pays the KawalPlans contract, the {symbol} goes straight to the treasury, and the chain records the date the plan is paid until. No account and no card.",
       "loading": "Reading the plans…",
       "closed": "Payments open once the KawalPlans contract is deployed on QIE mainnet. Until then nothing can be paid here, and the prices below are the planned ones.",
-      "beta": "During the beta the free limits apply to everyone. A payment is recorded on chain now; the API key and the higher limits that will read it are not built yet.",
+      "beta": "During the beta the free limits apply to every request without a key. A payment is recorded on chain, and a wallet whose paid plan is active can get an API key on this page that multiplies its API limits by the plan's figure.",
       "items": {
         "free": {
           "name": "Free",
@@ -1098,7 +1119,22 @@
       "payment": "Payment",
       "approveFailed": "The approval failed on chain. Nothing was paid; only gas was spent.",
       "payFailed": "The payment failed on chain. Your {symbol} stayed in your wallet; only gas was spent. The approval of {price} {symbol} stays open until you pay or revoke it.",
-      "noReceipt": "No receipt yet. Check the transaction on the explorer before you pay again."
+      "noReceipt": "No receipt yet. Check the transaction on the explorer before you pay again.",
+      "key": {
+        "title": "API key",
+        "lede": "Your {plan} plan multiplies every API limit by {n}. Sign a message in your wallet to get a key: signing is free and sends no transaction.",
+        "get": "Get API key",
+        "asking": "Asking Kawal for a message to sign…",
+        "signing": "Sign the message in your wallet…",
+        "checking": "Checking the signature and the plan…",
+        "yours": "Your API key",
+        "copy": "Copy key",
+        "copied": "Copied",
+        "once": "Shown once: Kawal keeps only a hash of it and cannot show it again. Store it now. Getting a new key turns this one off.",
+        "use": "Send it from your server in the {header} header. It works until {date}, when this plan's paid time ends.",
+        "rejected": "The wallet did not sign, so no key was made.",
+        "failed": "The key could not be made right now. Try again."
+      }
     },
     "pitch": {
       "label": "Kawal pitch deck",
@@ -1148,7 +1184,7 @@
     },
     "openapi": {
       "title": "Kawal API",
-      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health, quote a guarded swap and show a token's verdict as a badge. No account or key is needed. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
+      "description": "Read-only API for QIE Mainnet (chain 1990): preview a transaction before it is signed, check a token, list approvals, read lending health, quote a guarded swap and show a token's verdict as a badge. No account or key is needed; an API key from a paid plan, sent in the {header} header, multiplies the per-IP limits. GET routes and POST /v1/simulate, /v1/swap/quote and /mcp answer cross-origin requests. Errors are JSON {error, message}; add ?lang=ms for Malay text.",
       "limitPerMinute": "At most {n} requests a minute per client IP.",
       "limitPerDay": "At most {n} a day per client IP.",
       "deleteToken": "The delete token returned once when the subscription was created.",
@@ -1170,7 +1206,8 @@
         "hash": "Transaction hash.",
         "id": "Subscription id.",
         "locale": "Locale code.",
-        "fresh": "1 = run a new check instead of the cached one (rate limited)."
+        "fresh": "1 = run a new check instead of the cached one (rate limited).",
+        "account": "Wallet address that will hold the key."
       },
       "responses": {
         "ok": "Success.",
@@ -1182,7 +1219,10 @@
         "limited": "Too many requests from this IP; see retry-after.",
         "busy": "Too many previews are waiting; try again in a few seconds.",
         "timeout": "The preview took too long.",
-        "unavailable": "QIE RPC or the explorer did not answer."
+        "unavailable": "QIE RPC or the explorer did not answer.",
+        "keyCreated": "Created. The key is shown only in this answer.",
+        "unauthorized": "The message or signature is not valid, has expired or was used; or the API key sent is unknown or has ended.",
+        "forbidden": "The account has no active paid plan."
       },
       "ops": {
         "simulateTransaction": {
@@ -1268,8 +1308,17 @@
         "openApi": {
           "summary": "This document",
           "description": "OpenAPI 3.1 description of the API."
+        },
+        "keyChallenge": {
+          "summary": "Message to sign for an API key",
+          "description": "A Sign-In with Ethereum (EIP-4361) message for the account, with a nonce and an expiry {minutes} minutes away. Kawal keeps nothing until it comes back signed."
+        },
+        "createKey": {
+          "summary": "Create an API key for a paid plan",
+          "description": "Checks that the message came from GET /v1/keys/challenge for this account and has not expired or been used, verifies the EIP-191 signature and reads KawalPlans. For an active paid plan it returns a new key once: Kawal keeps only its SHA-256, and the account's older key stops working. Send the key in the {header} header and every per-IP limit is multiplied by the plan's limitsTimes until the plan's paid time ends."
         }
-      }
+      },
+      "apiKey": "An API key from POST /v1/keys. It multiplies every per-IP limit by the plan's limitsTimes; an unknown or ended key answers 401."
     },
     "mcp": {
       "instructions": "Kawal previews QIE Mainnet (chain 1990) transactions on a private copy of the latest block. Call kawal_simulate_transaction before asking a user to sign anything, and show them the balance changes, approvals and warnings it returns. Every tool only reads and none signs; nothing is ever sent to the chain. kawal_guarded_swap_quote and kawal_revoke_approvals return unsigned transactions for the user's own wallet to sign.",
@@ -1326,6 +1375,9 @@
           "description": "Kawal API's plans: price, currency, period, limits as a multiple of the free plan's and who each plan is for, and the contract that takes payment once it is deployed (null until then)."
         }
       }
+    },
+    "keys": {
+      "statement": "Create a Kawal API key for this account. Signing is free and sends no transaction."
     }
   },
   "bot": {

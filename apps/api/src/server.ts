@@ -1,4 +1,5 @@
 // Process entry: load config, start the anvil pool, serve HTTP. Stops the forks on shutdown.
+import { createHash, randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { loadConfig } from './config.js';
 import { buildApp } from './app.js';
@@ -9,6 +10,7 @@ import { resolveName } from './approvals/names.js';
 import { ApprovalService } from './approvals/service.js';
 import { LendService } from './lend/service.js';
 import { PlansService } from './plans/service.js';
+import { KeyStore } from './plans/key-store.js';
 import { TxLookupService } from './receipt/service.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
@@ -139,6 +141,11 @@ const status = {
   swaps: new SwapCounter(upstream, config.mainnet.kawal, config.limits.stats.logChunkBlocks),
 };
 
+// API keys for paid plans (decision 0073): only each key's SHA-256 is kept (keys.sqlite). KAWAL_KEY_SECRET signs the
+// messages wallets sign to get a key; without it a random secret lasts this process (open messages end on restart).
+const keyStore = new KeyStore(dataDir ? join(dataDir, 'keys.sqlite') : ':memory:');
+const keySecret = process.env.KAWAL_KEY_SECRET ? createHash('sha256').update(process.env.KAWAL_KEY_SECRET).digest() : randomBytes(32);
+
 const trustProxy = process.env.KAWAL_TRUST_PROXY;
 const app = buildApp({
   config,
@@ -151,6 +158,7 @@ const app = buildApp({
   watch: { store: watchStore, resolve: approvals.resolve },
   lend: { service: new LendService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.lend }), resolve: approvals.resolve },
   plans: { service: new PlansService({ chain: upstream, config }), resolve: approvals.resolve },
+  keys: { store: keyStore, secret: keySecret },
   txLookup: new TxLookupService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.txLookup, contracts }),
   status,
   usage,
@@ -170,6 +178,7 @@ const shutdown = async () => {
   watchStore.close();
   verdicts.close();
   usage.close();
+  keyStore.close();
   clearTimeout(sweepTimer);
   boardStore.close();
   process.exit(0);

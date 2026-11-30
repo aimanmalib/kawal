@@ -108,3 +108,25 @@
     min-height: 2.75rem;
   }
 }
+
+/* The API key of an active paid plan (decision 0073): shown once, wrapped anywhere so it never scrolls sideways. */
+.plan-key {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.plan-key > * {
+  margin: 0;
+  max-width: 100%;
+}
+
+.plan-key-value {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  user-select: all;
+}

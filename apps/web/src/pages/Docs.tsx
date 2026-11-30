@@ -1,4 +1,4 @@
-// /docs (PRD 4.11): SDK and its command line (decision 0070), REST API, MCP, contract addresses, security and trust (decision 0065), limits and limitations. The API list and the limits
+// /docs (PRD 4.11): SDK and its command line (decision 0070), REST API, MCP, contract addresses, security and trust (decision 0065), limits, API keys (decision 0073) and limitations. The API list and the limits
 // come from /openapi.json (which the server builds from its own routes and limits.json), the addresses from
 // the same generated registry kawal-sdk ships, and the example is the type-checked file in examples/.
 import { useEffect, type ReactNode } from 'react';
@@ -8,6 +8,8 @@ import { addresses } from '../../../../packages/sdk/src/registry/generated';
 import { DEFAULT_TIMEOUT_MS } from '../../../../packages/sdk/src/client';
 import example from '../../../../examples/preview-before-sign.ts?raw';
 import judge from '../../../../config/judge.json';
+import limits from '../../../../config/limits.json';
+import pricing from '../../../../config/pricing.json';
 import { openApi, type ApiOpenApi } from '../lib/api';
 import { explorerAddress } from '../lib/chain';
 import { groupInt } from '../lib/format';
@@ -15,7 +17,7 @@ import { useT } from '../lib/locale';
 import { useFetch } from '../lib/useFetch';
 import { Link, Outbound } from '../components/Link';
 
-const SECTIONS = ['guard', 'sdk', 'api', 'mcp', 'contracts', 'trust', 'limits', 'limitations'] as const;
+const SECTIONS = ['guard', 'sdk', 'api', 'mcp', 'contracts', 'trust', 'limits', 'keys', 'limitations'] as const;
 // Which of the trust items in config/judge.json each heading covers; the text is web.docs.trustItem.<group>.<key>.
 const TRUST = [
   ['chain', 'trustChain'],
@@ -251,6 +253,26 @@ export function Docs() {
             {t('web.docs.plansLink')}
           </Link>
         </p>
+      </Section>
+
+      <Section id="keys">
+        <p>
+          {t('web.docs.keysLede', {
+            header: limits.keys.header,
+            times: pricing.plans
+              .filter((p) => p.price > 0)
+              .map((p) => `${t(`web.plans.items.${p.id}.name`)} ${p.limitsTimes}\u00d7`)
+              .join(', '),
+          })}
+        </p>
+        <ol className="docs-steps" data-testid="docs-keys">
+          <li>{t('web.docs.keysStep.challenge', { minutes: Math.ceil(limits.keys.challengeSeconds / 60) })}</li>
+          <li>{t('web.docs.keysStep.sign')}</li>
+          <li>{t('web.docs.keysStep.use')}</li>
+        </ol>
+        <pre className="docs-code" tabIndex={0} data-testid="docs-keys-example">
+          <code>{`curl -H "${limits.keys.header}: $KAWAL_KEY" ${origin}/v1/token/<address>`}</code>
+        </pre>
       </Section>
 
       <Section id="limitations">

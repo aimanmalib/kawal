@@ -301,6 +301,28 @@ export type ApiAccountPlans =
 export const plansList = (lang: string) => request<ApiPlans>('/v1/plans', lang);
 export const accountPlans = (owner: string, lang: string) => request<ApiAccountPlans>('/v1/plans/' + encodeURIComponent(owner), lang);
 
+/** GET /v1/keys/challenge (decision 0073): the Sign-In with Ethereum message the wallet signs for an API key. */
+export interface ApiKeyChallenge {
+  account: string;
+  message: string;
+  nonce: string;
+  issuedAt: string;
+  expiresAt: string;
+}
+/** POST /v1/keys: the key, in this answer only; `paidUntil` (Unix seconds) is when it stops working. */
+export interface ApiKeyIssued {
+  key: string;
+  header: string;
+  account: string;
+  plan: string;
+  planId: number;
+  limitsTimes: number;
+  paidUntil: number;
+}
+export const keyChallenge = (account: string, lang: string) => request<ApiKeyChallenge>('/v1/keys/challenge?account=' + encodeURIComponent(account), lang);
+export const createKey = (body: { account: string; message: string; signature: string }, lang: string) =>
+  request<ApiKeyIssued>('/v1/keys', lang, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
 export interface ApiStatus {
   checkedAt: number;
   endpoints: { host: string; height: number | null; latencyMs: number | null }[];

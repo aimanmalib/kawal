@@ -40,8 +40,8 @@ export function registerWatch(app: FastifyInstance, deps: WatchDeps, config: Con
       if (!check.ok) return bad(reply, 400, 'invalid_webhook', req.t(`watch.errors.webhook.${check.reason}`, { ports: lim.webhook.ports.join(', ') }));
       webhook = check.url.href;
     }
-    if (deps.store.createdToday(req.clientIp) >= lim.subscriptionsPerIpPerDay) {
-      return reply.code(429).header('retry-after', '86400').send({ error: 'rate_limited', message: req.t('watch.errors.daily', { limit: lim.subscriptionsPerIpPerDay }) });
+    if (deps.store.createdToday(req.clientIp) >= lim.subscriptionsPerIpPerDay * req.limitsTimes) {
+      return reply.code(429).header('retry-after', '86400').send({ error: 'rate_limited', message: req.t('watch.errors.daily', { limit: lim.subscriptionsPerIpPerDay * req.limitsTimes }) });
     }
     if (deps.store.count() >= lim.maxSubscriptions) return bad(reply, 503, 'full', req.t('watch.errors.full'));
 

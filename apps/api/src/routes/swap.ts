@@ -59,7 +59,7 @@ export function registerSwap(app: FastifyInstance, quotes: QuoteService | undefi
   app.post('/v1/swap/quote', async (req, reply) => {
     reply.header('access-control-allow-origin', '*');
     if (!router || !quotes) return reply.code(404).send(unavailable(req.t));
-    const wait = limiter.take(req.clientIp);
+    const wait = limiter.take(req.clientIp, req.limitsTimes);
     if (wait > 0) {
       return reply.code(429).header('retry-after', String(wait)).send({ error: 'rate_limited', message: req.t('errors.rateLimited', { seconds: wait }) });
     }
