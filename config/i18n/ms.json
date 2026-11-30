@@ -970,7 +970,7 @@
       },
       "tokens": {
         "title": "Papan token dan token ujian",
-        "lede": "Setiap token QIEDEX diuji dengan membeli, memindah dan menjualnya. Token ujian Kawal sendiri menunjukkan rupa token yang gagal.",
+        "lede": "Setiap token QIEDEX diuji dengan membeli, memindah dan menjualnya. Token ujian Kawal hanya boleh dipegang oleh dompet dan router Kawal, jadi semakan dari sini berhenti pada pembelian pertama; langkah seterusnya menunjukkan router menolak pembelian token yang tidak boleh dijual itu, di rantaian.",
         "board": "Buka papan token",
         "fixture": {
           "tax": "Token ujian dengan cukai pindahan",

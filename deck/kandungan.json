@@ -152,6 +152,7 @@
         "Wallets and dApps: the example that previews every signature is 9 lines of kawal-sdk, with no API key and no account",
         "AI agents: check a transaction through MCP before asking anyone to sign",
         "Reach without partners: Kawal Guard works on dApps that never integrated Kawal. Our ask to QIE: a talk with the QIE Wallet team about the preview in its signing screen",
+        "Wallets pay for this layer: Consensys bought Wallet Guard, Phantom bought Blowfish (both 2024)",
         "Plans bought in QUSDC on chain through KawalPlans (verified, from 30 Nov; none bought yet): free for people (30 previews and 1 fresh token check a minute per IP); Builder 25 QUSDC a month; Wallet 250 QUSDC a month. A wallet with an active plan signs one message and gets an API key with the 10× or 50× limits"
       ]
     },

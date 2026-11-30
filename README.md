@@ -30,6 +30,9 @@
 
 <p align="center"><a href="https://youtu.be/FXW3gpLDJcY"><img src="docs/hantar/img/video-thumb.jpg" alt="Kawal demo video, 98 seconds, on YouTube" width="560"></a></p>
 
+- **For builders:** the transaction preview that QIE's public RPC lacks, as developer infrastructure: a REST API
+  ([/docs](https://kawal.sasateguh.com/docs)), an npm SDK with a command line (`npm install kawal-sdk viem`), an MCP
+  server for AI agents and the Kawal Guard extension; `KawalRouter` then enforces the preview's limits on chain.
 - **Live app:** https://kawal.sasateguh.com
 - **Verify it in five minutes:** https://kawal.sasateguh.com/judge
 - **Telegram bot:** [@KawalQIEBot](https://t.me/KawalQIEBot): send a token address, get the same report as the site;
@@ -357,7 +360,11 @@ and free limits", written by `scripts/measure-business.ts`.
   and QUSDC Stable above), so reaching users does not wait for partners; the SDK is for the dApps and wallets that want the
   preview built in.
 - **Who would pay:** wallets and dApps on QIE that want previews and token checks above the free limits, and teams
-  running AI agents that call the MCP server.
+  running AI agents that call the MCP server. Wallets already
+  pay for this layer elsewhere: Consensys bought Wallet Guard for MetaMask in July 2024
+  ([announcement](https://consensys.io/blog/consensys-acquires-wallet-guard-to-enhance-metamask-security)) and Phantom
+  bought Blowfish in November 2024 ([announcement](https://phantom.com/learn/blog/phantom-acquires-blowfish)). Kawal
+  Guard already opens before QIE Wallet does.
 - **What we ask from QIE:** one conversation with the QIE Wallet team about showing Kawal's preview inside its signing
   screen through `kawal-sdk` (the Wallet plan below).
 - **What is free during the beta, per IP address** (`config/limits.json`): 30 previews a minute, 1 fresh token

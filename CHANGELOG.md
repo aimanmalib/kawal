@@ -14,6 +14,12 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 - The Watch page names Telegram alerts (`/watch` in @KawalQIEBot), and /docs says what a Telegram watch keeps.
 - The 29 Nov cut of the demo video is private on YouTube; the changelog and build log link only the final cut.
 - `llms.txt` names the demo video, the Telegram bot's `/watch`, and the Guard and chain-1990 evidence.
+- The README and the Description open with Kawal as developer infrastructure (a REST API, an npm SDK, an MCP server and a
+  browser extension, with `KawalRouter` enforcing the limits on chain), and the business sections name who pays for this
+  layer elsewhere: Consensys bought Wallet Guard for MetaMask and Phantom bought Blowfish, both in 2024 (sources in the
+  README). Deck reprinted.
+- `/judge` explains why a check of Kawal's own test tokens stops at the first buy, and points to the refused buy in the
+  next step.
 
 ## [0.3.1] - 2026-11-30
 

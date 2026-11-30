@@ -2,6 +2,23 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-11-30 — Lessons kit applied: README header, Guard wording, thumbnail, independent review, stats correction
+
+- The README header leads with the demo video (98 s), the judges' path and the deck PDF, with a thumbnail that opens the
+  video; the lessons kit's entry check now passes that rule. The same 1280×720 thumbnail, made from the video's warnings
+  scene, is the YouTube video's custom thumbnail (the plain `maxresdefault.jpg` URL serves it). The 29 Nov cut is private
+  on YouTube (signed out: login required), and the changelog and build log no longer link it.
+- "Any dApp" and "every dApp" became "dApps that never integrated Kawal" in the README (5 places) and on the site (5 texts
+  in each language), as the Limitations section says; the Watch page names Telegram alerts and /docs says what a Telegram
+  watch keeps. No regex lookbehind in the built web app or SDK bundles (older Safari fails to parse it).
+- An independent review scored the entry against the official rubric (7.8 of 10 before the component bonus) and named
+  the gains taken here: open with the infrastructure, name who pays (Consensys bought Wallet Guard on 3 Jul 2024, Phantom
+  bought Blowfish on 19 Nov 2024; both announcements read), and explain the test tokens on /judge.
+- Stats correction: `/v1/stats` counted one Watch subscription from outside the project on 30 Nov. It was this session's
+  own live test of `/watch` through @KawalQIEBot, which calls the public API without the internal header in production.
+  That one count was removed from the usage store at 19:15 (a copy of the store was kept), so /stats again shows real use
+  only. The 2 SDK and 2 Guard downloads counted the same day could not be traced to the project and were left as counted.
+
 ## 2026-11-30 — Telegram watch alerts; the bot's data narrowed; 745 tests
 
 - Decision 0074: @KawalQIEBot takes `/watch`, `/watches` and `/unwatch`. The bot subscribes through `POST /v1/watch`
@@ -13,7 +30,7 @@ Short, dated notes on what was built and verified. Times are UTC.
 - The README said the bot sends no alerts and keeps no chat ids; both lines now describe the watch. The /docs text for
   `GET /v1/plans` no longer says KawalPlans is not deployed.
 - Guard on more QIE dApps (`scripts/guard-on-dapps.ts stable-lock lend-borrow`, 18:04): on QUSDC Stable the preview
-  opened before the wallet 5 s after "Lock", for the dApp's first transaction (an approval of WUSDC to its vault). On
+  opened before the wallet 5 s after "Lock", for the dApp's first transaction (an approval of wrapped USDC to its vault). On
   QIELend the page's Content-Security-Policy blocked Guard's call to the Kawal API; Guard showed its notice and passed
   the request to the stand-in wallet, which refused it. QIE ID asks for an email sign-in before any wallet request.
 - GoPlus and honeypot.is asked about QUSDC on chain 1990 at 18:19: "The main chain is not supported" and "Invalid

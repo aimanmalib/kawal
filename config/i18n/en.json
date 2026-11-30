@@ -970,7 +970,7 @@
       },
       "tokens": {
         "title": "Token board and test tokens",
-        "lede": "Every QIEDEX token, tested by buying, moving and selling it. Kawal's own test tokens show what a failing token looks like.",
+        "lede": "Every QIEDEX token, tested by buying, moving and selling it. Kawal's own test tokens can be held only by Kawal's wallets and router, so a check from here stops at the first buy; the next step shows the router refusing a buy of the token that cannot be sold, on chain.",
         "board": "Open the token board",
         "fixture": {
           "tax": "Test token with a transfer tax",
