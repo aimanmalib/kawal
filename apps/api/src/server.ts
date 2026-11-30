@@ -11,6 +11,7 @@ import { ApprovalService } from './approvals/service.js';
 import { LendService } from './lend/service.js';
 import { PlansService } from './plans/service.js';
 import { KeyStore } from './plans/key-store.js';
+import { PaidCallStore } from './plans/pay-per-call.js';
 import { TxLookupService } from './receipt/service.js';
 import { AnvilPool } from './engine/pool.js';
 import { httpRpc } from './engine/rpc.js';
@@ -147,6 +148,8 @@ const app = buildApp({
   lend: { service: new LendService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.lend }), resolve: approvals.resolve },
   plans: { service: new PlansService({ chain: upstream, config }), resolve: approvals.resolve },
   keys: { store: keyStore, secret: keySecret },
+  // Pay per call (decision 0075): each QUSDC transfer to the treasury pays for one call, kept in paid-calls.sqlite.
+  payments: { chain: upstream, store: new PaidCallStore(dataDir ? join(dataDir, 'paid-calls.sqlite') : ':memory:') },
   txLookup: new TxLookupService({ chain: upstream, mainnet: config.mainnet, limits: config.limits.txLookup, contracts }),
   status,
   usage,

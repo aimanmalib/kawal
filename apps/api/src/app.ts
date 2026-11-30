@@ -11,6 +11,7 @@ import { registerWatch, type WatchDeps } from './routes/watch.js';
 import { registerLend, type LendDeps } from './routes/lend.js';
 import { registerPlans, type PlansDeps } from './routes/plans.js';
 import { registerKeyHeader, registerKeys, type KeysDeps } from './routes/keys.js';
+import { registerPayHeader, type PayDeps } from './plans/pay-per-call.js';
 import { registerTxLookup } from './routes/receipt.js';
 import type { TxLookupService } from './receipt/service.js';
 import type { QuoteService } from './swap/quote.js';
@@ -56,6 +57,8 @@ export interface AppDeps {
   plans?: PlansDeps;
   /** API keys for paid plans (decision 0073): the key header, and with `plans` the /v1/keys routes; absent = no keys. */
   keys?: KeysDeps;
+  /** Pay per call (decision 0075): the transfer reader and the store of paid transfers; absent = no payments. */
+  payments?: PayDeps;
   /** GET /v1/tx/:hash; absent = 404. */
   txLookup?: Pick<TxLookupService, 'get'>;
   /** GET /v1/status and /v1/stats; absent = 404. */
@@ -70,7 +73,7 @@ export interface AppDeps {
   web?: Pick<WebOptions, 'dir' | 'commit' | 'tag'>;
 }
 
-export function buildApp({ config, pool, service, tokens, attestations, quotes, approvals, watch, lend, plans, keys, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, service, tokens, attestations, quotes, approvals, watch, lend, plans, keys, payments, txLookup, status, usage, version = 'dev', logger = false, trustProxy = false, web }: AppDeps): FastifyInstance {
   const app = Fastify({ logger, trustProxy, bodyLimit: config.limits.simulate.maxDataBytes * 2 + 4096 });
   const i18n: I18n = createI18n(config.i18n);
 
@@ -88,6 +91,7 @@ export function buildApp({ config, pool, service, tokens, attestations, quotes, 
   if (usage) registerUsageCounter(app, usage, config.limits.stats, config.mainnet.kawal.internalWallets);
   const keysOn = keys !== undefined && config.limits.keys.enabled;
   if (keysOn) registerKeyHeader(app, keys, config);
+  if (payments && config.limits.perCall.enabled) registerPayHeader(app, payments, config);
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     if (err instanceof PoolBusyError) {

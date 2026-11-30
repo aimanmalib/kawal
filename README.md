@@ -211,6 +211,12 @@ bash scripts/fork-tests.sh   # contract tests on a fork of QIE mainnet (needs ne
 CI runs `pnpm gate` on every push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) and packs
 the SDK tarball. How to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+**Checked and attacked:** forge fuzz and invariant tests try to leave QIE, tokens or approvals inside the router
+([`contracts/test`](contracts/test)); CodeQL scans every push ([`.github/workflows/codeql.yml`](.github/workflows/codeql.yml));
+independent red-team reviews of the repository, the live site, the Description and the video ran before submission and
+their findings were fixed ([`docs/BUILD-LOG.md`](docs/BUILD-LOG.md)); the preview was replayed against the 50 most recent
+outside swaps ([`docs/MEASURED.md`](docs/MEASURED.md#preview-accuracy-on-swaps-by-other-wallets)).
+
 ## For developers: SDK, API and MCP
 
 ```ts
@@ -229,6 +235,9 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   name.qie>` sends that address's Watch alerts (a new approval, tokens or QIE sent out, a low QIELend health) to the
   chat with a link to the transaction; `/watches` lists them and `/unwatch` stops them
   ([`apps/api/src/bot/watches.ts`](apps/api/src/bot/watches.ts), [decision 0074](docs/decisions/0074-telegram-watch-alerts.md)).
+- **Pay per call:** over the free limits, an agent or script can pay for one more call with its own wallet: send
+  0.01 QUSDC to the treasury and put the transaction hash in `x-kawal-payment`. A rate-limited answer (429) says what
+  to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md)).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents nine tools that never sign: they preview a transaction,
   check a token, read its on-chain attestation, list approvals and plans, and return unsigned transactions (a guarded
   swap quote, approval revokes) for the user's own wallet to sign.

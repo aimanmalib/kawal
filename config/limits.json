@@ -125,6 +125,13 @@
     "perMinutePerIp": 10,
     "challengeSeconds": 600
   },
+  "perCall": {
+    "$comment": "Pay per call (decision 0075): a request whose header carries the hash of a QUSDC transfer of at least priceBaseUnits (6 decimals: 10000 = 0.01 QUSDC) to the plans treasury, mined in the last maxAgeBlocks, passes every per-IP limit once. enabled false ignores the header.",
+    "enabled": true,
+    "header": "x-kawal-payment",
+    "priceBaseUnits": "10000",
+    "maxAgeBlocks": 1000
+  },
   "web": {
     "assetMaxAgeSeconds": 31536000,
     "fileMaxAgeSeconds": 86400,

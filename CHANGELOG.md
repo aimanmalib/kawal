@@ -3,6 +3,17 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [0.3.4] - 2026-11-30
+
+### Added
+
+- Pay per call ([decision 0075](docs/decisions/0075-pay-per-call.md)): over the free limits, a request whose
+  `x-kawal-payment` header carries the hash of a recent transfer of 0.01 QUSDC to the treasury passes every per-IP
+  limit once; each transfer pays for one call, and a rate-limited answer says what to pay and where. Kawal signs
+  nothing: the agent or script pays from its own wallet.
+- README: a short "Checked and attacked" summary of the fuzz and invariant tests, CodeQL, the red-team reviews and the
+  accuracy replay.
+
 ## [0.3.3] - 2026-11-30
 
 ### Changed
@@ -174,6 +185,7 @@ The version sent to QIE Mainnet Hackathon 3.0, tagged
   the deck engine prints it to [`docs/deck.pdf`](docs/deck.pdf) ([decision 0045](docs/decisions/0045-one-deck-source-for-pitch-and-pdf.md)).
 - Offline test gate (`pnpm gate`) and this repository's CI workflow, which runs the same gate and packs the SDK.
 
+[0.3.4]: https://github.com/aimanmalib/kawal/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/aimanmalib/kawal/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/aimanmalib/kawal/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/aimanmalib/kawal/compare/v0.3.0...v0.3.1

@@ -44,6 +44,15 @@
       "invalidRequest": "Send account (a 0x address), message (the text from GET /v1/keys/challenge) and signature (0x and 130 hex characters).",
       "invalidAccount": "account must be a wallet address: 0x followed by 40 hex characters.",
       "limited": "Too many API key requests from your network. Try again in {seconds} seconds."
+    },
+    "payment": {
+      "format": "{header} must be the 0x hash of a QIE Stable Coin transfer to the treasury.",
+      "pending": "That transfer is not mined yet. Wait one block and send the call again.",
+      "failed": "That transaction failed on chain, so it pays for nothing.",
+      "noTransfer": "That transaction sends no QIE Stable Coin to the treasury.",
+      "tooSmall": "That transfer is below the price of one call.",
+      "tooOld": "That transfer is too old to pay for a call. Send a new one.",
+      "used": "That transfer already paid for a call. Send a new one."
     }
   },
   "rules": {

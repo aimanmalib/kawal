@@ -44,6 +44,15 @@
       "invalidRequest": "Hantar account (alamat 0x), message (teks dari GET /v1/keys/challenge) dan signature (0x dan 130 aksara heks).",
       "invalidAccount": "account mesti alamat dompet: 0x diikuti 40 aksara heks.",
       "limited": "Terlalu banyak permintaan kunci API dari rangkaian anda. Cuba lagi dalam {seconds} saat."
+    },
+    "payment": {
+      "format": "{header} mesti hash 0x bagi pemindahan QIE Stable Coin ke perbendaharaan.",
+      "pending": "Pemindahan itu belum dilombong. Tunggu satu blok dan hantar panggilan sekali lagi.",
+      "failed": "Transaksi itu gagal di rantaian, jadi ia tidak membayar apa-apa.",
+      "noTransfer": "Transaksi itu tidak menghantar QIE Stable Coin ke perbendaharaan.",
+      "tooSmall": "Pemindahan itu kurang daripada harga satu panggilan.",
+      "tooOld": "Pemindahan itu terlalu lama untuk membayar panggilan. Hantar yang baharu.",
+      "used": "Pemindahan itu sudah membayar satu panggilan. Hantar yang baharu."
     }
   },
   "rules": {

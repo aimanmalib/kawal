@@ -197,6 +197,17 @@ export const limitsSchema = z.object({
     /** How long a message to sign stays valid; at most ten minutes. */
     challengeSeconds: positiveInt.max(600),
   }),
+  /**
+   * Pay per call (decision 0075). `enabled: false` ignores the header. A request whose `header` carries the hash of a
+   * successful transfer of at least `priceBaseUnits` QUSDC to the plans treasury, mined in the last `maxAgeBlocks`,
+   * passes every per-IP limit once; each transfer pays for one call.
+   */
+  perCall: z.object({
+    enabled: z.boolean(),
+    header: z.string().regex(/^x-[a-z0-9-]+$/),
+    priceBaseUnits: z.string().regex(/^[1-9][0-9]*$/),
+    maxAgeBlocks: positiveInt,
+  }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,
     fileMaxAgeSeconds: positiveInt,

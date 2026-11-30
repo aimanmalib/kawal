@@ -78,5 +78,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0072](decisions/0072-publish-the-sdk-to-npm.md) | Publish kawal-sdk to npm; the site keeps serving the same tarball | accepted | 2026-11-30 |
 | [0073](decisions/0073-api-keys-for-paid-plans.md) | A paid plan unlocks an API key that multiplies the per-IP limits | accepted | 2026-11-30 |
 | [0074](decisions/0074-telegram-watch-alerts.md) | The Telegram bot sends Kawal Watch alerts to a chat | accepted | 2026-11-30 |
+| [0075](decisions/0075-pay-per-call.md) | Pay per call in QIE Stable Coin, for AI agents and anyone over the free limits | accepted | 2026-11-30 |
 
 A new decision adds a file in `decisions/` and a row here.
