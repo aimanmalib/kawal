@@ -33,7 +33,7 @@
   ([evidence](evidence/qie-wallet.md)).
 - **New here?** [Kawal in five steps](docs/GUIDE.md), with screenshots ([Bahasa Melayu](docs/GUIDE.ms.md))
 - **Pitch deck:** https://kawal.sasateguh.com/pitch ([PDF](docs/deck.pdf), built from [`deck/kandungan.json`](deck/kandungan.json))
-- **Demo video:** [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
+- **Demo video:** https://youtu.be/NarlbLqoFt8, the same file as [`docs/hantar/video/kawal-demo.mp4`](docs/hantar/video/kawal-demo.mp4) (1 min 38 s, English narration
   and subtitles), also at https://kawal.sasateguh.com/demo.mp4. Video: link in the submission. Music: Sascha Ende,
   ende.app (CC BY 4.0). Recorded on 29 Nov, so it shows three contracts and the test count of that day; KawalPlans,
   the npm package and the accuracy measurement came after it.

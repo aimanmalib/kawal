@@ -33,7 +33,8 @@ https://kawal.sasateguh.com
 https://github.com/aimanmalib/kawal
 
 ## Video
-The Google Drive link of the file below, shared as "Anyone with the link can view" at the moment of submitting.
+https://youtu.be/NarlbLqoFt8 (YouTube, unlisted, English subtitles; uploaded 1 Dec 2026 MYT). The same file was first
+submitted as a Google Drive link shared as "Anyone with the link can view", which still works.
 
 File: `docs/hantar/video/kawal-demo.mp4` (97.6 s, 1920×1080, subtitles in `kawal-demo.srt`), also served at
 https://kawal.sasateguh.com/demo.mp4.
