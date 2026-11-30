@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+import { pricingProblems, pricingSchema, type Pricing } from './plans/pricing.js';
 
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/, 'expected a 20-byte hex address');
 const nullableAddress = address.nullable();
@@ -50,6 +51,10 @@ export const mainnetSchema = z.object({
     router: nullableAddress,
     attest: nullableAddress,
     lens: nullableAddress,
+    /** KawalPlans (decision 0069): null until it is deployed; until then /plans takes no payment. */
+    plans: nullableAddress.default(null),
+    /** Where KawalPlans sends every plan payment; /plans and GET /v1/plans show it. */
+    plansTreasury: address,
     fixtures: z.record(z.string(), nullableAddress),
     /** Block the router was deployed in; /stats reads GuardedSwap events from here. */
     routerBlock: z.number().int().nonnegative().nullable().default(null),
@@ -169,6 +174,8 @@ export const limitsSchema = z.object({
     sliderMaxPct: z.number().int().positive(),
     sliderStepPct: positiveInt,
   }),
+  /** GET /v1/plans/:owner (decision 0069), and how many blocks /plans waits for each payment receipt. */
+  plans: z.object({ perMinutePerIp: positiveInt, cacheSeconds: z.number().int().min(0), maxCachedAccounts: positiveInt, waitBlocks: positiveInt }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,
     fileMaxAgeSeconds: positiveInt,
@@ -328,6 +335,7 @@ export interface Config {
   limits: Limits;
   share: Share;
   rules: Rules;
+  pricing: Pricing;
   i18n: Record<string, Messages>;
 }
 
@@ -393,5 +401,8 @@ export function loadConfig(dir: string = defaultConfigDir()): Config {
       }
     }
   }
-  return { mainnet, limits, share, rules, i18n };
+  const pricing = readJson(join(dir, 'pricing.json'), pricingSchema);
+  const priced = pricingProblems(pricing, mainnet.tokens, i18n.en);
+  if (priced.length) throw new ConfigError(priced.join('; '));
+  return { mainnet, limits, share, rules, pricing, i18n };
 }

@@ -1,0 +1,26 @@
+{
+  "deployed": true,
+  "contract": "0x0000000000000000000000000000000000c0ffee",
+  "account": "0x4ddb5933824e9b77ad213eacca9f717eda3b0030",
+  "block": 12000000,
+  "current": "free",
+  "balance": "100000000",
+  "plans": [
+    {
+      "planId": 1,
+      "id": "builder",
+      "paidUntil": 1792065600,
+      "active": false,
+      "price": "25000000"
+    },
+    {
+      "planId": 2,
+      "id": "wallet",
+      "paidUntil": 0,
+      "active": false,
+      "price": "250000000"
+    }
+  ],
+  "checkedAt": 1796040000000,
+  "name": null
+}

@@ -1,0 +1,110 @@
+/* /plans (decision 0069): one card per plan with its pay button, the two steps of a payment, the wallet's plan.
+   Tokens only; the facts and the steps reuse the docs page's lists. */
+.plans-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.plan > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.plan h2 {
+  font-size: var(--step-1);
+}
+
+.plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.plan-price strong {
+  font-size: var(--step-2);
+  font-weight: 650;
+  color: var(--text);
+}
+
+.plan-adds {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  color: var(--text-2);
+}
+
+/* The API words a plan's additions mid-sentence ("an API key…"); as a list item each starts with a capital. */
+.plan-adds li::first-letter {
+  text-transform: uppercase;
+}
+
+.plan-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Pay buttons sit at the foot of their card, so they line up across a row. */
+.plan .btn {
+  margin-top: auto;
+}
+
+.plan-step,
+.plans-connect {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.plan-step > *,
+.plans-connect > * {
+  margin: 0;
+  max-width: 100%;
+}
+
+.plan-tx {
+  display: grid;
+  gap: 0 var(--space-3);
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.plan-tx > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.plan-tx dt {
+  color: var(--text-2);
+}
+
+.plan-tx dd {
+  margin: 0;
+}
+
+/* Phones: each explorer link is a whole 44 px tap target (decision 0064). */
+@media (max-width: 65.99rem) {
+  .plan-tx a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

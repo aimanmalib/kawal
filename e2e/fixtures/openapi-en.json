@@ -32,6 +32,10 @@
       "description": "Wallet health"
     },
     {
+      "name": "plans",
+      "description": "Plans and payment"
+    },
+    {
       "name": "watch",
       "description": "Watch alerts"
     },
@@ -695,6 +699,134 @@
         ],
         "summary": "QIELend health",
         "description": "Collateral, borrowing and how far QIE can move before a QIELend position can be liquidated. At most 20 requests a minute per client IP.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Wallet address or a name.qie name.",
+            "schema": {
+              "type": "string",
+              "maxLength": 253,
+              "description": "0x address or name.qie"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "x-rate-limit": {
+          "perMinute": 20
+        },
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this IP; see retry-after.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "QIE RPC or the explorer did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plans": {
+      "get": {
+        "operationId": "listPlans",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Plans and prices",
+        "description": "Kawal's plans: each price in QUSDC and in base units, the period, the token they are paid in, the treasury and the KawalPlans contract (null until it is deployed).",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "description": "Language of the text in the answer.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ms"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plans/{owner}": {
+      "get": {
+        "operationId": "accountPlans",
+        "tags": [
+          "plans"
+        ],
+        "summary": "Plans an account has paid for",
+        "description": "For each paid plan: the time it is paid until, whether it is active and its price, read from KawalPlans at one block, with the account's QUSDC balance. Says deployed: false until KawalPlans is deployed. At most 20 requests a minute per client IP.",
         "parameters": [
           {
             "name": "owner",

@@ -26,6 +26,8 @@
     "explorerUnavailable": "The QIE explorer did not answer, so the approval history cannot be read right now. Try again shortly.",
     "lendLimited": "Too many lending lookups from your network. Try again in {seconds} seconds.",
     "lendUnavailable": "QIELend could not be read right now. Try again shortly.",
+    "plansLimited": "Too many plan lookups from your network. Try again in {seconds} seconds.",
+    "plansUnavailable": "KawalPlans could not be read right now. Try again shortly.",
     "invalidHash": "That is not a transaction hash (0x followed by 64 hex characters).",
     "txLimited": "Too many transaction lookups from your network. Try again in {seconds} seconds.",
     "txNotFound": "QIE mainnet does not know this transaction hash. Check that it was copied whole and sent on chain 1990.",
@@ -155,6 +157,7 @@
       "docs": "Docs",
       "judge": "For judges",
       "pitch": "Pitch",
+      "plans": "Plans",
       "guide": "Guide",
       "menu": "Menu"
     },
@@ -847,6 +850,8 @@
       "limitSwap": "Guarded swaps up to {qie} QIE each, default slippage {pct}%.",
       "limitFeed": "A watch feed keeps the latest {n} alerts for {days} days.",
       "limitOracle": "A guarded swap never uses an oracle price older than {hours} h: when the feed is that old, the router runs a trial sale of the token instead.",
+      "plansLede": "Builders and wallets that need more than these limits can pay for a plan in QUSDC on chain.",
+      "plansLink": "See the plans",
       "limitations": "Limitations",
       "loading": "Reading the API description…",
       "error": "The API description could not be read. Try again later.",
@@ -1021,6 +1026,69 @@
         "lede": "Who builds Kawal and how."
       }
     },
+    "plans": {
+      "title": "Plans",
+      "lede": "Kawal is free for people. dApps, bots, AI agents and wallets that need more pay in {symbol} on QIE mainnet: the wallet pays the KawalPlans contract, the {symbol} goes straight to the treasury, and the chain records the date the plan is paid until. No account and no card.",
+      "loading": "Reading the plans…",
+      "closed": "Payments open once the KawalPlans contract is deployed on QIE mainnet. Until then nothing can be paid here, and the prices below are the planned ones.",
+      "beta": "During the beta the free limits apply to everyone. A payment is recorded on chain now; the API key and the higher limits that will read it are not built yet.",
+      "items": {
+        "free": {
+          "name": "Free",
+          "for": "people and small dApps",
+          "adds": "everything on the site, and the API without a key at the free limits"
+        },
+        "builder": {
+          "name": "Builder",
+          "for": "dApps, bots and AI agents",
+          "adds": "an API key and signed webhooks"
+        },
+        "wallet": {
+          "name": "Wallet",
+          "for": "wallets, launchpads and DEX front ends",
+          "adds": "a fork node of its own and the preview inside the signing screen"
+        }
+      },
+      "noPayment": "No payment",
+      "price": "{price} {symbol}",
+      "every": "every {days} days",
+      "forWho": "For {who}",
+      "times": "{n}× the free limits",
+      "pay": "Pay {price} {symbol} for {plan}",
+      "connect": "Connect a wallet to pay for a plan and to see the plan it has.",
+      "howTitle": "How paying works",
+      "how": {
+        "approve": "Your wallet approves exactly the plan's price in {symbol} to KawalPlans, never more.",
+        "subscribe": "Your wallet calls subscribe on KawalPlans, which sends the {symbol} straight to the treasury and records the date the plan is paid until.",
+        "read": "Anyone can read that date: on this page, at /v1/plans/<address> or from the contract itself."
+      },
+      "contract": "KawalPlans contract",
+      "treasury": "Treasury",
+      "token": "Paid in",
+      "period": "Period",
+      "days": "{days} days",
+      "notDeployed": "not deployed yet",
+      "walletTitle": "This wallet",
+      "current": "Current plan",
+      "balance": "{symbol} in this wallet",
+      "readError": "The plan this wallet has could not be read right now, so paying is paused.",
+      "retry": "Read again",
+      "until": "Paid until {date}",
+      "ended": "Ended on {date}",
+      "short": "This wallet holds {amount} {symbol}; {plan} costs {price} {symbol}.",
+      "priceDiffers": "KawalPlans asks {chain} {symbol} for {plan}, not the {price} {symbol} shown here, so this page will not send the payment.",
+      "approving": "Step 1 of 2: approve {price} {symbol} in your wallet…",
+      "approveSent": "Step 1 of 2: approval sent. Waiting for the block…",
+      "subscribing": "Step 2 of 2: confirm the payment in your wallet…",
+      "subscribeSent": "Step 2 of 2: payment sent. Waiting for the block…",
+      "paid": "Paid. {plan} is active until {date}.",
+      "paidNoDate": "Paid. Reload the page in a few seconds to read the new date from the chain.",
+      "approval": "Approval",
+      "payment": "Payment",
+      "approveFailed": "The approval failed on chain. Nothing was paid; only gas was spent.",
+      "payFailed": "The payment failed on chain. Your {symbol} stayed in your wallet; only gas was spent. The approval of {price} {symbol} stays open until you pay or revoke it.",
+      "noReceipt": "No receipt yet. Check the transaction on the explorer before you pay again."
+    },
     "pitch": {
       "label": "Kawal pitch deck",
       "pdf": "Download the deck as PDF (English)"
@@ -1068,6 +1136,7 @@
         "tokens": "Token checks",
         "swap": "Guarded swap",
         "wallet": "Wallet health",
+        "plans": "Plans and payment",
         "watch": "Watch alerts",
         "network": "Network and usage",
         "agents": "AI agents (MCP)",
@@ -1126,6 +1195,14 @@
         "lendHealth": {
           "summary": "QIELend health",
           "description": "Collateral, borrowing and how far QIE can move before a QIELend position can be liquidated."
+        },
+        "listPlans": {
+          "summary": "Plans and prices",
+          "description": "Kawal's plans: each price in QUSDC and in base units, the period, the token they are paid in, the treasury and the KawalPlans contract (null until it is deployed)."
+        },
+        "accountPlans": {
+          "summary": "Plans an account has paid for",
+          "description": "For each paid plan: the time it is paid until, whether it is active and its price, read from KawalPlans at one block, with the account's QUSDC balance. Says deployed: false until KawalPlans is deployed."
         },
         "createWatch": {
           "summary": "Watch a wallet",

@@ -90,12 +90,34 @@ function lendReport(who: string) {
   return r;
 }
 
+/** KawalPlans in the mocks: the contract of e2e/fixtures/plans-account.json, which the API test keeps equal to its answer. */
+export const PLANS: string = fixture('plans-account').contract;
+
+/** GET /v1/plans and /v1/plans/:owner: not deployed unless `plans` is given; then the recorded account answer, changed by it. */
+export interface PlansMock {
+  balance?: string;
+  /** Plan id → what KawalPlans charges, in base units. */
+  prices?: Record<string, string>;
+}
+
+function plansAnswer(path: string, lang: string, plans: PlansMock | undefined): unknown {
+  if (path === '/v1/plans') {
+    const list = fixture('plans-' + (lang === 'ms' ? 'ms' : 'en'));
+    return plans ? { ...list, deployed: true, contract: PLANS } : list;
+  }
+  const owner = decodeURIComponent(/^\/v1\/plans\/([^/]+)$/.exec(path)?.[1] ?? '').toLowerCase();
+  if (!plans) return { deployed: false, account: owner, name: null };
+  const a = fixture('plans-account');
+  const prices = plans.prices ?? {};
+  return { ...a, account: owner, balance: plans.balance ?? a.balance, plans: a.plans.map((p: { id: string; price: string }) => ({ ...p, price: prices[p.id] ?? p.price })) };
+}
+
 /** A wallet (no contract code): the token page shows the wallet note for it instead of a token check. */
 export const WALLET = '0x00000000000000000000000000000000000e0a11';
 /** A contract that is not a token (decimals() reverts): the token page shows the contract note. */
 export const CONTRACT = '0x00000000000000000000000000000000000c0de0';
 
-export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object } = {}): Promise<Seen> {
+export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object; plans?: PlansMock } = {}): Promise<Seen> {
   const seen: Seen = { simulate: [] };
   // The token page asks the public RPC what an address is: WALLET has no code, CONTRACT has code but is not a token,
   // every other address answers as a token.
@@ -146,6 +168,7 @@ export async function mockApi(page: Page, opts: { swap?: boolean; stats?: object
     if (owner) return json(approvalsReport(lang, owner));
     const lendOwner = /^\/v1\/lend\/([^/]+)$/.exec(url.pathname)?.[1];
     if (lendOwner) return json(lendReport(lendOwner));
+    if (url.pathname === '/v1/plans' || url.pathname.startsWith('/v1/plans/')) return json(plansAnswer(url.pathname, lang, opts.plans));
     if (url.pathname === '/v1/stats') return json(opts.stats ?? fixture('stats'));
     if (url.pathname === '/v1/tokens') {
       const b = fixture('tokens');
@@ -181,13 +204,14 @@ export const fakeWalletScript = `(() => {
         chainId = params[0].chainId; return null;
       }
       if (method === 'wallet_addEthereumChain') { known = true; chainId = params[0].chainId; return null; }
-      // /swap: block height, sending and the receipt (status and delivered set by the test through window).
+      // /swap and /plans: block height, sending and the receipt (status, delivered or logs set by the test through window).
       if (method === 'eth_blockNumber') return window.__block || '0x64';
       if (method === 'eth_sendTransaction') { window.__sent = params[0]; return '0x' + 'ab'.repeat(32); }
       if (method === 'eth_getTransactionReceipt') {
         const ok = window.__receiptStatus !== '0x0';
         const word = (n) => BigInt(n).toString(16).padStart(64, '0');
-        const logs = ok ? [{ address: '0x00000000000000000000000000000000000a11ce', topics: ['0x1', '0x2', '0x3', '0x4'], data: '0x' + word(1) + word(10n ** 18n) + word(146600) + word(0).repeat(4) }] : [];
+        // A test may give the logs itself (window.__receiptLogs: /plans reads a Subscribed event).
+        const logs = window.__receiptLogs || (ok ? [{ address: '0x00000000000000000000000000000000000a11ce', topics: ['0x1', '0x2', '0x3', '0x4'], data: '0x' + word(1) + word(10n ** 18n) + word(146600) + word(0).repeat(4) }] : []);
         return { status: ok ? '0x1' : '0x0', logs };
       }
       throw new Error('unsupported ' + method);

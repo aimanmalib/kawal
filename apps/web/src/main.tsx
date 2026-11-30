@@ -16,6 +16,7 @@ import './styles/status.css';
 import './styles/docs.css';
 import './styles/judge.css';
 import './styles/pitch.css';
+import './styles/plans.css';
 import './styles/tap.css';
 import { Layout } from './components/Layout';
 import { Link } from './components/Link';
@@ -38,6 +39,7 @@ const Docs = lazy(() => import('./pages/Docs').then((m) => ({ default: m.Docs })
 const Judge = lazy(() => import('./pages/Judge').then((m) => ({ default: m.Judge })));
 const TxRecord = lazy(() => import('./pages/TxRecord').then((m) => ({ default: m.TxRecord })));
 const Pitch = lazy(() => import('./pages/Pitch').then((m) => ({ default: m.Pitch })));
+const Plans = lazy(() => import('./pages/Plans').then((m) => ({ default: m.Plans })));
 
 function Opening() {
   const { t } = useT();
@@ -82,6 +84,7 @@ function App() {
         {route.page === 'docs' && <Docs />}
         {route.page === 'judge' && <Judge />}
         {route.page === 'pitch' && <Pitch />}
+        {route.page === 'plans' && <Plans />}
         {route.page === 'notFound' && <NotFound />}
       </Suspense>
     </Layout>

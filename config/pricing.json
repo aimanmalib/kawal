@@ -1,7 +1,9 @@
 {
-  "_note": "Planned prices of the paid API (decision 0060). Nothing is charged during the beta and no payment code exists yet. The README, the deck's business slide and /pitch quote these values; deck/kandungan.json lists this file as a number source.",
+  "_note": "Prices of the paid API (decisions 0060 and 0069). Plan ids are the indexes of `plans`, as KawalPlans numbers them; `token` is the config/mainnet.json token they are paid in and `periodDays` the contract's period. /plans takes payments once kawal.plans in config/mainnet.json names the deployed contract; the words shown for each plan live in config/i18n under web.plans.items. The README, the deck's business slide and /pitch quote these values; deck/kandungan.json lists this file as a number source.",
   "currency": "QUSDC",
+  "token": "qusdc",
   "period": "month",
+  "periodDays": 30,
   "plans": [
     { "id": "free", "price": 0, "limitsTimes": 1, "for": "people and small dApps" },
     { "id": "builder", "price": 25, "limitsTimes": 10, "for": "dApps, bots and AI agents", "adds": "an API key and signed webhooks" },

@@ -26,6 +26,8 @@
     "explorerUnavailable": "Penjelajah QIE tidak menjawab, jadi sejarah kelulusan tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
     "lendLimited": "Terlalu banyak semakan pinjaman dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "lendUnavailable": "QIELend tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
+    "plansLimited": "Terlalu banyak semakan pelan dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
+    "plansUnavailable": "KawalPlans tidak dapat dibaca sekarang. Cuba lagi sebentar lagi.",
     "invalidHash": "Itu bukan hash transaksi (0x diikuti 64 aksara heks).",
     "txLimited": "Terlalu banyak carian transaksi dari rangkaian anda. Cuba lagi dalam {seconds} saat.",
     "txNotFound": "QIE mainnet tidak mengenali hash transaksi ini. Pastikan ia disalin penuh dan dihantar di rantaian 1990.",
@@ -155,6 +157,7 @@
       "docs": "Dokumentasi",
       "judge": "Untuk juri",
       "pitch": "Pembentangan",
+      "plans": "Pelan",
       "guide": "Panduan",
       "menu": "Menu"
     },
@@ -847,6 +850,8 @@
       "limitSwap": "Tukaran terkawal sehingga {qie} QIE setiap satu, gelinciran lalai {pct}%.",
       "limitFeed": "Suapan pantau menyimpan {n} amaran terkini selama {days} hari.",
       "limitOracle": "Tukaran terkawal tidak pernah memakai harga oracle yang lebih lama daripada {hours} j: bila suapan setua itu, router menjalankan jualan percubaan token sebagai ganti.",
+      "plansLede": "Pembina dan dompet yang memerlukan lebih daripada had ini boleh membayar pelan dalam QUSDC di rantaian.",
+      "plansLink": "Lihat pelan",
       "limitations": "Batasan",
       "loading": "Membaca huraian API…",
       "error": "Huraian API tidak dapat dibaca. Cuba lagi kemudian.",
@@ -1021,6 +1026,69 @@
         "lede": "Siapa membina Kawal dan bagaimana."
       }
     },
+    "plans": {
+      "title": "Pelan",
+      "lede": "Kawal percuma untuk orang ramai. dApp, bot, ejen AI dan dompet yang memerlukan lebih membayar dalam {symbol} di QIE mainnet: dompet membayar kontrak KawalPlans, {symbol} terus ke perbendaharaan, dan rantaian merekodkan tarikh pelan itu dibayar sehingga. Tiada akaun dan tiada kad.",
+      "loading": "Membaca pelan…",
+      "closed": "Bayaran dibuka sebaik kontrak KawalPlans dilancarkan di QIE mainnet. Sehingga itu tiada apa yang boleh dibayar di sini, dan harga di bawah ialah harga yang dirancang.",
+      "beta": "Semasa beta, had percuma terpakai kepada semua orang. Bayaran direkodkan di rantaian sekarang; kunci API dan had lebih tinggi yang akan membacanya belum dibina.",
+      "items": {
+        "free": {
+          "name": "Percuma",
+          "for": "orang ramai dan dApp kecil",
+          "adds": "semua yang ada di laman ini, dan API tanpa kunci pada had percuma"
+        },
+        "builder": {
+          "name": "Builder",
+          "for": "dApp, bot dan ejen AI",
+          "adds": "kunci API dan webhook bertandatangan"
+        },
+        "wallet": {
+          "name": "Wallet",
+          "for": "dompet, launchpad dan bahagian hadapan DEX",
+          "adds": "nod fork sendiri dan pratonton di dalam skrin tandatangan"
+        }
+      },
+      "noPayment": "Tiada bayaran",
+      "price": "{price} {symbol}",
+      "every": "setiap {days} hari",
+      "forWho": "Untuk {who}",
+      "times": "{n}× had percuma",
+      "pay": "Bayar {price} {symbol} untuk {plan}",
+      "connect": "Sambung dompet untuk membayar pelan dan melihat pelan yang dimilikinya.",
+      "howTitle": "Cara bayaran berfungsi",
+      "how": {
+        "approve": "Dompet anda meluluskan tepat harga pelan dalam {symbol} kepada KawalPlans, tidak lebih.",
+        "subscribe": "Dompet anda memanggil subscribe pada KawalPlans, yang menghantar {symbol} terus ke perbendaharaan dan merekodkan tarikh pelan itu dibayar sehingga.",
+        "read": "Sesiapa boleh membaca tarikh itu: di halaman ini, di /v1/plans/<alamat> atau dari kontrak itu sendiri."
+      },
+      "contract": "Kontrak KawalPlans",
+      "treasury": "Perbendaharaan",
+      "token": "Dibayar dalam",
+      "period": "Tempoh",
+      "days": "{days} hari",
+      "notDeployed": "belum dilancarkan",
+      "walletTitle": "Dompet ini",
+      "current": "Pelan semasa",
+      "balance": "{symbol} dalam dompet ini",
+      "readError": "Pelan dompet ini tidak dapat dibaca sekarang, jadi bayaran ditangguhkan.",
+      "retry": "Baca semula",
+      "until": "Dibayar sehingga {date}",
+      "ended": "Tamat pada {date}",
+      "short": "Dompet ini memegang {amount} {symbol}; {plan} berharga {price} {symbol}.",
+      "priceDiffers": "KawalPlans meminta {chain} {symbol} untuk {plan}, bukan {price} {symbol} yang ditunjukkan di sini, jadi halaman ini tidak akan menghantar bayaran.",
+      "approving": "Langkah 1 daripada 2: luluskan {price} {symbol} dalam dompet anda…",
+      "approveSent": "Langkah 1 daripada 2: kelulusan dihantar. Menunggu blok…",
+      "subscribing": "Langkah 2 daripada 2: sahkan bayaran dalam dompet anda…",
+      "subscribeSent": "Langkah 2 daripada 2: bayaran dihantar. Menunggu blok…",
+      "paid": "Dibayar. {plan} aktif sehingga {date}.",
+      "paidNoDate": "Dibayar. Muat semula halaman dalam beberapa saat untuk membaca tarikh baharu dari rantaian.",
+      "approval": "Kelulusan",
+      "payment": "Bayaran",
+      "approveFailed": "Kelulusan gagal di rantaian. Tiada apa yang dibayar; hanya gas digunakan.",
+      "payFailed": "Bayaran gagal di rantaian. {symbol} anda kekal dalam dompet; hanya gas digunakan. Kelulusan {price} {symbol} kekal terbuka sehingga anda membayar atau membatalkannya.",
+      "noReceipt": "Belum ada resit. Semak transaksi di penjelajah sebelum membayar sekali lagi."
+    },
     "pitch": {
       "label": "Dek pembentangan Kawal",
       "pdf": "Muat turun dek sebagai PDF (Bahasa Inggeris)"
@@ -1068,6 +1136,7 @@
         "tokens": "Semakan token",
         "swap": "Tukaran terkawal",
         "wallet": "Kesihatan dompet",
+        "plans": "Pelan dan bayaran",
         "watch": "Amaran pantau",
         "network": "Rangkaian dan penggunaan",
         "agents": "Ejen AI (MCP)",
@@ -1126,6 +1195,14 @@
         "lendHealth": {
           "summary": "Kesihatan QIELend",
           "description": "Cagaran, pinjaman dan sejauh mana QIE boleh bergerak sebelum kedudukan QIELend boleh dicairkan."
+        },
+        "listPlans": {
+          "summary": "Pelan dan harga",
+          "description": "Pelan Kawal: setiap harga dalam QUSDC dan dalam unit asas, tempoh, token bayarannya, perbendaharaan dan kontrak KawalPlans (null sehingga ia dilancarkan)."
+        },
+        "accountPlans": {
+          "summary": "Pelan yang dibayar oleh akaun",
+          "description": "Bagi setiap pelan berbayar: masa ia dibayar sehingga, sama ada ia aktif dan harganya, dibaca dari KawalPlans pada satu blok, bersama baki QUSDC akaun itu. Menyatakan deployed: false sehingga KawalPlans dilancarkan."
         },
         "createWatch": {
           "summary": "Pantau dompet",
