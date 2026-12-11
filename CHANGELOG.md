@@ -3,6 +3,14 @@
 All notable changes to Kawal are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versions follow [Semantic Versioning](https://semver.org/). Numbers below come from [`docs/MEASURED.md`](docs/MEASURED.md).
 
+## [Unreleased]
+
+### Fixed
+
+- `kawal-sdk`: trailing slashes on `baseUrl` are now removed with a plain loop instead of the `/\/+$/` regex, which
+  backtracked quadratically on a long run of slashes (CodeQL `js/polynomial-redos`). Behaviour is unchanged; the
+  package version stays 0.1.0 until the next release.
+
 ## [0.3.5] - 2026-11-30
 
 ### Changed

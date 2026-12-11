@@ -46,8 +46,15 @@ export function toQuantity(v: bigint | string | number): string {
   return '0x' + n.toString(16);
 }
 
+/** Drops trailing slashes in linear time (a `/\/+$/` regex backtracks quadratically on a long run of slashes). */
+export function stripTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end--;
+  return url.slice(0, end);
+}
+
 export function createKawal(options: KawalOptions = {}): Kawal {
-  const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, '');
+  const baseUrl = stripTrailingSlashes(options.baseUrl ?? DEFAULT_BASE_URL);
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const doFetch = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
 

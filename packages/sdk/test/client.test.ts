@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createKawal, KawalError, toQuantity } from '../src/client.js';
+import { createKawal, KawalError, stripTrailingSlashes, toQuantity } from '../src/client.js';
 import { FROM, TOKEN } from './fixtures.js';
 
 interface Seen {
@@ -14,6 +14,23 @@ function fakeFetch(status: number, answer: unknown, seen: Seen[] = []): typeof f
     return new Response(JSON.stringify(answer), { status, headers: { 'content-type': 'application/json' } });
   }) as typeof fetch;
 }
+
+describe('stripTrailingSlashes', () => {
+  it('drops every trailing slash and nothing else', () => {
+    expect(stripTrailingSlashes('https://api.example///')).toBe('https://api.example');
+    expect(stripTrailingSlashes('https://api.example/v1')).toBe('https://api.example/v1');
+    expect(stripTrailingSlashes('///')).toBe('');
+    expect(stripTrailingSlashes('')).toBe('');
+  });
+
+  it('stays linear on a long run of slashes that does not end the string', () => {
+    // The old /\/+$/ regex took over a second on this input (quadratic backtracking).
+    const input = '/'.repeat(20_000) + 'x';
+    const started = performance.now();
+    expect(stripTrailingSlashes(input)).toBe(input);
+    expect(performance.now() - started).toBeLessThan(250);
+  });
+});
 
 describe('createKawal', () => {
   it('posts a transaction to /v1/simulate with value as a hex quantity and the chosen language', async () => {
