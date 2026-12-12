@@ -2,6 +2,11 @@
 
 Short, dated notes on what was built and verified. Times are UTC.
 
+## 2026-12-12 — Pull request template file name
+
+- The pull request template is back at `.github/pull_request_template.md` (lower case), the name the repository's
+  own checks look for; GitHub reads either name, so contributors see the same template.
+
 ## 2026-11-30 — Pay per call in QIE Stable Coin; one-command claim check; README diagram and roadmap
 
 - Decision 0075: a request over the free limits passes them once when `x-kawal-payment` carries the hash of a recent,
