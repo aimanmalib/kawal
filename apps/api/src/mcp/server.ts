@@ -111,9 +111,16 @@ export const TOOLS: McpTool[] = [
   },
 ];
 
-/** Headers that decide the client address, the internal flag and the language of the inner call. */
+/** Headers that decide the client address, the internal flag, the language, the API key and the payment of the inner call. */
 function carried(req: FastifyRequest, config: Config): Record<string, string> {
-  const names = ['x-forwarded-for', 'accept-language', config.limits.proxy.clientIpHeader.toLowerCase(), config.limits.stats.internalHeader, config.limits.keys.header];
+  const names = [
+    'x-forwarded-for',
+    'accept-language',
+    config.limits.proxy.clientIpHeader.toLowerCase(),
+    config.limits.stats.internalHeader,
+    config.limits.keys.header,
+    config.limits.perCall.header,
+  ];
   const out: Record<string, string> = {};
   for (const n of names) {
     const v = req.headers[n];

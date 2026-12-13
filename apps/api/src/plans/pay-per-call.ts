@@ -82,13 +82,17 @@ export function paymentInfo(config: Config) {
   };
 }
 
+/** Routes whose own request never pays: /mcp passes the header on to the route each tool call reaches, so a transfer pays
+ * for one tool call there, and an initialize or tools/list request that carries the header does not use it up. */
+const PASSES_HEADER_ON = new Set(['/mcp']);
+
 export function registerPayHeader(app: FastifyInstance, deps: PayDeps, config: Config): void {
   const info = paymentInfo(config);
   const terms: PaymentTerms = { token: info.token, payTo: info.payTo!, minAmount: BigInt(info.amount), maxAgeBlocks: info.maxAgeBlocks };
   const now = deps.now ?? Date.now;
   app.addHook('onRequest', async (req, reply) => {
     const raw = req.headers[info.header];
-    if (raw === undefined) return;
+    if (raw === undefined || PASSES_HEADER_ON.has(req.routeOptions.url ?? '')) return;
     const hash = typeof raw === 'string' ? raw.trim() : '';
     const r = await checkPayment(deps.chain, hash, terms);
     const fail = (reason: PaymentFailure) => {

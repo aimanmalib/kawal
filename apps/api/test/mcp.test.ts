@@ -14,6 +14,8 @@ import type { QuoteService } from '../src/swap/quote.js';
 import type { AttestationIndex } from '../src/token/attestations.js';
 import type { TokenService } from '../src/token/service.js';
 import type { PreviewService } from '../src/engine/service.js';
+import { Chain } from '../src/engine/chain.js';
+import { PaidCallStore, paymentInfo } from '../src/plans/pay-per-call.js';
 
 const config = loadConfig();
 const TOKEN = config.mainnet.tokens.qusdc!.address;
@@ -328,5 +330,50 @@ describe('MCP tools that read the chain record or config', () => {
     const contract = '0x00000000000000000000000000000000000000f0';
     const withContract: Config = { ...config, mainnet: { ...config.mainnet, kawal: { ...config.mainnet.kawal, plans: contract } } };
     expect(result(await setup({ config: withContract }).call('kawal_plans', {})).structuredContent.contract).toBe(contract);
+  });
+});
+
+describe('pay per call through the MCP tools', () => {
+  const info = paymentInfo(config);
+  const PAID = '0x' + '1'.padStart(64, '0');
+  const word = (a: string) => '0x' + a.toLowerCase().replace(/^0x/, '').padStart(64, '0');
+  /** A chain where PAID is a recent transfer of the price to the treasury. */
+  const chain = new Chain(
+    'fake',
+    async (_url, method, params) => {
+      if (method === 'eth_blockNumber') return '0x1000';
+      if ((params[0] as string).toLowerCase() !== PAID) return null;
+      const transfer = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+      return { status: '0x1', blockNumber: '0xfff', logs: [{ address: info.token, topics: [transfer, word(OWNER), word(info.payTo!)], data: word(BigInt(info.amount).toString(16)) }] };
+    },
+    1000,
+  );
+  const paying = () => {
+    const store = new PaidCallStore(':memory:');
+    const claimed: string[] = [];
+    const claim = store.claim.bind(store);
+    store.claim = (hash, payer, amount, at) => (claimed.push(hash), claim(hash, payer, amount, at));
+    return { ...setup({ payments: { chain, store } }), claimed };
+  };
+  type ToolResult = { isError?: boolean; content: { text: string }[] };
+
+  it('does not use the transfer up on a request that calls no tool', async () => {
+    const { rpc, claimed } = paying();
+    expect((await rpc('initialize', INIT, { headers: { [info.header]: PAID } })).status).toBe(200);
+    expect((await rpc('tools/list', {}, { headers: { [info.header]: PAID } })).status).toBe(200);
+    expect(claimed).toEqual([]);
+  });
+
+  it('pays for one tool call over the limit, and the same transfer does not pay for a second', async () => {
+    const { call, claimed } = paying();
+    const n = config.limits.tokenCheck.freshPerMinutePerIp;
+    for (let i = 0; i < n; i++) await call('kawal_check_token', { address: TOKEN, fresh: true });
+    const paid = { headers: { [info.header]: PAID } };
+    const once = (await call('kawal_check_token', { address: TOKEN, fresh: true }, paid)).body.result as ToolResult;
+    expect(once.isError).toBeFalsy();
+    expect(claimed).toEqual([PAID]);
+    const twice = (await call('kawal_check_token', { address: TOKEN, fresh: true }, paid)).body.result as ToolResult;
+    expect(twice.isError).toBe(true);
+    expect(twice.content[0]!.text).toMatch(/^402 payment_invalid/);
   });
 });

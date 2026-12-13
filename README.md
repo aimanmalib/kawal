@@ -261,12 +261,13 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   chat with a link to the transaction; `/watches` lists them and `/unwatch` stops them
   ([`apps/api/src/bot/watches.ts`](apps/api/src/bot/watches.ts), [decision 0074](docs/decisions/0074-telegram-watch-alerts.md)).
 - **Guardrails for AI agents:** an agent previews with the MCP tools, which never sign, then swaps through `KawalRouter`,
-  which reverts on chain whatever breaks the limits it was quoted; through the REST API it can pay per call from its own wallet
-  (below; not yet through the MCP tools).
+  which reverts on chain whatever breaks the limits it was quoted; through the REST API or the MCP tools it can pay per
+  call from its own wallet (below).
 - **Pay per call:** over the free limits, an agent or script can pay for one more call with its own wallet: send
   0.01 QUSDC to the treasury and put the transaction hash in `x-kawal-payment`. A rate-limited answer (429) says what
   to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md),
-  [mainnet proof](evidence/pay-per-call.md)).
+  [mainnet proof](evidence/pay-per-call.md)). Over MCP the same header on the request pays for one tool call
+  ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents nine tools that never sign: they preview a transaction,
   check a token, read its on-chain attestation, list approvals and plans, and return unsigned transactions (a guarded
   swap quote, approval revokes) for the user's own wallet to sign.
@@ -427,8 +428,9 @@ failed calls to the router.
 ## Roadmap
 
 1. Kawal Guard in the Chrome Web Store, so installing it is one click instead of developer mode.
-2. Pay per call inside `kawal-sdk` and the MCP tools, so an agent can pay for a call from its own wallet without
-   writing the transfer itself (the API side is live: [decision 0075](docs/decisions/0075-pay-per-call.md)).
+2. Pay per call inside `kawal-sdk`, so an agent can pay for a call from its own wallet without writing the transfer
+   itself (the REST API and the MCP tools already take the payment header: decisions
+   [0075](docs/decisions/0075-pay-per-call.md) and [0076](docs/decisions/0076-pay-per-call-over-mcp.md)).
 3. The preview inside QIE Wallet's signing screen, offered to the QIE Wallet team through `kawal-sdk`.
 
 ## Install and run

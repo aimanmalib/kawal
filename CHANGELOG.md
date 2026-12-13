@@ -7,6 +7,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 ### Fixed
 
+- Pay per call over MCP ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)): a `POST /mcp` request with
+  `x-kawal-payment` used the transfer up on the request itself while the tool call inside it went out without the
+  header, so the payment bought nothing. The header now passes to the route each tool call reaches: one transfer pays
+  for one tool call, and an `initialize` or `tools/list` request leaves it unused.
+
 - `kawal-sdk`: trailing slashes on `baseUrl` are now removed with a plain loop instead of the `/\/+$/` regex, which
   backtracked quadratically on a long run of slashes (CodeQL `js/polynomial-redos`). Behaviour is unchanged; the
   package version stays 0.1.0 until the next release.
