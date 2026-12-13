@@ -12,6 +12,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   header, so the payment bought nothing. The header now passes to the route each tool call reaches: one transfer pays
   for one tool call, and an `initialize` or `tools/list` request leaves it unused.
 
+- Pay per call ([decision 0077](docs/decisions/0077-pay-per-call-only-for-a-call-that-succeeds.md)): a paid call that
+  answered 400 or above still used the transfer up; now the transfer is released and can pay for the retry. A hash
+  that already paid is refused without a chain read, and payment headers refused after a chain read are capped at
+  `limits.perCall.refusedPerMinutePerIp` per IP a minute (429 `payment_limited`).
+
 - `kawal-sdk`: trailing slashes on `baseUrl` are now removed with a plain loop instead of the `/\/+$/` regex, which
   backtracked quadratically on a long run of slashes (CodeQL `js/polynomial-redos`). Behaviour is unchanged; the
   package version stays 0.1.0 until the next release.

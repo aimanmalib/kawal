@@ -52,7 +52,8 @@
       "noTransfer": "That transaction sends no QIE Stable Coin to the treasury.",
       "tooSmall": "That transfer is below the price of one call.",
       "tooOld": "That transfer is too old to pay for a call. Send a new one.",
-      "used": "That transfer already paid for a call. Send a new one."
+      "used": "That transfer already paid for a call. Send a new one.",
+      "limited": "Too many payment headers from your network were refused. Try again in {seconds} seconds."
     }
   },
   "rules": {

@@ -207,6 +207,8 @@ export const limitsSchema = z.object({
     header: z.string().regex(/^x-[a-z0-9-]+$/),
     priceBaseUnits: z.string().regex(/^[1-9][0-9]*$/),
     maxAgeBlocks: positiveInt,
+    /** Payment headers per IP per minute that are read from the chain and refused (decision 0077). */
+    refusedPerMinutePerIp: positiveInt,
   }),
   web: z.object({
     assetMaxAgeSeconds: positiveInt,

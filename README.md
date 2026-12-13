@@ -267,7 +267,7 @@ const provider = wrapProvider(window.ethereum, { lang: 'en' });
   0.01 QUSDC to the treasury and put the transaction hash in `x-kawal-payment`. A rate-limited answer (429) says what
   to pay and where; each transfer pays for one call ([decision 0075](docs/decisions/0075-pay-per-call.md),
   [mainnet proof](evidence/pay-per-call.md)). Over MCP the same header on the request pays for one tool call
-  ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)).
+  ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)); a call that fails leaves the transfer unused ([0077](docs/decisions/0077-pay-per-call-only-for-a-call-that-succeeds.md)).
 - **MCP:** `https://kawal.sasateguh.com/mcp` gives AI agents nine tools that never sign: they preview a transaction,
   check a token, read its on-chain attestation, list approvals and plans, and return unsigned transactions (a guarded
   swap quote, approval revokes) for the user's own wallet to sign.

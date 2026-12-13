@@ -80,5 +80,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0074](decisions/0074-telegram-watch-alerts.md) | The Telegram bot sends Kawal Watch alerts to a chat | accepted | 2026-11-30 |
 | [0075](decisions/0075-pay-per-call.md) | Pay per call in QIE Stable Coin, for AI agents and anyone over the free limits | accepted | 2026-11-30 |
 | [0076](decisions/0076-pay-per-call-over-mcp.md) | Pay per call over MCP: one transfer pays for one tool call | accepted | 2026-12-13 |
+| [0077](decisions/0077-pay-per-call-only-for-a-call-that-succeeds.md) | Pay per call: a transfer is used up only by a call that succeeds | accepted | 2026-12-13 |
 
 A new decision adds a file in `decisions/` and a row here.

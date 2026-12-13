@@ -52,7 +52,8 @@
       "noTransfer": "Transaksi itu tidak menghantar QIE Stable Coin ke perbendaharaan.",
       "tooSmall": "Pemindahan itu kurang daripada harga satu panggilan.",
       "tooOld": "Pemindahan itu terlalu lama untuk membayar panggilan. Hantar yang baharu.",
-      "used": "Pemindahan itu sudah membayar satu panggilan. Hantar yang baharu."
+      "used": "Pemindahan itu sudah membayar satu panggilan. Hantar yang baharu.",
+      "limited": "Terlalu banyak pengepala bayaran dari rangkaian anda ditolak. Cuba lagi dalam {seconds} saat."
     }
   },
   "rules": {

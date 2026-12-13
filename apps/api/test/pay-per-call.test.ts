@@ -28,9 +28,10 @@ interface FakeTx {
 }
 
 /** A chain where each hash in `txs` is a mined transaction; any other hash is not mined yet. */
-function chainWith(txs: Record<string, FakeTx>, head = 5000): Chain {
+function chainWith(txs: Record<string, FakeTx>, head = 5000, reads = { receipts: 0 }): Chain {
   const rpc: RpcCall = async (_url, method, params) => {
     if (method === 'eth_blockNumber') return '0x' + head.toString(16);
+    reads.receipts++;
     const tx = txs[(params[0] as string).toLowerCase()];
     if (!tx) return null;
     return {
@@ -105,6 +106,93 @@ describe('the payment header', () => {
     const small = await app.inject({ url: '/x', headers: { [info.header]: hash(3) } });
     expect(small.statusCode).toBe(402);
     expect(small.json()).toMatchObject({ error: 'payment_invalid', reason: 'tooSmall', message: 'errors.payment.tooSmall' });
+  });
+});
+
+// Decision 0077: a transfer is used up only by a call that succeeds, and refused headers per IP are capped.
+describe('holding a transfer while its call runs', () => {
+  const appWith = (reads = { receipts: 0 }) => {
+    const app = Fastify();
+    app.decorateRequest('t', null as unknown as Translate);
+    app.decorateRequest('limitsTimes', 1);
+    app.decorateRequest('clientIp', '');
+    app.addHook('onRequest', async (req) => {
+      req.t = ((key: string) => key) as Translate;
+      req.clientIp = (req.headers['x-test-ip'] as string | undefined) ?? 'one-ip';
+    });
+    registerPayHeader(app, { chain: chainWith({ [hash(1)]: {} }, 5000, reads), store: new PaidCallStore(':memory:'), now: () => 0 }, config);
+    let broken = true;
+    app.get('/flaky', async (_req, reply) => {
+      if (broken) {
+        broken = false;
+        return reply.code(503).send({ error: 'busy' });
+      }
+      return { ok: true };
+    });
+    app.get('/boom', async () => {
+      throw new Error('boom');
+    });
+    app.get('/x', async () => ({ ok: true }));
+    return app;
+  };
+
+  it('gives the transfer back when the call it paid for fails, and uses it up when the call succeeds', async () => {
+    const app = appWith();
+    const failed = await app.inject({ url: '/flaky', headers: { [info.header]: hash(1) } });
+    expect(failed.statusCode).toBe(503);
+    expect(failed.headers['x-kawal-paid']).toBeUndefined();
+    const retried = await app.inject({ url: '/flaky', headers: { [info.header]: hash(1) } });
+    expect(retried.statusCode).toBe(200);
+    expect(retried.headers['x-kawal-paid']).toBe(hash(1));
+    expect((await app.inject({ url: '/x', headers: { [info.header]: hash(1) } })).json()).toMatchObject({ reason: 'used' });
+  });
+
+  it('gives the transfer back when the route throws', async () => {
+    const app = appWith();
+    expect((await app.inject({ url: '/boom', headers: { [info.header]: hash(1) } })).statusCode).toBe(500);
+    expect((await app.inject({ url: '/x', headers: { [info.header]: hash(1) } })).statusCode).toBe(200);
+  });
+
+  it('answers a used transfer without reading the chain again', async () => {
+    const reads = { receipts: 0 };
+    const app = appWith(reads);
+    expect((await app.inject({ url: '/x', headers: { [info.header]: hash(1) } })).statusCode).toBe(200);
+    const before = reads.receipts;
+    expect((await app.inject({ url: '/x', headers: { [info.header]: hash(1) } })).json()).toMatchObject({ reason: 'used' });
+    expect(reads.receipts).toBe(before);
+  });
+
+  it('stops reading the chain for an address after its refused headers reach the limit, and only that address', async () => {
+    const reads = { receipts: 0 };
+    const app = appWith(reads);
+    const limit = config.limits.perCall.refusedPerMinutePerIp;
+    for (let i = 0; i < limit; i++) {
+      expect((await app.inject({ url: '/x', headers: { [info.header]: hash(100 + i) } })).json()).toMatchObject({ reason: 'pending' });
+    }
+    expect(reads.receipts).toBe(limit);
+    const stopped = await app.inject({ url: '/x', headers: { [info.header]: hash(999) } });
+    expect(stopped.statusCode).toBe(429);
+    expect(stopped.json()).toMatchObject({ error: 'payment_limited', message: 'errors.payment.limited', payment: info });
+    expect(Number(stopped.headers['retry-after'])).toBeGreaterThan(0);
+    expect(reads.receipts).toBe(limit);
+    const other = await app.inject({ url: '/x', headers: { [info.header]: hash(1), 'x-test-ip': 'other-ip' } });
+    expect(other.statusCode).toBe(200);
+  });
+
+  it('does not count transfers that pay against the limit', async () => {
+    const txs: Record<string, FakeTx> = {};
+    const limit = config.limits.perCall.refusedPerMinutePerIp;
+    for (let i = 0; i <= limit; i++) txs[hash(200 + i)] = {};
+    const app = Fastify();
+    app.decorateRequest('t', null as unknown as Translate);
+    app.decorateRequest('limitsTimes', 1);
+    app.decorateRequest('clientIp', 'one-ip');
+    app.addHook('onRequest', async (req) => {
+      req.t = ((key: string) => key) as Translate;
+    });
+    registerPayHeader(app, { chain: chainWith(txs), store: new PaidCallStore(':memory:'), now: () => 0 }, config);
+    app.get('/x', async () => ({ ok: true }));
+    for (let i = 0; i <= limit; i++) expect((await app.inject({ url: '/x', headers: { [info.header]: hash(200 + i) } })).statusCode).toBe(200);
   });
 });
 

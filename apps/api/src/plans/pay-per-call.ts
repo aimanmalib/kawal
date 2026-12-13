@@ -2,10 +2,13 @@
 // of at least `priceBaseUnits` to the plans treasury passes every per-IP limit once. The transfer is read from QIE mainnet
 // (successful, recent, to the treasury); each transfer pays for one call, kept in paid-calls.sqlite so it is never
 // counted twice. Kawal signs nothing: the caller (a person, a dApp or an AI agent) sends the transfer with its own wallet.
+// Decision 0077: the transfer is held while its call runs and released again when the call fails (status 400 or above),
+// and the headers per IP that are read from the chain and refused are capped.
 import { DatabaseSync } from 'node:sqlite';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Config } from '../config.js';
 import type { Chain } from '../engine/chain.js';
+import { RateLimiter } from '../http/rate-limit.js';
 
 /** keccak256("Transfer(address,address,uint256)") */
 const TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
@@ -20,10 +23,20 @@ export class PaidCallStore {
     this.db.exec('CREATE TABLE IF NOT EXISTS paid_calls (hash TEXT PRIMARY KEY, payer TEXT NOT NULL, amount TEXT NOT NULL, at INTEGER NOT NULL)');
   }
 
-  /** true the first time a transfer is used; false when it already paid for a call. */
+  /** true the first time a transfer is used; false when it already paid for a call (or is paying for one now). */
   claim(hash: string, payer: string, amount: bigint, at: number): boolean {
     const r = this.db.prepare('INSERT OR IGNORE INTO paid_calls (hash, payer, amount, at) VALUES (?, ?, ?, ?)').run(hash.toLowerCase(), payer, amount.toString(), at);
     return Number(r.changes) === 1;
+  }
+
+  /** Whether a transfer already paid for a call, read without touching the chain. */
+  used(hash: string): boolean {
+    return this.db.prepare('SELECT 1 FROM paid_calls WHERE hash = ?').get(hash.toLowerCase()) !== undefined;
+  }
+
+  /** Makes a claimed transfer usable again: the call it paid for did not succeed. */
+  release(hash: string): void {
+    this.db.prepare('DELETE FROM paid_calls WHERE hash = ?').run(hash.toLowerCase());
   }
 }
 
@@ -90,20 +103,42 @@ export function registerPayHeader(app: FastifyInstance, deps: PayDeps, config: C
   const info = paymentInfo(config);
   const terms: PaymentTerms = { token: info.token, payTo: info.payTo!, minAmount: BigInt(info.amount), maxAgeBlocks: info.maxAgeBlocks };
   const now = deps.now ?? Date.now;
+  // Every refused header cost a chain read; a caller sending made-up hashes is stopped after this many a minute.
+  const refused = new RateLimiter(config.limits.perCall.refusedPerMinutePerIp, 60_000, config.limits.rateLimit.maxTrackedIps, now);
+  // The transfer each request holds while its call runs.
+  const held = new WeakMap<FastifyRequest, string>();
   app.addHook('onRequest', async (req, reply) => {
     const raw = req.headers[info.header];
     if (raw === undefined || PASSES_HEADER_ON.has(req.routeOptions.url ?? '')) return;
     const hash = typeof raw === 'string' ? raw.trim() : '';
-    const r = await checkPayment(deps.chain, hash, terms);
     const fail = (reason: PaymentFailure) => {
       reply.code(402).send({ error: 'payment_invalid', reason, message: req.t(`errors.payment.${reason}`, { header: info.header }), payment: info });
       return reply;
     };
+    if (!HASH.test(hash)) return fail('format');
+    if (deps.store.used(hash)) return fail('used');
+    // Counted before the chain read (so parallel requests cannot pass together) and given back when the transfer pays.
+    const wait = refused.take(req.clientIp);
+    if (wait > 0) {
+      reply.code(429).header('retry-after', String(wait)).send({ error: 'payment_limited', message: req.t('errors.payment.limited', { seconds: wait }), payment: info });
+      return reply;
+    }
+    const r = await checkPayment(deps.chain, hash, terms);
     if (!r.ok) return fail(r.reason);
+    refused.refund(req.clientIp);
     if (!deps.store.claim(hash, r.payer, r.amount, now())) return fail('used');
+    held.set(req, hash.toLowerCase());
     // One paid call: this request passes every per-IP limit.
     req.limitsTimes = 1_000_000;
-    reply.header('x-kawal-paid', hash.toLowerCase());
+  });
+  app.addHook('onSend', async (req, reply, payload) => {
+    const hash = held.get(req);
+    if (hash === undefined) return payload;
+    held.delete(req);
+    // A call that did not succeed has not been paid for: the transfer can pay for the next one.
+    if (reply.statusCode >= 400) deps.store.release(hash);
+    else reply.header('x-kawal-paid', hash);
+    return payload;
   });
   // A rate-limited answer says how to pay for the next call.
   app.addHook('onSend', async (_req, reply, payload) => {

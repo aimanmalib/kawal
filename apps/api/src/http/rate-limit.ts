@@ -27,6 +27,12 @@ export class RateLimiter {
     return 0;
   }
 
+  /** Gives back one counted request of the current window, for a request that turned out not to count (decision 0077). */
+  refund(key: string): void {
+    const h = this.hits.get(key);
+    if (h && h.count > 0) h.count--;
+  }
+
   private prune(now: number): void {
     for (const [k, v] of this.hits) if (now - v.start >= this.windowMs) this.hits.delete(k);
     while (this.hits.size >= this.maxKeys) this.hits.delete(this.hits.keys().next().value!);
