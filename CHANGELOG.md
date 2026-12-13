@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 ## [Unreleased]
 
+### Changed
+
+- `config/mainnet.json` `kawal.internalWallets` gains the owner's second wallet
+  ([decision 0078](docs/decisions/0078-owner-second-wallet-is-internal.md)), so a swap the owner makes from it is
+  counted with the project's own swaps and never as outside use.
+
 ### Fixed
 
 - Pay per call over MCP ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)): a `POST /mcp` request with
