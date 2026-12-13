@@ -428,9 +428,8 @@ failed calls to the router.
 ## Roadmap
 
 1. Kawal Guard in the Chrome Web Store, so installing it is one click instead of developer mode.
-2. Pay per call inside `kawal-sdk`, so an agent can pay for a call from its own wallet without writing the transfer
-   itself (the REST API and the MCP tools already take the payment header: decisions
-   [0075](docs/decisions/0075-pay-per-call.md) and [0076](docs/decisions/0076-pay-per-call-over-mcp.md)).
+2. Pay per call inside `kawal-sdk`, so an agent pays from its own wallet without writing the transfer itself (the REST
+   API and MCP tools take the header already: [0075](docs/decisions/0075-pay-per-call.md), [0076](docs/decisions/0076-pay-per-call-over-mcp.md)).
 3. The preview inside QIE Wallet's signing screen, offered to the QIE Wallet team through `kawal-sdk`.
 
 ## Install and run
