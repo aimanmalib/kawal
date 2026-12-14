@@ -5,3 +5,8 @@ packages:
 # esbuild ships prebuilt platform binaries as optional dependencies; its install script only re-checks them.
 allowBuilds:
   esbuild: false
+
+# viem pins ws 8.21.0, which has a memory exhaustion advisory fixed in 8.23.0 (unbounded automatic pong replies).
+# Drop this override once the pinned viem release depends on a fixed ws.
+overrides:
+  "ws@<8.23.0": "8.23.2"

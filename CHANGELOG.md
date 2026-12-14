@@ -7,6 +7,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 ### Changed
 
+- Dependencies ([decision 0080](docs/decisions/0080-patch-dependency-advisories.md)): `ws` 8.23.2 through a pnpm
+  override (viem pins 8.21.0, which has a memory exhaustion advisory), `cross-spawn` 7.1.2, and `eslint` 10.17.0 with
+  `typescript-eslint` 8.75.0 so `minimatch` is 11.0.13. No open Dependabot alert remains.
+
 - `config/mainnet.json` `kawal.internalWallets` gains the owner's second wallet
   ([decision 0078](docs/decisions/0078-owner-second-wallet-is-internal.md)), so a swap the owner makes from it is
   counted with the project's own swaps and never as outside use.
