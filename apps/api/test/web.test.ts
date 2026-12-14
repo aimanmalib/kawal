@@ -257,15 +257,17 @@ describe('page template rewriting', () => {
     expect(replaceFirst('<meta name="description" content="x"', '<meta name="description"', '>', '')).toBe('<meta name="description" content="x"');
   });
 
-  // Regression for CodeQL js/polynomial-redos (decision 0081): the old /<meta name="description"[^>]*>/ took about two
-  // seconds on 3,000 unclosed openings and grew with the square of their count.
+  // Regression for CodeQL js/polynomial-redos (decision 0081): the old /<meta name="description"[^>]*>/ grows with the
+  // square of the unclosed openings. Measured on Node 22: 0.2 to 1 s for 3,000 (too fast to tell apart from a slow
+  // runner), 2.6 to 10.7 s for 10,000, four times that for 20,000 (46 s on a loaded host); indexOf takes under 1 ms.
+  // With 20,000 the old code fails the 500 ms bound (or the test timeout) on any machine.
   it('renders a page in linear time when the template has many unclosed meta openings', async () => {
     const slow = mkdtempSync(join(tmpdir(), 'kawal-web-slow-'));
     for (const [, path] of Object.entries(config.share.image.paths)) mkdirSync(dirname(join(slow, path)), { recursive: true });
     for (const [locale, path] of Object.entries(config.share.image.paths)) writeFileSync(join(slow, path), Buffer.from(`card-${locale}`));
     writeFileSync(
       join(slow, 'index.html'),
-      '<!doctype html><html><head><title>Kawal</title></head><body><div id="root"></div></body></html>' + '<meta name="description"'.repeat(3000),
+      '<!doctype html><html><head><title>Kawal</title></head><body><div id="root"></div></body></html>' + '<meta name="description"'.repeat(20_000),
     );
     const other = buildApp({ config, web: { dir: slow, commit: 'f'.repeat(40), tag: 'fffffff-202611150000' } });
     try {

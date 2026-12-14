@@ -9,7 +9,8 @@ CodeQL listed seven open alerts. Three are in production code under `apps/api/sr
 
 - #7 `js/polynomial-redos` in `apps/api/src/http/web.ts`. `renderPage` removed the template's description tag with
   `/<meta name="description"[^>]*>/`. On many openings with no `>` after them, each opening scans to the end of the
-  text, so the time grows with the square of their count: about 0.8 s for 2,000 and 30 s for 10,000. The template
+  text, so the time grows with the square of their count. Measured on Node 22 (the spread is host load): 0.2 to
+  1 s for 3,000, 2.6 to 10.7 s for 10,000, and 46 s for 20,000 on a loaded host (four times the 10,000 time, as a square predicts); the `indexOf` version takes under 1 ms for 20,000. The template
   is the built `index.html`, read once at start, so no visitor controls it, but the cost of a linear version is small.
 - #8 `js/missing-rate-limiting` on `POST /v1/keys` in `apps/api/src/routes/keys.ts`. Both key routes call the
   project's own per-IP `RateLimiter` (`apps/api/src/http/rate-limit.ts`, `limits.json keys.perMinutePerIp`) before any
@@ -25,8 +26,9 @@ CodeQL listed seven open alerts. Three are in production code under `apps/api/sr
 
 - #7: fix. `replaceFirst(text, open, close, replacement)` finds the first opening with `indexOf` and its close with a
   second `indexOf`, so it is linear. It replaces the three tag rewrites (`<html …>`, `<title>…</title>`, the description
-  tag). A regression test renders a page whose template ends with 3,000 unclosed description openings and requires it
-  under 500 ms; on the old code it fails.
+  tag). A regression test renders a page whose template ends with 20,000 unclosed description openings and requires it
+  under 500 ms. With the old pattern restored it fails (checked by putting the regex back: 47.7 s); 3,000 openings were not
+  enough, since the old pattern finished them in 0.2 s on a fast runner.
 - #8 and #9: dismiss on GitHub as false positives, with the reasons above.
 - #3 to #6: dismiss on GitHub as used in tests.
 
