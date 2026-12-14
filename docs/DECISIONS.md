@@ -82,5 +82,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0076](decisions/0076-pay-per-call-over-mcp.md) | Pay per call over MCP: one transfer pays for one tool call | accepted | 2026-12-13 |
 | [0077](decisions/0077-pay-per-call-only-for-a-call-that-succeeds.md) | Pay per call: a transfer is used up only by a call that succeeds | accepted | 2026-12-13 |
 | [0078](decisions/0078-owner-second-wallet-is-internal.md) | The owner's second wallet is internal | accepted | 2026-12-13 |
+| [0079](decisions/0079-swap-count-progress-on-disk.md) | The guarded-swap count keeps its progress on disk | accepted | 2026-12-14 |
 
 A new decision adds a file in `decisions/` and a row here.

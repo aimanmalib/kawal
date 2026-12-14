@@ -11,6 +11,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   ([decision 0078](docs/decisions/0078-owner-second-wallet-is-internal.md)), so a swap the owner makes from it is
   counted with the project's own swaps and never as outside use.
 
+- The guarded-swap count behind `/v1/stats` keeps its progress in `swaps.sqlite` in the data directory
+  ([decision 0079](docs/decisions/0079-swap-count-progress-on-disk.md)), so a restart reads only the blocks since the
+  last scan instead of every block since the router was deployed. Only totals and a SHA-256 of each outside wallet
+  are kept; a change to the router or the internal wallet list starts the count over.
+
 ### Fixed
 
 - Pay per call over MCP ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)): a `POST /mcp` request with

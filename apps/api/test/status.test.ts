@@ -1,6 +1,9 @@
 // /v1/status and /v1/stats offline: endpoint heights and latency with one endpoint down, the QIEDEX/oracle
 // difference, the server-side cache; request counting that skips internal traffic and failures (K16); and
 // GuardedSwap events counted with the project's own wallets apart.
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { encodeAbiParameters, encodeEventTopics, encodeFunctionResult, pad } from 'viem';
 import { buildApp } from '../src/app.js';
@@ -9,6 +12,7 @@ import { oracleAbi, v2RouterAbi } from '../src/engine/abi.js';
 import { Chain } from '../src/engine/chain.js';
 import { RpcError, type RpcCall } from '../src/engine/rpc.js';
 import { counterFor } from '../src/stats/count.js';
+import { SwapProgress } from '../src/stats/swap-progress.js';
 import { SwapCounter } from '../src/stats/swaps.js';
 import { UsageStore } from '../src/stats/usage.js';
 import { StatusService } from '../src/status/status.js';
@@ -150,6 +154,53 @@ describe('SwapCounter', () => {
     expect(a).toEqual({ swaps: 1, wallets: 1, internalSwaps: 0, toBlock: 25 });
     expect(b).toEqual(a);
     expect(ranges).toEqual(['10-19', '20-25']);
+  });
+});
+
+describe('SwapCounter progress on disk (decision 0079)', () => {
+  const kawal = { ...config.mainnet.kawal, router: ROUTER, routerBlock: 10 };
+  const OTHER = '0x' + 'cd'.repeat(20);
+  const chainFor = (ranges: string[], head: () => number) =>
+    new Chain(
+      'x',
+      async (_u, method, params) => {
+        if (method === 'eth_blockNumber') return '0x' + head().toString(16);
+        const f = params[0] as { fromBlock: string; toBlock: string };
+        ranges.push(`${Number(f.fromBlock)}-${Number(f.toBlock)}`);
+        const from = Number(f.fromBlock);
+        return from === 10 ? [swapLog(USER), swapLog(kawal.internalWallets[0]!)] : from === 26 ? [swapLog(USER), swapLog(OTHER)] : [];
+      },
+      1000,
+    );
+
+  it('goes on after a restart from the last block read, with the same totals and distinct wallets', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kawal-swaps-'));
+    try {
+      const file = join(dir, 'swaps.sqlite');
+      const first: string[] = [];
+      let store = new SwapProgress(file);
+      expect(await new SwapCounter(chainFor(first, () => 25), kawal, 10, store).read()).toEqual({ swaps: 1, wallets: 1, internalSwaps: 1, toBlock: 25 });
+      store.close();
+      store = new SwapProgress(file);
+      const second: string[] = [];
+      expect(await new SwapCounter(chainFor(second, () => 30), kawal, 10, store).read()).toEqual({ swaps: 3, wallets: 2, internalSwaps: 1, toBlock: 30 });
+      expect(second).toEqual(['26-30']);
+      store.close();
+      const raw = readFileSync(file).toString('latin1').toLowerCase();
+      for (const a of [USER, OTHER]) expect(raw).not.toContain(a.slice(2).toLowerCase());
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('starts over when the internal wallet list changes, so a wallet moved to it is not counted the old way', async () => {
+    const store = new SwapProgress(':memory:');
+    await new SwapCounter(chainFor([], () => 25), kawal, 10, store).read();
+    const moved = { ...kawal, internalWallets: [...kawal.internalWallets, USER] };
+    const ranges: string[] = [];
+    expect(await new SwapCounter(chainFor(ranges, () => 25), moved, 10, store).read()).toEqual({ swaps: 0, wallets: 0, internalSwaps: 2, toBlock: 25 });
+    expect(ranges).toEqual(['10-19', '20-25']);
+    store.close();
   });
 });
 

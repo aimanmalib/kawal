@@ -26,6 +26,7 @@ import type { EngineOptions } from './engine/simulate.js';
 import { WatchStore } from './watch/store.js';
 import { VerdictLog } from './watch/verdicts.js';
 import { StatusService } from './status/status.js';
+import { SwapProgress } from './stats/swap-progress.js';
 import { SwapCounter } from './stats/swaps.js';
 import { UsageStore } from './stats/usage.js';
 
@@ -124,10 +125,12 @@ const watchStore = new WatchStore(dataDir ? join(dataDir, 'watch.sqlite') : ':me
 
 // Request counters for /v1/stats (no IPs or bodies are stored).
 const usage = new UsageStore(dataDir ? join(dataDir, 'usage.sqlite') : ':memory:');
+// How far the guarded-swap count has read (decision 0079); without a data dir every start reads from the deploy block.
+const swapProgress = dataDir ? new SwapProgress(join(dataDir, 'swaps.sqlite')) : undefined;
 const status = {
   status: new StatusService({ mainnet: config.mainnet, limits: config.limits, rpc: httpRpc }),
   usage,
-  swaps: new SwapCounter(upstream, config.mainnet.kawal, config.limits.stats.logChunkBlocks),
+  swaps: new SwapCounter(upstream, config.mainnet.kawal, config.limits.stats.logChunkBlocks, swapProgress),
 };
 
 // API keys for paid plans (decision 0073): only each key's SHA-256 is kept (keys.sqlite). KAWAL_KEY_SECRET signs the
@@ -169,6 +172,7 @@ const shutdown = async () => {
   watchStore.close();
   verdicts.close();
   usage.close();
+  swapProgress?.close();
   keyStore.close();
   clearTimeout(sweepTimer);
   boardStore.close();
