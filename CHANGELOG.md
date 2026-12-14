@@ -22,6 +22,9 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 ### Fixed
 
+- Page rendering no longer slows down with the square of unclosed description tags in the template: the tag
+  rewrites use a linear `indexOf` search ([decision 0081](docs/decisions/0081-code-scanning-alerts.md); CodeQL
+  `js/polynomial-redos`).
 - Pay per call over MCP ([decision 0076](docs/decisions/0076-pay-per-call-over-mcp.md)): a `POST /mcp` request with
   `x-kawal-payment` used the transfer up on the request itself while the tool call inside it went out without the
   header, so the payment bought nothing. The header now passes to the route each tool call reaches: one transfer pays

@@ -7,7 +7,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
 import { clientIpResolver } from '../src/http/client-ip.js';
-import { byteRange, escapeHtml, versionedName } from '../src/http/web.js';
+import { byteRange, escapeHtml, replaceFirst, versionedName } from '../src/http/web.js';
 
 const config = loadConfig();
 const dir = mkdtempSync(join(tmpdir(), 'kawal-web-'));
@@ -246,5 +246,37 @@ describe('client address behind the CDN', () => {
     const spoof = await a.inject({ url: '/test/ip', remoteAddress: '198.51.100.7', headers: { 'cf-connecting-ip': '203.0.113.9' } });
     expect(spoof.json().ip).toBe('198.51.100.7');
     await a.close();
+  });
+});
+
+describe('page template rewriting', () => {
+  it('replaces the first tag from its opening to its close, and leaves the text alone when either is missing', () => {
+    expect(replaceFirst('<a><html x="1"><html>', '<html', '>', '<html lang="ms">')).toBe('<a><html lang="ms"><html>');
+    expect(replaceFirst('<title>Old</title><title>Two</title>', '<title>', '</title>', '<title>New</title>')).toBe('<title>New</title><title>Two</title>');
+    expect(replaceFirst('no tag here', '<title>', '</title>', 'x')).toBe('no tag here');
+    expect(replaceFirst('<meta name="description" content="x"', '<meta name="description"', '>', '')).toBe('<meta name="description" content="x"');
+  });
+
+  // Regression for CodeQL js/polynomial-redos (decision 0081): the old /<meta name="description"[^>]*>/ took about two
+  // seconds on 3,000 unclosed openings and grew with the square of their count.
+  it('renders a page in linear time when the template has many unclosed meta openings', async () => {
+    const slow = mkdtempSync(join(tmpdir(), 'kawal-web-slow-'));
+    for (const [, path] of Object.entries(config.share.image.paths)) mkdirSync(dirname(join(slow, path)), { recursive: true });
+    for (const [locale, path] of Object.entries(config.share.image.paths)) writeFileSync(join(slow, path), Buffer.from(`card-${locale}`));
+    writeFileSync(
+      join(slow, 'index.html'),
+      '<!doctype html><html><head><title>Kawal</title></head><body><div id="root"></div></body></html>' + '<meta name="description"'.repeat(3000),
+    );
+    const other = buildApp({ config, web: { dir: slow, commit: 'f'.repeat(40), tag: 'fffffff-202611150000' } });
+    try {
+      await other.ready();
+      const started = performance.now();
+      const res = await other.inject('/');
+      expect(res.statusCode).toBe(200);
+      expect(performance.now() - started).toBeLessThan(500);
+    } finally {
+      await other.close();
+      rmSync(slow, { recursive: true, force: true });
+    }
   });
 });

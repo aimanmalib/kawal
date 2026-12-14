@@ -240,10 +240,23 @@ export function renderPage(template: string, path: string, t: Translate, card: P
     '</div>',
   ].join('');
   // Replacer functions, so a "$" in any text is never read as a replacement pattern.
-  return template
-    .replace(/<html[^>]*>/, () => `<html lang="${escapeHtml(lang)}">`)
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(text.title)}</title>`)
-    .replace(/<meta name="description"[^>]*>/, () => '')
+  let html = replaceFirst(template, '<html', '>', `<html lang="${escapeHtml(lang)}">`);
+  html = replaceFirst(html, '<title>', '</title>', `<title>${escapeHtml(text.title)}</title>`);
+  html = replaceFirst(html, '<meta name="description"', '>', '');
+  return html
     .replace('</head>', () => `    <meta name="description" content="${escapeHtml(text.description)}" />\n    ${tags}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${summary}</div>`);
+}
+
+/**
+ * `text` with its first piece that runs from `open` to the next `close` (both included) replaced by `replacement`;
+ * unchanged when either is missing. indexOf keeps it linear: a pattern such as /<meta name="description"[^>]*>/
+ * is quadratic on many unclosed openings (CodeQL js/polynomial-redos, decision 0081).
+ */
+export function replaceFirst(text: string, open: string, close: string, replacement: string): string {
+  const start = text.indexOf(open);
+  if (start < 0) return text;
+  const end = text.indexOf(close, start + open.length);
+  if (end < 0) return text;
+  return text.slice(0, start) + replacement + text.slice(end + close.length);
 }

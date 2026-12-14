@@ -84,5 +84,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0078](decisions/0078-owner-second-wallet-is-internal.md) | The owner's second wallet is internal | accepted | 2026-12-13 |
 | [0079](decisions/0079-swap-count-progress-on-disk.md) | The guarded-swap count keeps its progress on disk | accepted | 2026-12-14 |
 | [0080](decisions/0080-patch-dependency-advisories.md) | Patch the open dependency advisories | accepted | 2026-12-14 |
+| [0081](decisions/0081-code-scanning-alerts.md) | Answer the open code scanning alerts | accepted | 2026-12-14 |
 
 A new decision adds a file in `decisions/` and a row here.
