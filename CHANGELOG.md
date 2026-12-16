@@ -7,6 +7,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 ### Changed
 
+- Container health checks ([decision 0082](docs/decisions/0082-sparse-healthchecks.md)): kawal-api every 120 s with
+  `http.get` instead of `fetch`, kawal-watch and kawal-bot every 300 s, all three every 2 s during their start period.
+  The watch check reads `limits.json` alone instead of loading the whole config. `deploy/deploy.sh` waits for all three
+  containers to be healthy and exits 1 when one is not.
+
 - Dependencies ([decision 0080](docs/decisions/0080-patch-dependency-advisories.md)): `ws` 8.23.2 through a pnpm
   override (viem pins 8.21.0, which has a memory exhaustion advisory), `cross-spawn` 7.1.2, and `eslint` 10.17.0 with
   `typescript-eslint` 8.75.0 so `minimatch` is 11.0.13. No open Dependabot alert remains.

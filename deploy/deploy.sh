@@ -79,6 +79,7 @@ KAWAL_TELEGRAM_TOKEN=""
 if [ -n "${KAWAL_KEYS_DIR:-}" ] && [ -r "$KAWAL_KEYS_DIR/telegram-bot" ]; then KAWAL_TELEGRAM_TOKEN=$(tr -d '[:space:]' < "$KAWAL_KEYS_DIR/telegram-bot"); fi
 export KAWAL_TELEGRAM_TOKEN
 $DC up -d --force-recreate kawal-api kawal-watch kawal-bot
+started=$SECONDS
 echo "$TAG" > CURRENT_TAG
 
 route=$(mktemp)
@@ -99,8 +100,16 @@ for _ in $(seq 9); do
   [ "$code" = 200 ] && [ "$live" = "$KAWAL_COMMIT" ] && break
   sleep 10
 done
-watch=starting
-for _ in $(seq 12); do watch=$(docker inspect -f '{{.State.Health.Status}}' kawal-watch 2>/dev/null || echo missing); [ "$watch" = healthy ] && break; sleep 10; done
-echo "tag $TAG · public /healthz $code · live commit ${live:-?} · kawal-watch $watch"
+# Every container must report healthy (Health.Status); each gets up to 120 s more from here, polled every 2 s.
+unhealthy=""
+for c in kawal-api kawal-watch kawal-bot; do
+  st=starting
+  for _ in $(seq 60); do st=$(docker inspect -f '{{.State.Health.Status}}' "$c" 2>/dev/null || echo missing); [ "$st" = healthy ] && break; sleep 2; done
+  echo "$c $st, $((SECONDS - started)) s after start"
+  [ "$st" = healthy ] || unhealthy="$unhealthy $c:$st"
+done
+echo "tag $TAG · public /healthz $code · live commit ${live:-?}"
 [ "$code" = 200 ] && [ "$live" = "$KAWAL_COMMIT" ] || { echo "public site is not serving $TAG yet: check the certificate and route; undo with deploy/deploy.sh --rollback"; exit 1; }
+for u in $unhealthy; do echo "${u%%:*} is ${u#*:}; undo with deploy/deploy.sh --rollback"; done
+[ -z "$unhealthy" ] || exit 1
 [ "$no_rollback" = 0 ] || { echo "live, but no rollback image is held (warning above)"; exit 1; }

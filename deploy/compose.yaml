@@ -40,11 +40,13 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=8m
+    # Background service: a check every five minutes, every two seconds while starting so a deploy sees it healthy fast.
     healthcheck:
       test: ["CMD", "node", "apps/api/dist/watch-health.js"]
-      interval: 30s
+      interval: 300s
       timeout: 10s
       start_period: 60s
+      start_interval: 2s
       retries: 3
     cpus: 0.25
     mem_limit: 256m
@@ -71,9 +73,11 @@ services:
     # The bot serves no HTTP: healthy while it polls Telegram (or idles without a token), from its heartbeat file.
     healthcheck:
       test: ["CMD", "node", "-e", "process.exit(Date.now() - require('fs').statSync('/tmp/kawal-bot-heartbeat').mtimeMs < 180000 ? 0 : 1)"]
-      interval: 60s
+      # Background service: a check every five minutes, every two seconds while starting so a deploy sees it healthy fast.
+      interval: 300s
       timeout: 10s
       start_period: 90s
+      start_interval: 2s
       retries: 3
     cpus: 0.1
     mem_limit: 128m

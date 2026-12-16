@@ -85,5 +85,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0079](decisions/0079-swap-count-progress-on-disk.md) | The guarded-swap count keeps its progress on disk | accepted | 2026-12-14 |
 | [0080](decisions/0080-patch-dependency-advisories.md) | Patch the open dependency advisories | accepted | 2026-12-14 |
 | [0081](decisions/0081-code-scanning-alerts.md) | Answer the open code scanning alerts | accepted | 2026-12-14 |
+| [0082](decisions/0082-sparse-healthchecks.md) | Check container health less often and more cheaply | accepted | 2026-12-16 |
 
 A new decision adds a file in `decisions/` and a row here.
