@@ -79,7 +79,10 @@ export const limitsSchema = z.object({
     hardfork: z.literal('shanghai'),
     startupTimeoutMs: positiveInt,
     rpcTimeoutMs: positiveInt,
+    /** Exits a fork may have before its slot waits `reviveSeconds`; reset after a finished job. */
     maxRestarts: z.number().int().min(0),
+    /** A stopped slot (budget spent, or fork not started in time) is launched again after this long, without limit. */
+    reviveSeconds: positiveInt.default(60),
   }),
   simulate: z.object({
     timeoutMs: positiveInt,

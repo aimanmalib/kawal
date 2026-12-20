@@ -44,7 +44,11 @@ const pool = new AnvilPool({
   jobTimeoutMs: simulate.timeoutMs,
   maxQueue: simulate.maxQueue,
   maxRestarts: p.maxRestarts,
+  reviveMs: p.reviveSeconds * 1000,
   anvilBin: process.env.KAWAL_ANVIL_BIN,
+  // Why a fork exited (code, signal, the end of its stderr) and when a stopped slot is tried again.
+  onLog: (event, fields) =>
+    event === 'fork_revive' ? app.log.info(fields, `preview pool ${event}`) : app.log.warn(fields, `preview pool ${event}`),
 });
 
 // KAWAL_DATA_DIR holds the explorer ABI cache; without it the cache lives in memory for this process.
@@ -203,7 +207,12 @@ const sweep = (): void => {
     });
 };
 
-pool.start().then(sweep, (err: Error) => app.log.error({ err }, 'preview pool failed to start'));
+// The sweep starts even when the pool does not: the pool revives its slots by itself, and items the sweep could
+// not check run again after `boardRetryMinutes`.
+pool
+  .start()
+  .catch((err: Error) => app.log.error({ err }, 'preview pool failed to start'))
+  .finally(sweep);
 await app.listen({ host: process.env.HOST ?? '127.0.0.1', port: Number(process.env.PORT ?? 8080) });
 // Start the guarded-swap scan now, so the first /v1/stats after a deploy does not wait for it (it shares this scan).
 void status.swaps.read().catch(() => undefined);

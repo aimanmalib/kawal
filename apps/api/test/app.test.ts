@@ -8,7 +8,7 @@ const config = loadConfig();
 let app: FastifyInstance;
 
 beforeAll(async () => {
-  app = buildApp({ config, version: 'abc1234', pool: { stats: () => ({ size: 2, ready: 2, busy: 0, queued: 0 }) } });
+  app = buildApp({ config, version: 'abc1234', pool: { stats: () => ({ size: 2, ready: 2, busy: 0, queued: 0, revivingInMs: null }) } });
   const errors: Record<string, Error> = {
     busy: new PoolBusyError('x'),
     timeout: new JobTimeoutError('x'),
@@ -30,7 +30,7 @@ describe('api app', () => {
       ok: true,
       version: 'abc1234',
       chainId: 1990,
-      pool: { size: 2, ready: 2, busy: 0, queued: 0 },
+      pool: { size: 2, ready: 2, busy: 0, queued: 0, revivingInMs: null },
     });
   });
 

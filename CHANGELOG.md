@@ -27,6 +27,12 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
 
 ### Fixed
 
+- The preview fork pool no longer stops for good ([decision 0083](docs/decisions/0083-pool-revives-stopped-forks.md)).
+  A slot whose restart budget is spent, or whose fork did not start in time, is launched again after
+  `pool.reviveSeconds` (60), and the budget resets after a finished job. Each unexpected anvil exit is logged with its
+  exit code, signal and the end of its stderr, and `/healthz` shows `pool.revivingInMs`. The token board sweep starts
+  even when the pool fails at boot.
+
 - Page rendering no longer slows down with the square of unclosed description tags in the template: the tag
   rewrites use a linear `indexOf` search ([decision 0081](docs/decisions/0081-code-scanning-alerts.md); CodeQL
   `js/polynomial-redos`).

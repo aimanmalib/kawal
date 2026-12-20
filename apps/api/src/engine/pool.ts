@@ -4,8 +4,14 @@
 import { spawn as nodeSpawn } from 'node:child_process';
 import { httpRpc, RpcError, type RpcCall } from './rpc.js';
 
+/** The part of a child's stderr the pool reads; optional so test doubles need not provide one. */
+export interface StderrLike {
+  on(event: 'data', listener: (chunk: Buffer | string) => void): unknown;
+}
+
 export interface ChildLike {
   readonly pid?: number;
+  readonly stderr?: StderrLike | null;
   kill(signal?: NodeJS.Signals): boolean;
   once(event: 'exit', listener: (code: number | null, signal: NodeJS.Signals | null) => void): unknown;
 }
@@ -23,11 +29,26 @@ export interface PoolOptions {
   jobTimeoutMs: number;
   maxQueue: number;
   maxRestarts: number;
+  /**
+   * A slot that stopped (restart budget spent, or its fork did not start in time) is launched again after this
+   * long, without limit, until the pool is stopped. Default 60 000.
+   */
+  reviveMs?: number;
   anvilBin?: string;
   spawn?: Spawn;
   rpc?: RpcCall;
   sleep?: (ms: number) => Promise<void>;
+  /** Runs `fn` after `ms` and returns a cancel function; default `setTimeout` that does not hold the process open. */
+  schedule?: (fn: () => void, ms: number) => () => void;
+  now?: () => number;
+  /** Receives one event per unexpected fork exit, failed start and revive, for the process log. */
+  onLog?: (event: PoolEvent, fields: Record<string, unknown>) => void;
 }
+
+export type PoolEvent = 'fork_exit' | 'fork_start_failed' | 'fork_revive';
+
+/** How much of a fork's last stderr output is kept for the exit log. */
+const STDERR_TAIL_CHARS = 2000;
 
 /** What a job sees: the loopback URL of its fork and the block the fork was reset to. */
 export interface ForkLease {
@@ -56,8 +77,13 @@ interface Slot {
   child?: ChildLike;
   ready: boolean;
   busy: boolean;
+  /** Exits since the slot last finished a job, or since it last stayed ready for `reviveMs`. */
   restarts: number;
   stopping: boolean;
+  readySince?: number;
+  stderrTail: string;
+  reviveAt?: number;
+  cancelRevive?: () => void;
 }
 
 interface Waiter {
@@ -67,10 +93,16 @@ interface Waiter {
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const defaultSpawn: Spawn = (bin, args) => {
-  const child = nodeSpawn(bin, args, { stdio: 'ignore' });
+  // stderr is piped so the pool can log why a fork exited; stdout is not read.
+  const child = nodeSpawn(bin, args, { stdio: ['ignore', 'ignore', 'pipe'] });
   // A missing binary emits 'error' (not always 'exit'); the startup timeout reports it, so do not crash here.
   child.on('error', () => undefined);
   return child;
+};
+const defaultSchedule = (fn: () => void, ms: number) => {
+  const timer = setTimeout(fn, ms);
+  timer.unref();
+  return () => clearTimeout(timer);
 };
 
 export class AnvilPool {
@@ -79,6 +111,9 @@ export class AnvilPool {
   private readonly rpc: RpcCall;
   private readonly spawn: Spawn;
   private readonly sleep: (ms: number) => Promise<void>;
+  private readonly schedule: (fn: () => void, ms: number) => () => void;
+  private readonly now: () => number;
+  private readonly reviveMs: number;
   private preferred = 0;
   private stopped = false;
 
@@ -87,6 +122,9 @@ export class AnvilPool {
     this.rpc = opts.rpc ?? httpRpc;
     this.spawn = opts.spawn ?? defaultSpawn;
     this.sleep = opts.sleep ?? defaultSleep;
+    this.schedule = opts.schedule ?? defaultSchedule;
+    this.now = opts.now ?? Date.now;
+    this.reviveMs = opts.reviveMs ?? 60_000;
     const hostPart = opts.host.includes(':') ? `[${opts.host}]` : opts.host;
     this.slots = Array.from({ length: opts.size }, (_, index) => ({
       index,
@@ -95,6 +133,7 @@ export class AnvilPool {
       busy: false,
       restarts: 0,
       stopping: false,
+      stderrTail: '',
     }));
   }
 
@@ -121,7 +160,10 @@ export class AnvilPool {
   async stop(): Promise<void> {
     this.stopped = true;
     for (const w of this.queue.splice(0)) w.reject(new PoolUnavailableError('pool stopped'));
-    for (const s of this.slots) this.kill(s);
+    for (const s of this.slots) {
+      this.cancelRevive(s);
+      this.kill(s);
+    }
   }
 
   stats() {
@@ -130,6 +172,8 @@ export class AnvilPool {
       ready: this.slots.filter((s) => s.ready).length,
       busy: this.slots.filter((s) => s.busy).length,
       queued: this.queue.length,
+      /** Milliseconds until the next stopped slot is launched again; null when none is waiting. */
+      revivingInMs: this.nextReviveIn(),
     };
   }
 
@@ -143,6 +187,7 @@ export class AnvilPool {
     const slot = await this.acquire();
     let timer: NodeJS.Timeout | undefined;
     let timedOut = false;
+    let succeeded = false;
     try {
       const work = (async () => job(await this.reset(slot, block)))();
       const timeout = new Promise<never>((_, reject) => {
@@ -152,7 +197,9 @@ export class AnvilPool {
         }, this.opts.jobTimeoutMs);
       });
       work.catch(() => undefined); // a late failure after a timeout must not surface as unhandled
-      return await Promise.race([work, timeout]);
+      const result = await Promise.race([work, timeout]);
+      succeeded = true;
+      return result;
     } finally {
       clearTimeout(timer);
       if (timedOut) {
@@ -161,6 +208,8 @@ export class AnvilPool {
         this.kill(slot);
         void this.launch(slot).catch(() => undefined);
       } else {
+        // A finished job shows the fork works; earlier crashes no longer count against it.
+        if (succeeded) slot.restarts = 0;
         this.release(slot);
       }
     }
@@ -218,39 +267,85 @@ export class AnvilPool {
 
   private async launch(slot: Slot): Promise<void> {
     if (this.stopped) return;
+    this.cancelRevive(slot);
     slot.ready = false;
+    slot.readySince = undefined;
     slot.stopping = false;
+    slot.stderrTail = '';
     const child = this.spawn(this.opts.anvilBin ?? 'anvil', this.argsFor(slot.index));
     slot.child = child;
-    child.once('exit', () => this.onExit(slot, child));
-    const deadline = Date.now() + this.opts.startupTimeoutMs;
-    while (Date.now() < deadline && slot.child === child) {
+    child.stderr?.on('data', (chunk) => {
+      if (slot.child === child) slot.stderrTail = (slot.stderrTail + String(chunk)).slice(-STDERR_TAIL_CHARS);
+    });
+    child.once('exit', (code, signal) => this.onExit(slot, child, code, signal));
+    const deadline = this.now() + this.opts.startupTimeoutMs;
+    while (this.now() < deadline && slot.child === child) {
       try {
         await this.call(slot, 'web3_clientVersion', []);
+        if (slot.child !== child) break;
         slot.ready = true;
+        slot.readySince = this.now();
         this.release(slot);
         return;
       } catch {
         await this.sleep(200);
       }
     }
-    if (slot.child === child) this.kill(slot);
-    throw new PoolUnavailableError(`fork ${slot.index} did not start within ${this.opts.startupTimeoutMs} ms`);
+    const message = `fork ${slot.index} did not start within ${this.opts.startupTimeoutMs} ms`;
+    if (slot.child === child) {
+      // Our own timeout: stop this child and try the slot again later instead of leaving it dead.
+      this.kill(slot);
+      this.log('fork_start_failed', { slot: slot.index, restarts: slot.restarts, reviveInMs: this.reviveMs });
+      this.scheduleRevive(slot);
+    }
+    throw new PoolUnavailableError(message);
   }
 
-  private onExit(slot: Slot, child: ChildLike): void {
+  private onExit(slot: Slot, child: ChildLike, code: number | null, signal: NodeJS.Signals | null): void {
     if (slot.child !== child) return;
     slot.child = undefined;
     slot.ready = false;
     if (slot.stopping || this.stopped) return;
+    // A fork that stayed up for a whole revive period earns a fresh restart budget.
+    if (slot.readySince !== undefined && this.now() - slot.readySince >= this.reviveMs) slot.restarts = 0;
+    slot.readySince = undefined;
+    this.log('fork_exit', { slot: slot.index, code, signal, restarts: slot.restarts, stderrTail: slot.stderrTail });
     if (slot.restarts >= this.opts.maxRestarts) {
       if (!this.slots.some((s) => s.ready || s.child)) {
         for (const w of this.queue.splice(0)) w.reject(new PoolUnavailableError('all preview forks stopped'));
       }
+      this.scheduleRevive(slot);
       return;
     }
     slot.restarts++;
     void this.launch(slot).catch(() => undefined);
+  }
+
+  private scheduleRevive(slot: Slot): void {
+    if (this.stopped || slot.cancelRevive) return;
+    slot.reviveAt = this.now() + this.reviveMs;
+    slot.cancelRevive = this.schedule(() => {
+      slot.cancelRevive = undefined;
+      slot.reviveAt = undefined;
+      if (this.stopped || slot.child) return;
+      this.log('fork_revive', { slot: slot.index, restarts: slot.restarts });
+      void this.launch(slot).catch(() => undefined);
+    }, this.reviveMs);
+  }
+
+  private cancelRevive(slot: Slot): void {
+    slot.cancelRevive?.();
+    slot.cancelRevive = undefined;
+    slot.reviveAt = undefined;
+  }
+
+  private nextReviveIn(): number | null {
+    const at = this.slots.map((s) => s.reviveAt).filter((t): t is number => t !== undefined);
+    return at.length === 0 ? null : Math.max(0, Math.min(...at) - this.now());
+  }
+
+  private log(event: PoolEvent, fields: Record<string, unknown>): void {
+    this.opts.onLog?.(event, fields);
   }
 
   private kill(slot: Slot): void {

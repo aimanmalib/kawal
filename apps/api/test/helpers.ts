@@ -12,6 +12,7 @@ export const recorded = JSON.parse(
 export class FakeChild extends EventEmitter implements ChildLike {
   static nextPid = 1000;
   readonly pid = FakeChild.nextPid++;
+  readonly stderr = new EventEmitter();
   killed = false;
   constructor(readonly args: string[]) {
     super();

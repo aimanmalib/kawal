@@ -86,5 +86,6 @@ Each design decision is recorded as a short file in [`decisions/`](decisions/); 
 | [0080](decisions/0080-patch-dependency-advisories.md) | Patch the open dependency advisories | accepted | 2026-12-14 |
 | [0081](decisions/0081-code-scanning-alerts.md) | Answer the open code scanning alerts | accepted | 2026-12-14 |
 | [0082](decisions/0082-sparse-healthchecks.md) | Check container health less often and more cheaply | accepted | 2026-12-16 |
+| [0083](decisions/0083-pool-revives-stopped-forks.md) | Revive stopped preview forks and log why a fork exited | accepted | 2026-12-20 |
 
 A new decision adds a file in `decisions/` and a row here.

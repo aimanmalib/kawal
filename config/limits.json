@@ -6,7 +6,8 @@
     "hardfork": "shanghai",
     "startupTimeoutMs": 30000,
     "rpcTimeoutMs": 10000,
-    "maxRestarts": 5
+    "maxRestarts": 5,
+    "reviveSeconds": 60
   },
   "simulate": {
     "timeoutMs": 20000,

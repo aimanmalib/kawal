@@ -36,6 +36,38 @@ function makePool(over: Partial<PoolOptions> = {}, override?: Parameters<typeof 
 
 const recordedHead = BigInt(recorded.eth_blockNumber!.result as string);
 const flush = () => new Promise((r) => setTimeout(r, 0));
+const REVIVE_MS = 60_000;
+
+/** A hand-driven clock for the revive timer: `fire()` runs every pending callback, `advance()` moves `now`. */
+function manualSchedule() {
+  let now = 1_000_000;
+  const timers = new Map<number, { fn: () => void; ms: number }>();
+  let id = 0;
+  return {
+    opts: {
+      reviveMs: REVIVE_MS,
+      now: () => now,
+      // The startup wait reads this clock, so sleeping must move it.
+      sleep: async (ms: number) => void (now += ms),
+      schedule: (fn: () => void, ms: number) => {
+        const key = id++;
+        timers.set(key, { fn, ms });
+        return () => void timers.delete(key);
+      },
+    } satisfies Partial<PoolOptions>,
+    pending: () => [...timers.values()].map((t) => t.ms),
+    advance: (ms: number) => void (now += ms),
+    async fire() {
+      const due = [...timers.values()];
+      timers.clear();
+      for (const t of due) {
+        now += t.ms;
+        t.fn();
+      }
+      await flush();
+    },
+  };
+}
 
 describe('AnvilPool', () => {
   it('starts one loopback anvil per slot with the Shanghai hardfork and no CREATE2 deployer', async () => {
@@ -126,8 +158,9 @@ describe('AnvilPool', () => {
     await pool.stop();
   });
 
-  it('restarts a crashed fork up to maxRestarts, then reports unavailable', async () => {
-    const { pool, children } = makePool({ size: 1, maxRestarts: 1 });
+  it('restarts a crashed fork up to maxRestarts, then reports unavailable until the slot revives', async () => {
+    const clock = manualSchedule();
+    const { pool, children } = makePool({ size: 1, maxRestarts: 1, ...clock.opts });
     await pool.start();
     children[0]!.crash();
     await flush();
@@ -137,6 +170,103 @@ describe('AnvilPool', () => {
     await flush();
     expect(children).toHaveLength(2);
     await expect(pool.run(async () => 1)).rejects.toBeInstanceOf(PoolUnavailableError);
+    expect(pool.stats().revivingInMs).toBe(REVIVE_MS);
+    await clock.fire();
+    await expect(pool.run(async () => 'revived')).resolves.toBe('revived');
+    await pool.stop();
+  });
+
+  it('revives a slot whose restart budget is spent, after reviveMs', async () => {
+    const clock = manualSchedule();
+    const { pool, children } = makePool({ size: 1, maxRestarts: 0, ...clock.opts });
+    await pool.start();
+    children[0]!.crash();
+    await flush();
+    expect(pool.stats()).toMatchObject({ ready: 0 });
+    expect(clock.pending()).toEqual([REVIVE_MS]);
+    await clock.fire();
+    expect(children).toHaveLength(2);
+    expect(pool.stats()).toMatchObject({ ready: 1, revivingInMs: null });
+    await expect(pool.run(async () => 'ok')).resolves.toBe('ok');
+    await pool.stop();
+  });
+
+  it('tries a fork that did not start in time again after reviveMs', async () => {
+    const clock = manualSchedule();
+    let answering = false;
+    const { pool, children } = makePool({ size: 1, startupTimeoutMs: 5, ...clock.opts }, (c) =>
+      c.method === 'web3_clientVersion' && !answering ? { error: { code: -1, message: 'connection refused' } } : undefined,
+    );
+    await expect(pool.start()).rejects.toBeInstanceOf(PoolUnavailableError);
+    expect(children[0]!.killed).toBe(true);
+    expect(clock.pending()).toEqual([REVIVE_MS]);
+    answering = true;
+    await clock.fire();
+    expect(children).toHaveLength(2);
+    expect(pool.stats().ready).toBe(1);
+    await pool.stop();
+  });
+
+  it('gives a fork a fresh restart budget after a finished job', async () => {
+    const clock = manualSchedule();
+    const { pool, children } = makePool({ size: 1, maxRestarts: 1, ...clock.opts });
+    await pool.start();
+    for (let i = 0; i < 3; i++) {
+      children.at(-1)!.crash();
+      await flush();
+      await expect(pool.run(async () => i)).resolves.toBe(i);
+    }
+    expect(children).toHaveLength(4);
+    expect(clock.pending()).toEqual([]);
+    await pool.stop();
+  });
+
+  it('gives a fork a fresh restart budget after it stayed ready for reviveMs', async () => {
+    const clock = manualSchedule();
+    const { pool, children } = makePool({ size: 1, maxRestarts: 1, ...clock.opts });
+    await pool.start();
+    children[0]!.crash();
+    await flush();
+    clock.advance(REVIVE_MS);
+    children[1]!.crash();
+    await flush();
+    expect(children).toHaveLength(3);
+    expect(pool.stats().ready).toBe(1);
+    await pool.stop();
+  });
+
+  it('cancels a scheduled revive when stopped', async () => {
+    const clock = manualSchedule();
+    const { pool, children } = makePool({ size: 1, maxRestarts: 0, ...clock.opts });
+    await pool.start();
+    children[0]!.crash();
+    await flush();
+    expect(clock.pending()).toHaveLength(1);
+    await pool.stop();
+    expect(clock.pending()).toEqual([]);
+    await clock.fire();
+    expect(children).toHaveLength(1);
+  });
+
+  it('logs the exit code, signal and stderr tail of a fork that exits', async () => {
+    const events: Array<[string, Record<string, unknown>]> = [];
+    const clock = manualSchedule();
+    const { pool, children } = makePool({
+      size: 1,
+      maxRestarts: 0,
+      ...clock.opts,
+      onLog: (event, fields) => events.push([event, fields]),
+    });
+    await pool.start();
+    children[0]!.stderr.emit('data', Buffer.from('Error: failed to get fork block number\n'));
+    children[0]!.crash();
+    await flush();
+    expect(events[0]).toEqual([
+      'fork_exit',
+      { slot: 0, code: 1, signal: null, restarts: 0, stderrTail: 'Error: failed to get fork block number\n' },
+    ]);
+    await clock.fire();
+    expect(events.map(([e]) => e)).toEqual(['fork_exit', 'fork_revive']);
     await pool.stop();
   });
 
