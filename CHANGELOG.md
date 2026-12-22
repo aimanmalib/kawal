@@ -33,6 +33,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   exit code, signal and the end of its stderr, and `/healthz` shows `pool.revivingInMs`. The token board sweep starts
   even when the pool fails at boot.
 
+- The daily attestation asks for a token report up to `attest.reportTries` times (3), `attest.reportRetrySeconds` (45)
+  apart, so a preview fork that is starting again no longer costs the day. When it still fails, the log and the warning
+  name the HTTP status and the API's error code, and the warning says what to do (`attest.failHints`, or
+  `ATTEST_HINT_<CODE>` in the host settings). The reason is read from the current run only, never from an older one.
+
 - Page rendering no longer slows down with the square of unclosed description tags in the template: the tag
   rewrites use a linear `indexOf` search ([decision 0081](docs/decisions/0081-code-scanning-alerts.md); CodeQL
   `js/polynomial-redos`).

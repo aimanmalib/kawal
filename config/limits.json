@@ -208,7 +208,17 @@
     "retrySeconds": 15,
     "minBalanceQie": "0.5",
     "topUpQie": "1",
-    "alsoAttest": ["qusdc"]
+    "alsoAttest": ["qusdc"],
+    "reportTries": 3,
+    "reportRetrySeconds": 45,
+    "failHints": {
+      "pool_unavailable": "The API's preview forks are down; they restart by themselves within a minute. If tomorrow's run fails the same way, restart the API container.",
+      "upstream_unavailable": "The QIE RPC did not answer the API. Nothing to do today; if tomorrow's run fails the same way, check the RPC addresses in config/mainnet.json.",
+      "timeout": "The token report took too long. Nothing to do today; if tomorrow's run fails the same way, check the load on the host and the QIE RPC.",
+      "unreachable": "The site did not answer at all. Check that the API container and the reverse proxy are running.",
+      "chain_mismatch": "The QIE RPC did not answer or is on another chain. If tomorrow's run fails the same way, check the RPC addresses in config/mainnet.json.",
+      "_default": "Read the last lines of the log for the cause. The next daily run tries again with newer reports."
+    }
   },
   "stats": {
     "cacheSeconds": 300,

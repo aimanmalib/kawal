@@ -280,6 +280,14 @@ export const limitsSchema = z.object({
      * prices against (WQIE and the stables), so QUSDC, the home page's first token to check, is named here (ADR 0061).
      */
     alsoAttest: z.array(z.string().min(1)).default([]),
+    /** How often the daily job asks for one token report before it gives up, and the pause between two tries. */
+    reportTries: positiveInt.default(3),
+    reportRetrySeconds: z.number().int().min(0).default(45),
+    /**
+     * What to do about a failed daily run, by the `error` code of the API answer; `_default` covers every other cause.
+     * Besides the API's codes: `unreachable` (no HTTP answer) and `chain_mismatch` (the RPC check before the run).
+     */
+    failHints: z.record(z.string().regex(/^[a-z_]+$/), z.string().min(1)).default({}),
   }),
   /** GET /v1/stats (PRD 4.11, K16): real use only. */
   stats: z.object({

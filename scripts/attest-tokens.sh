@@ -10,9 +10,12 @@
 # GET /v1/token/<address>; its reportHash is recomputed before anything is sent (scripts/lib/attest-plan.py).
 # One attestBatch per report block. Reports and finished batches stay in KAWAL_WORK_DIR, so a run that stops
 # half way resumes without sending a batch twice; a new folder attests newer reports. A token whose report is
-# already the latest attestation on chain is left out (nothing new to say).
+# already the latest attestation on chain is left out (nothing new to say). A report that does not arrive is asked
+# for again (config/limits.json attest.reportTries, reportRetrySeconds); the FAIL line then names the HTTP status and
+# the API's error code.
 # Optional: QIE_RPC_URL; KAWAL_EVIDENCE_FILE (default evidence/attestations.md); KAWAL_STOP_FILE: while that
-# file exists nothing is sent and the run exits 5 (checked right before every batch).
+# file exists nothing is sent and the run exits 5 (checked right before every batch); KAWAL_REPORT_RETRY_SECONDS
+# (instead of attest.reportRetrySeconds).
 set -euo pipefail
 set +x
 
@@ -48,6 +51,28 @@ on_chain() {
     sed -E 's/ \[[^]]*\]//g' | tr -d '()' | tr ',' ' ' | awk '{print $1, $2, $4}'
 }
 
+report_tries=$(jq -r '.attest.reportTries // 2' config/limits.json)
+report_retry=${KAWAL_REPORT_RETRY_SECONDS:-$(jq -r '.attest.reportRetrySeconds // 0' config/limits.json)}
+
+# Saves the report of token $1. On failure sets $answer to "HTTP <status> <code>": the code is the API's `error` field,
+# or timeout / unreachable when no answer came (status 000).
+fetch_report() {
+  local tmp="$work/reports/$1.tmp" status rc=0 code
+  status=$(curl -sS --max-time 90 -H "$header" -o "$tmp" -w '%{http_code}' "$site/v1/token/$1") || rc=$?
+  if [ "$rc" = 0 ] && [ "$status" = 200 ] && [ -s "$tmp" ]; then
+    mv "$tmp" "$work/reports/$1.json"
+    return 0
+  fi
+  case $rc in
+    0) code=$(jq -r '.error | strings | select(test("^[a-z_]{1,40}$"))' "$tmp" 2>/dev/null) || code='' ;;
+    28) code=timeout ;;
+    *) code=unreachable ;;
+  esac
+  rm -f "$tmp"
+  answer="HTTP $status${code:+ $code}"
+  return 1
+}
+
 # 1. Reports, saved once per work folder.
 if [ ! -e "$work/plan.tsv" ]; then
   curl -fsS -H "$header" "$site/v1/tokens" | jq -r '.tokens[] | select(.fixture | not) | .token' >"$work/tokens.txt"
@@ -58,12 +83,12 @@ if [ ! -e "$work/plan.tsv" ]; then
   sort -u -o "$work/tokens.txt" "$work/tokens.txt"
   while read -r token; do
     [ -s "$work/reports/$token.json" ] || [ -s "$work/unchanged/$token.json" ] && continue
-    for try in 1 2; do
-      if curl -fsS --max-time 90 -H "$header" "$site/v1/token/$token" >"$work/reports/$token.tmp"; then
-        mv "$work/reports/$token.tmp" "$work/reports/$token.json"
-        break
-      fi
-      [ "$try" = 2 ] && fail "no report for $token"
+    try=1
+    until fetch_report "$token"; do
+      [ "$try" -ge "$report_tries" ] && fail "no report for $token ($answer)"
+      echo "attest-tokens: no report for $token ($answer), try $try of $report_tries; next in ${report_retry}s" >&2
+      sleep "$report_retry"
+      try=$((try + 1))
     done
   done <"$work/tokens.txt"
   # A report already attested (same block and hash, or an attestation from a later block) is set aside.

@@ -11,7 +11,9 @@
 #   - when the attester balance is below config/limits.json attest.minBalanceQie (exit 4; one funding reminder a day).
 # Host values come from deploy/hos.env (not tracked): KAWAL_KEYS_DIR, KAWAL_ATTEST_HOME, KAWAL_TOOLS_PATH,
 # PERANAN_HENTI, PERANAN_KELUAR_PY, NOTIFY_CMD, ATTEST_LOW_MSG, ATTEST_FAIL_MSG ({balance} {min} {topup}
-# {address} {reason} {log} are filled in). Without PERANAN_HENTI the run refuses to start.
+# {address} {reason} {hint} {log} are filled in). {hint} says what to do about the failure: ATTEST_HINT_<CODE> (for
+# example ATTEST_HINT_POOL_UNAVAILABLE), else config/limits.json attest.failHints for that code, else the same two for
+# _default (ATTEST_HINT__DEFAULT). Without PERANAN_HENTI the run refuses to start.
 # Test overrides: ATTEST_ENV (instead of deploy/hos.env), ATTEST_SITE, ATTEST_DAY, ATTEST_BALANCE (QIE), ATTEST_RUN (command
 # instead of scripts/attest-tokens.sh), ATTEST_NOTIFY (instead of NOTIFY_CMD).
 set -uo pipefail
@@ -37,14 +39,28 @@ min=$(jq -r .attest.minBalanceQie config/limits.json)
 topup=$(jq -r .attest.topUpQie config/limits.json)
 
 LOW_DEFAULT='⏰ Kawal: daily attestation stopped for lack of funds — attester balance {balance} QIE (< {min}); send {topup} QIE (QIE mainnet) to {address}.'
-FAIL_DEFAULT='Kawal daily attestation failed: {reason}. Log: {log}. The next daily run attests newer reports.'
+FAIL_DEFAULT='Kawal daily attestation failed: {reason}. What to do: {hint} Log: {log}.'
 
 say() { printf '%s %s\n' "$(date -u '+%F %T')" "$*" | tee -a "$log"; }
 fill() {  # $1 template; fills the {names} above
   local t=$1
   t=${t//\{balance\}/${balance:-?}}; t=${t//\{min\}/$min}; t=${t//\{topup\}/$topup}
-  t=${t//\{address\}/$attester}; t=${t//\{reason\}/${reason:-}}; t=${t//\{log\}/$log}
+  t=${t//\{address\}/$attester}; t=${t//\{reason\}/"${reason:-}"}; t=${t//\{hint\}/"${hint:-}"}
+  t=${t//\{log\}/$log}
   printf '%s' "$t"
+}
+fail_code() {  # $1 reason; prints the error code it carries, _default when it has none
+  local code
+  code=$(sed -nE 's/.*\(HTTP [0-9]{3} ([a-z_]+)\).*/\1/p' <<<"$1")
+  [[ "$1" == *'RPC is not chain '* ]] && code=chain_mismatch
+  printf '%s' "${code:-_default}"
+}
+hint_for() {  # $1 code; prints what to do about it
+  local name="ATTEST_HINT_${1^^}" text
+  text=${!name:-}
+  [ -n "$text" ] || text=$(jq -r --arg code "$1" '.attest.failHints[$code] // empty' config/limits.json)
+  if [ -z "$text" ] && [ "$1" != _default ]; then text=$(hint_for _default); fi
+  printf '%s' "$text"
 }
 notify_once() {  # $1 kind, $2 text, $3 level: at most one message of a kind per UTC day
   local mark="$home/notified-$1-$day"
@@ -91,6 +107,7 @@ fi
 
 mkdir -p "$work" && chmod 700 "$work"
 say "attesting in $work (attester balance $balance QIE)"
+run_start=$(wc -c <"$log")
 KAWAL_KEYS_DIR="$keys" QIE_RPC_URL="$rpc" KAWAL_WORK_DIR="$work" KAWAL_STOP_FILE="$PERANAN_HENTI" KAWAL_EVIDENCE_FILE="$work/attestations.md" \
   ${ATTEST_RUN:-bash scripts/attest-tokens.sh --mainnet} >>"$log" 2>&1
 rc=$?
@@ -104,8 +121,11 @@ case $rc in
     ;;
   5) stopped ;;
   *)
-    reason=$(grep -o 'attest-tokens: FAIL.*' "$log" | tail -1 | cut -c1-160)
-    [ -n "$reason" ] || reason=$(grep -v '^20[0-9][0-9]-' "$log" | tail -1 | cut -c1-160)
+    # Only what this run wrote: an older FAIL line would name the wrong cause.
+    output=$(tail -c "+$((run_start + 1))" "$log")
+    reason=$(grep -o 'attest-tokens: FAIL.*' <<<"$output" | tail -1 | cut -c1-160)
+    [ -n "$reason" ] || reason=$(grep -v '^20[0-9][0-9]-' <<<"$output" | tail -1 | cut -c1-160)
+    hint=$(hint_for "$(fail_code "$reason")")
     say "FAIL (exit $rc): ${reason:-see log}"
     notify_once fail "$(fill "${ATTEST_FAIL_MSG:-$FAIL_DEFAULT}")" warn
     exit "$rc"

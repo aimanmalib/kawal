@@ -6,7 +6,10 @@ import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// Each test starts several shells and tools, which is slow on a busy machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 const script = resolve(dirname(fileURLToPath(import.meta.url)), '../../../deploy/attest-daily.sh');
 const dir = mkdtempSync(join(tmpdir(), 'kawal-attest-daily-'));
@@ -16,6 +19,12 @@ const notified = join(dir, 'notified.log');
 const runs = join(dir, 'runs.log');
 const refused = join(dir, 'refused.log');
 const stop = join(dir, 'stop');
+/** What the fake attestation prints when it fails. */
+const said = join(dir, 'said');
+/** The texts are the operator's to change, so the tests read them from the config. */
+const hints = (JSON.parse(readFileSync(resolve(dirname(script), '../config/limits.json'), 'utf8')) as {
+  attest: { failHints?: Record<string, string> };
+}).attest.failHints ?? {};
 let home = '';
 let server: Server;
 let site = '';
@@ -32,7 +41,7 @@ beforeAll(async () => {
   for (const t of ['forge', 'cast']) exe(join(bin, t), 'exit 0');
   exe(join(dir, 'notify.sh'), `printf '%s|%s\\n' "$2" "$1" >> '${notified}'`);
   // Stands in for scripts/attest-tokens.sh: records how it was called; exits with the code in ./rc (0 by default).
-  exe(join(dir, 'attest.sh'), `echo "$KAWAL_WORK_DIR $KAWAL_STOP_FILE $KAWAL_EVIDENCE_FILE $KAWAL_KEYS_DIR" >> '${runs}'; [ "$(cat '${dir}/rc' 2>/dev/null)" = 1 ] && echo 'attest-tokens: FAIL (no report)' || echo 'attest-tokens: PASS, 3 tokens in 2 batches'; exit $(cat '${dir}/rc' 2>/dev/null || echo 0)`);
+  exe(join(dir, 'attest.sh'), `echo "$KAWAL_WORK_DIR $KAWAL_STOP_FILE $KAWAL_EVIDENCE_FILE $KAWAL_KEYS_DIR" >> '${runs}'; [ "$(cat '${dir}/rc' 2>/dev/null)" = 1 ] && cat '${said}' || echo 'attest-tokens: PASS, 3 tokens in 2 batches'; exit $(cat '${dir}/rc' 2>/dev/null || echo 0)`);
   writeFileSync(join(dir, 'keluar.py'), `import sys\nopen('${refused}', 'a').write(' '.join(sys.argv[1:]) + '\\n')\n`);
   server = createServer((_req, res) => res.writeHead(200, { 'content-type': 'application/json' }).end('{"tokens":[]}'));
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
@@ -45,6 +54,7 @@ afterAll(() => {
 beforeEach(() => {
   home = mkdtempSync(join(dir, 'home-'));
   for (const f of [notified, runs, refused, stop, join(dir, 'rc')]) rmSync(f, { force: true });
+  writeFileSync(said, 'attest-tokens: FAIL (no report)\n');
 });
 
 function run(env: Record<string, string> = {}, args: string[] = []): Promise<number> {
@@ -117,6 +127,44 @@ describe('deploy/attest-daily.sh', () => {
     expect(lines(runs)).toHaveLength(2);
     expect(lines(notified)).toHaveLength(1);
     expect(lines(notified)[0]).toMatch(/^warn\|Kawal daily attestation failed: attest-tokens: FAIL \(no report\)/);
+  });
+
+  describe('says what to do about a failure', () => {
+    const poolDown = `attest-tokens: FAIL (no report for 0x${'ab'.repeat(20)} (HTTP 503 pool_unavailable))`;
+    async function warning(text: string, env: Record<string, string> = {}) {
+      writeFileSync(join(dir, 'rc'), '1');
+      writeFileSync(said, text + '\n');
+      expect(await run(env)).toBe(1);
+      expect(lines(notified)).toHaveLength(1);
+      return lines(notified)[0];
+    }
+
+    it('with the hint for the error code of the API', async () => {
+      expect(hints.pool_unavailable).toBeTruthy();
+      expect(await warning(poolDown)).toBe(
+        `warn|Kawal daily attestation failed: ${poolDown}. What to do: ${hints.pool_unavailable} Log: ${home}/attest.log.`,
+      );
+    });
+
+    it('with the host text for that code when there is one, taken literally', async () => {
+      const env = { ATTEST_HINT_POOL_UNAVAILABLE: 'Host text & more.', ATTEST_FAIL_MSG: 'Failed ({reason}). Do: {hint}' };
+      expect(await warning(poolDown, env)).toBe(`warn|Failed (${poolDown}). Do: Host text & more.`);
+    });
+
+    it('with the default hint for an unknown code or none', async () => {
+      expect(hints._default).toBeTruthy();
+      expect(await warning(poolDown.replace('pool_unavailable', 'something_new'))).toContain(`What to do: ${hints._default} Log:`);
+      rmSync(notified);
+      expect(await warning('attest-tokens: FAIL (forge build)', { ATTEST_DAY: '2026-11-26', ATTEST_HINT__DEFAULT: 'Host default.' })).toContain('What to do: Host default. Log:');
+    });
+
+    it('with the cause of this run, not one left in the log by an earlier run', async () => {
+      await warning(poolDown);
+      rmSync(notified);
+      const text = await warning('RPC is not chain 1990', { ATTEST_DAY: '2026-11-26' });
+      expect(hints.chain_mismatch).toBeTruthy();
+      expect(text).toContain(`failed: RPC is not chain 1990. What to do: ${hints.chain_mismatch} Log:`);
+    });
   });
 
   it('the dry run checks everything and sends nothing', async () => {
