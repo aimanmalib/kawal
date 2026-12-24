@@ -12,7 +12,7 @@ import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vites
 const script = resolve(dirname(fileURLToPath(import.meta.url)), '../../../deploy/uptime.sh');
 const dir = mkdtempSync(join(tmpdir(), 'kawal-uptime-'));
 const log = join(dir, 'notify.log');
-const notify = join(dir, 'notify.sh');
+const notify = join(dir, 'notifier');
 let status = 200;
 let server: Server;
 let url = '';
@@ -107,7 +107,7 @@ describe('deploy/uptime.sh preview forks', () => {
     const home = mkdtempSync(join(dir, 'site-'));
     const state = join(home, 'state');
     const messages = join(home, 'messages');
-    const notifier = join(home, 'notify.sh');
+    const notifier = join(home, 'notifier');
     writeFileSync(messages, '');
     writeFileSync(notifier, `#!/bin/sh\nprintf '%s|%s\\n' "$2" "$1" >> '${messages}'\n`, { mode: 0o755 });
     if (oldState !== undefined) writeFileSync(state, oldState);
