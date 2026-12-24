@@ -38,6 +38,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Numbers below co
   name the HTTP status and the API's error code, and the warning says what to do (`attest.failHints`, or
   `ATTEST_HINT_<CODE>` in the host settings). The reason is read from the current run only, never from an older one.
 
+- The uptime watch (`deploy/uptime.sh`) notices when token previews are down while the site still answers. No ready
+  fork in `/healthz` in two checks in a row sends one warning a day with the likely cause and what to do, and one info
+  line follows when a fork is ready again.
+
 - Page rendering no longer slows down with the square of unclosed description tags in the template: the tag
   rewrites use a linear `indexOf` search ([decision 0081](docs/decisions/0081-code-scanning-alerts.md); CodeQL
   `js/polynomial-redos`).
